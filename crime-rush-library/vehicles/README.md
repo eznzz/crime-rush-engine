@@ -11,7 +11,7 @@ Open [Vehicle Lab](../../crime-rush/vehicle-lab/index.html) and its Documentatio
 
 Only T1-SG-1.6 is enabled. T2/T3 are reserved until independently calibrated. A different body must not blindly inherit T1 geometry. White is immutable in the new workspace. The prior editor and local archive remain available at legacy.html; old local drafts are not silently migrated.
 
-Published variants become selectable in Scene Lab. Garage/Driving Lab previews and the native six-minute mission still use the default model. Owner is persisted metadata, not yet a gameplay pairing; per-car brake zones, physical model, body-dependent auto-centering and clearance still require development. Runtime sprites are always WebP Lossless. Vehicle Lab preserves imported bytes (prefers WebP); the installer converts PNG sources losslessly and verifies every alpha pixel against the corresponding T1 White R11 frame. Install the Python Pillow dependency (`python3 -m pip install 'Pillow>=11.1,<13'`) before installing a package. Existing legacy PNG assets are retained.
+Published variants become selectable in Scene Lab. Garage/Driving Lab previews still use T1 White; the native six-minute test mission uses t1-yaichnitsa. Owner is persisted metadata, not yet a gameplay pairing; per-car brake zones, physical model, body-dependent auto-centering and clearance still require development. Runtime sprites are always WebP Lossless. Vehicle Lab preserves imported bytes (prefers WebP); the installer converts PNG sources losslessly and verifies every alpha pixel against the corresponding T1 White R11 frame. Install the Python Pillow dependency (`python3 -m pip install 'Pillow>=11.1,<13'`) before installing a package. Existing legacy PNG assets are retained.
 
 ## Artwork standard (photo-based variants)
 
@@ -33,3 +33,13 @@ body-rear-20.webp
 body-side-90.webp
 ```
 Do not rename a different perspective to fill a missing view. Vehicle Lab adds the vehicle ID prefix at LIBRARY publication; legacy imports remain compatible.
+
+### Art-v2: pixel registration and acceptance
+
+The canonical source is each individual original frame (not a montage). The per-view bounding boxes, original WebP byte sizes and row-major alpha SHA-256 values are recorded in `t1/reference.json`, artworkPolicy.pixelAlignment. Bounding-box right/bottom are exclusive. Use alpha > 0, including antialiased edges. File sizes are informative only.
+
+For each new reskin, identify its actual perspective, transfer the artwork with panel-local masks, preserve the original light/shadow and thin edge rendering, and copy the original alpha exactly (zero differing pixels). Never fit an entire generated view by stretching or cropping, never replace a missing rear view with a profile, never thicken or threshold the outline/arch mask. If a view is missing, create its styling on the corresponding original T1 frame.
+
+Compare both the alpha and the visible RGB contours; check the inner edges of arches, seams, fenders, trunk, lamps and chrome at 100% and at 2x/4x nearest-neighbor against light and dark backgrounds. No heavy black edge bands, white paint leaks, halos, or paint crossing panel seams. The alpha comparison proves geometry only, not aesthetic quality. Export each approved frame independently as lossless WebP and compare decoded visible RGB with the source PNG. Assemble the complete set with the real R11 runtime and mirrored views. Do not include previews or metadata in the generation ZIP.
+
+Yaichnitsa R4 is the first approved reskin. Its geometry is unchanged, with W01 steel wheels, owner schoolboy and legacy yaichnitsa physics donor. The six-minute mission explicitly selects its passport for garage, departure and drive. Model ID, rather than display label, is used by the export snapshot.
