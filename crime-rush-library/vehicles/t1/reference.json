@@ -83,6 +83,22 @@
       "Compare silhouettes and wheel arches against original per-view master; verify native R11 assembly and mirroring. Reject duplicate profiles or missing views.",
       "Lossless WebP round-trip preserves visible RGBA and alpha; inspect all views on contrasting backgrounds.",
       "Photo-inspired styling is reviewed manually; artistic approval alone is not geometric certification."
-    ]
+    ],
+    "generationArchive": {
+      "format": "zip",
+      "rootOnly": true,
+      "files": [
+        "body-front-00.webp",
+        "body-front-05.webp",
+        "body-front-10.webp",
+        "body-rear-00.webp",
+        "body-rear-05.webp",
+        "body-rear-10.webp",
+        "body-rear-15.webp",
+        "body-rear-20.webp",
+        "body-side-90.webp"
+      ],
+      "naming": "Exactly these nine filenames at ZIP root. No PNG, extra profiles, previews or metadata. Never rename a nonmatching angle to fill a missing view. Vehicle Lab may assign the vehicle ID prefix when publishing to LIBRARY."
+    }
   }
 }
