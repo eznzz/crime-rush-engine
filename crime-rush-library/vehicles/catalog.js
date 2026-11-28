@@ -40,6 +40,26 @@ const publishedDefinitions = [
     },
     "referenceHeight": 224,
     "physicsDonor": "yaichnitsa"
+  },
+  {
+    "id": "t1-yaichnitsa",
+    "title": "Яичница · R4",
+    "type": "t1",
+    "owner": "schoolboy",
+    "standard": "T1-SG-1.6",
+    "calibrationRevision": "R11",
+    "passport": "vehicles/t1/t1-yaichnitsa/t1-yaichnitsa.json",
+    "bodyDirectory": "vehicles/t1/t1-yaichnitsa/sprites",
+    "bodyPrefix": "t1-yaichnitsa-",
+    "bodyExtension": "webp",
+    "canvas": {
+      "width": 600,
+      "height": 256,
+      "anchorX": 300,
+      "anchorY": 240
+    },
+    "referenceHeight": 224,
+    "physicsDonor": "yaichnitsa"
   }
 ];
 // END PUBLISHED DEFINITIONS
