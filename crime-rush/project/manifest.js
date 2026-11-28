@@ -22,3 +22,6 @@ window.CrimeRushProject.modules.push({id:'t1-drive-preview',kind:'tool',title:'T
 
 // Native vehicle integration mission; keep the original and beta missions unchanged.
 {const list=window.CrimeRushProject.missions,source=list.find(m=>m.id==='reference-mission'),native=JSON.parse(JSON.stringify(source));native.id='t1-native-mission';native.title='T1 MASTER WHITE / 6 MIN';native.settings={...native.settings,nativeVehicle:'t1-master-white'};native.stages.find(s=>s.id==='intro').config.text='T1 R11 · Шесть минут в пути.';list.splice(list.findIndex(m=>m.id==='beta-preview'),0,native);}
+
+// Independent R4 appearance and integration test; retain the White baseline.
+{const list=window.CrimeRushProject.missions,source=list.find(m=>m.id==='t1-native-mission'),native=JSON.parse(JSON.stringify(source));native.id='t1-yaichnitsa-mission';native.title='ЯИЧНИЦА v2.0 / T1 / 6 MIN';native.settings={...native.settings,nativeVehicle:'t1-yaichnitsa'};native.stages.find(s=>s.id==='intro').config.text='Яичница v2.0 · Шесть минут в пути.';list.splice(list.findIndex(m=>m.id==='beta-preview'),0,native);}
