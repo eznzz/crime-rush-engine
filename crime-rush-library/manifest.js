@@ -342,6 +342,7 @@ window.CrimeRushResourceManifest=Object.freeze([
   "support/drive-loading-road.svg",
   "support/preview-font.css",
   "support/preview-panel.svg",
+  "vehicles/catalog.js",
   "vehicles/t1-sg-1.6/reference.json",
   "vehicles/t1-sg-1.6/vehicle-config.json"
 ]);
