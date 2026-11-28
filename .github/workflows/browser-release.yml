@@ -22,6 +22,7 @@ jobs:
           node crime-rush/tests/mobile-webkit.cjs
           node crime-rush/tests/mobile-selection.cjs
           node crime-rush/tests/scene-lab-browser.cjs
+          node crime-rush/tests/vehicle-lab-browser.cjs
       - run: |
           mv stance-rush /tmp/stance-rush
           ENGINE_ONLY=1 node crime-rush/tests/browser-smoke.cjs
