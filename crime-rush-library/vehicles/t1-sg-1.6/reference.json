@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "standard": "T1-SG-1.6",
+  "revision": "R11",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchor": [
+      300,
+      240
+    ]
+  },
+  "source": "t1-master-white",
+  "status": "approved-calibration-reference",
+  "coordinateSpace": "canonical unmirrored base X before tuning",
+  "views": {
+    "front-05": {
+      "nearX": 342.56,
+      "farX": 137.5,
+      "offsetPx": 205.06,
+      "offsetFractionOfNearX": 0.5986104624007473,
+      "offsetFractionOfCanvas": 0.34176666666666666
+    },
+    "front-10": {
+      "nearX": 325.26,
+      "farX": 137.5,
+      "offsetPx": 187.76,
+      "offsetFractionOfNearX": 0.5772612679087499,
+      "offsetFractionOfCanvas": 0.31293333333333334
+    },
+    "rear-05": {
+      "nearX": 358.94,
+      "farX": 162,
+      "offsetPx": 196.94,
+      "offsetFractionOfNearX": 0.5486710870897643,
+      "offsetFractionOfCanvas": 0.3282333333333333
+    },
+    "rear-10": {
+      "nearX": 332.55,
+      "farX": 165.5,
+      "offsetPx": 167.05,
+      "offsetFractionOfNearX": 0.5023304766200571,
+      "offsetFractionOfCanvas": 0.2784166666666667
+    },
+    "rear-15": {
+      "nearX": 313.4,
+      "farX": 151,
+      "offsetPx": 162.4,
+      "offsetFractionOfNearX": 0.5181876196553924,
+      "offsetFractionOfCanvas": 0.2706666666666666
+    },
+    "rear-20": {
+      "nearX": 294.77,
+      "farX": 138,
+      "offsetPx": 156.77,
+      "offsetFractionOfNearX": 0.5318383824676867,
+      "offsetFractionOfCanvas": 0.2612833333333333
+    }
+  },
+  "meanRearOffsetFractionOfNearX": 0.5252568914582252,
+  "meanFrontOffsetFractionOfNearX": 0.5879358651547486,
+  "straightViewOutwardOffsetMm": 30,
+  "longitudinalLiftFraction": {
+    "front": 0.02,
+    "rear": 0.015
+  },
+  "transferPolicy": "Use per-view fractions as initial seeds, mean as fallback; measure each new body; never overwrite T1 coordinates or user calibration."
+}
