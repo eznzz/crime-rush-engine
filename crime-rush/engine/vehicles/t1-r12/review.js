@@ -27,12 +27,13 @@ function create(ref,passport){
   }).sort((a,b)=>a.depth-b.depth);
   return {bodyDy,wheels};
  }
+ const legacyGeometry=JSON.stringify(base.views),legacyTitle=base.title,legacyOwner=base.owner,legacyId=base.id;
  const config={standard:ref.standard,revision:ref.revision,status:'review',base,newViews};
  function validate(c){
-  if(!c||c.standard!==ref.standard||c.revision!==ref.revision||c.status!=='review'||c.base?.id!==base.id)throw Error('Несовместимый паспорт R12');
+  if(!c||c.standard!==ref.standard||c.revision!==ref.revision||c.status!=='review'||c.base?.id!==legacyId)throw Error('Несовместимый паспорт R12');
   R11.validate(c.base);
   // The review editor cannot change the legacy wheel geometry or the base identity.
-  if(JSON.stringify(c.base.views)!==JSON.stringify(base.views)||c.base.title!==base.title||c.base.owner!==base.owner)throw Error('Геометрия R11 защищена');
+  if(JSON.stringify(c.base.views)!==legacyGeometry||c.base.title!==legacyTitle||c.base.owner!==legacyOwner)throw Error('Геометрия R11 защищена');
   if(JSON.stringify(Object.keys(c.newViews||{}).sort())!==JSON.stringify(Object.keys(newViews).sort()))throw Error('Неверный набор новых ракурсов');
   const check=(x,min,max)=>{if(!Number.isFinite(x)||x<min||x>max)throw Error('Координаты вне диапазона');};
   for(const v of ref.views.filter(v=>!v.legacyId)){
