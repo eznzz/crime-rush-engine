@@ -56,6 +56,18 @@ console.log('T1 stop lamps: rear-only lens rectangles and suspension alignment O
  const bad=zip.slice();bad[30+'body-side-90.png'.length]^=1;await assert.rejects(Z.unpack(bad));
  const bodies=Object.fromEntries(V.views.map(v=>[v,new Blob([bytes],{type:'image/png'})])),pkg=await Z.unpack(await W.packageVehicle({definition:d,config:c,bodies}));
  assert.equal(pkg.size,11);assert.ok(pkg.has('crime-rush-library/'+d.passport));for(const v of V.views)assert.ok(pkg.has('crime-rush-library/'+d.bodyDirectory+'/'+d.bodyPrefix+v+'.png'));
+ assert.equal(d.bodyExtension,'webp');
+ const webps=Object.fromEntries(V.views.map(v=>[v,new Blob([fs.readFileSync(path.join(lib,def.bodyDirectory,def.bodyPrefix+v+'.webp'))],{type:'image/webp'})]));
+ const webpPkg=await Z.unpack(await W.packageVehicle({definition:d,config:c,bodies:webps}));
+ assert.equal(webpPkg.size,11);
+ for(const v of V.views){
+   const key='crime-rush-library/'+d.bodyDirectory+'/'+d.bodyPrefix+v+'.webp';
+   assert.deepEqual(Buffer.from(webpPkg.get(key)),fs.readFileSync(path.join(lib,def.bodyDirectory,def.bodyPrefix+v+'.webp')));
+ }
+ assert.equal(W.chooseFiles(new Map([ ...entries,['body-side-90.webp',bytes]]),d.id)['side-90'].ext,'webp');
+ const policy=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t1/reference.json'),'utf8')).artworkPolicy;
+ assert.equal(policy.runtimeFormat,'webp');assert.equal(policy.encoding,'lossless');
+ assert.ok(policy.style.length>=5);assert.ok(policy.acceptance.length>=4);
  assert.throws(()=>W.validateRecord({definition:V.definitionFor({id:V.defaultId,title:'White'}),config:passport,bodies}));
  console.log('Vehicle Lab 2: canonical reference unchanged, ZIP safety, defaults, registration and package paths OK');
 })().catch(e=>{console.error(e);process.exitCode=1;});
