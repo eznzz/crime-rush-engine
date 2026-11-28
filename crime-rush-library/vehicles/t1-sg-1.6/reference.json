@@ -64,5 +64,25 @@
     "front": 0.02,
     "rear": 0.015
   },
-  "transferPolicy": "Use per-view fractions as initial seeds, mean as fallback; measure each new body; never overwrite T1 coordinates or user calibration."
+  "transferPolicy": "Use per-view fractions as initial seeds, mean as fallback; measure each new body; never overwrite T1 coordinates or user calibration.",
+  "artworkPolicy": {
+    "revision": "art-v1",
+    "runtimeFormat": "webp",
+    "encoding": "lossless",
+    "alpha": "Preserve canonical alpha silhouette, transparent wheel arches and antialiased edges; compare every pixel of alpha to T1 Master White R11 before release.",
+    "geometry": "Use each of the nine original T1 Master White R11 bodies as a fixed canvas, 600×256, anchor (300,240). Never invent a new camera, stretch, rotate, crop-to-fit or redraw body proportions. Preserve panel seams, lamps, trim, wheel arch geometry and all coordinates. Mirror opposite views in engine.",
+    "style": [
+      "Thin natural contours at the same width as the white master; no heavy black outlines or thick wheel-arch rims.",
+      "Natural restrained highlights, chrome reflections, nuanced shading and fine pixel detail matching the white master.",
+      "Use real photographs only for paint hue, localized corrosion, primer, scratches, decals and panel-specific styling; respect panel boundaries, especially trunk lid and fenders.",
+      "No residual white paint outside intentional highlights, exposed primer or chrome.",
+      "No license plates, wheels, exhaust pipe, external shadows or baked effects."
+    ],
+    "acceptance": [
+      "Nine distinct canonical views: side-90, front-00, front-05, front-10, rear-00, rear-05, rear-10, rear-15, rear-20.",
+      "Compare silhouettes and wheel arches against original per-view master; verify native R11 assembly and mirroring. Reject duplicate profiles or missing views.",
+      "Lossless WebP round-trip preserves visible RGBA and alpha; inspect all views on contrasting backgrounds.",
+      "Photo-inspired styling is reviewed manually; artistic approval alone is not geometric certification."
+    ]
+  }
 }
