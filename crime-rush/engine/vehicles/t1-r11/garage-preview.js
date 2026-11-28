@@ -1,6 +1,6 @@
 /* Optional R11 garage preview. Legacy garage and mission selections remain untouched. */
 (function(root){'use strict';
-function requested(search,topLevel){const p=new URLSearchParams(search);return topLevel&&p.get('t1Preview')==='1'&&p.get('missionPair')!=='1'&&!p.has('mission');}
+function requested(search,topLevel){const p=new URLSearchParams(search);return topLevel&&p.get('t1Preview')==='1'&&p.get('missionPair')!=='1'&&!p.has('mission')||!topLevel&&p.get('mission')==='t1-native-mission'&&p.get('stage')==='select'&&p.get('missionPair')==='1'&&!p.has('integration');}
 function widthFor(referenceHeight,scale){return referenceHeight*scale*600/224;}
 function script(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url.href;s.onload=resolve;s.onerror=()=>reject(Error('Не загружен '+url.pathname));document.head.append(s);});}
 async function load(pageURL){const engine=new URL('../../engine/vehicles/t1-r11/',pageURL),lib=new URL('../../../crime-rush-library/',pageURL);
