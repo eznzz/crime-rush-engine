@@ -43,3 +43,13 @@ require('./t1-runtime.test.cjs');
  const A=require('../engine/scenes/animation.js'),C=require('../engine/vehicles/t1-r11/calibration.js'),config=C.defaults(),height=112,s=height/224,travel=Math.PI*config.wheels.front.tireOuterDiameterMm*C.scale*s;const state=A.nativeDepartureState(travel,100,height,200,config,C.scale);assert.ok(Math.abs(state.phase.F+2*Math.PI)<1e-10);assert.ok(state.speed>0&&Math.abs(state.bodyBob)<=1);assert.equal(state.scale,.5);assert.equal(A.nativeDepartureState(0,0,height,0,config,C.scale).speed,0);
  const garageScope={URLSearchParams};vm.runInNewContext(fs.readFileSync(path.join(root,'engine/vehicles/t1-r11/garage-preview.js'),'utf8'),garageScope);const G=garageScope.CrimeRushT1GaragePreview;assert.ok(G.requested('?mission=t1-native-mission&stage=select&missionPair=1',false));assert.ok(!G.requested('?mission=reference-mission&stage=select&missionPair=1',false));assert.ok(!G.requested('?mission=t1-native-mission&stage=select&missionPair=1',true));assert.ok(G.requested('?t1Preview=1',true));
  console.log('T1 native mission: route isolation, selection gating, 360-second objective and physical departure rotation OK');}
+
+// A published T1 variant uses the same isolated six-minute mission without rewriting it.
+{const V=require('../../crime-rush-library/vehicles/catalog.js'),white=V.get(V.defaultId),variant=V.definitionFor({id:'t1-stage14-test',title:'Stage 14 test'}),registry=V.createRegistry([white,variant]),m=project.missions.find(x=>x.id==='t1-native-mission');
+assert.equal(model.nativeVehicle(m,'',registry),white.id);
+assert.equal(model.nativeVehicle(m,'?nativeVehicle='+variant.id,registry),variant.id);
+assert.throws(()=>model.nativeVehicle(m,'?nativeVehicle=t1-unknown',registry));
+assert.throws(()=>model.nativeVehicle(m,'?nativeVehicle=',registry));
+assert.equal(model.nativeVehicle(project.missions.find(x=>x.id==='reference-mission'),'?nativeVehicle='+variant.id,registry),null);
+assert.equal(model.nativeVehicle(project.missions.find(x=>x.id==='beta-preview'),'?nativeVehicle='+variant.id,registry),null);
+assert.equal(m.settings.nativeVehicle,white.id);console.log('T1 registered mission vehicle selection OK');}

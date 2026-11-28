@@ -10,7 +10,7 @@ function select(frame){const angle=Number(frame.name.split('-')[1])||0;const a=[
 function script(url){return new Promise((ok,fail)=>{const s=document.createElement('script');s.src=url.href;s.onload=ok;s.onerror=()=>fail(Error('Не загружен '+url.pathname));document.head.append(s);});}
 function measure(cv){const data=cv.getContext('2d').getImageData(0,0,600,256).data;let left=600,right=-1,top=256,bottom=-1;for(let y=0;y<256;y++)for(let x=0;x<600;x++)if(data[(y*600+x)*4+3]>=128){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}if(right<0)throw Error('Пустой кадр T1');return {width:right-left+1,height:bottom-top+1,left,right,top,bottom};}
 async function prepare(pageURL,nativeMission=false){
- if(!requested(new URL(pageURL).search)&&!(nativeMission&&root.CrimeRushMissionBridge?.nativeVehicle()==='t1-master-white'))return false;
+ if(!requested(new URL(pageURL).search)&&!(nativeMission&&root.CrimeRushMissionBridge?.nativeVehicle()))return false;
  try{const engine=new URL('../../engine/vehicles/t1-r11/',pageURL),lib=new URL('../../../crime-rush-library/',pageURL);
  if(!root.CrimeRushNativeVehicles)await script(new URL('vehicles/catalog.js?v=2',lib));
  for(const [name,g] of [['calibration','T1Calibration'],['side-wheels','CrimeRushSideWheels'],['render','T1CalibratedRenderer'],['adapter','CrimeRushT1R11']])if(!root[g])await script(new URL(name+'.js?v=r11-catalog1',engine));
