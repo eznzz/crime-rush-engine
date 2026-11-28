@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'../..'),base=path.join(root,'crime-rush/engine/vehicles/t1-r11'),lib=path.join(root,'crime-rush-library');
+const C=require(path.join(base,'calibration.js')),S=require(path.join(base,'side-wheels.js'));
+const passport=C.validate(JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t1-sg-1.6/vehicle-config.json'),'utf8')));
+const project={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'crime-rush/project/manifest.js'),'utf8'),project);
+for(const m of project.window.CrimeRushProject.modules){assert.ok(fs.existsSync(path.join(root,'crime-rush',m.entry)),m.id);assert.ok(!/[?#]/.test(m.entry),m.id);if(m.query)assert.equal(new URLSearchParams(m.query).get('t1Preview'),'1');}
+const manifest={window:{}};vm.runInNewContext(fs.readFileSync(path.join(lib,'manifest.js'),'utf8'),manifest);for(const id of C.views)for(const ext of ['png','webp']){const name='assets/sprites/vehicles/t1-master-white/body-'+id+'.'+ext;assert.ok(manifest.window.CrimeRushResourceManifest.includes(name),name);assert.ok(fs.existsSync(path.join(lib,name)),name);}
+const expected={'rear-05':162,'rear-10':165.5,'rear-15':151,'rear-20':138};
+for(const [id,x] of Object.entries(expected))assert.equal(passport.views[id].wheels.find(w=>w.id==='RR').x,x);
+function canvas(){const cv={width:600,height:256};const ctx={canvas:cv,calls:[],createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},putImageData(){}};for(const name of ['save','restore','beginPath','ellipse','fill','translate','scale','moveTo','lineTo','bezierCurveTo','closePath','clip','fillRect','rect','drawImage','clearRect','stroke','strokeRect','arc','fillText'])ctx[name]=function(...a){this.calls.push([name,...a.map(v=>typeof v==='object'?'image':v)]);};cv.getContext=()=>ctx;return cv;}
+const scope=vm.createContext({T1Calibration:C,CrimeRushSideWheels:S,document:{createElement:canvas},URLSearchParams,console});vm.runInContext(fs.readFileSync(path.join(base,'render.js'),'utf8'),scope);vm.runInContext(fs.readFileSync(path.join(base,'drive-preview.js'),'utf8'),scope);
+const R=scope.T1CalibratedRenderer,P=scope.CrimeRushT1DrivePreview,im={complete:true,naturalWidth:600};
+let checked=0;
+for(const id of C.views){const geometry=C.layout(passport,id);for(const speed of [0,5,20,60,140]){const p={F:S.advance(0,speed,.1,passport.wheels.front.tireOuterDiameterMm),R:S.advance(0,speed,.1,passport.wheels.rear.tireOuterDiameterMm)};const ctx=canvas().getContext('2d');const g=R.draw(ctx,im,passport,id,{phase:p,speed,showFx:false,showShadow:false});assert.deepEqual(g,geometry);assert.ok(ctx.calls.every(c=>c.slice(1).every(x=>typeof x!=='number'||Number.isFinite(x))),id);if(id.startsWith('rear')&&speed>0){const staticCtx=canvas().getContext('2d');R.draw(staticCtx,im,passport,id,{phase:0,speed:0,showFx:false,showShadow:false});assert.ok(ctx.calls.length>staticCtx.calls.length,id+' moving marks');}checked++;}}
+const speed=50,diameter=550,dt=.01,p1=S.advance(0,speed,dt,diameter);let p2=0;for(let i=0;i<10;i++)p2=S.advance(p2,speed,dt/10,diameter);assert.ok(Math.abs(p1-p2)<1e-9);assert.equal(S.advance(p1,0,dt,diameter),p1);
+assert.ok(P.requested('?roadLab=1&drivingLab=1&t1Preview=1'));assert.ok(!P.requested('?roadLab=1&drivingLab=1&t1Preview=1&mission=x'));
+console.log('T1 R11: module routes, 18 asset manifest entries, fixed RR coordinates, '+checked+' geometry/motion cases and phase invariance OK');
