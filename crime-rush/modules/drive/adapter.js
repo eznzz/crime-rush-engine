@@ -3,7 +3,7 @@ Promise.resolve().then(()=>{SpriteLibrary.driveSetup(ASSETS,I,window.CrimeRushMi
  const q=new URLSearchParams(location.search);
  const nativeMission=window.CrimeRushMissionBridge?.nativeVehicle()==='t1-master-white';
  if(nativeMission||q.get('t1Preview')==='1'&&q.has('roadLab')&&q.has('drivingLab')&&!q.has('mission')&&!q.has('integration')){
-  try{await new Promise((ok,fail)=>{const script=document.createElement('script');script.src='../../engine/vehicles/t1-r11/drive-preview.js?v=5';script.onload=ok;script.onerror=fail;document.head.append(script);});const ready=await window.CrimeRushT1DrivePreview.prepare(location.href,nativeMission);if(nativeMission&&!ready)throw Error('T1 не загружен');}catch(e){if(nativeMission)throw e;console.warn('T1 preview fallback',e);}
+  try{await new Promise((ok,fail)=>{const script=document.createElement('script');script.src='../../engine/vehicles/t1-r11/drive-preview.js?v=6';script.onload=ok;script.onerror=fail;document.head.append(script);});const ready=await window.CrimeRushT1DrivePreview.prepare(location.href,nativeMission);if(nativeMission&&!ready)throw Error('T1 не загружен');}catch(e){if(nativeMission)throw e;console.warn('T1 preview fallback',e);}
   const note=document.createElement('div');note.setAttribute('role','status');note.style.cssText='position:fixed;left:8px;top:8px;z-index:8;padding:4px;background:#171620e8;color:#f0bc79;font:11px monospace;pointer-events:none';note.textContent=window.CrimeRushT1DrivePreview?.active()?'T1 R11 · TEST':'T1 недоступен · обычный автомобиль';if(!nativeMission)document.body.append(note);
  }
 

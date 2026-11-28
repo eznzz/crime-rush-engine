@@ -12,9 +12,9 @@ function measure(cv){const data=cv.getContext('2d').getImageData(0,0,600,256).da
 async function prepare(pageURL,nativeMission=false){
  if(!requested(new URL(pageURL).search)&&!(nativeMission&&root.CrimeRushMissionBridge?.nativeVehicle()==='t1-master-white'))return false;
  try{const engine=new URL('../../engine/vehicles/t1-r11/',pageURL),lib=new URL('../../../crime-rush-library/',pageURL);
- for(const [name,g] of [['calibration','T1Calibration'],['side-wheels','CrimeRushSideWheels'],['render','T1CalibratedRenderer'],['adapter','CrimeRushT1R11']])if(!root[g])await script(new URL(name+'.js?v=r11-motion1',engine));
- const response=await fetch(new URL('vehicles/t1-sg-1.6/vehicle-config.json',lib));if(!response.ok)throw Error('Паспорт T1: '+response.status);
- runtime=root.CrimeRushT1R11.create(lib,await response.json());await Promise.all(views.map(v=>runtime.load(v)));
+ if(!root.CrimeRushNativeVehicles)await script(new URL('vehicles/catalog.js?v=1',lib));
+ for(const [name,g] of [['calibration','T1Calibration'],['side-wheels','CrimeRushSideWheels'],['render','T1CalibratedRenderer'],['adapter','CrimeRushT1R11']])if(!root[g])await script(new URL(name+'.js?v=r11-catalog1',engine));
+ runtime=await root.CrimeRushT1R11.open(lib,nativeMission?root.CrimeRushMissionBridge.nativeVehicle():root.CrimeRushNativeVehicles.defaultId);await Promise.all(views.map(v=>runtime.load(v)));
  passport=runtime.getConfig();phase={F:0,R:0};speedKmh=0;const ready=new Map();for(const id of views){const source=runtime.frame(id,{showShadow:false,showFx:false});const canvas=document.createElement('canvas');canvas.width=600;canvas.height=256;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.filter='brightness(.88) saturate(.72)';ctx.drawImage(source,0,0);const layout=root.T1Calibration.layout(passport,id),smoke=root.T1Calibration.smokeAnchor(passport,id);ready.set(id,{canvas,...measure(canvas),layout,smoke});}
  referenceHeight=ready.get('rear-00').height;frames=ready;return true;
  }catch(e){error=e.message;frames=null;runtime=null;passport=null;console.warn('T1 preview:',e);return false;}
