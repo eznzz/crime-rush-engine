@@ -15,3 +15,6 @@ for(const id of C.views){const geometry=C.layout(passport,id);for(const speed of
 const speed=50,diameter=550,dt=.01,p1=S.advance(0,speed,dt,diameter);let p2=0;for(let i=0;i<10;i++)p2=S.advance(p2,speed,dt/10,diameter);assert.ok(Math.abs(p1-p2)<1e-9);assert.equal(S.advance(p1,0,dt,diameter),p1);
 assert.ok(P.requested('?roadLab=1&drivingLab=1&t1Preview=1'));assert.ok(!P.requested('?roadLab=1&drivingLab=1&t1Preview=1&mission=x'));
 console.log('T1 R11: module routes, 18 asset manifest entries, fixed RR coordinates, '+checked+' geometry/motion cases and phase invariance OK');
+
+for(const id of C.views){const rects=P.brakeRects(id,0);assert.equal(rects.length,id.startsWith('rear')?2:0,id);for(const dy of [0,15.4,43.6,C.layout(passport,id).bodyDy])for(const [i,b] of P.brakeRects(id,dy).entries()){const a=rects[i];assert.equal(b[0],a[0]);assert.equal(b[1],a[1]+Math.round(dy));assert.equal(b[2],a[2]);assert.equal(b[3],a[3]);assert.ok(b[0]>=0&&b[1]>=0&&b[0]+b[2]<=600&&b[1]+b[3]<=256);}}
+console.log('T1 stop lamps: rear-only lens rectangles and suspension alignment OK');
