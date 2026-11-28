@@ -18,3 +18,25 @@ console.log('T1 R11: module routes, 18 asset manifest entries, fixed RR coordina
 
 for(const id of C.views){const rects=P.brakeRects(id,0);assert.equal(rects.length,id.startsWith('rear')?2:0,id);for(const dy of [0,15.4,43.6,C.layout(passport,id).bodyDy])for(const [i,b] of P.brakeRects(id,dy).entries()){const a=rects[i];assert.equal(b[0],a[0]);assert.equal(b[1],a[1]+Math.round(dy));assert.equal(b[2],a[2]);assert.equal(b[3],a[3]);assert.ok(b[0]>=0&&b[1]>=0&&b[0]+b[2]<=600&&b[1]+b[3]<=256);}}
 console.log('T1 stop lamps: rear-only lens rectangles and suspension alignment OK');
+
+;(async()=>{
+ const V=require(path.join(lib,'vehicles/catalog.js')),d=V.get(V.defaultId);
+ assert.equal(d.id,passport.id);assert.equal(d.calibrationRevision,passport.calibrationRevision);
+ for(const v of V.views){const p=V.bodyPath(d.id,v);assert.ok(fs.existsSync(path.join(lib,p)),p);assert.ok(manifest.window.CrimeRushResourceManifest.includes(p),p);}
+ assert.ok(fs.existsSync(path.join(lib,d.passport)));assert.ok(manifest.window.CrimeRushResourceManifest.includes(d.passport));assert.ok(manifest.window.CrimeRushResourceManifest.includes('vehicles/catalog.js'));
+ assert.throws(()=>V.bodyPath(d.id,'unknown'));assert.equal(V.get('unknown'),null);
+ for(const bad of ['../bad','/root','x//y','x/../y','https://bad'])assert.throws(()=>V.createRegistry([{...d,passport:bad}]));
+ assert.throws(()=>V.createRegistry([d,d]));assert.throws(()=>V.createRegistry([{...d,standard:'unknown'}]));
+ // Synthetic second definition proves distinct routing; no fictional production asset is registered.
+ const second={...d,id:'test-variant',bodyDirectory:'assets/sprites/vehicles/test-variant',passport:'vehicles/test-variant/vehicle-config.json'};
+ const registry=V.createRegistry([d,second]);assert.equal(registry.list().length,2);assert.notEqual(registry.bodyPath(d.id,'rear-00'),registry.bodyPath(second.id,'rear-00'));
+ const loads=[],fetches=[],testPassport={...passport,id:second.id};
+ const fakeDocument={createElement:canvas};
+ class FakeImage{constructor(){this.naturalWidth=600;this.naturalHeight=256;this.complete=true;}set src(url){loads.push(url);this.onload();}}
+ const env=vm.createContext({T1Calibration:C,T1CalibratedRenderer:{draw(){}},CrimeRushNativeVehicles:{...registry,defaultId:d.id},document:fakeDocument,Image:FakeImage,URL,fetch:async url=>{fetches.push(url.href);return {ok:true,json:async()=>url.pathname.endsWith('/test-variant/vehicle-config.json')?testPassport:passport};}});
+ vm.runInContext(fs.readFileSync(path.join(base,'adapter.js'),'utf8'),env);
+ const A=env.CrimeRushT1R11,libURL=new URL('https://example.test/lib/'),first=await A.open(libURL,d.id),other=await A.open(libURL,second.id);
+ await Promise.all([first.load('rear-00'),first.load('rear-00'),other.load('rear-00')]);assert.equal(loads.length,2);assert.ok(loads[0].includes('/t1-master-white/'));assert.ok(loads[1].includes('/test-variant/'));assert.equal(fetches.length,2);assert.notEqual(first.frame('rear-00'),other.frame('rear-00'));
+ assert.throws(()=>A.create(libURL,passport,registry.get(second.id)));await assert.rejects(A.open(libURL,'unknown'));await assert.rejects(first.load('unknown'));
+ console.log('Native vehicle registry: 9 registered resources, path safety, two isolated synthetic runtimes and passport identity OK');
+})().catch(e=>{console.error(e);process.exitCode=1;});
