@@ -16,3 +16,6 @@ window.CrimeRushProject.modules.push({id:'vehicle-lab-t1',kind:'tool',title:'VEH
 
 // Optional garage integration test; not a mission or character vehicle.
 window.CrimeRushProject.modules.push({id:'t1-garage-preview',kind:'tool',title:'T1 / ТЕСТ В ГАРАЖЕ',entry:'modules/garage/index.html?t1Preview=1',enabled:true});
+
+// R11 visual-only road test through the existing Driving Lab.
+window.CrimeRushProject.modules.push({id:'t1-drive-preview',kind:'tool',title:'T1 / ТЕСТ НА ДОРОГЕ',entry:'scene-lab/driving/index.html?t1Preview=1',enabled:true});
