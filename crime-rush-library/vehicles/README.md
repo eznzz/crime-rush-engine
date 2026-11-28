@@ -16,3 +16,20 @@ Published variants become selectable in Scene Lab. Garage/Driving Lab previews a
 ## Artwork standard (photo-based variants)
 
 Use the nine canonical White R11 frames, not new free-form angles. Preserve exact proportions, silhouettes, wheel arches, anchor, panel seams and original line widths. Use thin natural outlines, restrained natural highlights, subtle gradients, chrome reflections and fine pixel detail; avoid thick black strokes and exaggerated arches. Photographs are references for color, local rust, scratches, primer and decals only. Keep trunk paint strictly within the trunk panel; no stray white paint or halos. No license plates, wheels, exhaust pipes, baked FX or external shadows. Opposite views are mirrored in the engine. Verify each frame against White and assemble with the R11 renderer before release. The machine-readable artworkPolicy is in t1/reference.json.
+
+### Generation archive naming (mandatory)
+
+Every newly generated T1 sprite ZIP contains exactly nine files at its root, no PNG, metadata, previews or duplicates:
+
+```text
+body-front-00.webp
+body-front-05.webp
+body-front-10.webp
+body-rear-00.webp
+body-rear-05.webp
+body-rear-10.webp
+body-rear-15.webp
+body-rear-20.webp
+body-side-90.webp
+```
+Do not rename a different perspective to fill a missing view. Vehicle Lab adds the vehicle ID prefix at LIBRARY publication; legacy imports remain compatible.
