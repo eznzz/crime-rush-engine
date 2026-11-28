@@ -27,8 +27,8 @@ window.DriveWetFX=(()=>{
   glassBudget+=dt*(strength===null?(heavy?8:storm?4:2.2):8*strength);
   while(glassBudget>=1){glassBudget--;if(glass.length<(strength===null?(heavy?24:storm?12:7):24))glass.push({x:random(.025,.975),y:random(.025,.88),r:Math.random()<.7?2:3,age:0,life:random(2.4,4.5),slide:random(.003,.012)});}
   for(let i=spray.length-1;i>=0;i--){const p=spray[i];p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=42*dt;if(p.age>=p.life)spray.splice(i,1);}
-  if(kmh<5||!player?.asset?.naturalWidth){sprayBudget=0;return;}
-  const {asset,x,y,h,flip,offset,pose,frame}=player,w=asset.naturalWidth/asset.naturalHeight*h;const axle=pose?.axle;const wheels=()=>axle?[CrimeRushVehiclePerspective.point(frame,pose,x,y,axle[0],axle[1]),CrimeRushVehiclePerspective.point(frame,pose,x,y,axle[2],axle[3])]:contacts(asset).map(u=>({x:x+((flip?1-u:u)-.5)*w,y:y+offset}));
+  if(kmh<5||(!player?.contacts?.length&&!player?.asset?.naturalWidth)){sprayBudget=0;return;}
+  const {asset,x,y,h,flip,offset,pose,frame}=player,w=asset?asset.naturalWidth/asset.naturalHeight*h:0;const axle=pose?.axle;const wheels=()=>player.contacts?.length?player.contacts:axle?[CrimeRushVehiclePerspective.point(frame,pose,x,y,axle[0],axle[1]),CrimeRushVehiclePerspective.point(frame,pose,x,y,axle[2],axle[3])]:contacts(asset).map(u=>({x:x+((flip?1-u:u)-.5)*w,y:y+offset}));
   sprayBudget+=dt*(strength===null?(heavy?30:storm?22:13):30*Math.max(strength,p.wet*.35))*Math.min(1,kmh/65);
   while(sprayBudget>=1){sprayBudget--;if(spray.length>=(strength!==null||heavy?44:32))continue;for(const contact of wheels()){
    const wheel=contact.x,side=wheel<x?-1:1;
