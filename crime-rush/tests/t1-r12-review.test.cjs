@@ -1,0 +1,9 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const lib=path.join(__dirname,'../../crime-rush-library/vehicles'),dir=path.join(lib,'t1-sg-1.7'),ref=require(path.join(dir,'reference.json')),old=require(path.join(lib,'t1/t1-master-white/t1-master-white.json')),R=require('../engine/vehicles/t1-r12/review.js'),C=require('../engine/vehicles/t1-r11/calibration.js');
+const {config,api}=R.create(ref,old);
+assert.equal(api.views.length,12);assert.equal(new Set(api.views).size,12);assert.deepEqual(ref.generationArchive.files,ref.views.map(v=>v.file).sort());assert.equal(ref.roadOrder.length,8);assert.equal(ref.status,'artwork-approved-runtime-disabled');
+for(const v of ref.views){const b=fs.readFileSync(path.join(dir,ref.bodyDirectory,v.file));assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,16),'WEBPVP8L');const bits=b.readUInt32LE(21);assert.equal((bits&0x3fff)+1,600);assert.equal(((bits>>>14)&0x3fff)+1,256);
+ if(v.legacyId){const orig=fs.readFileSync(path.join(lib,'t1/t1-master-white/sprites/t1-master-white-'+v.legacyId+'.webp'));assert.ok(b.equals(orig),v.id);assert.deepEqual(api.layout(config,v.id),C.layout(config.base,v.legacyId));}
+ else {assert.equal(crypto.createHash('sha256').update(b).digest('hex'),v.sha256);assert.ok(Math.abs(348*Math.sin(v.targetYaw*Math.PI/180)-v.targetAxleDeltaPx)<.01);const g=api.layout(config,v.id);assert.ok(g.wheels.length>=2);for(const w of g.wheels){assert.ok(Number.isFinite(w.x)&&Number.isFinite(w.y));assert.ok(Math.abs(w.y+w.radius-w.ground)<1e-9);assert.ok(w.rx>=0&&w.rx<=w.radius);}assert.equal(api.smokeAnchor(config,v.id),null);}
+}
+assert.equal(api.layout(config,'rear-turn-01').wheels.some(w=>w.id==='FL'),false);console.log('R12 review: 12 bodies, naming, original bytes, candidate hashes and wheel seeds OK');

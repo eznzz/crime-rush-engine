@@ -33,3 +33,7 @@ body-rear-20.webp
 body-side-90.webp
 ```
 Do not rename a different perspective to fill a missing view. Vehicle Lab adds the vehicle ID prefix at LIBRARY publication; legacy imports remain compatible.
+
+## T1-SG-1.7 / R12 review
+
+The expanded 12-view reference uses ordinal turn names, not nominal yaw numbers. See [R12 reference and generation manifest](t1-sg-1.7/MANIFEST.md) and [R12 calibration review](../../crime-rush/vehicle-lab/t1-r12-review.html). The new reference is artwork-approved but not production-calibrated. The nine-view R11 package remains the only active runtime standard until R12 acceptance; do not import twelve-view ZIPs into the R11 workspace.
