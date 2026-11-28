@@ -6,7 +6,7 @@ const safePath=p=>typeof p==='string'&&/^[a-z0-9][a-z0-9/._-]*$/i.test(p)&&p.spl
 function definitionFor({id,title,owner=null,physicsDonor='yaichnitsa',type='t1'}){
  const t=types[type];if(!t?.enabled||typeof id!=='string'||!new RegExp('^'+type+'-[a-z0-9]+(?:-[a-z0-9]+)*$').test(id)||typeof title!=='string'||!title.trim()||title.length>120||owner!==null&&(typeof owner!=='string'||!/^[a-z0-9-]+$/.test(owner)))throw Error('Некорректный ID, название или владелец');
  const dir='vehicles/'+type+'/'+id;
- return {id,title:title.trim(),type,owner,standard:t.standard,calibrationRevision:'R11',passport:dir+'/'+id+'.json',bodyDirectory:dir+'/sprites',bodyPrefix:id+'-',bodyExtension:'png',canvas:{...t.canvas},referenceHeight:t.referenceHeight,physicsDonor};
+ return {id,title:title.trim(),type,owner,standard:t.standard,calibrationRevision:'R11',passport:dir+'/'+id+'.json',bodyDirectory:dir+'/sprites',bodyPrefix:id+'-',bodyExtension:'webp',canvas:{...t.canvas},referenceHeight:t.referenceHeight,physicsDonor};
 }
 function createRegistry(definitions){
  const entries=Object.create(null);
