@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "standard": "T1-SG-1.8",
+  "revision": "R13 OPTICS",
+  "id": "t1-master-white",
+  "title": "T1 MASTER WHITE R13 OPTICS",
+  "status": "final-artwork-reference-runtime-calibration-pending",
+  "sourceArchive": {
+    "name": "Архив.zip",
+    "bytes": 559270,
+    "sha256": "7ca9817adfd678a92508bb34a4b066e47720fba8c6038f7e29cb5165dd2402c8",
+    "crcVerified": true,
+    "ignoredEntries": [
+      "__MACOSX/._body-side-90.webp",
+      "__MACOSX/._body-front-00.webp",
+      "__MACOSX/._body-front-turn-01.webp",
+      "__MACOSX/._body-front-turn-02.webp",
+      "__MACOSX/._body-rear-00.webp",
+      "__MACOSX/._body-rear-turn-01.webp",
+      "__MACOSX/._body-rear-turn-02.webp",
+      "__MACOSX/._body-rear-turn-03.webp",
+      "__MACOSX/._body-rear-turn-04.webp",
+      "__MACOSX/._body-rear-turn-05.webp"
+    ]
+  },
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240,
+    "origin": "top-left",
+    "boundsConvention": "right/bottom exclusive",
+    "rgbaOrder": "row-major RGBA uint8",
+    "alphaOrder": "row-major uint8"
+  },
+  "geometry": {
+    "camera": "orthographic target",
+    "yawStatus": "target only; actual geometry not certified",
+    "widthComparison": "bounding rectangle of dimensional model, not silhouette acceptance",
+    "sideNose": "left",
+    "mirror": "whole assembly; x pixel index = 599-x; bbox x = 600-x-width",
+    "rearYaw": [
+      0,
+      3,
+      6,
+      9,
+      11,
+      15
+    ],
+    "frontYaw": [
+      0,
+      3,
+      6
+    ],
+    "roadPositions": 11
+  },
+  "bodyDirectory": "master-white/sprites",
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-front-turn-02.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp",
+      "body-rear-turn-02.webp",
+      "body-rear-turn-03.webp",
+      "body-rear-turn-04.webp",
+      "body-rear-turn-05.webp"
+    ],
+    "count": 10
+  },
+  "comparisonToPrevious": {
+    "byteIdenticalCount": 9,
+    "side90": {
+      "rgbaChangedPixels": 19586,
+      "alphaChangedPixels": 245,
+      "maxAlphaDelta": 252
+    }
+  },
+  "artworkPolicy": {
+    "alpha": "Exact decoded alpha equality for each corresponding frame; no thresholding, resizing, or re-registration. RGB-only stylization. Preserve arch openings and original alpha values, including partial alpha.",
+    "master": "Exact original bytes are authoritative; preserve VP8X/VP8L/PSAI on side-90. No re-encoding the master.",
+    "optics": "Side front headlamp narrow convex vertical ellipse, silver/cool gray chrome and lens, no red; separate amber repeaters. Rear lens rectangular in edge-on view, red, thin chrome surround, no glow.",
+    "style": "White master; thin natural contours; no wheels, exhaust, baked shadows, glow, or external background. No change to geometry, panel seams, or light locations.",
+    "runtime": "Independent wheel, light and smoke calibration required before switching R11/R12. This artwork acceptance does not certify physical yaw."
+  },
+  "views": [
+    {
+      "id": "side-90",
+      "file": "body-side-90.webp",
+      "targetYaw": 90,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 71992,
+      "crc32": "9a3c96f4",
+      "sha256": "d903303d19e5fb99b7c8477f71e64408d713f4e58ea5ea88351e88cae1df95d5",
+      "gitBlobSHA1": "9c09ab7b42ef9777db9539ad768de79979838474",
+      "rgbaSHA256": "c61ba1e96729734976d00d2f161699d2df06d178246f8f9c4c0f86ffd0bcfc8b",
+      "alphaSHA256": "b0b559a3eec3fd421225ca38de4cef6ebbbb0ac784e281dfd6074d72ed847fcd",
+      "alpha128Bounds": [
+        31,
+        41,
+        569,
+        214
+      ],
+      "widthPx": 538,
+      "heightPx": 173,
+      "alphaCounts": {
+        "zero": 89804,
+        "partial": 63478,
+        "opaque": 318
+      },
+      "riffChunks": [
+        "VP8X",
+        "VP8L",
+        "PSAI"
+      ],
+      "boundingRectangleTargetWidthPx": 586.42,
+      "byteIdenticalToPrevious": false
+    },
+    {
+      "id": "front-00",
+      "file": "body-front-00.webp",
+      "targetYaw": 0,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 45976,
+      "crc32": "8e2c77f7",
+      "sha256": "75543c865804df5023b7054d39b2d35275a10a5d0963bf49b752e15b64c7f90d",
+      "gitBlobSHA1": "c4dc1fcd631c4fecdde671643fc6a022b2db5145",
+      "rgbaSHA256": "ac08a3574867ea6c0a876f724e5287c94dfe620b7b2ca84d3cb791db23a7bf9b",
+      "alphaSHA256": "87179d0e8fc40269a012301aaf03cabd303992ece1026400cbb980b4b48b8d95",
+      "alpha128Bounds": [
+        182,
+        41,
+        418,
+        215
+      ],
+      "widthPx": 236,
+      "heightPx": 174,
+      "alphaCounts": {
+        "zero": 117517,
+        "partial": 35905,
+        "opaque": 178
+      },
+      "riffChunks": [
+        "VP8L"
+      ],
+      "boundingRectangleTargetWidthPx": 231.95,
+      "byteIdenticalToPrevious": true
+    },
+    {
+      "id": "front-turn-01",
+      "file": "body-front-turn-01.webp",
+      "targetYaw": 3,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 56944,
+      "crc32": "4a1c1012",
+      "sha256": "6d853dd55495bd5c68a270857b96e248f5a754100106f7b750e33182ed9ded16",
+      "gitBlobSHA1": "1aa948110f388644ae749b2214708d18e6531e8b",
+      "rgbaSHA256": "587a1c7f5100865aa0c82bfd3452695cc9b1cc1f68ff7729d6122f4019ed7de3",
+      "alphaSHA256": "f4d1892a2063f653dcd993cc443e3096dc9e6bcd4ac76e8967ffb402498ceaa7",
+      "alpha128Bounds": [
+        143,
+        41,
+        456,
+        215
+      ],
+      "widthPx": 313,
+      "heightPx": 174,
+      "alphaCounts": {
+        "zero": 110141,
+        "partial": 43207,
+        "opaque": 252
+      },
+      "riffChunks": [
+        "VP8L"
+      ],
+      "boundingRectangleTargetWidthPx": 262.32,
+      "byteIdenticalToPrevious": true
+    },
+    {
+      "id": "front-turn-02",
+      "file": "body-front-turn-02.webp",
+      "targetYaw": 6,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 60516,
+      "crc32": "5578b0ff",
+      "sha256": "baf6f5f3f50bf5553a3c17fbb0624791a6c98fe8e98ae30a80cb71b21bce4717",
+      "gitBlobSHA1": "983636172f444b680818842e3079c7942e502733",
+      "rgbaSHA256": "99c64be523f32e815920e289e67be4ab160d6dbc5da1f87988d4c89ba079ac4b",
+      "alphaSHA256": "443f2a8febfaa1ba0a7c3ce9ab2ffe7370881f9126f954323d8dafbebc5d97c1",
+      "alpha128Bounds": [
+        126,
+        41,
+        474,
+        215
+      ],
+      "widthPx": 348,
+      "heightPx": 174,
+      "alphaCounts": {
+        "zero": 106908,
+        "partial": 46445,
+        "opaque": 247
+      },
+      "riffChunks": [
+        "VP8L"
+      ],
+      "boundingRectangleTargetWidthPx": 291.97,
+      "byteIdenticalToPrevious": true
+    },
+    {
+      "id": "rear-00",
+      "file": "body-rear-00.webp",
+      "targetYaw": 0,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 41956,
+      "crc32": "a72bd424",
+      "sha256": "a33d628d9dc2bddc3e8427d8c06ac0dad1b2d2028869d72e780cf38fbe45bfa3",
+      "gitBlobSHA1": "e9131e58c3052b06daadabd09f9226d67fd9d2e8",
+      "rgbaSHA256": "c48098bee1eca426d95806b1c499f480fdfb536d900589587024c8fa15c3ddad",
+      "alphaSHA256": "142674a791acb66d215a62de1a153958395b2b0660f48e23ca27cceccf9a6cdb",
+      "alpha128Bounds": [
+        176,
+        41,
+        425,
+        215
+      ],
+      "widthPx": 249,
+      "heightPx": 174,
+      "alphaCounts": {
+        "zero": 116516,
+        "partial": 36990,
+        "opaque": 94
+      },
+      "riffChunks": [
+        "VP8L"
+      ],
+      "boundingRectangleTargetWidthPx": 231.95,
+      "byteIdenticalToPrevious": true
+    },
+    {
+      "id": "rear-turn-01",
+      "file": "body-rear-turn-01.webp",
+      "targetYaw": 3,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 50658,
+      "crc32": "b3814934",
+      "sha256": "7a8620ae57e151cda745f3eba9b31e52dc959c88758f35c0ae699f839d5dd152",
+      "gitBlobSHA1": "9a25099500c288f2cab9a979c1f408ebc1c885e3",
+      "rgbaSHA256": "9f47c336dd2c1ad4c24514babe2f8b01bd8e85b918bcd246c1e1b11a52683c97",
+      "alphaSHA256": "8658394e8b00e00101bd4f6ff6cc9f5e1daed28f5c7452b878c6fa1a30066122",
+      "alpha128Bounds": [
+        148,
+        41,
+        452,
+        215
+      ],
+      "widthPx": 304,
+      "heightPx": 174,
+      "alphaCounts": {
+        "zero": 110619,
+        "partial": 42677,
+        "opaque": 304
+      },
+      "riffChunks": [
+        "VP8L"
+      ],
+      "boundingRectangleTargetWidthPx": 262.32,
+      "byteIdenticalToPrevious": true
+    },
+    {
+      "id": "rear-turn-02",
+      "file": "body-rear-turn-02.webp",
+      "targetYaw": 6,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 55230,
+      "crc32": "94c302fb",
+      "sha256": "eabff711badf8805d0d692dc980009837c33d22856aadf6d93af717d6da06844",
+      "gitBlobSHA1": "3bbcdedead33adf95ce9076eba8cc4c3337c1273",
+      "rgbaSHA256": "323b4032dec529f5624280dc0bb81fd5ee86c70381879f63adffda133cfb2038",
+      "alphaSHA256": "12f133ce996bddc5d2f206fc5c55ff96052b0009208e222330a384af216cd91e",
+      "alpha128Bounds": [
+        127,
+        41,
+        473,
+        214
+      ],
+      "widthPx": 346,
+      "heightPx": 173,
+      "alphaCounts": {
+        "zero": 106222,
+        "partial": 47189,
+        "opaque": 189
+      },
+      "riffChunks": [
+        "VP8L"
+      ],
+      "boundingRectangleTargetWidthPx": 291.97,
+      "byteIdenticalToPrevious": true
+    },
+    {
+      "id": "rear-turn-03",
+      "file": "body-rear-turn-03.webp",
+      "targetYaw": 9,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 55996,
+      "crc32": "841bea4e",
+      "sha256": "78972414a675d7c54ceffb98a8b09101f2daef936340441910b8ff25780c73eb",
+      "gitBlobSHA1": "54d50a2520865c7330c97c63912e504c99e60f58",
+      "rgbaSHA256": "440f3e779fc43eb42996d9e62432e1dbb8f8f669911acdcd6aefc37efe93db22",
+      "alphaSHA256": "fc18c0178569b58727c69349b5080ca0c7c1e62dde8dbde0a8fbdb02111772bd",
+      "alpha128Bounds": [
+        120,
+        41,
+        479,
+        216
+      ],
+      "widthPx": 359,
+      "heightPx": 175,
+      "alphaCounts": {
+        "zero": 105946,
+        "partial": 47372,
+        "opaque": 282
+      },
+      "riffChunks": [
+        "VP8L"
+      ],
+      "boundingRectangleTargetWidthPx": 320.83,
+      "byteIdenticalToPrevious": true
+    },
+    {
+      "id": "rear-turn-04",
+      "file": "body-rear-turn-04.webp",
+      "targetYaw": 11,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 56772,
+      "crc32": "d6d4d020",
+      "sha256": "9bd47f94edfc86967de1bf9edd214ddc5af8e5d0017a21329fa4b5cc37a981e3",
+      "gitBlobSHA1": "b0e35cc0c1308cc90766f20653dacf0c1c2676ff",
+      "rgbaSHA256": "45d369ed70439ca2b1d5c9bbaf87ecb3e839bef7d24f54b7a5b132a208daf881",
+      "alphaSHA256": "cb6f130b4b0ea37acdcc5fc1578ef9b04b6d4a2c619d46c9003ba4299ce211d8",
+      "alpha128Bounds": [
+        116,
+        41,
+        483,
+        216
+      ],
+      "widthPx": 367,
+      "heightPx": 175,
+      "alphaCounts": {
+        "zero": 105358,
+        "partial": 48033,
+        "opaque": 209
+      },
+      "riffChunks": [
+        "VP8L"
+      ],
+      "boundingRectangleTargetWidthPx": 339.58,
+      "byteIdenticalToPrevious": true
+    },
+    {
+      "id": "rear-turn-05",
+      "file": "body-rear-turn-05.webp",
+      "targetYaw": 15,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 58334,
+      "crc32": "5af479b8",
+      "sha256": "39bdb3f0bea142c854ab1bbfaef91df9714cb05c73aa7050010cdc23db4c7cf2",
+      "gitBlobSHA1": "f65ae5215942cb9d34be7b38e299c401ad37440a",
+      "rgbaSHA256": "47df51d20bb4ef4d102e3a10eada4d89e2dbd1c420ae4aa3dadb00c04e841d7d",
+      "alphaSHA256": "3284a4cf729f7d5b5d2e867b24f8c4a0d3ee15bb22aa2a7f21de9393b5d08f36",
+      "alpha128Bounds": [
+        109,
+        41,
+        492,
+        215
+      ],
+      "widthPx": 383,
+      "heightPx": 174,
+      "alphaCounts": {
+        "zero": 104242,
+        "partial": 49110,
+        "opaque": 248
+      },
+      "riffChunks": [
+        "VP8L"
+      ],
+      "boundingRectangleTargetWidthPx": 375.82,
+      "byteIdenticalToPrevious": true
+    }
+  ]
+}
