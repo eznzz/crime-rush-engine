@@ -67,6 +67,7 @@ console.log('T1 stop lamps: rear-only lens rectangles and suspension alignment O
  assert.equal(W.chooseFiles(new Map([ ...entries,['body-side-90.webp',bytes]]),d.id)['side-90'].ext,'webp');
  const policy=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t1/reference.json'),'utf8')).artworkPolicy;
  assert.equal(policy.runtimeFormat,'webp');assert.equal(policy.encoding,'lossless');
+ assert.deepEqual(policy.generationArchive.files,["body-front-00.webp","body-front-05.webp","body-front-10.webp","body-rear-00.webp","body-rear-05.webp","body-rear-10.webp","body-rear-15.webp","body-rear-20.webp","body-side-90.webp"]);assert.equal(policy.generationArchive.rootOnly,true);assert.equal(policy.generationArchive.format,'zip');
  assert.ok(policy.style.length>=5);assert.ok(policy.acceptance.length>=4);
  assert.throws(()=>W.validateRecord({definition:V.definitionFor({id:V.defaultId,title:'White'}),config:passport,bodies}));
  console.log('Vehicle Lab 2: canonical reference unchanged, ZIP safety, defaults, registration and package paths OK');
