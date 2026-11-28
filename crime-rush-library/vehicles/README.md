@@ -33,3 +33,7 @@ body-rear-20.webp
 body-side-90.webp
 ```
 Do not rename a different perspective to fill a missing view. Vehicle Lab adds the vehicle ID prefix at LIBRARY publication; legacy imports remain compatible.
+
+### R4 fitting and review protocol (art-v2)
+
+The exact per-view alpha bounds and the detailed workflow are recorded in `t1/reference.json`. Never resize a generated sheet to match a bounding box: transfer appearance onto each native master, preserving every alpha pixel, original panel seams and thin contour/arch widths. Check each view at native resolution and magnified against white on light and dark backgrounds; manually verify panel-specific paint, rust, decals, and absence of artifacts. Generate missing canonical views separately. Review composed wheels, mirroring and the road view before accepting. The approved R4 Yaichnitsa set is a photo-inspired reskin, not a new geometric standard. New runtime files are lossless WebP; generation ZIP uses `body-<view>.webp`, published model uses `<id>-<view>.webp`.

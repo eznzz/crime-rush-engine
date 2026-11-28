@@ -66,7 +66,7 @@
   },
   "transferPolicy": "Use per-view fractions as initial seeds, mean as fallback; measure each new body; never overwrite T1 coordinates or user calibration.",
   "artworkPolicy": {
-    "revision": "art-v1",
+    "revision": "art-v2",
     "runtimeFormat": "webp",
     "encoding": "lossless",
     "alpha": "Preserve canonical alpha silhouette, transparent wheel arches and antialiased edges; compare every pixel of alpha to T1 Master White R11 before release.",
@@ -99,6 +99,74 @@
         "body-side-90.webp"
       ],
       "naming": "Exactly these nine filenames at ZIP root. No PNG, extra profiles, previews or metadata. Never rename a nonmatching angle to fill a missing view. Vehicle Lab may assign the vehicle ID prefix when publishing to LIBRARY."
-    }
+    },
+    "alignment": {
+      "coordinateConvention": "Half-open bbox [left,top,right,bottom), alpha > 0; measured from the original canonical PNG. Preserve full alpha values, not just bbox.",
+      "bboxes": {
+        "side-90": [
+          6,
+          3,
+          591,
+          215
+        ],
+        "front-00": [
+          152,
+          5,
+          572,
+          217
+        ],
+        "front-05": [
+          80,
+          5,
+          552,
+          217
+        ],
+        "front-10": [
+          25,
+          6,
+          535,
+          218
+        ],
+        "rear-00": [
+          145,
+          7,
+          595,
+          219
+        ],
+        "rear-05": [
+          72,
+          7,
+          525,
+          219
+        ],
+        "rear-10": [
+          61,
+          8,
+          597,
+          220
+        ],
+        "rear-15": [
+          37,
+          7,
+          588,
+          195
+        ],
+        "rear-20": [
+          31,
+          8,
+          572,
+          197
+        ]
+      },
+      "rule": "Do not center each artwork by its visible rectangle. Keep absolute master placement even if asymmetric. Exact master alpha per pixel is mandatory."
+    },
+    "workflow": [
+      "Use the nine original native master bodies as the immutable geometry and panel map. A generated sheet is an appearance reference only, never a ready-to-slice runtime source.",
+      "Transfer paint panel by panel, using local masks for hood, trunk, doors and fenders; clip decals to glass or their correct panel. Preserve original seams, chrome, lenses and trim. Keep rust/primer inside body, and consistent across adjacent angles.",
+      "Keep the same contour width and tonal transitions as White. Do not add outlines, enlarge dark rims around arches, darken the entire arch border or fill transparent cutouts. No halo from masking, no white paint remnants.",
+      "If a generation contains a duplicate profile or lacks a view, re-style the missing canonical master separately; never rename a wrong angle. Preserve exact canvas and alpha without global stretch, crop-to-fit, rotation or recentering.",
+      "Compare each native frame at 100% and magnified on light and dark backgrounds; inspect arches, trunk/fender seam, glass decals, lights and all painted surfaces. Assemble with R11 wheels, lowering and mirror, inspect road angles and garage.",
+      "Export exactly nine canonical root WebP Lossless files for generation archive. For publication prefix each filename with vehicle ID and preserve the decoded RGBA; record hashes and check CRC, dimensions and alpha before committing."
+    ]
   }
 }
