@@ -12,7 +12,7 @@ function measure(cv){const data=cv.getContext('2d').getImageData(0,0,600,256).da
 async function prepare(pageURL,nativeMission=false){
  if(!requested(new URL(pageURL).search)&&!(nativeMission&&root.CrimeRushMissionBridge?.nativeVehicle()==='t1-master-white'))return false;
  try{const engine=new URL('../../engine/vehicles/t1-r11/',pageURL),lib=new URL('../../../crime-rush-library/',pageURL);
- if(!root.CrimeRushNativeVehicles)await script(new URL('vehicles/catalog.js?v=1',lib));
+ if(!root.CrimeRushNativeVehicles)await script(new URL('vehicles/catalog.js?v=2',lib));
  for(const [name,g] of [['calibration','T1Calibration'],['side-wheels','CrimeRushSideWheels'],['render','T1CalibratedRenderer'],['adapter','CrimeRushT1R11']])if(!root[g])await script(new URL(name+'.js?v=r11-catalog1',engine));
  runtime=await root.CrimeRushT1R11.open(lib,nativeMission?root.CrimeRushMissionBridge.nativeVehicle():root.CrimeRushNativeVehicles.defaultId);await Promise.all(views.map(v=>runtime.load(v)));
  passport=runtime.getConfig();phase={F:0,R:0};speedKmh=0;const ready=new Map();for(const id of views){const source=runtime.frame(id,{showShadow:false,showFx:false});const canvas=document.createElement('canvas');canvas.width=600;canvas.height=256;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.filter='brightness(.88) saturate(.72)';ctx.drawImage(source,0,0);const layout=root.T1Calibration.layout(passport,id),smoke=root.T1Calibration.smokeAnchor(passport,id);ready.set(id,{canvas,...measure(canvas),layout,smoke});}
