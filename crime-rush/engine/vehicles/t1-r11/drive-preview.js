@@ -10,9 +10,9 @@ function select(frame){const angle=Number(frame.name.split('-')[1])||0;const a=[
 function script(url){return new Promise((ok,fail)=>{const s=document.createElement('script');s.src=url.href;s.onload=ok;s.onerror=()=>fail(Error('Не загружен '+url.pathname));document.head.append(s);});}
 function measure(cv){const data=cv.getContext('2d').getImageData(0,0,600,256).data;let left=600,right=-1,top=256,bottom=-1;for(let y=0;y<256;y++)for(let x=0;x<600;x++)if(data[(y*600+x)*4+3]>=128){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}if(right<0)throw Error('Пустой кадр T1');return {width:right-left+1,height:bottom-top+1,left,right,top,bottom};}
 async function prepare(pageURL,nativeMission=false){
- if(!requested(new URL(pageURL).search)&&!(nativeMission&&root.CrimeRushMissionBridge?.nativeVehicle()==='t1-master-white'))return false;
+ if(!requested(new URL(pageURL).search)&&!(nativeMission&&root.CrimeRushMissionBridge?.nativeVehicle()))return false;
  try{const engine=new URL('../../engine/vehicles/t1-r11/',pageURL),lib=new URL('../../../crime-rush-library/',pageURL);
- if(!root.CrimeRushNativeVehicles)await script(new URL('vehicles/catalog.js?v=2',lib));
+ if(!root.CrimeRushNativeVehicles)await script(new URL('vehicles/catalog.js?v=3-yaichnitsa',lib));
  for(const [name,g] of [['calibration','T1Calibration'],['side-wheels','CrimeRushSideWheels'],['render','T1CalibratedRenderer'],['adapter','CrimeRushT1R11']])if(!root[g])await script(new URL(name+'.js?v=r11-catalog1',engine));
  runtime=await root.CrimeRushT1R11.open(lib,nativeMission?root.CrimeRushMissionBridge.nativeVehicle():root.CrimeRushNativeVehicles.defaultId);await Promise.all(views.map(v=>runtime.load(v)));
  passport=runtime.getConfig();phase={F:0,R:0};speedKmh=0;const ready=new Map();for(const id of views){const source=runtime.frame(id,{showShadow:false,showFx:false});const canvas=document.createElement('canvas');canvas.width=600;canvas.height=256;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.filter='brightness(.88) saturate(.72)';ctx.drawImage(source,0,0);const layout=root.T1Calibration.layout(passport,id),smoke=root.T1Calibration.smokeAnchor(passport,id);ready.set(id,{canvas,...measure(canvas),layout,smoke});}
@@ -31,5 +31,5 @@ function projectEffects(f,flip,x,y,s){
 }
 function effects(frame,x,y,height){if(!frames)return null;const v=select(frame),f=frames.get(v.id),s=height/referenceHeight;return f&&Number.isFinite(s)&&s>0?projectEffects(f,v.flip,x,y,s):null;}
 function footprint(frame,height){const f=frames?.get(select(frame).id);return f?f.width*height/referenceHeight:0;}
-root.CrimeRushT1DrivePreview=Object.freeze({requested,select,prepare,tick,draw,footprint,effects,projectEffects,brakeRects,active:()=>!!frames,error:()=>error});
+root.CrimeRushT1DrivePreview=Object.freeze({requested,select,prepare,tick,draw,footprint,effects,projectEffects,brakeRects,modelId:()=>frames?runtime?.definition.id:null,active:()=>!!frames,error:()=>error});
 })(globalThis);
