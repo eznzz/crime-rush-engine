@@ -40,3 +40,22 @@ console.log('T1 stop lamps: rear-only lens rectangles and suspension alignment O
  assert.throws(()=>A.create(libURL,passport,registry.get(second.id)));await assert.rejects(A.open(libURL,'unknown'));await assert.rejects(first.load('unknown'));
  console.log('Native vehicle registry: 9 registered resources, path safety, two isolated synthetic runtimes and passport identity OK');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
+;(async()=>{
+ const V=require(path.join(lib,'vehicles/catalog.js')),Z=require(path.join(base,'zip.js')),d=V.definitionFor({id:'t1-unit-test',title:'Unit test',owner:'schoolboy'}),def=V.get(V.defaultId),scope={CrimeRushNativeVehicles:V,T1Calibration:C,T1Zip:Z,Blob,TextEncoder};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'crime-rush/vehicle-lab/workspace.js'),'utf8'),scope);const W=scope.CrimeRushVehicleWorkspace,c=W.configFromReference(passport,d);
+ assert.equal(c.id,d.id);assert.equal(c.owner,'schoolboy');assert.deepEqual(JSON.parse(JSON.stringify(c.wheels)),passport.wheels);assert.deepEqual(JSON.parse(JSON.stringify(c.views)),passport.views);assert.deepEqual(JSON.parse(JSON.stringify(c.suspension)),passport.suspension);
+ assert.equal(def.passport,'vehicles/t1/t1-master-white/t1-master-white.json');
+ assert.equal(fs.readFileSync(path.join(lib,def.passport),'utf8'),fs.readFileSync(path.join(lib,'vehicles/t1-sg-1.6/vehicle-config.json'),'utf8'));
+ for(const v of V.views)for(const ext of ['png','webp'])assert.ok(fs.readFileSync(path.join(lib,def.bodyDirectory,def.bodyPrefix+v+'.'+ext)).equals(fs.readFileSync(path.join(lib,'assets/sprites/vehicles/t1-master-white/body-'+v+'.'+ext))));
+ assert.throws(()=>V.definitionFor({id:'t2-test',type:'t2',title:'Test'}));
+ const bytes=Uint8Array.of(1,2,3,4),inputs=Object.fromEntries(V.views.map(v=>['body-'+v+'.png',bytes])),zip=Z.pack(inputs),entries=await Z.unpack(zip);assert.equal(entries.size,9);assert.equal(Object.keys(W.chooseFiles(entries,d.id)).length,9);
+ assert.throws(()=>W.chooseFiles(new Map([['side-90.png',bytes]]),d.id));assert.throws(()=>W.chooseFiles(new Map([...entries,['duplicate/body-side-90.png',bytes]]),d.id));
+ assert.throws(()=>W.chooseFiles(new Map(V.views.map(v=>['previews/'+v+'.png',bytes])),d.id));
+ for(const name of ['../bad.png','/bad.png','a/../bad.png','a\\bad.png'])await assert.rejects(Z.unpack(Z.pack({[name]:bytes})));
+ const bad=zip.slice();bad[30+'body-side-90.png'.length]^=1;await assert.rejects(Z.unpack(bad));
+ const bodies=Object.fromEntries(V.views.map(v=>[v,new Blob([bytes],{type:'image/png'})])),pkg=await Z.unpack(await W.packageVehicle({definition:d,config:c,bodies}));
+ assert.equal(pkg.size,11);assert.ok(pkg.has('crime-rush-library/'+d.passport));for(const v of V.views)assert.ok(pkg.has('crime-rush-library/'+d.bodyDirectory+'/'+d.bodyPrefix+v+'.png'));
+ assert.throws(()=>W.validateRecord({definition:V.definitionFor({id:V.defaultId,title:'White'}),config:passport,bodies}));
+ console.log('Vehicle Lab 2: canonical reference unchanged, ZIP safety, defaults, registration and package paths OK');
+})().catch(e=>{console.error(e);process.exitCode=1;});
