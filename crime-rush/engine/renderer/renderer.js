@@ -29,7 +29,7 @@ function racing(dt=0){
  if(atmosphere?.headlights)queue(pp.z,()=>CrimeRushAtmosphereDraw.beam(c,project,renderPlayerLane,pp.z,(player.signedAngle??player.visualAngle*(player.flip?-1:1)),atmosphere),-1);
  queue(pp.z,()=>{c.save();DriveWind.draw(c);DriveSparks.draw(c);DriveWetFX.drawSpray(c);
  c.save();if(impactTime>0)c.translate(Math.round(Math.sin(impactTime*95)*impactDirection*8*impactTime/.36),0);
- if(t1Preview){softCarShadow(pos,groundY,t1Preview.footprint(player,height)*.52,height*.085,true);t1Preview.draw(c,player,pos,groundY,height);}else drawDriveCar(player,pos,groundY,height,0,braking&&!paused,0,SpriteLibrary.driveGroundOffset(I,player.name,height));c.restore();
+ if(t1Preview){softCarShadow(pos,groundY,t1Preview.footprint(player,height)*.52,height*.085,true);t1Preview.draw(c,player,pos,groundY,height,braking&&!paused);}else drawDriveCar(player,pos,groundY,height,0,braking&&!paused,0,SpriteLibrary.driveGroundOffset(I,player.name,height));c.restore();
  if(t1Effects&&!paused){
   DriveExhaust.update(dt,driveVelocity,drivePressed('ArrowUp')&&!braking&&!document.getElementById('settingsDialog').open,player,pos,0,0,0,t1Effects.height,groundY,null,t1Effects.smoke);
  }else if(!t1Preview&&!paused&&asset?.naturalWidth){
