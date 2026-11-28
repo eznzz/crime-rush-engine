@@ -28,8 +28,10 @@ const publishedDefinitions = [
     "owner": null,
     "standard": "T1-SG-1.6",
     "calibrationRevision": "R11",
-    "passport": "vehicles/t1-sg-1.6/vehicle-config.json",
-    "bodyDirectory": "assets/sprites/vehicles/t1-master-white",
+    "passport": "vehicles/t1/t1-master-white/t1-master-white.json",
+    "bodyDirectory": "vehicles/t1/t1-master-white/sprites",
+    "bodyPrefix": "t1-master-white-",
+    "bodyExtension": "webp",
     "canvas": {
       "width": 600,
       "height": 256,
