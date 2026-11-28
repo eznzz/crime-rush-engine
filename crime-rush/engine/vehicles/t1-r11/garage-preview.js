@@ -4,7 +4,7 @@ function requested(search,topLevel){const p=new URLSearchParams(search);return t
 function widthFor(referenceHeight,scale){return referenceHeight*scale*600/224;}
 function script(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url.href;s.onload=resolve;s.onerror=()=>reject(Error('Не загружен '+url.pathname));document.head.append(s);});}
 async function load(pageURL){const engine=new URL('../../engine/vehicles/t1-r11/',pageURL),lib=new URL('../../../crime-rush-library/',pageURL);
- if(!root.CrimeRushNativeVehicles)await script(new URL('vehicles/catalog.js?v=1',lib));
+ if(!root.CrimeRushNativeVehicles)await script(new URL('vehicles/catalog.js?v=2',lib));
  for(const [name,global] of [['calibration','T1Calibration'],['side-wheels','CrimeRushSideWheels'],['render','T1CalibratedRenderer'],['adapter','CrimeRushT1R11']])if(!root[global])await script(new URL(name+'.js?v=r11-catalog1',engine));
  const renderer=await root.CrimeRushT1R11.open(lib,root.CrimeRushNativeVehicles.defaultId);await renderer.load('side-90');
  const frame=renderer.frame('side-90',{speed:0,phase:0,showShadow:false,showFx:false});

@@ -12,7 +12,7 @@ window.CrimeRushProject={schemaVersion:1,id:'reference',title:'CRIME RUSH',modul
 {const source=window.CrimeRushProject.missions.find(m=>m.id==='reference-mission');const beta=JSON.parse(JSON.stringify(source));beta.id='beta-preview';beta.title='STANCE RUSH — Beta Preview';beta.settings={...beta.settings,driveExperience:'beta-preview',route:'beta-six-minute'};beta.stages.find(s=>s.id==='intro').config.text='BETA PREVIEW · Шесть минут в пути. Сохраните автомобиль.';window.CrimeRushProject.missions.push(beta);}
 
 // R11 Vehicle Lab: page, runtime and all nine PNG/WebP bodies deployed.
-window.CrimeRushProject.modules.push({id:'vehicle-lab-t1',kind:'tool',title:'VEHICLE LAB / T1',entry:'vehicle-lab/index.html',enabled:true});
+window.CrimeRushProject.modules.push({id:'vehicle-lab-t1',kind:'tool',title:'VEHICLE LAB',entry:'vehicle-lab/index.html',enabled:true});
 
 // Optional garage integration test; not a mission or character vehicle.
 window.CrimeRushProject.modules.push({id:'t1-garage-preview',kind:'tool',title:'T1 / ТЕСТ В ГАРАЖЕ',entry:'modules/garage/index.html',query:'t1Preview=1',enabled:true});

@@ -1,13 +1,14 @@
-# Procedural vehicles catalog
+# Procedural vehicles / Vehicle Lab 2.0
 
-Source: `crime-rush-library/vehicles/catalog.js` (shared LIBRARY, separate from legacy sprite roster).
+Open [Vehicle Lab](../../crime-rush/vehicle-lab/index.html) and its Documentation tab. The published registry is catalog.js; the per-type R11 reference is t1/reference.json. Every new model uses vehicles/<type>/<type>-<name>/, its own <id>.json passport and sprites/<id>-<view>.png. The original T1 White is copied byte-identically into t1/t1-master-white/ with its original PNG and WebP assets; legacy paths are retained for compatibility.
 
-The production catalog currently contains one approved T1 vehicle, `t1-master-white`. A definition declares id, title, body standard, calibration revision, passport path, body directory, canonical canvas/anchor, reference height, and temporary legacy physics donor. All nine WebP body paths are derived by the registry. Source PNG and runtime WebP assets must remain registered in LIBRARY manifest.
+## Workflow
 
-For a new **T1-compatible** vehicle:
-1. Prepare nine native wheel-less 600×256 bodies, canonical anchor (300,240), same approved body geometry/standard; calibrate the individual passport, using R11 offsets as seeds only. No painted exhaust pipe or baked wheels.
-2. Register body assets and passport in the resource manifest; add one definition to catalog.js with unique id and matching passport id/standard/revision.
-3. Verify in Scene Lab via the sprite selector, and run the resource/identity/rendering regressions. Distinct model/view caches are isolated.
-4. Garage and Driving Lab previews still select the default id; Vehicle Lab calibrates the default body only. The current six-minute mission is explicitly T1 Master White. Additional mission selection, per-model brake zones, independent physics, body-dependent auto-centering/clearance and other body standards are subsequent work. A different body must not inherit T1's geometry blindly.
+1. Prepare nine wheel-less T1 body PNG or WebP sprites (600x256, ground anchor 300/240). ZIP them and use the Add vehicle tab.
+2. Set ID, display name, owner from the character roster and temporary physics donor. Every new passport starts from the published T1 White R11 configuration, then has independent geometry, tuning and assets.
+3. Verify all views in Configurations. Save versions, restore archived snapshots, replace body ZIPs or import a matching JSON passport as required. IndexedDB stores local records and does not change published files.
+4. Export the saved LIBRARY package. In a repository checkout run `python3 tools/install-native-vehicle.py <id>-library.zip --dry-run`, then run without --dry-run. For an existing published model use --replace. The script validates the package and updates the catalog and resource manifest. Review changes and CI before publishing.
 
-Do not add untested variants to the live roster. Current catalog only accepts T1-SG-1.6, 600×256 and referenceHeight 224. The approved R11 passport and source artwork remain unchanged. Physics donor yaichnitsa is temporary, not a native physics model.
+Only T1-SG-1.6 is enabled. T2/T3 are reserved until independently calibrated. A different body must not blindly inherit T1 geometry. White is immutable in the new workspace. The prior editor and local archive remain available at legacy.html; old local drafts are not silently migrated.
+
+Published variants become selectable in Scene Lab. Garage/Driving Lab previews and the native six-minute mission still use the default model. Owner is persisted metadata, not yet a gameplay pairing; per-car brake zones, physical model, body-dependent auto-centering and clearance still require development. New import packages use PNG to preserve pixels; the reference retains WebP runtime compatibility.
