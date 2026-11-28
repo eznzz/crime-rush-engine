@@ -364,5 +364,15 @@ window.CrimeRushResourceManifest=Object.freeze([
   "vehicles/t1/t1-master-white/sprites/t1-master-white-rear-20.webp",
   "vehicles/t1/t1-master-white/sprites/t1-master-white-side-90.png",
   "vehicles/t1/t1-master-white/sprites/t1-master-white-side-90.webp",
-  "vehicles/t1/t1-master-white/t1-master-white.json"
+  "vehicles/t1/t1-master-white/t1-master-white.json",
+  "vehicles/t1/t1-yaichnitsa/sprites/t1-yaichnitsa-front-00.webp",
+  "vehicles/t1/t1-yaichnitsa/sprites/t1-yaichnitsa-front-05.webp",
+  "vehicles/t1/t1-yaichnitsa/sprites/t1-yaichnitsa-front-10.webp",
+  "vehicles/t1/t1-yaichnitsa/sprites/t1-yaichnitsa-rear-00.webp",
+  "vehicles/t1/t1-yaichnitsa/sprites/t1-yaichnitsa-rear-05.webp",
+  "vehicles/t1/t1-yaichnitsa/sprites/t1-yaichnitsa-rear-10.webp",
+  "vehicles/t1/t1-yaichnitsa/sprites/t1-yaichnitsa-rear-15.webp",
+  "vehicles/t1/t1-yaichnitsa/sprites/t1-yaichnitsa-rear-20.webp",
+  "vehicles/t1/t1-yaichnitsa/sprites/t1-yaichnitsa-side-90.webp",
+  "vehicles/t1/t1-yaichnitsa/t1-yaichnitsa.json"
 ]);

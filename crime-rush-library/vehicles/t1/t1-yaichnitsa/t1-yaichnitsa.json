@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "standard": "T1-SG-1.6",
+  "calibrationRevision": "R11",
+  "id": "t1-yaichnitsa",
+  "title": "Яичница · R4",
+  "bodyType": "T1",
+  "wheels": {
+    "retroCapScalePct": 144,
+    "design": "W03",
+    "rimColor": "#969B9D",
+    "tireStyle": "T01",
+    "front": {
+      "rimDiameterInch": 13,
+      "tireOuterDiameterMm": 550,
+      "tireWidthMm": 200,
+      "outwardOffsetMm": 70
+    },
+    "rear": {
+      "rimDiameterInch": 13,
+      "tireOuterDiameterMm": 550,
+      "tireWidthMm": 215,
+      "outwardOffsetMm": 65
+    }
+  },
+  "suspension": {
+    "loweringMm": 247
+  },
+  "views": {
+    "side-90": {
+      "status": "review",
+      "nominalYaw": 90,
+      "wheels": [
+        {
+          "id": "FL",
+          "x": 100.5,
+          "ground": 240,
+          "r": 47.5,
+          "face": 1,
+          "dir": 0,
+          "depth": 0,
+          "arch": {
+            "x": 53,
+            "y": 132,
+            "w": 97,
+            "h": 49
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "RL",
+          "x": 448.5,
+          "ground": 240,
+          "r": 47.5,
+          "face": 1,
+          "dir": 0,
+          "depth": 0,
+          "arch": {
+            "x": 402,
+            "y": 135,
+            "w": 97,
+            "h": 46
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        }
+      ]
+    },
+    "front-00": {
+      "status": "review",
+      "nominalYaw": 0,
+      "wheels": [
+        {
+          "id": "FR",
+          "x": 181.51,
+          "ground": 240,
+          "r": 47,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "arch": null,
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "FL",
+          "x": 416.49,
+          "ground": 240,
+          "r": 47,
+          "face": 0,
+          "dir": 1,
+          "depth": 0,
+          "arch": null,
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        }
+      ],
+      "outwardOffsetMm": 30
+    },
+    "front-05": {
+      "status": "review",
+      "nominalYaw": 5,
+      "wheels": [
+        {
+          "id": "FR",
+          "x": 137.5,
+          "ground": 240,
+          "r": 47,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "arch": null,
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "FL",
+          "x": 342.56,
+          "ground": 240,
+          "r": 47,
+          "face": 0.46,
+          "dir": 1,
+          "depth": 0,
+          "arch": {
+            "x": 327,
+            "y": 133,
+            "w": 48,
+            "h": 51
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "RL",
+          "x": 463.31,
+          "ground": 235.2,
+          "r": 40,
+          "face": 0.34,
+          "dir": 1,
+          "depth": -1,
+          "arch": {
+            "x": 453,
+            "y": 136,
+            "w": 33,
+            "h": 38
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        }
+      ]
+    },
+    "front-10": {
+      "status": "review",
+      "nominalYaw": 10,
+      "wheels": [
+        {
+          "id": "FR",
+          "x": 137.5,
+          "ground": 240,
+          "r": 47,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "arch": null,
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "FL",
+          "x": 325.26,
+          "ground": 240,
+          "r": 47,
+          "face": 0.56,
+          "dir": 1,
+          "depth": 0,
+          "arch": {
+            "x": 303,
+            "y": 130,
+            "w": 58,
+            "h": 54
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "RL",
+          "x": 469.85,
+          "ground": 235.2,
+          "r": 40,
+          "face": 0.46,
+          "dir": 1,
+          "depth": -1,
+          "arch": {
+            "x": 453,
+            "y": 132,
+            "w": 42,
+            "h": 45
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        }
+      ]
+    },
+    "rear-00": {
+      "status": "review",
+      "nominalYaw": 0,
+      "wheels": [
+        {
+          "id": "RR",
+          "x": 178.79000000000002,
+          "ground": 240,
+          "r": 47,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "arch": null,
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "RL",
+          "x": 421.21,
+          "ground": 240,
+          "r": 47,
+          "face": 0,
+          "dir": 1,
+          "depth": 0,
+          "arch": null,
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        }
+      ],
+      "outwardOffsetMm": 30,
+      "exhaust": {
+        "fx": {
+          "enabled": false,
+          "x": 205,
+          "y": 188,
+          "angleDeg": 90
+        }
+      }
+    },
+    "rear-05": {
+      "status": "review",
+      "nominalYaw": 5,
+      "wheels": [
+        {
+          "id": "RR",
+          "x": 162,
+          "ground": 240,
+          "r": 47,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "arch": null,
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "RL",
+          "x": 358.94,
+          "ground": 240,
+          "r": 47,
+          "face": 0.49,
+          "dir": 1,
+          "depth": 0,
+          "arch": {
+            "x": 341,
+            "y": 134,
+            "w": 50,
+            "h": 50
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "FL",
+          "x": 481.17,
+          "ground": 236.4,
+          "r": 40,
+          "face": 0.36,
+          "dir": 1,
+          "depth": -1,
+          "arch": {
+            "x": 471,
+            "y": 132,
+            "w": 32,
+            "h": 43
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        }
+      ]
+    },
+    "rear-10": {
+      "status": "review",
+      "nominalYaw": 10,
+      "wheels": [
+        {
+          "id": "RR",
+          "x": 165.5,
+          "ground": 240,
+          "r": 47,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "arch": null,
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "RL",
+          "x": 332.55,
+          "ground": 240,
+          "r": 47,
+          "face": 0.57,
+          "dir": 1,
+          "depth": 0,
+          "arch": {
+            "x": 310,
+            "y": 132,
+            "w": 59,
+            "h": 52
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "FL",
+          "x": 490.62,
+          "ground": 236.4,
+          "r": 40,
+          "face": 0.46,
+          "dir": 1,
+          "depth": -1,
+          "arch": {
+            "x": 474,
+            "y": 136,
+            "w": 42,
+            "h": 40
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        }
+      ]
+    },
+    "rear-15": {
+      "status": "review",
+      "nominalYaw": 15,
+      "wheels": [
+        {
+          "id": "RR",
+          "x": 151,
+          "ground": 240,
+          "r": 47,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "arch": null,
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "RL",
+          "x": 313.4,
+          "ground": 240,
+          "r": 47,
+          "face": 0.66,
+          "dir": 1,
+          "depth": 0,
+          "arch": {
+            "x": 285,
+            "y": 132,
+            "w": 69,
+            "h": 52
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "FL",
+          "x": 496.65,
+          "ground": 236.4,
+          "r": 40,
+          "face": 0.55,
+          "dir": 1,
+          "depth": -1,
+          "arch": {
+            "x": 476,
+            "y": 130,
+            "w": 50,
+            "h": 45
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        }
+      ]
+    },
+    "rear-20": {
+      "status": "review",
+      "nominalYaw": 20,
+      "wheels": [
+        {
+          "id": "RR",
+          "x": 138,
+          "ground": 240,
+          "r": 47,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "arch": null,
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "RL",
+          "x": 294.77,
+          "ground": 240,
+          "r": 47,
+          "face": 0.77,
+          "dir": 1,
+          "depth": 0,
+          "arch": {
+            "x": 260,
+            "y": 131,
+            "w": 78,
+            "h": 54
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        },
+        {
+          "id": "FL",
+          "x": 514.23,
+          "ground": 236.4,
+          "r": 40,
+          "face": 0.63,
+          "dir": 1,
+          "depth": -1,
+          "arch": {
+            "x": 489,
+            "y": 130,
+            "w": 56,
+            "h": 46
+          },
+          "foreground": {
+            "enabled": false,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "thresholdMm": 20
+          }
+        }
+      ]
+    }
+  },
+  "owner": "schoolboy"
+}
