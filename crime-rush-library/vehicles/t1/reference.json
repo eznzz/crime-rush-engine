@@ -66,7 +66,7 @@
   },
   "transferPolicy": "Use per-view fractions as initial seeds, mean as fallback; measure each new body; never overwrite T1 coordinates or user calibration.",
   "artworkPolicy": {
-    "revision": "art-v1",
+    "revision": "art-v2",
     "runtimeFormat": "webp",
     "encoding": "lossless",
     "alpha": "Preserve canonical alpha silhouette, transparent wheel arches and antialiased edges; compare every pixel of alpha to T1 Master White R11 before release.",
@@ -82,7 +82,9 @@
       "Nine distinct canonical views: side-90, front-00, front-05, front-10, rear-00, rear-05, rear-10, rear-15, rear-20.",
       "Compare silhouettes and wheel arches against original per-view master; verify native R11 assembly and mirroring. Reject duplicate profiles or missing views.",
       "Lossless WebP round-trip preserves visible RGBA and alpha; inspect all views on contrasting backgrounds.",
-      "Photo-inspired styling is reviewed manually; artistic approval alone is not geometric certification."
+      "Photo-inspired styling is reviewed manually; artistic approval alone is not geometric certification.",
+      "Exact alpha hash for each view is mandatory for reskins of T1 White; a different shape requires a separately approved body standard/calibration.",
+      "Verify inner rim RGB by visual overlay at native and enlarged scales; alpha equality alone cannot certify contour thickness, panel paint, or artistic quality."
     ],
     "generationArchive": {
       "format": "zip",
@@ -99,6 +101,112 @@
         "body-side-90.webp"
       ],
       "naming": "Exactly these nine filenames at ZIP root. No PNG, extra profiles, previews or metadata. Never rename a nonmatching angle to fill a missing view. Vehicle Lab may assign the vehicle ID prefix when publishing to LIBRARY."
-    }
+    },
+    "pixelAlignment": {
+      "coordinateSpace": "600x256 RGBA, x/y zero-based, bbox right/bottom exclusive; alpha > 0 includes antialiased edge pixels",
+      "alphaTolerance": 0,
+      "referenceViews": {
+        "front-00": {
+          "bbox": [
+            152,
+            5,
+            572,
+            217
+          ],
+          "webpBytes": 63050,
+          "alphaSha256": "d8e2b1ceff8b9dad799a27ad91d34bf4a190f18055cdde6343667c4ac1e4c8fb"
+        },
+        "front-05": {
+          "bbox": [
+            80,
+            5,
+            552,
+            217
+          ],
+          "webpBytes": 86026,
+          "alphaSha256": "e527a17beaec3f815ebca57d7d6e577196b23c22d1931080d39e93949142ed41"
+        },
+        "front-10": {
+          "bbox": [
+            25,
+            6,
+            535,
+            218
+          ],
+          "webpBytes": 87774,
+          "alphaSha256": "b07f0d966ea57f789820cd111b4d35c126c195118d98987602974115da64fd77"
+        },
+        "rear-00": {
+          "bbox": [
+            145,
+            7,
+            595,
+            219
+          ],
+          "webpBytes": 56486,
+          "alphaSha256": "765337a30d97a74aa2a74350ba4b6c7ece4f3131fd93c77ac1cef4a959cc1ada"
+        },
+        "rear-05": {
+          "bbox": [
+            72,
+            7,
+            525,
+            219
+          ],
+          "webpBytes": 81644,
+          "alphaSha256": "a38ca38c594e72275f9da2c279782fe5ac0cb1d71f89decbb2168565fa55bd50"
+        },
+        "rear-10": {
+          "bbox": [
+            61,
+            8,
+            597,
+            220
+          ],
+          "webpBytes": 83510,
+          "alphaSha256": "da725f87ae461150c304ea12e9ac0b71701c74c005afadae9c6f4f1bf2703779"
+        },
+        "rear-15": {
+          "bbox": [
+            37,
+            7,
+            588,
+            195
+          ],
+          "webpBytes": 84484,
+          "alphaSha256": "e7bf1fc8eb9c0c2dfcf50b69326b8e9f79b2335ada1907fad245a676f0ce9c49"
+        },
+        "rear-20": {
+          "bbox": [
+            31,
+            8,
+            572,
+            197
+          ],
+          "webpBytes": 89338,
+          "alphaSha256": "6e151b3892f5c1846d514cac59b7bd57a0a76f78808fd4083fb51ec50516f0ee"
+        },
+        "side-90": {
+          "bbox": [
+            6,
+            3,
+            591,
+            215
+          ],
+          "webpBytes": 85418,
+          "alphaSha256": "607fbc097948c49fd933e8996bb1296092b18f2a1fec0506e15740aa01444555"
+        }
+      },
+      "hashDefinition": "SHA-256 of 153600 alpha bytes, row-major y then x, no headers; reference byte sizes are diagnostics, never a target for compression."
+    },
+    "workflow": [
+      "Load each original canonical WebP individually. Read canvas, full alpha, bbox and fixed anchor; do not derive target coordinates from the generated sheet.",
+      "Use generated artwork/photos as a style reference only. Identify view by visible face and perspective, not grid position. A second profile never replaces rear-20. If a required angle is missing, transfer the style independently to that master view.",
+      "Map paint/rust/decals to the existing roof, hood, doors, fenders, trunk and glass using local panel masks. Preserve master seams, chrome, lamps and shading. Do not stretch a whole source view to fit the bounding box; do not shift pixels of master geometry.",
+      "Keep the master alpha byte-for-byte, including partially transparent edge pixels and transparent arch cutouts. Never thicken, dilate, erode or threshold the alpha or draw an extra black rim. Match the original narrow contour and inner arch shading; compare RGB at the rim against the master visually, not just alpha.",
+      "Review all panels at 100% and 2x/4x nearest-neighbor on light and dark backgrounds. Check white paint residues, halos, overly dark edge bands, fender bleed from trunk, window decals, repeated features and visual continuity across views. Preserve intentional primer/chrome/highlights.",
+      "Export nine independent 600x256 lossless WebP; verify decoded alpha against canonical hash and visible RGB against approved source PNG, where available. File size need not match master; never sacrifice pixel accuracy for size.",
+      "Assemble in actual R11 runtime at reference suspension and wheels; inspect all nine views and mirrored counterparts. Artistic approval is separate from geometric verification. Save exact generation ZIP and optionally a separate report/preview (not inside ZIP)."
+    ]
   }
 }
