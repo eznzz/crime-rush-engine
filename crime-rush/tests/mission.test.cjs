@@ -35,3 +35,6 @@ for(let seed=0;seed<1000;seed++){const r=model.buildRoute(seed);assert.equal(r[0
  const route=model.buildBetaRoute();assert.deepEqual(route.map(s=>s.environment),['town','rural','village','forest','motorway','industrial']);assert.equal(route.at(-1).end,360);for(let i=1;i<route.length;i++){assert.equal(route[i-1].end,route[i].start);assert.ok(model.routeGraph[route[i-1].environment].includes(route[i].environment));}
  const w=model.createWorldRoute(route);for(let i=1;i<route.length;i++){const s=w.plan(route[i].start-12,i*10000);assert.equal(w.at(s.world),route[i].environment);assert.equal(w.at(s.world-1),route[i-1].environment);}assert.equal(w.segments().length,6);assert.equal(model.outcome(beta.stages.find(s=>s.kind==='drive').objective,{health:5,time:360}), 'success');assert.equal(model.outcome(beta.stages.find(s=>s.kind==='drive').objective,{failed:true,health:5,time:360}), 'failure');
  console.log('Beta separate mission, garage, six environments and objective validation OK');}
+
+// Run the new vehicle runtime contract with the existing model suite.
+require('./t1-runtime.test.cjs');
