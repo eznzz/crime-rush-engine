@@ -16,6 +16,17 @@ const files=Object.fromEntries(V.views.map(v=>['body-'+v+'.png',new Uint8Array(f
  const [dl]=await Promise.all([page.waitForEvent('download'),page.click('#exportDeploy')]);const pkg=path.join(temp,dl.suggestedFilename());await dl.saveAs(pkg);const entries=await Z.unpack(new Uint8Array(fs.readFileSync(pkg)));assert.equal(entries.size,11);const def=JSON.parse(new TextDecoder().decode(entries.get('registration.json'))).definition;assert.equal(def.owner,'alex');assert.equal(def.id,id);assert.ok(entries.has('crime-rush-library/'+def.passport));for(const v of V.views)assert.ok(entries.has('crime-rush-library/'+def.bodyDirectory+'/'+id+'-'+v+'.png'));
  const dry=spawnSync('python3',['tools/install-native-vehicle.py',pkg,'--dry-run'],{cwd:root,encoding:'utf8'});assert.equal(dry.status,0,dry.stdout+dry.stderr);
  await page.locator('details').filter({has:page.locator('#archive')}).locator('summary').click();await page.selectOption('#archive','1');await page.click('#restore');await page.waitForFunction(()=>document.getElementById('storeStatus').textContent.includes('Версия 1 загружена'));assert.equal(await page.locator('#editTitle').inputValue(),'QA Vehicle');await page.click('#replace');await page.waitForFunction(()=>document.getElementById('storeStatus').textContent==='Версия 3 сохранена.');
+ // Replacing with native WebP must preserve every byte through browser storage and export.
+ const webps=Object.fromEntries(V.views.map(v=>['body-'+v+'.webp',new Uint8Array(fs.readFileSync(path.join(root,'crime-rush-library',d.bodyDirectory,d.bodyPrefix+v+'.webp')))]));
+ await page.locator('#replaceZip').setInputFiles({name:'bodies.webp.zip',mimeType:'application/zip',buffer:Buffer.from(Z.pack(webps))});
+ await page.waitForFunction(()=>document.getElementById('storeStatus').textContent.includes('Кузова заменены'));
+ await page.click('#replace');await page.waitForFunction(()=>document.getElementById('storeStatus').textContent==='Версия 4 сохранена.');
+ const [nativeDownload]=await Promise.all([page.waitForEvent('download'),page.click('#exportDeploy')]);
+ const nativePkg=path.join(temp,'native-webp-library.zip');await nativeDownload.saveAs(nativePkg);
+ const nativeEntries=await Z.unpack(new Uint8Array(fs.readFileSync(nativePkg)));
+ assert.equal(nativeEntries.size,11);
+ for(const v of V.views)assert.deepEqual(Buffer.from(nativeEntries.get('crime-rush-library/'+def.bodyDirectory+'/'+id+'-'+v+'.webp')),Buffer.from(webps['body-'+v+'.webp']));
+ const nativeDry=spawnSync('python3',['tools/install-native-vehicle.py',nativePkg,'--dry-run'],{cwd:root,encoding:'utf8'});assert.equal(nativeDry.status,0,nativeDry.stdout+nativeDry.stderr);
  await page.selectOption('#catalog',V.defaultId);await page.waitForFunction(()=>document.getElementById('modelInfo').textContent.includes('Неизменяемый эталон'));assert.deepEqual(await page.evaluate(()=>VehicleLabEditor.getConfig()),master);
  await page.setViewportSize({width:390,height:844});await page.locator('[data-tab=docs]').click();await page.waitForFunction(()=>document.getElementById('documentation').textContent.includes('Публикация'));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
  console.log('Vehicle Lab: ZIP rejection, registration, reference defaults, edit, persistence, archive, deployment ZIP, installer dry run and mobile layout OK');
