@@ -72,3 +72,11 @@ console.log('T1 stop lamps: rear-only lens rectangles and suspension alignment O
  assert.throws(()=>W.validateRecord({definition:V.definitionFor({id:V.defaultId,title:'White'}),config:passport,bodies}));
  console.log('Vehicle Lab 2: canonical reference unchanged, ZIP safety, defaults, registration and package paths OK');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
+{const V=require(path.join(lib,'vehicles/catalog.js')),d=V.get('t1-yaichnitsa'),crypto=require('node:crypto');
+ assert.equal(d.owner,'schoolboy');assert.equal(d.bodyExtension,'webp');const p=C.validate(JSON.parse(fs.readFileSync(path.join(lib,d.passport),'utf8')));
+ assert.equal(p.id,d.id);assert.equal(p.owner,d.owner);assert.equal(p.wheels.design,'W01');assert.equal(p.wheels.rimColor,'#45484A');assert.deepEqual(p.views,passport.views);assert.deepEqual(p.suspension,passport.suspension);
+ const expected={"front-00":"4bd621665027ec1b622328f3d3b47708c4ef0bf4df26342275a26bc6dac538cf","front-05":"9265352e89f762bbaca3e0cca0532dc10b8dd5ae6ee9d3ec7747b65123bd562f","front-10":"1be23f96b6abe5738f23b7a4dd2253d97573bae37991265d88491239eaffe96e","rear-00":"578bdac42d57bf07b7fe0e8c4d9037ac1e27109ca0de1368d438df72781bcaca","rear-05":"009ac82679c5e54aba252ad9be279c1bb84170857a14718dfa30bccc5a2649fb","rear-10":"7192e57f6971c542943396fce29171389f39c455b31d044e0e6ecd127df49312","rear-15":"c6b307c67b0028fa9fa0b20e862ac518991ca99bbaed6b73de063a9802745adc","rear-20":"32822769c883debc7d176d2e56a0909cc44071f8a1c56cef7fbe48dee7c70631","side-90":"5febd97f8ee22099a85157823b00c8a832d951846a354c635be250e133ecb1be"};
+ const policy=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t1/reference.json'),'utf8')).artworkPolicy;assert.equal(policy.pixelAlignment.alphaTolerance,0);
+ for(const v of V.views){const asset=V.bodyPath(d.id,v);assert.ok(manifest.window.CrimeRushResourceManifest.includes(asset));assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(lib,asset))).digest('hex'),expected[v],v+' must match approved R4 WebP');assert.match(policy.pixelAlignment.referenceViews[v].alphaSha256,/^[0-9a-f]{64}$/);}
+ console.log('Yaichnitsa R4: approved body hashes, independent passport, unchanged T1 geometry OK');}
