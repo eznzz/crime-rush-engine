@@ -13,3 +13,6 @@ window.CrimeRushProject={schemaVersion:1,id:'reference',title:'CRIME RUSH',modul
 
 // R11 Vehicle Lab: page, runtime and all nine PNG/WebP bodies deployed.
 window.CrimeRushProject.modules.push({id:'vehicle-lab-t1',kind:'tool',title:'VEHICLE LAB / T1',entry:'vehicle-lab/index.html',enabled:true});
+
+// Optional garage integration test; not a mission or character vehicle.
+window.CrimeRushProject.modules.push({id:'t1-garage-preview',kind:'tool',title:'T1 / ТЕСТ В ГАРАЖЕ',entry:'modules/garage/index.html?t1Preview=1',enabled:true});
