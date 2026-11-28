@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
+      - run: python3 -m pip install 'Pillow>=11.1,<13'
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium webkit
       - run: |
