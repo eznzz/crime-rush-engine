@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Install a Vehicle Lab 2.0 deployment package in a local checkout; no network."""
 import argparse
+import io
+from PIL import Image, ImageChops
 import json
 import os
 from pathlib import Path
@@ -38,6 +40,27 @@ def check_png(data):
             require(n == 0 and p == len(data), "Invalid PNG end")
             break
     require(end and idat and alpha, "PNG needs transparency and image data")
+def lossless_body(data, ext, view):
+    if ext == "png":
+        check_png(data)
+    else:
+        require(data[:4] == b"RIFF" and data[8:12] == b"WEBP", "Invalid WebP")
+    with Image.open(io.BytesIO(data)) as im:
+        require(im.format == ("PNG" if ext == "png" else "WEBP") and im.size == (600,256) and getattr(im,"n_frames",1)==1, "Expected one 600x256 body")
+        rgba=im.convert("RGBA")
+    with Image.open(LIB/"vehicles/t1/t1-master-white/sprites"/f"t1-master-white-{view}.webp") as master:
+        require(ImageChops.difference(rgba.getchannel("A"),master.convert("RGBA").getchannel("A")).getbbox() is None, f"{view}: alpha/arch silhouette differs from T1 White R11")
+    # Preserve an already-lossless simple WebP, otherwise encode the decoded source losslessly.
+    if ext == "webp" and data[12:16] == b"VP8L":
+        result=data
+    else:
+        buffer=io.BytesIO()
+        rgba.save(buffer,format="WEBP",lossless=True,exact=True,method=6)
+        result=buffer.getvalue()
+    with Image.open(io.BytesIO(result)) as check:
+        require(check.convert("RGBA").tobytes()==rgba.tobytes(), f"{view}: WebP round-trip mismatch")
+    return result
+
 def verify_runtime(definition, passport):
     code = r"""
 const fs=require('node:fs'),vm=require('node:vm');
@@ -82,12 +105,22 @@ def main():
         require(isinstance(vid,str) and re.fullmatch(r"t1-[a-z0-9]+(?:-[a-z0-9]+)*",vid) and vid!="t1-master-white","Invalid or protected ID")
         folder=f"vehicles/t1/{vid}"
         config_path=f"{folder}/{vid}.json"
-        bodies=[f"{folder}/sprites/{vid}-{v}.png" for v in VIEWS]
-        expected={"registration.json", *("crime-rush-library/"+p for p in [config_path,*bodies])}
-        require(set(z.namelist())==expected,"Unexpected or missing files")
-        data={p:z.read("crime-rush-library/"+p) for p in [config_path,*bodies]}
+        bodies=[f"{folder}/sprites/{vid}-{v}" for v in VIEWS]
+        names=set(z.namelist())
+        expected={"registration.json","crime-rush-library/"+config_path}
+        data={config_path:z.read("crime-rush-library/"+config_path)}
+        for view,body in zip(VIEWS,bodies):
+            candidates=[ext for ext in ("webp","png") if "crime-rush-library/"+body+"."+ext in names]
+            require(len(candidates)==1, f"{view}: missing or duplicate body")
+            ext=candidates[0]
+            member="crime-rush-library/"+body+"."+ext
+            expected.add(member)
+            data[body+".webp"]=lossless_body(z.read(member),ext,view)
+        require(names==expected,"Unexpected or missing files")
     passport=json.loads(data[config_path])
-    for p in bodies: check_png(data[p])
+    # Accept pre-WebP local exports while publishing only canonical WebP paths.
+    require(d.get("bodyExtension") in ("png","webp"), "Unsupported body extension")
+    d={**d,"bodyExtension":"webp"}
     verify_runtime(d,passport)
     catalog=LIB/"vehicles/catalog.js"; manifest=LIB/"manifest.js"
     src=catalog.read_text(encoding="utf-8")
