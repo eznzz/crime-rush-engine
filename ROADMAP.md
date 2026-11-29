@@ -444,3 +444,7 @@ Grain `9e42152` all CI PASS, exact raster parity and reduced measured grain CPU 
 ### Performance Optimization — candidate review / Vehicle Render
 
 `11a742d` all CI PASS, exact sky/wet parity. `fd1eeb8` no demonstrated verge benefit and failed nonempty grass test; restore original scenery.js byte-for-byte, retain profiling and prior 20 captures and parity. Add private native selected-view layout cache (10 entries/instance), invalidation and all-view exact raster checks, composition timings. No changes to STANCE RUSH, resources or geometry. Vehicle gain unconfirmed; next final controlled performance comparison, visual/device acceptance and release gates.
+
+### Final Performance Review — paired retained optimizations
+
+`8e38948` unit/catalog PASS, browser/release pending at inspection; `11a742d` last confirmed green. Grain/sky/wet retained, rain unchanged, verge rejected; native layout cache candidate pending. Add 24 matched paused-world CPU render blocks (two per mode per model/weather; ABBA/BAAB; 5 warm-up + 20 measured; quality 1; same world/time/raster), all four caches on/off through explicit capture controls. Existing 20 real-drive captures and raster tests retained. Fixed-world CPU submission is not actual FPS or GPU time; raw metrics pending CI. No more speculative performance features. Next: evaluate final report, fix only verified regressions, visual acceptance, uninterrupted six-minute run, real device, release approval. STANCE RUSH remains frozen.

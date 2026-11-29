@@ -26,7 +26,7 @@ function layout(model,id){const v=model.views[id];return {bodyDy:bodyDisplacemen
 // Private per-instance cache for the current validated passport only.
 let layoutModel=null;const viewLayouts=new Map();let layoutBuilds=0;
 function clearLayouts(){layoutModel=null;viewLayouts.clear();layoutBuilds=0;}
-function selectedLayout(id,cached=true){const model=selected.model;if(!cached)return layout(model,id);if(layoutModel!==model){clearLayouts();layoutModel=model;}let g=viewLayouts.get(id);if(!g){g=layout(model,id);viewLayouts.set(id,g);layoutBuilds++;}return g;}
+function selectedLayout(id,cached=true){const model=selected.model;if(!cached||root.CrimeRushPerformance?.layoutCacheEnabled?.()===false)return layout(model,id);if(layoutModel!==model){clearLayouts();layoutModel=model;}let g=viewLayouts.get(id);if(!g){g=layout(model,id);viewLayouts.set(id,g);layoutBuilds++;}return g;}
 const renderScale=height=>height/199;
 function footprintFor(bounds,height){return (bounds[2]-bounds[0])*renderScale(height);}
 function projectContacts(wheels,mirror,x,y,height){const s=renderScale(height);return wheels.map(w=>({x:x+(mirror?-1:1)*(w.x-300)*s,y:y+(w.ground-240)*s}));}
