@@ -1,6 +1,6 @@
 /* Engine 2.0 road preview adapter. Legacy game loop remains unchanged. */
 (function(root){'use strict';
-let engine=null,world=null,fleet=null,initializing=null,simulationMs=0,visualDelta=0,lastRender=null,disposed=false,suspensionSettings=null,surfaceEnabled=false,wheelContactsEnabled=false,lastSurface=null,lateralEnabled=false,lastLateral=null,rollEnabled=false;
+let engine=null,world=null,fleet=null,initializing=null,simulationMs=0,suspensionMs=0,visualDelta=0,lastRender=null,disposed=false,suspensionSettings=null,surfaceEnabled=false,wheelContactsEnabled=false,lastSurface=null,lateralEnabled=false,lastLateral=null,rollEnabled=false;
 async function start(){
  if(disposed)throw Error('Road preview disposed');
  if(!engine){
@@ -15,8 +15,8 @@ async function start(){
      const travel=experimental?root.CrimeRushDrivingLab.advance(dt,command.gas,command.brake):dt*driveVelocity*3*DRIVE_WORLD_SPEED;
      const next=world.advance(dt,travel);t=next.time;distance=next.distance;
      root.CrimeRushRoadLab.tickDrive(dt);
-     lastLateral=beforeLateral?root.CrimeRushSuspensionDynamics.estimateLateral(beforeLateral,root.CrimeRushDrivingLab.lateralSample(),dt,{roadUnit:root.CrimeRushRoadCurvature.roadUnit,worldPerKmh:root.CrimeRushSpeedExperience.WORLD_PER_KMH}):null;
-     if(suspensionSettings){const native=root.CrimeRushT1R13Drive;if(!native.hasRoadSuspension()){native.configureRoadSuspension(true,suspensionSettings);native.configureBodyRoll(rollEnabled);}const z=playerDepth(),p=project(z),lane=(W/2+x*450-p.center)/p.half;const surface=root.CrimeRushSurfaceState,options={from:beforeDistance+z,to:distance+z,lane,environment:root.CrimeRushEnvironment.get(),shoulderAt:world=>root.CrimeRushEnvironmentModel.allowsShoulderExit(root.CrimeRushEnvironment.get())&&sceneryControls.soil.checked&&root.CrimeRushEnvironment.layerAt('soil',world,true)!==false&&!DriveCrossroads.blocked(world)};lastSurface=surfaceEnabled&&experimental&&distance>beforeDistance?(wheelContactsEnabled?surface.wheelContacts({...options,from:beforeContact?.world??options.from,fromLane:beforeContact?.lane??lane,geometry:native.contactGeometry()}):surface.axles(options)):null;native.stepRoadSuspension(dt,experimental?(CrimeRushSpeed.toDisplaySpeed(driveVelocity)-beforeKmh)/(3.6*dt):0,{front:lastSurface?.front.load??0,rear:lastSurface?.rear.load??0,...(wheelContactsEnabled?{wheels:Object.fromEntries(root.CrimeRushSuspensionDynamics.wheelIds.map(id=>[id,lastSurface?.wheels?.[id]?.load??0]))}:{})},lastLateral?.accelerationMps2??0);}
+     const suspensionMark=suspensionSettings?performance.now():0;lastLateral=beforeLateral?root.CrimeRushSuspensionDynamics.estimateLateral(beforeLateral,root.CrimeRushDrivingLab.lateralSample(),dt,{roadUnit:root.CrimeRushRoadCurvature.roadUnit,worldPerKmh:root.CrimeRushSpeedExperience.WORLD_PER_KMH}):null;
+     if(suspensionSettings){const native=root.CrimeRushT1R13Drive;if(!native.hasRoadSuspension()){native.configureRoadSuspension(true,suspensionSettings);native.configureBodyRoll(rollEnabled);}const z=playerDepth(),p=project(z),lane=(W/2+x*450-p.center)/p.half;const surface=root.CrimeRushSurfaceState,options={from:beforeDistance+z,to:distance+z,lane,environment:root.CrimeRushEnvironment.get(),shoulderAt:world=>root.CrimeRushEnvironmentModel.allowsShoulderExit(root.CrimeRushEnvironment.get())&&sceneryControls.soil.checked&&root.CrimeRushEnvironment.layerAt('soil',world,true)!==false&&!DriveCrossroads.blocked(world)};lastSurface=surfaceEnabled&&experimental&&distance>beforeDistance?(wheelContactsEnabled?surface.wheelContacts({...options,from:beforeContact?.world??options.from,fromLane:beforeContact?.lane??lane,geometry:native.contactGeometry()}):surface.axles(options)):null;native.stepRoadSuspension(dt,experimental?(CrimeRushSpeed.toDisplaySpeed(driveVelocity)-beforeKmh)/(3.6*dt):0,{front:lastSurface?.front.load??0,rear:lastSurface?.rear.load??0,...(wheelContactsEnabled?{wheels:Object.fromEntries(root.CrimeRushSuspensionDynamics.wheelIds.map(id=>[id,lastSurface?.wheels?.[id]?.load??0]))}:{})},lastLateral?.accelerationMps2??0);suspensionMs+=performance.now()-suspensionMark;}
      root.CrimeRushDrivingLab.publishVehicleState();fleet.step(dt);
     }
     simulationMs+=performance.now()-mark;
@@ -26,17 +26,17 @@ async function start(){
     prepareRoadFrame();DriveCrossroads.prepareFrame(distance-3000,distance+FOG_DEPTH+4000);
     if(paused)CrimeRushSystems.clearWarnings();DriveHUD.update(driveVelocity);c.imageSmoothingEnabled=false;
     racing(Math.min(.05,visualDelta));root.FailrunLoading?.ready();
-    root.CrimeRushPerformance?.record(interval,simulationMs,performance.now()-mark);simulationMs=0;visualDelta=0;
+    root.CrimeRushPerformance?.record(interval,simulationMs,performance.now()-mark,suspensionMs);simulationMs=0;suspensionMs=0;visualDelta=0;
    },
    snapshot:()=>world.snapshot(),
-   pause:()=>{root.CrimeRushDriveInput.clear();simulationMs=0;visualDelta=0;lastRender=null;},
+   pause:()=>{root.CrimeRushDriveInput.clear();simulationMs=0;suspensionMs=0;visualDelta=0;lastRender=null;},
    dispose:()=>{root.CrimeRushDriveInput.clear();root.CrimeRushT1R13Drive?.dispose();roadProjection.clear();fleet.dispose();}
   })});
   initializing=engine.initialize();
  }
  await initializing;if(!disposed&&!document.hidden)engine.resume();
 }
-function pause(){root.CrimeRushDriveInput.clear();if(engine?.snapshot().status==='running')engine.pause();simulationMs=0;visualDelta=0;lastRender=null;}
+function pause(){root.CrimeRushDriveInput.clear();if(engine?.snapshot().status==='running')engine.pause();simulationMs=0;suspensionMs=0;visualDelta=0;lastRender=null;}
 function clearSuspension(){suspensionSettings=null;surfaceEnabled=false;wheelContactsEnabled=false;lastSurface=null;lateralEnabled=false;lastLateral=null;rollEnabled=false;root.CrimeRushT1R13Drive?.resetRoadSuspension();}
 function requireRoad(){if(!engine||disposed)throw Error('Road suspension unavailable');}
 function suspensionAvailable(){return !disposed&&!!root.CrimeRushSuspensionDynamics;}
