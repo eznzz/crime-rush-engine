@@ -3,10 +3,25 @@ function sun(c,x,y,r,color){for(let dy=-r;dy<r;dy+=2)for(let dx=-r;dx<r;dx+=2){c
 function moon(c,x,y){const r=24,mares=[[-9,-8,8,6],[5,5,9,7],[-8,12,5,4],[11,-10,4,5],[2,-4,4,3]];for(let dy=-r;dy<r;dy+=2)for(let dx=-r;dx<r;dx+=2){if(dx*dx+dy*dy>r*r)continue;let shade=.10+.19*(dx+r)/(2*r)+.08*(dy+r)/(2*r);for(const [cx,cy,rx,ry] of mares)if(((dx-cx)/rx)**2+((dy-cy)/ry)**2<1+.12*Math.sin(dx*2+dy))shade+=.29;shade+=((Math.abs(dx*13+dy*7)%11)/11)*.045;c.fillStyle=A.mix('#e6ebea','#899db5',shade);c.fillRect(Math.round(x+dx),Math.round(y+dy),2,2);}}
 // Cache static sky/ground and celestial bodies; animate only cloud/star composition.
 function bodiesFor(W,hy,p){const bodies=[];if(p.sun)bodies.push({x:W*p.sun[0],y:hy*p.sun[1],r:24,kind:'sun'});if(p.time==='night'&&p.cloud<.8)bodies.push({x:W*.72,y:hy*.23,r:24,kind:'moon'});return bodies;}
-function draw(c,W,H,hy,p){for(let y=0;y<hy;y+=3){c.fillStyle=A.mix(p.sky[0],p.sky[1],y/hy);c.fillRect(0,y,W,Math.min(3,hy-y));}for(let y=hy;y<H;y+=4){c.fillStyle=A.mix(p.ground,'#212c2c',(y-hy)/(H-hy)*.16);c.fillRect(0,y,W,Math.min(4,H-y));}}
+// Native-only opt-in: exact row colors, no raster/coordinate approximation.
+const paletteCache=new Map(),PALETTE_LIMIT=24;
+function palette(H,hy,p){
+ const key=JSON.stringify([H,hy,p.sky[0],p.sky[1],p.ground]);
+ let rows=paletteCache.get(key);if(rows){paletteCache.delete(key);paletteCache.set(key,rows);return rows;}
+ rows={sky:[],ground:[]};
+ for(let y=0;y<hy;y+=3)rows.sky.push(A.mix(p.sky[0],p.sky[1],y/hy));
+ for(let y=hy;y<H;y+=4)rows.ground.push(A.mix(p.ground,'#212c2c',(y-hy)/(H-hy)*.16));
+ paletteCache.set(key,rows);if(paletteCache.size>PALETTE_LIMIT)paletteCache.delete(paletteCache.keys().next().value);
+ return rows;
+}
+function draw(c,W,H,hy,p,cached=false){
+ const rows=cached?palette(H,hy,p):null;let i=0;
+ for(let y=0;y<hy;y+=3){c.fillStyle=rows?rows.sky[i++]:A.mix(p.sky[0],p.sky[1],y/hy);c.fillRect(0,y,W,Math.min(3,hy-y));}
+ i=0;for(let y=hy;y<H;y+=4){c.fillStyle=rows?rows.ground[i++]:A.mix(p.ground,'#212c2c',(y-hy)/(H-hy)*.16);c.fillRect(0,y,W,Math.min(4,H-y));}
+}
 let starKey='',starList=[],moonArt,sunCache=new Map();function celestial(c,b,p){if(b.kind!=='moon'){const color=p.light,key=b.r+':'+color;let art=sunCache.get(key);if(!art){art=document.createElement('canvas');art.width=art.height=b.r*2;sun(art.getContext('2d'),b.r,b.r,b.r,color);sunCache.set(key,art);if(sunCache.size>12)sunCache.delete(sunCache.keys().next().value);}c.drawImage(art,Math.round(b.x-b.r),Math.round(b.y-b.r));return;}if(!moonArt){moonArt=document.createElement('canvas');moonArt.width=moonArt.height=48;moon(moonArt.getContext('2d'),24,24);}c.drawImage(moonArt,Math.round(b.x-24),Math.round(b.y-24));}
 function drawAutomaticBodies(c,W,hy,p){c.save();const key=W+':'+hy;if(key!==starKey){starKey=key;starList=CrimeRushSkyModel.stars(W,hy);}c.fillStyle='#bbcce2';for(const s of starList){c.globalAlpha=s.alpha*p.starVisibility;c.fillRect(s.x,s.y,s.size,1);}for(const [kind,pos,visibility] of [['sun',p.sun,p.sunVisibility],['moon',p.moon,p.moonVisibility]])if(pos&&visibility>0){c.globalAlpha=visibility;celestial(c,{kind,x:W*pos[0],y:hy*pos[1],r:24},p);}c.restore();}
 function animateEndpoint(c,W,H,hy,p,time,automatic=null){const covered=CrimeRushCloudCover.kind(p.weather)!==null;const bodies=covered||automatic?[]:bodiesFor(W,hy,p);if(!covered){if(automatic)drawAutomaticBodies(c,W,hy,automatic);else{if(p.time==='night'){const key=W+':'+hy;if(key!==starKey){starKey=key;starList=CrimeRushSkyModel.stars(W,hy);}c.save();c.fillStyle='#bbcce2';for(const s of starList){if(bodies.some(b=>(s.x-b.x)**2+(s.y-b.y)**2<(b.r+3)**2))continue;c.globalAlpha=s.alpha;c.fillRect(s.x,s.y,s.size,1);}c.restore();}for(const b of bodies)celestial(c,b,p);}CrimeRushClouds.draw(c,W,hy,p,[],time);}else CrimeRushCloudCover.draw(c,W,hy,p,time);c.save();const g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,'rgba(18,24,38,.015)');g.addColorStop(.45,'rgba(18,24,38,.045)');g.addColorStop(1,'rgba(18,24,38,.21)');c.fillStyle=g;c.fillRect(0,0,W,hy);c.restore();}
 // Composite opaque endpoint skies in a reusable viewport-sized buffer, not individual translucent sprites.
-let skyBuffer;function animate(c,W,H,hy,p,time){if(![W,H,hy,time].every(Number.isFinite)||W<=0||hy<=0||hy>=H)return;if(!p.skyLayers){animateEndpoint(c,W,H,hy,p,time);return;}if(!skyBuffer)skyBuffer=document.createElement('canvas');if(skyBuffer.width!==W||skyBuffer.height!==Math.ceil(hy)){skyBuffer.width=W;skyBuffer.height=Math.ceil(hy);}const b=skyBuffer.getContext('2d');let sum=0;for(const layer of p.skyLayers){const a=layer.weight;if(a<=0)continue;b.clearRect(0,0,W,hy);draw(b,W,hy,hy,layer.p);animateEndpoint(b,W,hy,hy,layer.p,time,p.automatic?p:null);c.save();c.globalAlpha=a/(sum+a);c.imageSmoothingEnabled=false;c.drawImage(skyBuffer,0,0,W,hy,0,0,W,hy);c.restore();sum+=a;}}
-window.CrimeRushSky={draw,animate,bodiesFor};})();
+let skyBuffer;function animate(c,W,H,hy,p,time,cached=false){if(![W,H,hy,time].every(Number.isFinite)||W<=0||hy<=0||hy>=H)return;if(!p.skyLayers){animateEndpoint(c,W,H,hy,p,time);return;}if(!skyBuffer)skyBuffer=document.createElement('canvas');if(skyBuffer.width!==W||skyBuffer.height!==Math.ceil(hy)){skyBuffer.width=W;skyBuffer.height=Math.ceil(hy);}const b=skyBuffer.getContext('2d');let sum=0;for(const layer of p.skyLayers){const a=layer.weight;if(a<=0)continue;b.clearRect(0,0,W,hy);draw(b,W,hy,hy,layer.p,cached);animateEndpoint(b,W,hy,hy,layer.p,time,p.automatic?p:null);c.save();c.globalAlpha=a/(sum+a);c.imageSmoothingEnabled=false;c.drawImage(skyBuffer,0,0,W,hy,0,0,W,hy);c.restore();sum+=a;}}
+window.CrimeRushSky={draw,animate,bodiesFor,paletteStats:()=>({entries:paletteCache.size,limit:PALETTE_LIMIT})};})();

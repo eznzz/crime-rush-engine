@@ -28,10 +28,46 @@ window.addEventListener('previewfullscreenchange',resizeDriveViewport);
 if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(resizeDriveViewport);observer.observe(cv);if(cv.parentElement?.classList.contains('drive-viewport'))observer.observe(cv.parentElement);}
 const driveRoadDepths=[0];for(let z=30;z<depth;z+=30)driveRoadDepths.push(z);for(let z=depth;z<FOG_DEPTH;z+=120)driveRoadDepths.push(z);driveRoadDepths.push(FOG_DEPTH);
 const driveAsphaltColors=['#4d5358','#53595e','#666d72','#747b7e','#5d6469'];
+// Cache only invariant world-space random samples. Projection, raster density and
+// draw order remain unchanged. Native T1 only; the Legacy path computes as before.
+const nativeGrainRows=new Map(),NATIVE_GRAIN_LIMIT=320,NATIVE_GRAIN_STRIDE=6;
+let nativeWetCacheEnabled=true;
+let nativeSkyCacheEnabled=true;
+let nativeGrainCacheEnabled=true; // local switch for the paired browser benchmark
+function nativeGrainRow(i,count){
+ let row=nativeGrainRows.get(i);
+ if(row&&row.length>=count*NATIVE_GRAIN_STRIDE)return row;
+ row=new Float64Array(count*NATIVE_GRAIN_STRIDE);
+ for(let j=0;j<count;j++){const n=i*131+j*19,k=j*NATIVE_GRAIN_STRIDE;
+  row[k]=hash(n);row[k+1]=hash(n+1);row[k+2]=hash(n+2);row[k+3]=hash(n+3);row[k+4]=hash(n+4);row[k+5]=hash(n+7);}
+ nativeGrainRows.set(i,row);
+ if(nativeGrainRows.size>NATIVE_GRAIN_LIMIT)nativeGrainRows.delete(nativeGrainRows.keys().next().value);
+ return row;
+}
+function drawDriveGrain(variable,atmosphere,optimized=false){
+ const asphaltColors=atmosphere?driveAsphaltColors.map(v=>CrimeRushAtmosphere.mix(v,atmosphere.road,.65)):driveAsphaltColors;
+ const mobileMotorway=variable&&CrimeRushEnvironment.get()==='motorway'&&matchMedia('(any-pointer:coarse), (hover:none)').matches;
+ const detail=window.CrimeRushPerformance?.detail?.()??1,count=Math.max(3,Math.round((mobileMotorway?6:12)*detail)),grainStep=10,grainFirst=Math.floor(distance/grainStep),grainLast=Math.ceil((distance+Math.min(depth,155*(1/.075-1)))/grainStep);
+ c.save();
+ for(let i=grainLast;i>=grainFirst;i--){
+  const row=optimized?nativeGrainRow(i,count):null;
+  for(let j=0;j<count;j++){
+   const n=i*131+j*19,k=j*NATIVE_GRAIN_STRIDE,h2=row?row[k+2]:hash(n+2),z=i*grainStep+h2*grainStep-distance;
+   if(z<0||z>depth)continue;
+   const p=project(z),q=p.q;if(q<.075)continue;
+   const g=variable?routeRoadGeometry(distance+z):null,h0=row?row[k]:hash(n),lane=g?(h0<.5?-1:1)*(g.inner+(row?row[k+5]:hash(n+7))*(g.outer-g.inner)):h0*1.92-.96,rx=p.center+p.half*lane;
+   if(rx<-8||rx>W+8)continue;
+   c.globalAlpha=.82*clamp((q-.075)/.18,0,1);
+   const w=Math.max(1,Math.round((2+(row?row[k+3]:hash(n+3))*4)*q)),h=Math.max(1,Math.round((1+(row?row[k+4]:hash(n+4))*2)*q));
+   rect(asphaltColors[Math.floor((row?row[k+1]:hash(n+1))*asphaltColors.length)],rx,p.y,w,h);
+  }
+ }
+ c.restore();
+}
 function landscape(queue){
  window.CrimeRushFuelPickups?.prepareAccess(distance-2000,distance+FOG_DEPTH+2000);
- c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';const currentSky=CrimeRushAtmosphere.get();if(currentSky?.dynamic)CrimeRushSky.draw(c,W,H,hy,currentSky);else c.drawImage(driveBackdrop,0,0,W,H);
- const skyAtmosphere=CrimeRushAtmosphere.get();if(skyAtmosphere)CrimeRushSky.animate(c,W,H,hy,skyAtmosphere,t);
+ c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';const currentSky=CrimeRushAtmosphere.get(),skyCached=nativeSkyCacheEnabled&&!!window.CrimeRushT1R13Drive?.active(),skyPerf=window.CrimeRushPerformance,skyMeasuring=skyPerf?.capturing?.(),skyStart=skyMeasuring?performance.now():0;if(currentSky?.dynamic)CrimeRushSky.draw(c,W,H,hy,currentSky,skyCached);else c.drawImage(driveBackdrop,0,0,W,H);
+ const skyAtmosphere=CrimeRushAtmosphere.get();if(skyAtmosphere)CrimeRushSky.animate(c,W,H,hy,skyAtmosphere,t,skyCached);if(skyMeasuring)skyPerf.sky(performance.now()-skyStart);
  CrimeRushEnvironment.ground(c,W,H,hy,project,driveRoadDepths,skyAtmosphere,distance);
  if(routeGeometryActive()||sceneryControls.fields.checked)DriveScenery.ground(c,project,distance,depth,W,queue);
  if(routeGeometryActive()||sceneryControls.soil.checked)RoadsideSoil.draw(c,project,distance,depth,W);
@@ -49,26 +85,13 @@ function landscape(queue){
  if(routeGeometryActive()||sceneryControls.grass.checked)for(let i=last;i>=first;i--){const z=i*14-distance;if(z<0||z>depth||CrimeRushEnvironment.layerAt('grass',distance+z,true)===false||DriveCrossroads.blocked(distance+z,25))continue;const p=project(z),q=p.q;if(q<.035)continue;
   for(const side of [-1,1])for(let j=0;j<5;j++){if(window.CrimeRushFuelPickups?.accessAt(distance+z,side))continue;const n=i*71+j*13+side*37,offset=(1.25+hash(n)*5.4)*p.half,xx=p.center+side*offset;if(xx<0||xx>W)continue;rect(hash(n+3)>.5?'#768246':'#3f4725',xx,p.y,Math.max(1,Math.round((3+hash(n+2)*6)*q)),Math.max(1,Math.round(2*q)))}
  }
- // Pixel aggregate: fixed world-space samples, perspective-scaled and faded at distance.
- const atmosphere=CrimeRushAtmosphere.get(),asphaltColors=atmosphere?driveAsphaltColors.map(v=>CrimeRushAtmosphere.mix(v,atmosphere.road,.65)):driveAsphaltColors;
- const mobileMotorway=variable&&CrimeRushEnvironment.get()==='motorway'&&matchMedia('(any-pointer:coarse), (hover:none)').matches;const detail=window.CrimeRushPerformance?.detail?.()??1;const grainStep=10,grainFirst=Math.floor(distance/grainStep),grainLast=Math.ceil((distance+Math.min(depth,155*(1/.075-1)))/grainStep);
- c.save();
- for(let i=grainLast;i>=grainFirst;i--){
-  for(let j=0;j<Math.max(3,Math.round((mobileMotorway?6:12)*detail));j++){
-   const n=i*131+j*19,z=i*grainStep+hash(n+2)*grainStep-distance;
-   if(z<0||z>depth)continue;
-   const p=project(z),q=p.q;if(q<.075)continue;
-   const g=variable?routeRoadGeometry(distance+z):null,lane=g?(hash(n)<.5?-1:1)*(g.inner+hash(n+7)*(g.outer-g.inner)):hash(n)*1.92-.96,rx=p.center+p.half*lane;
-   if(rx<-8||rx>W+8)continue;
-   c.globalAlpha=.82*clamp((q-.075)/.18,0,1);
-   const w=Math.max(1,Math.round((2+hash(n+3)*4)*q)),h=Math.max(1,Math.round((1+hash(n+4)*2)*q));
-   rect(asphaltColors[Math.floor(hash(n+1)*asphaltColors.length)],rx,p.y,w,h);
-  }
- }
- c.restore();
- if(routeGeometryActive()||sceneryControls.grass.checked)DriveScenery.verge(c,project,distance,depth,W,queue,CrimeRushEnvironment.get()==='forest');
+ // Pixel aggregate: retain the same world-space samples and draw order.
+ const atmosphere=CrimeRushAtmosphere.get(),perf=window.CrimeRushPerformance,measuring=perf?.capturing?.(),grainStart=measuring?performance.now():0;
+ drawDriveGrain(variable,atmosphere,nativeGrainCacheEnabled&&!!window.CrimeRushT1R13Drive?.active());
+ if(measuring)perf.grain(performance.now()-grainStart);
+ const vergeStart=measuring?performance.now():0;if(routeGeometryActive()||sceneryControls.grass.checked)DriveScenery.verge(c,project,distance,depth,W,queue,CrimeRushEnvironment.get()==='forest');if(measuring)perf.verge(performance.now()-vergeStart);
  if(variable)CrimeRushMotorwayPreview.wear(c,project,distance,depth,W);if(!variable||routeGeometryActive()&&CrimeRushEnvironment.get()!=='motorway')RoadWear.draw(c,project,distance,depth,W);
- if(atmosphere)CrimeRushAtmosphereDraw.wetRoad(c,project,atmosphere,depth,distance);
+ const wetStart=measuring?performance.now():0;if(atmosphere)CrimeRushAtmosphereDraw.wetRoad(c,project,atmosphere,depth,distance,nativeWetCacheEnabled&&!!window.CrimeRushT1R13Drive?.active());if(measuring)perf.wet(performance.now()-wetStart);
  // Junction markings remain above both road surfaces.
  const junctions=DriveCrossroads.visible(distance,FOG_DEPTH);
  function ordinaryLine(a,b,l,r,color,seed,dashed=false){

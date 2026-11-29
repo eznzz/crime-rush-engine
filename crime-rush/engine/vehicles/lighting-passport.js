@@ -1,0 +1,16 @@
+/* Static VLS lighting calibration contract; independent of optional lighting simulation. */
+(function(root){'use strict';
+const schemaVersion=1,channels=Object.freeze(["frontPosition","lowBeam","highBeam","turnLeft","turnRight","reverse"]),rearRedSource='views.brakes',copy=x=>JSON.parse(JSON.stringify(x));
+const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),exact=(x,keys)=>plain(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+const overlap=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3],same=(a,b)=>a.every((v,i)=>v===b[i]);
+const contains=(a,b)=>a[0]<=b[0]&&a[1]<=b[1]&&a[0]+a[2]>=b[0]+b[2]&&a[1]+a[3]>=b[1]+b[3];
+function emptyView(){return Object.fromEntries(channels.map(k=>[k,[]]));}
+function defaults(profile){return {schemaVersion,rearRedSource,views:Object.fromEntries(profile.views.map(id=>[id,emptyView()]))};}
+function boxes(value,canvas,max=4){if(!Array.isArray(value)||value.length>max||value.some(b=>!Array.isArray(b)||b.length!==4||!b.every(Number.isInteger)||b[0]<0||b[1]<0||b[2]<1||b[3]<1||b[0]+b[2]>canvas.width||b[1]+b[3]>canvas.height))throw Error('Неверная область паспорта оптики');return value;}
+function validateView(value,profile,id){if(!exact(value,['rearRed',...channels]))throw Error('Неверные секции паспорта оптики');const all=[];for(const key of ['rearRed',...channels])for(const box of boxes(value[key],profile.canvas,key==='rearRed'?2:4)){for(const old of all){const sharedHeadlamp=(key==='highBeam'&&old.key==='lowBeam'||key==='lowBeam'&&old.key==='highBeam')&&same(box,old.box);// Historical rearRed is a color-filtered search envelope, not a red-only lens boundary.
+const rearIndicator=typeof id==='string'&&id.startsWith('rear-')&&old.key==='rearRed'&&(key==='turnLeft'||key==='turnRight')&&contains(old.box,box)&&!same(old.box,box);if(overlap(box,old.box)&&!sharedHeadlamp&&!rearIndicator)throw Error('Пересечение секций оптики: '+old.key+' / '+key);}all.push({key,box});}return value;}
+function validate(model,profile){const p=model.lighting;if(p===undefined)return model;if(!exact(p,['schemaVersion','rearRedSource','views'])||p.schemaVersion!==schemaVersion||p.rearRedSource!==rearRedSource||!exact(p.views,profile.views))throw Error('Неверный паспорт оптики V1');for(const id of profile.views){if(!exact(p.views[id],channels))throw Error('Неверные секции оптики: '+id);validateView({rearRed:model.views[id].brakes,...p.views[id]},profile,id);}return model;}
+function resolve(model,profile){validate(model,profile);const p=model.lighting??defaults(profile);return {schemaVersion,views:Object.fromEntries(profile.views.map(id=>[id,{rearRed:copy(model.views[id].brakes),...copy(p.views[id])}]))};}
+function withView(model,profile,id,value){if(!profile.views.includes(id))throw Error('Неизвестный ракурс оптики');validateView(value,profile,id);const next=copy(model);next.lighting??=defaults(profile);next.views[id].brakes=copy(value.rearRed);next.lighting.views[id]=Object.fromEntries(channels.map(k=>[k,copy(value[k])]));return validate(next,profile);}
+const api=Object.freeze({schemaVersion,channels,rearRedSource,defaults,validate,resolve,withView});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushLightingPassport=api;
+})(globalThis);

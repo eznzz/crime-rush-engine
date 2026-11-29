@@ -31,3 +31,9 @@ ROAD LAB scripted mode: independent editable time/weather keyframes, add/remove,
 
 ## Phase 4
 Use settings.atmosphere (stage overrides mission as a whole), with mode legacy/static/dynamic/scripted. Legacy default loads no new atmosphere assets. Opt-in preloads cloud assets before driving, binds atmosphere clock to simulation pause, and resets on new runtime start. Reference MISSION LAB contains a separate 90-second scripted test mission; existing missions unchanged. Public runtime accepts options.atmosphere. Browser/manual validation pending; standalone production game has not been configured to enable atmosphere.
+
+## ENGINE 2.0 — T1 lighting integration (experimental)
+The existing atmosphere snapshot is the sole environmental input for opt-in T1 lens and road lighting. AUTO consumes continuous headlightStrength when available, otherwise the original boolean. Manual low/high, stop and signals retain independent commands. Road light uses continuous ambient contrast, precipitation transmission, shared fog optical depth from the lamp, and a narrow wet reflection ribbon; these are art-directed coefficients, not physical photometry or per-puddle reflections. The existing static/dynamic/scripted controllers and wetness drying are unchanged. Driving Lab adds time/weather and 5-second transition controls. No automatic production activation or legacy beam change. See `crime-rush/engine/docs/LIGHTING.md` for the current contract, review gates and limitations.
+
+### Approved Lighting V1 scope
+Owner approved the pixel-art simplification: only cached lens emission, simple road pools and lightweight existing atmosphere modulation. World-object lighting, dynamic headlight shadows, physical reflections and volumetric scattering are explicitly out of V1 scope. This is not a change to the existing atmosphere controller or legacy rendering. Current implementation and acceptance criteria: `crime-rush/engine/docs/LIGHTING.md`.

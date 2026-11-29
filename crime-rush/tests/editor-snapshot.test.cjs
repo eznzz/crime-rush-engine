@@ -5,8 +5,10 @@ assert.equal(result.schema,'crime-rush.editor-snapshot');assert.equal(result.sch
 for(const file of ['../secret','crime-rush/../secret','https://example.com/x','crime-rush//file'])assert.throws(()=>S.create('vehicle-lab',[file],data,now));assert.throws(()=>S.create('vehicle-lab',['crime-rush/x'],{},now));
 const els=[{id:'speed',type:'range',valueAsNumber:115},{id:'checkbox',type:'checkbox',checked:false},{id:'owner',type:'select-one',value:'schoolboy'},{id:'num',type:'number',valueAsNumber:NaN},{id:'zip',type:'file',value:'private'},{id:'password',type:'password',value:'private'},{id:'hidden',type:'hidden',value:'private'},{id:'radio',type:'radio',checked:false,value:'off'}];
 assert.deepEqual(S.controls({querySelectorAll:()=>els}),{speed:115,checkbox:false,owner:'schoolboy',num:null});
-const surfaces=['crime-rush/vehicle-lab/index.html','crime-rush/scene-lab/index.html','crime-rush/scene-lab/road/index.html','crime-rush/scene-lab/driving/index.html','crime-rush/modules/garage/index.html','crime-rush/modules/drive/index.html'];
+const surfaces=['crime-rush/vehicle-lab/index.html','crime-rush/scene-lab/index.html','crime-rush/scene-lab/road/index.html','crime-rush/scene-lab/driving/index.html'];
 for(const file of surfaces){const content=fs.readFileSync(path.join(root,file),'utf8');assert.ok(content.includes('editor-snapshot.js'),file);if(!file.includes('mission-lab'))assert.ok(content.includes('id="chatExport"'),file);}
-console.log('Editor snapshot schema, source validation, detached configuration, control types, privacy exclusions and 7 entry points OK');
+console.log('Editor snapshot schema, source validation, detached configuration, control types, privacy exclusions and 4 editor entry points OK');
 
 assert.ok(!fs.readFileSync(path.join(root,'crime-rush/mission-lab/index.html'),'utf8').includes('CrimeRushEditorSnapshot.mount'));
+
+for(const file of ['crime-rush/modules/garage/index.html','crime-rush/modules/drive/index.html']){const content=fs.readFileSync(path.join(root,file),'utf8');assert.ok(!content.includes('id="chatExport"'),file);assert.ok(!content.includes('CrimeRushEditorSnapshot.mount'),file);}

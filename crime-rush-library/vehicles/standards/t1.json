@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "T1-SG-1.8",
+  "id": "t1",
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "typeVersion": 1,
+  "referenceHeight": 199,
   "referenceVehicle": "t1-master-white",
   "canvas": {
     "width": 600,
@@ -51,10 +55,153 @@
     "count": 10
   },
   "artworkPolicy": {
-    "alpha": "Exact decoded alpha equality for each corresponding frame; no thresholding, resizing, or re-registration. RGB-only stylization. Preserve arch openings and original alpha values, including partial alpha.",
+    "alpha": "Exact decoded alpha equality for derivative recolors of the canonical model; no thresholding, resizing, or re-registration. Independent approved models retain their own artwork integrity metadata and calibration. Preserve arch openings and original alpha values, including partial alpha.",
     "master": "Exact original bytes are authoritative; preserve VP8X/VP8L/PSAI on side-90. No re-encoding the master.",
     "optics": "Side front headlamp narrow convex vertical ellipse, silver/cool gray chrome and lens, no red; separate amber repeaters. Rear lens rectangular in edge-on view, red, thin chrome surround, no glow.",
     "style": "White master; thin natural contours; no wheels, exhaust, baked shadows, glow, or external background. No change to geometry, panel seams, or light locations.",
-    "runtime": "Independent wheel, light and smoke calibration required before switching R11/R12. This artwork acceptance does not certify physical yaw."
+    "runtime": "Independent per-model wheel and lighting calibration required; runtime effects remain separate from body artwork. Artwork acceptance does not certify physical yaw."
+  },
+  "wheelProjection": {
+    "pixelsPerMm": 0.14397689768976898,
+    "referenceRadiusPx": 47.5,
+    "referenceDiameterMm": 660,
+    "neutralWidthMm": 175,
+    "sideView": "side-90",
+    "straightTireRounding": {
+      "views": [
+        "front-00",
+        "rear-00"
+      ],
+      "maxPx": 2,
+      "widthRatio": 0.16,
+      "radiusRatio": 0.055
+    }
+  },
+  "suspensionProjection": {
+    "passportVersion": 1,
+    "groundY": 240,
+    "referenceBodyBottomY": 219,
+    "referenceDiameterMm": {
+      "min": 480,
+      "max": 700
+    },
+    "maxLoweringMm": 360,
+    "bodyOffsetPx": {
+      "min": -20,
+      "max": 10
+    },
+    "preview": {
+      "maxTravelPx": 1,
+      "frequencyHz": 3
+    },
+    "bench": {
+      "stepHz": 120,
+      "durationSeconds": 3,
+      "frequencyHz": {
+        "min": 1,
+        "max": 6,
+        "default": 3
+      },
+      "dampingRatio": {
+        "min": 0.5,
+        "max": 1.5,
+        "default": 1
+      },
+      "strength": {
+        "min": 0,
+        "max": 1,
+        "default": 1
+      },
+      "pulseSeconds": 0.18,
+      "rearDelaySeconds": 0.22,
+      "liveAccelerationMps2": 3
+    },
+    "lateral": {
+      "referenceAccelerationMps2": 4,
+      "strength": 0.65
+    },
+    "roll": {
+      "maxAngleDeg": 0.35,
+      "referenceTrackPx": 200,
+      "pivotX": 300,
+      "referenceHalfWidthPx": 300
+    }
+  },
+  "contactProjection": {
+    "referenceTrackPx": 200,
+    "referenceHalfTrackLane": 0.1,
+    "referenceWheelbasePx": 331,
+    "referenceWheelbaseWorld": 52
+  },
+  "lighting": {
+    "schemaVersion": 1,
+    "blinkPeriodSeconds": 1,
+    "blinkDuty": 0.5,
+    "positionAlpha": 0.3,
+    "emission": {
+      "frontPosition": {
+        "rgb": [
+          255,
+          239,
+          205
+        ],
+        "alpha": 0.34
+      },
+      "lowBeam": {
+        "rgb": [
+          255,
+          239,
+          205
+        ],
+        "alpha": 0.56
+      },
+      "highBeam": {
+        "rgb": [
+          255,
+          239,
+          205
+        ],
+        "alpha": 0.92
+      },
+      "turnLeft": {
+        "rgb": [
+          255,
+          160,
+          24
+        ],
+        "alpha": 0.85
+      },
+      "turnRight": {
+        "rgb": [
+          255,
+          160,
+          24
+        ],
+        "alpha": 0.85
+      }
+    },
+    "roadBeam": {
+      "frontOffset": 38,
+      "segments": 12,
+      "edgeBands": 3,
+      "low": {
+        "range": 580,
+        "nearWidth": 0.045,
+        "farWidth": 0.42,
+        "alpha": 0.62
+      },
+      "high": {
+        "range": 1100,
+        "nearWidth": 0.045,
+        "farWidth": 0.34,
+        "alpha": 0.84
+      },
+      "atmosphere": {
+        "ambientContrast": 0.65,
+        "rainLoss": 0.18,
+        "wetReflection": 0.24,
+        "reflectionWidth": 0.24
+      }
+    }
   }
 }

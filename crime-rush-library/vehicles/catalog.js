@@ -27,6 +27,20 @@ const registry=createRegistry(publishedDefinitions);
 // The unified registry below is the only new discovery API; capability flags prevent premature activation.
 const r13Views=Object.freeze(['side-90','front-00','front-turn-01','front-turn-02','rear-00','rear-turn-01','rear-turn-02','rear-turn-03','rear-turn-04','rear-turn-05']);
 const rearYaw=Object.freeze([0,3,6,9,11,15]);
+const vehicleLabStandard=Object.freeze({id:'vehicle-lab-standard',title:'Vehicle Lab Standard',version:1});
+const t1WheelProjection=Object.freeze({pixelsPerMm:349/2424,referenceRadiusPx:47.5,referenceDiameterMm:660,neutralWidthMm:175,sideView:'side-90',straightTireRounding:Object.freeze({views:Object.freeze(['front-00','rear-00']),maxPx:2,widthRatio:.16,radiusRatio:.055})});
+const t1SuspensionProjection=Object.freeze({passportVersion:1,groundY:240,referenceBodyBottomY:219,referenceDiameterMm:Object.freeze({min:480,max:700}),maxLoweringMm:360,bodyOffsetPx:Object.freeze({min:-20,max:10}),preview:Object.freeze({maxTravelPx:1,frequencyHz:3}),bench:Object.freeze({stepHz:120,durationSeconds:3,frequencyHz:Object.freeze({min:1,max:6,default:3}),dampingRatio:Object.freeze({min:.5,max:1.5,default:1}),strength:Object.freeze({min:0,max:1,default:1}),pulseSeconds:.18,rearDelaySeconds:.22,liveAccelerationMps2:3}),lateral:Object.freeze({referenceAccelerationMps2:4,strength:.65}),roll:Object.freeze({maxAngleDeg:.35,referenceTrackPx:200,pivotX:300,referenceHalfWidthPx:300})});
+const t1ContactProjection=Object.freeze({referenceTrackPx:200,referenceHalfTrackLane:.10,referenceWheelbasePx:331,referenceWheelbaseWorld:52});
+const t1Emission=Object.freeze(Object.fromEntries(Object.entries({"frontPosition":{"rgb":[255,239,205],"alpha":0.34},"lowBeam":{"rgb":[255,239,205],"alpha":0.56},"highBeam":{"rgb":[255,239,205],"alpha":0.92},"turnLeft":{"rgb":[255,160,24],"alpha":0.85},"turnRight":{"rgb":[255,160,24],"alpha":0.85}}).map(([key,v])=>[key,Object.freeze({...v,rgb:Object.freeze(v.rgb)})])));
+const t1RoadBeam=Object.freeze({atmosphere:Object.freeze({"ambientContrast":0.65,"rainLoss":0.18,"wetReflection":0.24,"reflectionWidth":0.24}),...{"frontOffset":38,"segments":12,"edgeBands":3,"low":{"range":580,"nearWidth":0.045,"farWidth":0.42,"alpha":0.62},"high":{"range":1100,"nearWidth":0.045,"farWidth":0.34,"alpha":0.84}},low:Object.freeze({"range":580,"nearWidth":0.045,"farWidth":0.42,"alpha":0.62}),high:Object.freeze({"range":1100,"nearWidth":0.045,"farWidth":0.34,"alpha":0.84})});
+const t1Lighting=Object.freeze({schemaVersion:1,blinkPeriodSeconds:1,blinkDuty:.5,positionAlpha:.3,emission:t1Emission,roadBeam:t1RoadBeam});
+const t1Profile=Object.freeze({lighting:t1Lighting,contactProjection:t1ContactProjection,wheelProjection:t1WheelProjection,suspensionProjection:t1SuspensionProjection,id:'t1',version:1,enabled:true,standard:vehicleLabStandard.id,renderer:'t1-r13',views:r13Views,rearYaw,referenceId:defaultId,canvas,referenceHeight:199});
+const typeProfiles=Object.freeze({t1:t1Profile,t2:Object.freeze({id:'t2',enabled:false}),t3:Object.freeze({id:'t3',enabled:false})});
+function acceptsPassportEnvelope(p){
+ if(!p||p.schemaVersion!==1)return false;
+ if(p.standard==='T1-SG-1.8')return (p.type===undefined||p.type==='t1')&&(p.typeVersion===undefined||p.typeVersion===1)&&(p.standardVersion===undefined||p.standardVersion===1);
+ return p.standard===vehicleLabStandard.id&&p.standardVersion===vehicleLabStandard.version&&p.type==='t1'&&p.typeVersion===t1Profile.version;
+}
 const standards=Object.freeze({
  'T1-SG-1.6':Object.freeze({id:'T1-SG-1.6',renderer:'t1-r11',views,referenceId:defaultId,canvas,referenceHeight:224}),
  'T1-SG-1.8':Object.freeze({id:'T1-SG-1.8',renderer:'t1-r13',views:r13Views,rearYaw,referenceId:'t1-master-white',canvas,referenceHeight:199})
@@ -35,7 +49,7 @@ const r13Definitions=Object.freeze([
  {id:'t1-master-white',title:'Классика 1',owner:null,directory:'t1-master-white',alphaPolicy:'canonical',rearNose:'left'},
  {id:'t1-yaichnitsa',title:'Яичница',owner:'schoolboy',directory:'t1-yaichnitsa',alphaPolicy:'independent',rearNose:'right'}
 ].map(m=>{const dir='vehicles/t1/'+m.directory+'/',bodyDirectory=dir+'sprites';return Object.freeze({
- id:m.id,title:m.title,owner:m.owner,type:'t1',standard:'T1-SG-1.8',renderer:'t1-r13',status:'experimental',reference:m.alphaPolicy==='canonical',alphaPolicy:m.alphaPolicy,rearNose:m.rearNose,
+ id:m.id,title:m.title,owner:m.owner,family:'vehicle-lab',type:'t1',typeVersion:t1Profile.version,standard:vehicleLabStandard.id,standardVersion:vehicleLabStandard.version,renderer:'t1-r13',status:'experimental',reference:m.alphaPolicy==='canonical',alphaPolicy:m.alphaPolicy,rearNose:m.rearNose,
  passport:dir+'vehicle.json',artwork:dir+'artwork.json',bodyDirectory,bodyPrefix:'body-',bodyExtension:'webp',canvas,referenceHeight:199,physicsDonor:'yaichnitsa',physicsProfile:m.id,views:r13Views,
  bodyPaths:Object.freeze(Object.fromEntries(r13Views.map(v=>[v,bodyDirectory+'/body-'+v+'.webp']))),
  capabilities:Object.freeze({drivingLab:true,physicsLab:true,artworkReview:true,vehicleLab:true,sceneLab:true,garage:true,mission:true,production:false})
@@ -48,13 +62,22 @@ function legacyModels(spriteCatalog=root.SPRITE_CATALOG,spriteRegistry=root.Crim
  const cars=spriteCatalog?.vehicles||{},people=Array.isArray(pairs)?pairs:(spriteRegistry?.pairs||[]).map(p=>({man:p.character,car:p.vehicle}));
  return Object.entries(cars).filter(([id,v])=>!id.startsWith('traffic-')&&v.side&&v.rear).map(([id,v])=>{
   const owner=people.find(p=>p.car===id)?.man??(id==='m412-01'?'redjacket-01':null);
-  return Object.freeze({id,title:spriteRegistry?.vehicles?.[id]?.label||id,owner,type:'legacy',standard:'legacy',renderer:'legacy',status:'published',reference:false,physicsDonor:id,physicsProfile:id,views:Object.freeze(Object.keys(v)),bodyPaths:Object.freeze({...v}),capabilities:Object.freeze({drivingLab:true,physicsLab:true,sceneLab:true,garage:true,mission:true,production:true})});
+  return Object.freeze({id,title:spriteRegistry?.vehicles?.[id]?.label||id,owner,family:'legacy',type:'legacy',standard:'legacy',renderer:'legacy',status:'published',reference:false,physicsDonor:id,physicsProfile:id,views:Object.freeze(Object.keys(v)),bodyPaths:Object.freeze({...v}),capabilities:Object.freeze({drivingLab:true,physicsLab:true,sceneLab:true,garage:true,mission:true,production:true})});
  });
 }
 function all(context={}){return [...legacyModels(context.catalog,context.registry,context.pairs),...nativeModels];}
 function resolve(id,context={}){return nativeById.get(canonicalId(id))||legacyModels(context.catalog,context.registry,context.pairs).find(d=>d.id===id)||null;}
+// Traffic remains outside the personal roster, but can use the common rendering API.
+function resolveRenderable(id,context={}){
+ const d=resolve(id,context);if(d)return d;
+ const cars=(context.catalog??root.SPRITE_CATALOG)?.vehicles;
+ const v=typeof id==='string'&&id.startsWith('traffic-')&&cars&&Object.hasOwn(cars,id)?cars[id]:null;
+ if(!v?.front||!v?.rear)return null;
+ return Object.freeze({id,title:id,owner:null,family:'legacy',type:'traffic',standard:'legacy',renderer:'legacy',status:'published',views:Object.freeze(Object.keys(v)),bodyPaths:Object.freeze({...v}),capabilities:Object.freeze({sceneLab:true,traffic:true,production:true})});
+}
 function listFor(capability,context={}){return all(context).filter(d=>d.capabilities[capability]===true);}
-const unified=Object.freeze({standards,nativeModels,all,resolve,listFor,legacyModels,canonicalId});
-const api=Object.freeze({get:id=>nativeById.get(canonicalId(id))??null,list:()=>nativeModels.slice(),has:id=>nativeById.has(canonicalId(id)),bodyPath(id,view){const d=nativeById.get(canonicalId(id));if(!d?.bodyPaths[view])throw Error('Unknown T1 view');return d.bodyPaths[view];},createRegistry,definitionFor,types,defaultId,standard:'T1-SG-1.8',views:r13Views,unified});
+function listByFamily(family,context={}){return all(context).filter(d=>d.family===family);}
+const unified=Object.freeze({vehicleLabStandard,typeProfiles,acceptsPassportEnvelope,standards,nativeModels,all,resolve,resolveRenderable,listFor,listByFamily,legacyModels,canonicalId});
+const api=Object.freeze({get:id=>nativeById.get(canonicalId(id))??null,list:()=>nativeModels.slice(),has:id=>nativeById.has(canonicalId(id)),bodyPath(id,view){const d=nativeById.get(canonicalId(id));if(!d?.bodyPaths[view])throw Error('Unknown T1 view');return d.bodyPaths[view];},createRegistry,definitionFor,types,defaultId,standard:vehicleLabStandard.id,views:r13Views,unified});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else {root.CrimeRushNativeVehicles=api;root.CrimeRushVehicleRegistry=unified;}
 })(globalThis);

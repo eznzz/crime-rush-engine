@@ -166,6 +166,15 @@
     "rear-turn-01": {
       "wheels": [
         {
+          "id": "FL",
+          "x": 412.707,
+          "ground": 221,
+          "face": 0.065,
+          "dir": 1,
+          "depth": -1,
+          "referenceRadius": 40
+        },
+        {
           "id": "RR",
           "x": 188.511,
           "ground": 240,
@@ -384,5 +393,346 @@
     "referenceDiameterMm": 550,
     "loweringMm": 55
   },
-  "standard": "T1-SG-1.8"
+  "standard": "T1-SG-1.8",
+  "lighting": {
+    "schemaVersion": 1,
+    "rearRedSource": "views.brakes",
+    "views": {
+      "side-90": {
+        "frontPosition": [],
+        "lowBeam": [
+          [
+            45,
+            145,
+            6,
+            25
+          ]
+        ],
+        "highBeam": [
+          [
+            45,
+            145,
+            6,
+            25
+          ]
+        ],
+        "turnLeft": [
+          [
+            67,
+            147,
+            7,
+            7
+          ]
+        ],
+        "turnRight": [],
+        "reverse": []
+      },
+      "front-00": {
+        "frontPosition": [],
+        "lowBeam": [
+          [
+            201,
+            144,
+            29,
+            30
+          ],
+          [
+            369,
+            144,
+            29,
+            30
+          ]
+        ],
+        "highBeam": [
+          [
+            201,
+            144,
+            29,
+            30
+          ],
+          [
+            369,
+            144,
+            29,
+            30
+          ]
+        ],
+        "turnLeft": [
+          [
+            375,
+            178,
+            18,
+            7
+          ]
+        ],
+        "turnRight": [
+          [
+            206,
+            179,
+            18,
+            6
+          ]
+        ],
+        "reverse": []
+      },
+      "front-turn-01": {
+        "frontPosition": [],
+        "lowBeam": [
+          [
+            183,
+            143,
+            29,
+            30
+          ],
+          [
+            342,
+            143,
+            28,
+            30
+          ]
+        ],
+        "highBeam": [
+          [
+            183,
+            143,
+            29,
+            30
+          ],
+          [
+            342,
+            143,
+            28,
+            30
+          ]
+        ],
+        "turnLeft": [
+          [
+            347,
+            178,
+            17,
+            7
+          ],
+          [
+            379,
+            142,
+            5,
+            7
+          ]
+        ],
+        "turnRight": [
+          [
+            189,
+            178,
+            17,
+            7
+          ]
+        ],
+        "reverse": []
+      },
+      "front-turn-02": {
+        "frontPosition": [],
+        "lowBeam": [
+          [
+            172,
+            144,
+            28,
+            29
+          ],
+          [
+            328,
+            144,
+            26,
+            29
+          ]
+        ],
+        "highBeam": [
+          [
+            172,
+            144,
+            28,
+            29
+          ],
+          [
+            328,
+            144,
+            26,
+            29
+          ]
+        ],
+        "turnLeft": [
+          [
+            332,
+            178,
+            17,
+            7
+          ],
+          [
+            363,
+            141,
+            6,
+            8
+          ]
+        ],
+        "turnRight": [
+          [
+            178,
+            178,
+            16,
+            7
+          ]
+        ],
+        "reverse": []
+      },
+      "rear-00": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [
+          [
+            192,
+            156,
+            24,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            384,
+            156,
+            25,
+            12
+          ]
+        ],
+        "reverse": []
+      },
+      "rear-turn-01": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [
+          [
+            177,
+            156,
+            24,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            361,
+            156,
+            24,
+            12
+          ]
+        ],
+        "reverse": []
+      },
+      "rear-turn-02": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [
+          [
+            157,
+            156,
+            23,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            338,
+            156,
+            22,
+            12
+          ]
+        ],
+        "reverse": []
+      },
+      "rear-turn-03": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [
+          [
+            130,
+            160,
+            20,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            301,
+            159,
+            24,
+            13
+          ],
+          [
+            476,
+            135,
+            5,
+            6
+          ]
+        ],
+        "reverse": []
+      },
+      "rear-turn-04": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [
+          [
+            113,
+            159,
+            22,
+            13
+          ]
+        ],
+        "turnRight": [
+          [
+            283,
+            159,
+            24,
+            13
+          ],
+          [
+            493,
+            140,
+            6,
+            7
+          ]
+        ],
+        "reverse": []
+      },
+      "rear-turn-05": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [
+          [
+            85,
+            160,
+            19,
+            11
+          ]
+        ],
+        "turnRight": [
+          [
+            237,
+            160,
+            22,
+            12
+          ],
+          [
+            515,
+            145,
+            6,
+            7
+          ]
+        ],
+        "reverse": []
+      }
+    }
+  }
 }

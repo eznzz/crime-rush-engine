@@ -1,16 +1,24 @@
-const touchControls=new Map();
+// DOM adapter: the active VLS preview owns an independent input state.
+const inputQuery=new URLSearchParams(location.search),vlsInput=inputQuery.get('vehicleLab')==='1'&&inputQuery.has('roadLab')&&inputQuery.has('drivingLab')&&!CRIME_RUSH_GAME;
+const driveInput=CrimeRushInputState.create();
 const mobileButtons=[...document.querySelectorAll('#mobileDrive button[data-drive]')];
-function drivePressed(key){return !!keys[key]||[...touchControls.values()].includes(key);}
-function refreshMobileButtons(){for(const b of mobileButtons)b.classList.toggle('pressed',[...touchControls.values()].includes(b.dataset.drive));}
-function clearMobileControls(){touchControls.clear();refreshMobileButtons();}
-window.addEventListener('previewfullscreenchange',()=>{keys={};clearMobileControls();});
+function drivePressed(key){return vlsInput?driveInput.pressed(key):!!keys[key]||driveInput.touched(key);}
+function refreshMobileButtons(){for(const b of mobileButtons)b.classList.toggle('pressed',driveInput.touched(b.dataset.drive));}
+function clearMobileControls(){driveInput.clearPointers();refreshMobileButtons();}
+function clearDriveInput(){keys={};driveInput.clear();refreshMobileButtons();}
+window.addEventListener('previewfullscreenchange',clearDriveInput);
 for(const b of mobileButtons){
- b.addEventListener('pointerdown',e=>{if(e.button!==0||document.getElementById('settingsDialog').open)return;e.preventDefault();touchControls.set(e.pointerId,b.dataset.drive);b.setPointerCapture(e.pointerId);refreshMobileButtons();});
- for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>{touchControls.delete(e.pointerId);refreshMobileButtons();});
+ b.addEventListener('pointerdown',e=>{if(e.button!==0||document.getElementById('settingsDialog').open)return;e.preventDefault();driveInput.pointer(e.pointerId,b.dataset.drive);b.setPointerCapture(e.pointerId);refreshMobileButtons();});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>{driveInput.release(e.pointerId);refreshMobileButtons();});
  b.addEventListener('contextmenu',e=>e.preventDefault());
 }
-window.addEventListener('blur',clearMobileControls);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)clearMobileControls();});
-document.getElementById('openSettings').addEventListener('click',clearMobileControls);
-
-window.addEventListener('crime-rush-orientation-change',()=>{keys={};clearMobileControls();});
+window.addEventListener('blur',clearDriveInput);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearDriveInput();});
+document.getElementById('openSettings').addEventListener('click',clearDriveInput);
+window.addEventListener('crime-rush-orientation-change',clearDriveInput);
+window.addEventListener('pagehide',clearDriveInput);
+if(vlsInput){
+ window.addEventListener('keydown',e=>{if(window.CrimeRushOrientation?.blocked()||document.getElementById('settingsDialog').open||['INPUT','SELECT','BUTTON','TEXTAREA','A'].includes(e.target?.tagName))return;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();driveInput.key(e.key,true);if(e.key===' '&&!e.repeat)pause.click();});
+ window.addEventListener('keyup',e=>driveInput.key(e.key,false));
+}
+window.CrimeRushDriveInput=Object.freeze({sample:()=>vlsInput?driveInput.sample():Object.freeze({gas:drivePressed('ArrowUp'),brake:drivePressed('ArrowDown'),steer:Number(drivePressed('ArrowRight')||keys.d)-Number(drivePressed('ArrowLeft')||keys.a)}),clear:clearDriveInput});

@@ -1,0 +1,47 @@
+/* Shared wheel geometry, axle phase and projected drawing; existing raster backend is retained. */
+(function(root){'use strict';
+const raster=typeof module==='object'&&module.exports?require('./t1-r11/side-wheels.js'):root.CrimeRushSideWheels;
+if(!raster)throw Error('Wheel raster backend unavailable');
+const axes=Object.freeze([['front','F'],['rear','R']].map(Object.freeze));
+function options(wheels,view,w){const {front,rear,...style}=wheels,axis=w.id[0]==='F'?front:rear;return {...style,...axis,outwardOffsetMm:view.outwardOffsetMm??axis.outwardOffsetMm};}
+function validateAxles(wheels){for(const [axis] of axes){const a=wheels?.[axis];if(!a||!Number.isFinite(a.rimDiameterInch)||!Number.isFinite(a.tireOuterDiameterMm)||!Number.isFinite(a.tireWidthMm)||a.tireWidthMm<135||a.tireWidthMm>325||!Number.isFinite(a.outwardOffsetMm)||a.outwardOffsetMm< -40||a.outwardOffsetMm>120)throw Error('Неверные параметры оси '+axis);raster.normalize({...wheels,...a});}}
+function geometry(wheels,view,profile){const {pixelsPerMm,referenceRadiusPx,referenceDiameterMm,neutralWidthMm}=profile;return view.wheels.map(w=>{const config=options(wheels,view,w),project=Math.sqrt(1-w.face*w.face),factor=w.referenceRadius/referenceRadiusPx,r=w.referenceRadius*config.tireOuterDiameterMm/referenceDiameterMm,tread=config.tireWidthMm*pixelsPerMm*factor*project,x=w.x+w.dir*(config.outwardOffsetMm+(config.tireWidthMm-neutralWidthMm)/2)*pixelsPerMm*factor*project;return {...w,x,r,rx:r*w.face,tread,config,y:w.ground-r};}).sort((a,b)=>a.depth-b.depth);}
+// Road-aligned wheel centres, derived from canonical views, not the current camera or yaw frame.
+function validateContactViews(model,profile){
+ for(const id of profile.views){const view=model.views[id],raw=view.wheels,projected=geometry(model.wheels,view,profile.wheelProjection);
+  if(id===profile.wheelProjection.sideView){if(raw.length!==2||raw.filter(w=>w.id.startsWith('F')).length!==1||raw.filter(w=>w.id.startsWith('R')).length!==1||Math.abs(projected[0].x-projected[1].x)<1)throw Error('Неверная база колёс: '+id);continue;}
+  const axle=id.startsWith('front-')?'F':'R',l=raw.find(w=>w.id===axle+'L'),r=raw.find(w=>w.id===axle+'R'),pl=projected.find(w=>w.id===axle+'L'),pr=projected.find(w=>w.id===axle+'R');
+  if(!l||!r||id.endsWith('-00')&&raw.length!==2||Math.abs(l.x-r.x)<1||Math.abs(pl.x-pr.x)<1||Math.sign(l.x-r.x)!==Math.sign(pl.x-pr.x))throw Error('Неверная колея ракурса: '+id);
+ }
+ return contactGeometry(model,profile);
+}
+// Backing is anchored to the neutral body opening, not the moving tire. Use
+// actual silhouette columns so the cavity does not extend beyond the body.
+function archPixels(body,width,height,view,profile){const out=new Uint8ClampedArray(width*height*4),bottom=new Int16Array(width).fill(-1);for(let x=0;x<width;x++)for(let y=height-1;y>=0;y--)if(body[(y*width+x)*4+3]>=128){bottom[x]=y;break;}
+ for(const wheel of view.wheels){const r=wheel.referenceRadius,project=Math.sqrt(1-wheel.face*wheel.face),half=r*wheel.face+profile.neutralWidthMm*profile.pixelsPerMm*(r/profile.referenceRadiusPx)*project/2+Math.max(3,r*.18),left=Math.max(0,Math.floor(wheel.x-half)),right=Math.min(width-1,Math.ceil(wheel.x+half)),top=Math.max(0,Math.floor(wheel.ground-r*2.12)),limit=Math.min(height-1,Math.floor(wheel.ground-r*.22));
+  let sill=-1;for(let x=Math.max(0,left-5);x<=Math.min(width-1,right+5);x++)sill=Math.max(sill,bottom[x]);const end=Math.min(sill,limit);for(let x=left;x<=right;x++){if(bottom[x]<top||bottom[x]>=end)continue;const u=(x-wheel.x)/half;if(Math.abs(u)>1)continue;const cap=Math.max(top,Math.round(wheel.ground-r-r*Math.sqrt(1-u*u)));for(let y=Math.max(cap,bottom[x]);y<=end;y++){const i=(y*width+x)*4;if(body[i+3]>=255)continue;const light=y<cap+5?9:0;out[i]=35+light;out[i+1]=39+light;out[i+2]=43+light;out[i+3]=255;}}
+ }return out;}
+function contactGeometry(model,profile){const p=profile.contactProjection;if(!p||!['referenceTrackPx','referenceHalfTrackLane','referenceWheelbasePx','referenceWheelbaseWorld'].every(k=>Number.isFinite(p[k])&&p[k]>0))throw Error('Invalid contact projection');
+ const track=id=>{const w=geometry(model.wheels,model.views[id],profile.wheelProjection);if(w.length!==2)throw Error('Invalid axle contact geometry');return Math.abs(w[0].x-w[1].x);};
+ const side=geometry(model.wheels,model.views[profile.wheelProjection.sideView],profile.wheelProjection),f=side.find(w=>w.id.startsWith('F')),r=side.find(w=>w.id.startsWith('R'));if(!f||!r)throw Error('Missing wheelbase geometry');
+ const wheelbaseWorld=Math.abs(f.x-r.x)/p.referenceWheelbasePx*p.referenceWheelbaseWorld,frontHalfTrackLane=track('front-00')/p.referenceTrackPx*p.referenceHalfTrackLane,rearHalfTrackLane=track('rear-00')/p.referenceTrackPx*p.referenceHalfTrackLane;
+ if(![wheelbaseWorld,frontHalfTrackLane,rearHalfTrackLane].every(v=>Number.isFinite(v)&&v>0)||wheelbaseWorld>200||frontHalfTrackLane>.5||rearHalfTrackLane>.5)throw Error('Invalid wheel contacts');return Object.freeze({wheelbaseWorld,frontHalfTrackLane,rearHalfTrackLane});
+}
+function advancePhases(phase,wheels,kmh,dt){return Object.fromEntries(axes.map(([axis,key])=>[key,raster.advance(phase[key],kmh,dt,wheels[axis].tireOuterDiameterMm)]));}
+function cornerRadius(profile,view,width,radius){const p=profile.straightTireRounding;if(!p?.views.includes(view)||width<=0||radius<=0)return 0;return Math.min(p.maxPx,width*p.widthRatio,radius*p.radiusRatio,width/2,radius);}
+// The original fillRect already supplies edge coverage. Extend the clip outside
+// the straight edges so fractional wheel coordinates are not antialiased twice.
+// Only the four corner arcs intersect the original painted band.
+function roundedBand(ctx,x,y,w,h,r){const p=2;ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+r,y-p);ctx.lineTo(x+w-r,y-p);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w+p,y+r);ctx.lineTo(x+w+p,y+h-r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+w-r,y+h+p);ctx.lineTo(x+r,y+h+p);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x-p,y+h-r);ctx.lineTo(x-p,y+r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+function createRenderer(profile,opts={}){const renderer=raster.createRenderer(opts);
+const oval=(ctx,x,y,rx,ry,c)=>{if(rx<=0||ry<=0)return;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();};
+function movingTread(ctx,l,y,b,r,phase,speed){if(!(speed>0&&b>=2))return;const tau=Math.PI*2,shift=((phase/tau*12)%1+1)%1,step=Math.max(3,r*.19);ctx.save();ctx.beginPath();ctx.rect(l,y-r,b,2*r);ctx.clip();ctx.globalAlpha=Math.min(.22,.08+speed/350);ctx.fillStyle='#777d80';for(let p=y-r+shift*step;p<y+r;p+=step)ctx.fillRect(l,p,b,Math.max(1,step*.14));ctx.restore();}
+function movingRim(ctx,o,x,y,rx,r,phase,speed){if(!(speed>0&&rx>.5))return;const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm,texture=renderer.texture(o,{size:64,phase,speedKmh:speed}),crop=64*k;ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx*k,r*k,0,0,Math.PI*2);ctx.clip();ctx.imageSmoothingEnabled=false;ctx.drawImage(texture,(64-crop)/2,(64-crop)/2,crop,crop,x-rx*k,y-r*k,2*rx*k,2*r*k);ctx.restore();}
+function drawProjected(ctx,w,id,phase,speed){const {x,y,radius:r,rx,tread,dir,config:o}=w;if(id===profile.sideView){renderer.draw(ctx,o,{x,y,radius:r,phase:typeof phase==='number'?phase:phase[w.id[0]],speedKmh:speed});return;}const wheelPhase=typeof phase==='number'?phase:(phase[w.id[0]]??0);const ax=x-dir*tread;const visibleX=w.innerFace?ax:x,hiddenX=w.innerFace?x:ax;const l=Math.min(x,ax),b=Math.abs(x-ax);if(w.innerFace)oval(ctx,hiddenX,y,rx,r,'#202326');const corner=cornerRadius(profile,id,b,r);if(corner>0){ctx.save();roundedBand(ctx,l,y-r,b,2*r,corner);ctx.clip();}ctx.fillStyle='#292c2f';ctx.fillRect(l,y-r,b,2*r);if(!w.innerFace)oval(ctx,hiddenX,y,rx,r,'#202326');ctx.fillStyle='#3b3d40';ctx.fillRect(l,y-r*.82,b,Math.max(1,r*.08));ctx.fillStyle='#171a1c';ctx.fillRect(l,y+r*.78,b,r*.13);movingTread(ctx,l,y,b,r,wheelPhase,speed);if(corner>0)ctx.restore();if(rx>.5){oval(ctx,visibleX,y,rx,r,'#222527');if(w.innerFace){const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;oval(ctx,visibleX,y,rx*k,r*k,'#34383b');oval(ctx,visibleX,y,rx*k*.72,r*k*.72,'#202427');oval(ctx,visibleX,y,rx*k*.25,r*k*.25,'#565d61');return;}const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;if(o.tireStyle==='T02'){oval(ctx,x,y,rx*(k+(1-k)*.65),r*(k+(1-k)*.65),'#e6e6dc');oval(ctx,x,y,rx*(k+(1-k)*.51),r*(k+(1-k)*.51),'#292c2f');}oval(ctx,x,y,rx*k,r*k,o.rimColor);oval(ctx,x,y,rx*k*.72,r*k*.72,'#596268');oval(ctx,x,y,rx*k*.25,r*k*.25,'#9ba3a7');movingRim(ctx,o,x,y,rx,r,wheelPhase,speed);}}
+
+function wheel(g,w,id,phase,speed){const side=id===profile.sideView,outer=w.x+w.dir*w.tread/2;drawProjected(g,{...w,x:side?w.x:outer,radius:w.r,innerFace:false},id,phase,speed);}
+
+return Object.freeze({draw:wheel,clear:renderer.clear,stats:renderer.stats});
+}
+const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
+})(globalThis);

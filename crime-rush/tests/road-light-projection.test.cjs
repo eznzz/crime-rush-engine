@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),R=require('../engine/world/road-light-projection.js'),P=require('../../crime-rush-library/vehicles/catalog.js').unified.typeProfiles.t1.lighting.roadBeam,J=require('../../crime-rush-library/vehicles/standards/t1.json').lighting.roadBeam;
+assert.deepEqual(P,J);const project=z=>{const q=1/(1+z/155);return {center:432,half:600*q,y:180+252*q};};
+const options={lane:.25,z:30,angle:0,mode:'low',anchors:[-.085,.085],profile:P},low=R.geometry(project,options),high=R.geometry(project,{...options,mode:'high'});
+assert.equal(low.length,2);assert.equal(low[0].length,P.segments+1);assert.equal(low[0][0].z,68);assert.equal(low[0].at(-1).z,68+P.low.range);assert.ok(high[0].at(-1).z>low[0].at(-1).z);assert.ok(low[0][0].center<low[1][0].center);
+for(const beam of low)for(let i=1;i<beam.length;i++)assert.ok(beam[i].y<beam[i-1].y);
+const turn=R.geometry(project,{...options,angle:15})[0],opposite=R.geometry(project,{...options,angle:-15})[0];assert.equal(turn[0].center,opposite[0].center);assert.ok(turn.at(-1).center>low[0].at(-1).center&&opposite.at(-1).center<low[0].at(-1).center);
+const clipped=R.geometry(project,{...options,lane:.25,angle:-20,roadBounds:()=>[.23,1.73]});for(const beam of clipped){const polygon=R.ribbon(beam,1);for(let i=0;i<polygon.length;i++){const row=beam[i<beam.length?i:polygon.length-1-i];assert.ok(polygon[i][0]>=row.min&&polygon[i][0]<=row.max);}}
+assert.deepEqual(R.geometry(project,{...options,mode:'off'}),[]);assert.deepEqual(R.geometry(project,{...options,anchors:[]}),[]);assert.throws(()=>R.geometry(project,{...options,angle:NaN}));assert.throws(()=>R.geometry(project,{...options,roadBounds:()=>[1,0]}));
+console.log('Road beams: profile parity, two anchors, range, yaw, perspective, median clipping and off OK');
+
+const dry=R.atmosphereFactors({ambient:.3,fog:0,wet:0,precipitation:0},P),wet=R.atmosphereFactors({ambient:.3,wet:1,rain:'storm'},P,.5);assert.equal(dry.reflection,0);assert.equal(wet.reflection,P.atmosphere.wetReflection);assert.equal(wet.power,.5);assert.ok(wet.rainTransmission<dry.rainTransmission);assert.ok(R.atmosphereFactors({ambient:1},P).contrast<dry.contrast);assert.equal(R.transmission(500,0),1);assert.ok(R.transmission(1000,.85)<R.transmission(100,.85));assert.ok(R.transmission(500,.85)<R.transmission(500,.04));assert.equal(R.atmosphereFactors({wet:NaN,fog:99,ambient:-1},P).fog,1.7);
+
+// Bounded work contract: both headlights share depth samples and one gradient.
+// Verify actual operations, not assumed FPS improvements.
+let projections=0,boundCalls=0,gradients=0,stops=0,fills=0,saves=0,restores=0;
+const countedProject=z=>{projections++;return project(z);},bounds=()=>{boundCalls++;return [-1,1];};
+const ctx={save(){saves++;},restore(){restores++;},createLinearGradient(){gradients++;return {addColorStop(t){assert.ok(t>=0&&t<=1);stops++;}};},beginPath(){},moveTo(){},lineTo(){},closePath(){},fill(){fills++;}};
+const budget={...options,roadBounds:bounds};assert.equal(P.segments,12);assert.equal(P.edgeBands,3);
+assert.equal(R.draw(ctx,countedProject,{...budget,mode:'off'}).beams,0);assert.equal(R.draw(ctx,countedProject,{...budget,strength:0}).beams,0);assert.equal(projections,0);assert.equal(gradients,0);assert.equal(fills,0);
+assert.equal(R.draw(ctx,countedProject,{...budget,atmosphere:{wet:0}}).beams,2);assert.equal(projections,13);assert.equal(boundCalls,13);assert.equal(gradients,1);assert.equal(stops,13);assert.equal(fills,6);assert.equal(saves,1);assert.equal(restores,1);
+assert.equal(R.draw(ctx,countedProject,{...budget,atmosphere:{wet:1}}).beams,2);assert.equal(projections,26);assert.equal(boundCalls,26);assert.equal(gradients,2);assert.equal(stops,26);assert.equal(fills,14);assert.equal(saves,2);assert.equal(restores,2);
+console.log('Pixel lighting budget: shared 13 slices, one gradient, six dry/eight wet fills; OFF no work');

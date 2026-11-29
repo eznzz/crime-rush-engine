@@ -1,17 +1,18 @@
 window.SpriteLibrary = (()=>{
  const catalog=window.SPRITE_CATALOG;
+ const driveQuery=new URLSearchParams(location.search),vehicleLabPreview=driveQuery.get('vehicleLab')==='1'&&driveQuery.has('roadLab')&&driveQuery.has('drivingLab')&&!driveQuery.has('integration');
  const root=new URL('../../../crime-rush-library/',document.currentScript.src);
  const registry=window.CrimeRushSpriteRegistry;
  const displayLabel=(kind,id)=>registry[kind]?.[id]?.label||id;
  const url=p=>new URL(p.split('/').map(encodeURIComponent).join('/'),root).href;
  const select=(el,items)=>{el.replaceChildren();for(const [id,label] of items){const o=new Option(label,id);el.add(o);}};
  const poses={'man-front':'Спереди','man':'¾ спереди','man-side':'Сбоку'};
- function staticSetup(assets,library){
+ function staticSetup(assets,library,{native=false}={}){
   for(const [id,files] of Object.entries(catalog.characters)){const p={};for(const pose of Object.keys(poses)){if(files[pose]){const key='character:'+id+':'+pose;assets[key]=[url(files[pose])+(id==='alex'?'?v=28.84':'?v=28.83')];p[pose]=key;}}if(Object.keys(p).length)library.characters[id]={poses:p};}
-  for(const [id,files] of Object.entries(catalog.vehicles)){if(id.startsWith('traffic-')||!files.side)continue;const key='vehicle:'+id+':side';assets[key]=[url(files.side)+(['sputnik','vasilek'].includes(id)?'?v=28.83':'')];library.vehicles[id]={side:key};}
-  if(!Object.keys(library.characters).length||!Object.keys(library.vehicles).length)throw Error('Нет подходящих персонажей или автомобилей в каталоге');
+  if(!native)for(const [id,files] of Object.entries(catalog.vehicles)){if(id.startsWith('traffic-')||!files.side)continue;const key='vehicle:'+id+':side';assets[key]=[url(files.side)+(['sputnik','vasilek'].includes(id)?'?v=28.83':'')];library.vehicles[id]={side:key};}
+  if(!Object.keys(library.characters).length||!native&&!Object.keys(library.vehicles).length)throw Error('Нет подходящих персонажей или автомобилей в каталоге');
   const m=document.getElementById('manChoice'),p=document.getElementById('pose'),v=document.getElementById('carChoice');
-  select(m,Object.keys(library.characters).map(x=>[x,displayLabel('characters',x)]));if(library.characters[registry.defaultCharacter])m.value=registry.defaultCharacter;select(v,Object.keys(library.vehicles).map(x=>[x,displayLabel('vehicles',x)]));if(library.vehicles[registry.defaultGarageVehicle])v.value=registry.defaultGarageVehicle;
+  select(m,Object.keys(library.characters).map(x=>[x,displayLabel('characters',x)]));if(library.characters[registry.defaultCharacter])m.value=registry.defaultCharacter;if(!native){select(v,Object.keys(library.vehicles).map(x=>[x,displayLabel('vehicles',x)]));if(library.vehicles[registry.defaultGarageVehicle])v.value=registry.defaultGarageVehicle;}
   const update=()=>{const old=p.value;select(p,Object.keys(library.characters[m.value].poses).map(x=>[x,poses[x]]));if([...p.options].some(o=>o.value===old))p.value=old;};m.addEventListener('change',update);update();
  }
  const angles=[5,10,15,20,30,40];
@@ -88,7 +89,8 @@ window.SpriteLibrary = (()=>{
   const target=Math.min(40,Math.abs(steer)*40), available=[0,...angles.filter(a=>activeDrive?.f?.['rear-'+String(a).padStart(2,'0')])], angle=available.reduce((best,a)=>Math.abs(a-target)<Math.abs(best-target)?a:best,0);
   return {name:angle?'rear-'+String(angle).padStart(2,'0'):'rear',flip:angle>0&&steer<0};
  }
- function driveReferenceHeight(images){return window.CrimeRushT1R13Drive?.active()?204:activeDrive?.modern?204:images.rear.height;}
+ // 204 is the established road projection calibration, not a donor image dimension.
+ function driveReferenceHeight(images){return window.CrimeRushT1R13Drive?.active()||vehicleLabPreview?204:activeDrive?.modern?204:images.rear.height;}
  // Calibrate independently drawn M412 and Sputnik once using the straight rear view of the VAZ.
  // Keep one source-pixel scale for every angle, preserving natural perspective.
  const normalizedCars=new Set(['yaichnitsa','sputnik','pobeditel','vasilek']);

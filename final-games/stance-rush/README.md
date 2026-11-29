@@ -1,0 +1,3 @@
+# STANCE RUSH — FINAL (alpha.31)
+
+Frozen independent snapshot from main `f09ca2fac6f48848b77b6b56b0ab8359348f6609`. Exact game tree `87a835361773bf00b16f2f23b288fff9c2f14c0c`; the matching ENGINE and LIBRARY dependency trees are copied from the same commit, not linked to the active development platform. Do not update this snapshot during ENGINE 2.0 work. Serve this directory as an independent HTTP root (or open its index via a static server). The historical tests in its own crime-rush/tests folder belong to this snapshot only, not current ENGINE acceptance. This archive has not yet passed a separate extracted-package launch check.

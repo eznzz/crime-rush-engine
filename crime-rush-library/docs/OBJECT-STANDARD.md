@@ -8,7 +8,7 @@ The actual v22 vehicle and character assets are the approved reference for futur
 
 ## Vehicles
 
-Reference: `vehicles/schoolboy-vaz-01/`. Follow `VEHICLE-STANDARD.md`: front, front-quarter, side, rear, rear-05, rear-10, rear-15, rear-20, rear-30, rear-40. Angles are nominal visual references, not measured projections. Mirroring may reverse asymmetric details.
+For existing precomposed Legacy vehicle objects, preserve the catalogued artwork and nominal views in `assets/sprites/vehicles/`; follow the Legacy section of [VEHICLE-STANDARD.md](VEHICLE-STANDARD.md). For procedural Vehicle Lab vehicles, follow the common standard and [VEHICLE-T1-STANDARD.md](VEHICLE-T1-STANDARD.md), not the Legacy angle set.
 
 ## Characters
 

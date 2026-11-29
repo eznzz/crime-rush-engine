@@ -43,21 +43,25 @@ assert.equal(atmos.resolve({time:'sunset',weather:'fog'},ap).fogColor,'#ebcec1')
 
 ;(async()=>{
  const catalog=ctx.SPRITE_CATALOG,assets=ctx.CrimeRushResourceManifest,extended=model.withNativeCatalog(catalog);
- assert.ok(!Object.hasOwn(catalog.vehicles,model.nativeId));assert.equal(Object.keys(extended.vehicles[model.nativeId]).length,9);for(const id of ['t1-master-white-r13','t1-yaichnitsa-r5']){assert.equal(Object.keys(extended.vehicles[id]).length,10);const r=model.fromPreset(ctx.CrimeRushScenePresets.presets[0]);r.actors[0].sprite=id;for(const view of Object.keys(extended.vehicles[id])){r.actors[0].view=view;assert.equal(model.validate(r,catalog,assets),r);}r.actors[0].view='rear-20';assert.throws(()=>model.validate(r,catalog,assets));}
+ assert.ok(!Object.hasOwn(catalog.vehicles,model.nativeId));assert.equal(Object.keys(extended.vehicles[model.nativeId]).length,10);for(const id of ['t1-master-white','t1-yaichnitsa']){assert.equal(Object.keys(extended.vehicles[id]).length,10);const r=model.fromPreset(ctx.CrimeRushScenePresets.presets[0]);r.actors[0].sprite=id;for(const view of Object.keys(extended.vehicles[id])){r.actors[0].view=view;assert.equal(model.validate(r,catalog,assets),r);}r.actors[0].view='rear-20';assert.throws(()=>model.validate(r,catalog,assets));}
  const scene=model.fromPreset(ctx.CrimeRushScenePresets.presets[0]),a=scene.actors[0];a.sprite=model.nativeId;a.view='side-90';a.mirror=false;
  for(const view of model.nativeViews){a.view=view;assert.equal(model.validate(scene,catalog,assets),scene);assert.ok(fs.existsSync(path.join(root,'crime-rush-library',model.nativePath(view))));}
- a.view='rear-20';assert.throws(()=>model.validate(scene,catalog,assets.filter(p=>p!==model.nativePath(a.view))));a.mirror='yes';assert.throws(()=>model.validate(scene,catalog,assets));a.mirror=true;
+ a.view='rear-turn-05';assert.throws(()=>model.validate(scene,catalog,assets.filter(p=>p!==model.nativePath(a.view))));a.mirror='yes';assert.throws(()=>model.validate(scene,catalog,assets));a.mirror=true;
  const working=model.clone(scene);working.actors[0].mirror=false;assert.equal(a.mirror,true);
  const calls=[],loads=[],pixel=new Uint8ClampedArray(600*256*4);pixel[(100*600+100)*4+3]=255;pixel[(100*600+499)*4+3]=255;
  function fakeCanvas(){const cv={width:600,height:256};const c={getImageData:()=>({data:pixel})};for(const n of ['drawImage','save','restore','translate','scale','beginPath','ellipse','fill','fillRect','moveTo','lineTo','stroke'])c[n]=(...args)=>{if(n==='ellipse'){assert.ok(args.length>=7,'Canvas ellipse requires seven arguments');assert.ok(args.slice(0,7).every(Number.isFinite));}calls.push([n,...args]);};cv.getContext=()=>c;return cv;}
  class FakeImage{constructor(){this.naturalWidth=864;this.naturalHeight=486;}set src(v){this.onload();}}
- const scope={CrimeRushSceneModel:model,URL,Image:FakeImage,fetch:async()=>({ok:true,json:async()=>({})}),document:{hidden:false,createElement:fakeCanvas},CrimeRushBreathing:breath,window:{CrimeRushVehicleRuntime:{open:async(_,id)=>{assert.equal(id,model.nativeId);return {load:async v=>loads.push(v),frame:()=>fakeCanvas()};}}}};
+ const scope={CrimeRushSceneModel:model,URL,Image:FakeImage,document:{hidden:false,createElement:fakeCanvas},CrimeRushBreathing:breath,CrimeRushVehicleRegistry:{resolveRenderable:id=>model.registry.get(id)},CrimeRushT1R13Drive:{createInstance:()=>({prepare:async()=>true,renderView:v=>{loads.push(v);return fakeCanvas();},dispose(){}})}};scope.window=scope;scope.CrimeRushAssets={shared:require('../engine/assets/manager.js').create({base:'https://example.test/',decodeImage:async()=>new FakeImage()})};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'crime-rush/engine/vehicles/runtime.js'),'utf8'),scope);
  vm.runInNewContext(fs.readFileSync(path.join(root,'crime-rush/engine/scenes/scene-renderer.js'),'utf8'),scope);
  const canvas=fakeCanvas(),renderer=scope.window.CrimeRushSceneRenderer.create(canvas,new URL('https://example.test/crime-rush-library/'),catalog,assets);
  // Test without animated legacy character, preserving the original scene in the earlier checks.
  scene.actors=scene.actors.filter(o=>o.kind==='vehicles');for(const o of scene.actors)o.shadow=true;scene.actors.push({...a,id:'second',x:550,mirror:false});
- assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-20']);renderer.draw(0,false);
+ assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-turn-05']);renderer.draw(0,false);
  assert.ok(calls.some(c=>c[0]==='translate'&&c[1]===a.x&&c[2]===a.y));assert.ok(calls.some(c=>c[0]==='scale'&&c[1]===-1&&c[2]===1));
- assert.ok(calls.some(c=>c[0]==='drawImage'&&c[2]===-150&&c[3]===-120&&c[4]===300&&c[5]===128));
- assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-20']);console.log('T1 Scene Lab: nine views, legacy catalog isolation, mirror, shared frame cache and garage scale OK');
+ const scale=a.height/199;assert.equal(model.registry.get(a.sprite).referenceHeight,199);assert.ok(calls.some(c=>c[0]==='drawImage'&&[-300*scale,-240*scale,600*scale,256*scale].every((v,i)=>Math.abs(c[i+2]-v)<1e-9)));
+ assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-turn-05']);renderer.dispose();await assert.rejects(renderer.setScene(scene));console.log('T1 Scene Lab: ten views, legacy catalog isolation, mirror, shared frame cache and garage scale OK');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
+// Scene/object grading is optional, bounded, alpha-preserving and neutral by default.
+{const s=model.fromPreset(ctx.CrimeRushScenePresets.presets[0]);s.colorGrade={brightness:.8,warmth:.2};s.layers[0].colorGrade={saturation:0};s.actors[0].colorGrade={contrast:1.2};assert.equal(model.validate(s,ctx.SPRITE_CATALOG,ctx.CrimeRushResourceManifest),s);assert.throws(()=>model.colorGrade({brightness:2}));assert.throws(()=>model.colorGrade({unknown:1}));assert.throws(()=>model.colorGrade(null));const p=new Uint8ClampedArray([100,150,200,127,20,40,60,0]);assert.deepEqual([...model.gradePixels(p.slice(),undefined)],[...p]);const graded=model.gradePixels(p.slice(),{saturation:0});assert.equal(graded[0],graded[1]);assert.equal(graded[1],graded[2]);assert.equal(graded[3],127);assert.deepEqual([...graded.slice(4)],[20,40,60,0]);}
