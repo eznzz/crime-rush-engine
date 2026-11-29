@@ -2,6 +2,8 @@
 
 ## Current summary (2026-11-29)
 
+Latest review `18637b7`: native mission PASS (24 matched blocks, 480 measured draws); mean CPU submission down in five of six cases, equal-case aggregate 3.6%, not display FPS. Overall browser/release failed only at the invalid bodyDy fixture in lighting-emission-browser; test corrected, new CI pending. See final matched review at end. Sky/wet `11a742d` fully green; verge candidate removed. Earlier snapshot below is historical.
+
 Latest fully green code `9e42152` (CI 46300117097). Latest implementation `fd1eeb8` unit/catalog PASS, browser/release pending at inspection; wet `11a742d` unit/catalog PASS, browser/release pending. Sky `c408767` failed extended mission benchmark when the car coasted to a stop; fixed capture setup in `11a742d`, not yet verified. Older alpha notes and earlier pending statuses below are historical.
 
 | Candidate | Verified evidence / status |
@@ -96,3 +98,20 @@ Native Vehicle Render: reuse exact calibrated wheel/body layout per selected val
 Review snapshot: `8e38948` unit/catalog PASS; [browser/release](https://github.com/eznzz/crime-rush-engine/actions/runs/46302769613) in progress at inspection. Last fully verified runtime `11a742d` ([CI](https://github.com/eznzz/crime-rush-engine/actions/runs/46301450393)). No final claim for Vehicle Render until raster/invalidation test and benchmark complete. Keep verified bounded grain/sky/wet optimizations; rain unchanged (small measured draw cost); verge rejected and original scenery restored. No new render features planned.
 
 Add matched CPU submission review inside the actual mission, after 20 live captures and before pixel readbacks. Both models and three fixed weather states; two repeated blocks per mode per scenario, ABBA/BAAB order across models, 5 warm-up + 20 measured draws per block (24 blocks / 480 measured draws total). Freeze distance, mission clock, camera and traffic by synchronous rendering with paused simulation and dt=0; reset projection each draw. Fixed quality 1, same raster within each comparison. Baseline disables the three world caches and native selected-view layout reuse through an explicit temporary capture option; optimized enables all four. Restore capture and mode state in finally. Ordinary gameplay remains adaptive and uses native caches by default. Raw per-draw CPU submission durations, mean/P50/P95, position, quality, raster and traffic count in existing native-mission-performance artifact. Full-render CPU workload comparison only: no synthetic FPS conversion, no GPU timestamp or display refresh measurement. Some real-time decorative animation and browser/GC/GPU scheduling can still vary; repeated frozen draws may favor warm caches more than actual movement. Existing exact layer and vehicle raster tests remain the visual correctness checks. Existing live captures are useful for observed FPS but sequential road segments remain unmatched; those baselines previously kept vehicle layout reuse enabled. Do not claim stable 60 FPS or guaranteed mobile performance. Review actual new CI and raw measurements before closing optimization. Owner visual acceptance, full six-minute play, real-device checks and same-SHA release approval still pending.
+
+### Final matched review — measured 18637b7 (46303140410)
+
+Native mission browser PASS: all 24 matched blocks / 480 measured draws and 20 live cases completed. All fixed-world pairs held distance, mission time, raster, four traffic vehicles and quality 1. Baseline vs retained grain/sky/wet/vehicle caches, two equally sized blocks per mode. Means below average the two block means; P95 values shown per block (not pooled percentile).
+
+| Model | Weather | Baseline mean ms | Optimized mean ms | CPU time reduction | Baseline block P95 ms | Optimized block P95 ms |
+|---|---|---:|---:|---:|---:|---:|
+| t1-master-white | clear-day | 23.80 | 21.88 | +8.1% | 42.2 / 43.3 | 40.4 / 42.0 |
+| t1-master-white | rain-evening | 29.45 | 27.95 | +5.1% | 44.5 / 44.6 | 42.6 / 44.6 |
+| t1-master-white | clear-night | 22.72 | 23.29 | -2.5% | 36.9 / 37.2 | 40.4 / 39.0 |
+| t1-yaichnitsa | clear-day | 21.12 | 19.98 | +5.4% | 41.9 / 47.4 | 43.2 / 40.2 |
+| t1-yaichnitsa | rain-evening | 28.19 | 27.29 | +3.2% | 58.3 / 52.5 | 48.5 / 49.4 |
+| t1-yaichnitsa | clear-night | 22.28 | 21.79 | +2.2% | 43.9 / 43.8 | 42.5 / 46.6 |
+
+Five of six scenarios show lower mean CPU submission time; equal-case weighted aggregate reduction 3.6%. White clear night slightly slower; P95 mixed. This is not an FPS gain, a controlled GPU benchmark or a statistically established universal speedup. Prior live run `8e38948` native mission PASS, typical vehicle compose mean .18–.24 ms/frame for ~4–5 compositions; one .413 ms case. No further vehicle rendering complexity justified. Retain small bounded native layout reuse pending all-view/edit/disposal test. Do not lower graphic quality or change game mechanics. The last fully green runtime remains `11a742d` until corrected CI passes.
+
+Both `8e38948` (46302769613) and `18637b7` (46303140410) unit/catalog PASS and native mission PASS, but browser/release FAIL at lighting-emission-browser: the cache-invalidation test requested +1 bodyDy on an already lowered body, correctly rejected by suspension clearance validation. Release skipped. Test-only correction: valid -1 bodyDy (raising body) using existing validator, assert invalid edit leaves config/cache/raster untouched, valid edit changes raster and clears cache, cached/uncached parity, restored config clears cache and restores raster. Existing geometry limits, model passports, runtime, assets and STANCE RUSH unchanged. Run full CI again. Optimization feature work frozen; no Stable claim until verified regression, visual acceptance, full uninterrupted six-minute drive, physical-device check and owner approval.

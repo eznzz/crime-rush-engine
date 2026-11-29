@@ -4,7 +4,7 @@ Independent Canvas 2D engine, labs and reference missions. Keep `crime-rush/` an
 
 ## Current development status
 
-Release Candidate / Performance Optimization (2026-11-29). Feature scope implemented; not a Stable publication. The current `VERSION` remains alpha.32. Last fully green code `9e42152`; latest code `fd1eeb8` unit/catalog PASS, browser/release pending at inspection.
+Release Candidate / Performance Optimization (2026-11-29). Feature scope implemented; not a Stable publication. The current `VERSION` remains alpha.32. Last fully green runtime `11a742d`; final review `18637b7` unit/catalog/native mission PASS, browser/release failed due to invalid test fixture, corrected test pending full CI. See PERFORMANCE.md. No further speculative optimization.
 
 - [Sandbox](index.html), [Scene Lab](scene-lab/), [Driving Lab](scene-lab/driving/), [Vehicle Lab](vehicle-lab/), [Mission Lab](mission-lab/).
 - [T1 / 6 MIN](mission.html?id=t1-native-mission): independent reference integration of garage/departure/drive/result, both native T1 vehicles, simple traffic and scripted atmosphere/AUTO. Current compatibility bootstrap and static mission suspension are intentional remaining boundaries.

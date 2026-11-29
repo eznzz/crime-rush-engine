@@ -28,9 +28,9 @@ The [root README](../../README.md) and [ROADMAP](../../ROADMAP.md) are the contr
 | Atmosphere | Existing preset, smooth/automatic/scripted time and weather, independent lab controls. |
 | Animation | `CrimeRushAnimation.createClip` for data-defined frames or procedural effect ID; caller owns loading/drawing/clock. |
 | Integration | Independent T1 six-minute reference mission; real garage/departure/travel/results tested, compatibility bootstrap/static mission suspension retained. |
-| Optimization | Exact bounded grain/sky/wet caches and early verge cull restricted to native path, granular CPU submission timing, explicit fixed-quality captures, raster/queue parity checks. Grain is verified; sky/wet/verge full validation pending. |
+| Optimization | Exact bounded grain/sky/wet caches and early verge cull restricted to native path, granular CPU submission timing, explicit fixed-quality captures, raster/queue parity checks. Grain/sky/wet verified; verge removed because benefit was not demonstrated. Native vehicle layout cache and final review await corrected full CI. |
 
-Current fully verified code `9e42152`, working implementation `fd1eeb8` unit/catalog PASS; browser/release pending. See [PERFORMANCE](../docs/PERFORMANCE.md). Do not infer Stable or guaranteed 60 FPS. Pending: candidate review, conditional Vehicle Render work, repeat regression, manual full mission, visual and device acceptance, explicit release approval. 
+Current fully verified runtime `11a742d`; review `18637b7` unit/catalog/native mission PASS, full browser/release failed due to invalid test fixture (corrected, CI pending). Matched review: 3.6% lower aggregate mean CPU submission, not FPS. See [PERFORMANCE](../docs/PERFORMANCE.md). Do not infer Stable or guaranteed 60 FPS. Pending: candidate review, conditional Vehicle Render work, repeat regression, manual full mission, visual and device acceptance, explicit release approval. 
 
 ## Structure
 - core: state, loop, loading, assets
