@@ -180,6 +180,23 @@
         ],
         "alpha": 0.85
       }
+    },
+    "roadBeam": {
+      "frontOffset": 38,
+      "segments": 20,
+      "edgeBands": 6,
+      "low": {
+        "range": 580,
+        "nearWidth": 0.045,
+        "farWidth": 0.42,
+        "alpha": 0.62
+      },
+      "high": {
+        "range": 1100,
+        "nearWidth": 0.045,
+        "farWidth": 0.34,
+        "alpha": 0.84
+      }
     }
   }
 }
