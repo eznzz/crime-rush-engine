@@ -3,3 +3,9 @@
 Shared assets for CRIME RUSH and independent games. Runtime catalog: `assets/sprites/catalog.js`, registry: `assets/sprites/registry.js`, optional roster: `assets/sprites/extended-roster.js`. `manifest.js` lists original graphic resources. Open `index.html` for preview. The engine keeps the asset loader, not binary sprite copies.
 
 New raster game sprites use lossless WebP. Do not store redundant PNG copies; retain unique source art and PNG platform icons. Existing deleted PNG counterparts remain recoverable from Git history.
+
+## ENGINE 2.0 / LIBRARY current contract (2026-11-29)
+
+LIBRARY remains the canonical data source, independent of a game. Legacy roster and sprites remain available; Vehicle Lab Standard / T1 has two enabled native models (`t1-master-white`, `t1-yaichnitsa`) with individual geometry, wheels, suspension and lighting passports. See [vehicles](vehicles/README.md). Runtime composition, animation playback, projections and performance caches belong to ENGINE, not duplicate binary resources in LIBRARY. Preserve IDs, original published WebP bytes, dimensions, geometry and per-model calibration; do not overwrite Legacy resources. T2/T3 reserved, not current release tasks.
+
+Current VERSION alpha.29 unchanged. ENGINE 2.0 is in RC optimization/acceptance. Future LIBRARY work is limited to integrity/regression, standalone archive verification, documentation and approved release; new vehicle types or game content require a separate future request. STANCE RUSH is FINAL on Legacy, and its resource behavior must remain compatible. No game changes or new game package publication. See [current ROADMAP](../ROADMAP.md).

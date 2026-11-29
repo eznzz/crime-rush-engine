@@ -1,4 +1,20 @@
-# Performance acceptance notes (alpha.6)
+# ENGINE 2.0 — performance evidence and optimization history
+
+## Current summary (2026-11-29)
+
+Latest fully green code `9e42152` (CI 46300117097). Latest implementation `fd1eeb8` unit/catalog PASS, browser/release pending at inspection; wet `11a742d` unit/catalog PASS, browser/release pending. Sky `c408767` failed extended mission benchmark when the car coasted to a stop; fixed capture setup in `11a742d`, not yet verified. Older alpha notes and earlier pending statuses below are historical.
+
+| Candidate | Verified evidence / status |
+|---|---|
+| Integrated RC `1155d90` | 43.90–57.15 FPS, render P95 15–18.9 ms, simulation P95 .3–.4 ms; mobile is emulation. |
+| Grain `9e42152` | Exact layer parity in six cases; mean day CPU 2.156→1.512 ms (White) and 1.821→1.414 ms (Yaichnitsa), quality 1; total FPS mixed. |
+| Sky `c408767` | Unit palette parity PASS; incomplete live measurements, no final FPS claim. |
+| Wet `11a742d` | Candidate; cache exact samples/colors, rain/glass timings; no complete result available. |
+| Verge `fd1eeb8` | Candidate; early rejection using unchanged visibility threshold; no complete result available. |
+
+Current browser benchmark has 22 live capture cases (45 warm-up + 120 measured frames each), quality locked at 1 only during explicit capture, speed reset to 66 km/h at each case; speed is not guaranteed constant throughout capture. Consecutive live road positions and runner load differ. Separate raster/queue-order tests check visual equivalence of the optimized layers. Do not compare unequal detail or infer causal overall FPS improvement from unmatched road segments. CPU submission metrics do not measure GPU time. Review full CI outputs before additional changes; only consider Vehicle Render if measured benefit justifies complexity. Complete repeatable final baseline/optimized comparison, cache/lifecycle checks, full mission playthrough and owner/real-device acceptance. 60 FPS is a target, not a guaranteed threshold or release claim. See [ROADMAP](../../ROADMAP.md). Legacy and frozen STANCE RUSH remain outside optimization scope.
+
+## Historical performance acceptance notes (alpha.6)
 
 Static analysis, not measured FPS: per-frame world grain and road wear are CPU-heavy; first-use full-resolution pixel readbacks and four wheel overlays are probable long tasks; synchronous music generation can stall input; repeated collision projection wastes work.
 

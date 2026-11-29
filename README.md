@@ -2,6 +2,14 @@
 
 Development platform: [Engine](crime-rush/), [Library](crime-rush-library/), [Mission Lab](crime-rush/mission-lab/), [STANCE RUSH](stance-rush/).
 
+## Current status — 2026-11-29
+
+**ENGINE 2.0 Release Candidate / Performance Optimization.** V1 feature scope is implemented: scoped core/assets and lab lifecycle, two native T1 models, wheels/suspension/lighting, simple four-car traffic, existing road and atmosphere, minimal authorable animation clips, standalone T1 six-minute reference mission. Dynamic suspension remains lab-only; the mission retains compatibility bootstrap. ENGINE is not a general-purpose simulator and is not yet Stable.
+
+Last fully verified code: `9e42152` ([CI](https://github.com/eznzz/crime-rush-engine/actions/runs/46300117097)). Current implementation `fd1eeb8`: unit and catalog PASS, [browser/release](https://github.com/eznzz/crime-rush-engine/actions/runs/46301802847) in progress at inspection. Road grain CPU improvement and pixel parity verified; sky/wet/verge candidates await full benchmark validation. Vehicle rendering optimization is conditional on evidence. No stable 60 FPS claim. Full six-minute playthrough, owner visual acceptance, physical-device validation and final same-SHA release approval remain.
+
+Read the [current consolidated ROADMAP](ROADMAP.md), [performance evidence](crime-rush/docs/PERFORMANCE.md), [engine guide](crime-rush/engine/README.md) and [library guide](crime-rush-library/README.md). Current VERSION files remain ENGINE alpha.32, LIBRARY alpha.29, STANCE RUSH alpha.31; RC is a development status, not a new published version. Independent ENGINE/LIBRARY Stable release only after owner approval.
+
 ## Frozen game boundary — STANCE RUSH FINAL (Legacy)
 
 Owner decision 2026-11-29: STANCE RUSH is final on Legacy. No ENGINE 2.0 integration, game updates, balance, art, resource or gameplay changes are planned. Do not modify `stance-rush/` or its Legacy behavior/dependencies for ENGINE 2.0 work. ENGINE 2.0, LIBRARY and its reference T1 mission/tools are a separate development target for future games. Existing game regression tests remain read-only acceptance checks. The frozen `stance-rush/` subtree at main `f09ca2f` is `87a835361773bf00b16f2f23b288fff9c2f14c0c`; the working branch matches it. This subtree check is not proof of full shared-dependency equivalence; preserve Legacy behavior and verify regressions before any release.
@@ -18,4 +26,4 @@ CRIME RUSH ENGINE supports a simple pixel-art game using JavaScript and Canvas 2
 
 The [current minimal ROADMAP](ROADMAP.md) supersedes earlier expanded plans. See also the [engine README](crime-rush/engine/README.md) and [architecture scope](crime-rush/docs/ARCHITECTURE-TARGET.md). Stable releases and merges into main require verified tests and owner approval.
 
-Serve the repository root with `python3 -m http.server 8000`. The engine depends on the sibling library, not on a game. Games consume the drive API and shared resources. Versions are tracked independently. Historical code and original paths remain in `backup/alpha28-before-reconstruction`. Browser acceptance is pending.
+Serve the repository root with `python3 -m http.server 8000`. The engine depends on the sibling library, not on a game. Games consume the drive API and shared resources. Versions are tracked independently. Historical code and original paths remain in `backup/alpha28-before-reconstruction`. Browser acceptance has passed on the last green code; current optimization and final owner/device acceptance remain open.
