@@ -388,3 +388,7 @@ Add opt-in native exact gradient palette reuse and sky timing; bounded 24-entry 
 ### Performance Optimization — Wet Surface & Rain candidate
 
 Grain `9e42152` all CI PASS, exact raster parity and reduced measured grain CPU in several same-quality cases; overall FPS gain not established. Sky `c408767` partial benchmark only; failed because car coasted to stop, changing quality also confounded results. Restore speed at each case, lock detail at 1 only during explicit benchmark windows; keep normal game unchanged. Add native wet patch invariant sample and exact palette color caches (bounded 64 rows/320 colors), wet and rain/glass timings, compare separate sky-only and combined wet modes in rain, add wet raster parity. No particle density/resolution reductions or architecture change. All new evidence pending. STANCE RUSH remains frozen.
+
+### Performance Optimization — World Scenery candidate
+
+`11a742d` unit/catalog PASS, browser/release and sky/wet benchmark still pending at inspection. Native grass verge uses early rejection of already-invisible candidates before route/fuel/junction checks; conservative depth cutoff from existing perspective q=.085, preserve all final tests and pixel output. Measure verge submission and compare previous combined caches vs all in clear day; add isolated verge raster and queue-order parity. Legacy defaults unchanged. No new game systems or STANCE RUSH edits. New CI pending; do not claim FPS gains until verified.
