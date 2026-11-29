@@ -1,0 +1,17 @@
+/* Two-axle visual suspension bench. No chassis forces, tire deflection or sprite rotation. */
+(function(root){'use strict';
+const S=typeof module==='object'&&module.exports?require('./suspension-runtime.js'):root.CrimeRushSuspension;
+const scenarios=Object.freeze(['acceleration','braking','bump']),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function settings(profile,input={}){const b=profile.suspensionProjection.bench,out={};for(const key of ['frequencyHz','dampingRatio','strength']){const range=b[key],v=input[key]??range.default;if(!Number.isFinite(v)||v<range.min||v>range.max)throw Error('Invalid suspension '+key);out[key]=v;}return Object.freeze(out);}
+function limits(model,profile){const p=profile.suspensionProjection;return {min:-p.preview.maxTravelPx,max:Math.min(p.preview.maxTravelPx,Math.max(0,S.measure(model,profile).clearancePx))};}
+function demand(scenario,t,profile,strength){const b=profile.suspensionProjection.bench,amplitude=profile.suspensionProjection.preview.maxTravelPx*strength,window=(start)=>{const u=(t-start)/b.pulseSeconds;return u>0&&u<1?Math.sin(Math.PI*u):0;};if(scenario==='bump')return {front:amplitude*window(.15),rear:amplitude*window(.15+b.rearDelaySeconds)};const envelope=t<.15?0:t<.35?(t-.15)/.2:t<1.05?1:t<1.25?(1.25-t)/.2:0,load=amplitude*envelope,sign=scenario==='braking'?1:-1;return {front:sign*load,rear:-sign*load};}
+function create(profile){const b=profile.suspensionProjection.bench,step=1/b.stepHz;let config=settings(profile),scenario=null,ticks=0,accumulator=0,front={x:0,v:0},rear={x:0,v:0},targets={front:0,rear:0};
+ function reset(){scenario=null;ticks=0;accumulator=0;front={x:0,v:0};rear={x:0,v:0};targets={front:0,rear:0};}
+ function start(name,input={}){if(!scenarios.includes(name))throw Error('Unknown suspension scenario');const next=settings(profile,input);reset();config=next;scenario=name;}
+ function advanceAxis(axis,target,bounds){const omega=2*Math.PI*config.frequencyHz;const acceleration=omega*omega*(target-axis.x)-2*config.dampingRatio*omega*axis.v;let v=axis.v+acceleration*step,x=axis.x+v*step;const bounded=clamp(x,bounds.min,bounds.max);if(bounded!==x)v=0;return {x:bounded,v};}
+ function snapshot(model){const bounds=limits(model,profile),f=clamp(front.x,bounds.min,bounds.max),r=clamp(rear.x,bounds.min,bounds.max),heave=(f+r)/2;return {scenario,active:scenario!==null,timeSeconds:ticks*step,settings:{...config},frontPx:f,rearPx:r,frontVelocity:front.v,rearVelocity:rear.v,frontTargetPx:targets.front,rearTargetPx:targets.rear,heavePx:heave,pitchDifferencePx:f-r,renderPx:S.renderOffset(model,profile,heave),compressionLimitPx:bounds.max,reboundLimitPx:-bounds.min};}
+ function advance(dt,model){if(!Number.isFinite(dt)||dt<0||dt>.25)throw Error('Invalid suspension bench step');if(!scenario)return snapshot(model);accumulator+=dt;const bounds=limits(model,profile);while(accumulator+1e-10>=step&&scenario){accumulator=Math.max(0,accumulator-step);ticks++;const t=ticks*step;targets=demand(scenario,t,profile,config.strength);front=advanceAxis(front,clamp(targets.front,bounds.min,bounds.max),bounds);rear=advanceAxis(rear,clamp(targets.rear,bounds.min,bounds.max),bounds);if(t>=b.durationSeconds){scenario=null;front={x:0,v:0};rear={x:0,v:0};targets={front:0,rear:0};accumulator=0;}}return snapshot(model);}
+ return Object.freeze({start,reset,advance,snapshot});
+}
+const api=Object.freeze({create,settings,scenarios});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushSuspensionDynamics=api;
+})(globalThis);
