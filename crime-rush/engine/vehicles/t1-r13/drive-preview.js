@@ -46,7 +46,7 @@ function configureRoadSuspension(enabled,settings={}){if(!enabled){resetRoadSusp
 function stepRoadSuspension(dt,acceleration,road,lateralAcceleration=0){if(!liveSuspension||!selected)return null;const s=liveSuspension.advance(dt,selected.model,acceleration,road,lateralAcceleration);suspensionBob=s.renderPx;rollDifference=s.rollDifferencePx;return s;}
 function configureBodyRoll(enabled){if(typeof enabled!=='boolean')throw Error('Invalid body roll flag');bodyRollEnabled=enabled;return bodyRollEnabled;}
 function bodyRollPose(id,bob=0,differencePx=0,mirror=false){if(!selected||!ids.includes(id))return null;return Suspension.bodyRoll(selected.model,standard,id,bob,differencePx,{mirror});}
-function roadBodyRollSnapshot(){const f=currentFrame??frame();return {enabled:bodyRollEnabled,pose:bodyRollEnabled&&selected&&f?.nativeId?bodyRollPose(f.nativeId,suspensionBob,rollDifference,f.mirror):null};}
+function roadBodyRollSnapshot(){const f=currentFrame??(selected?select(0,selected.model.rearNose):null);return {enabled:bodyRollEnabled,pose:bodyRollEnabled&&selected&&f?.nativeId?bodyRollPose(f.nativeId,suspensionBob,rollDifference,f.mirror):null};}
 function roadSuspensionSnapshot(){return liveSuspension&&selected?liveSuspension.snapshot(selected.model):null;}
 function tick(dt,kmh){if(!selected)return;speed=Math.max(0,Number.isFinite(kmh)?kmh:0);const elapsed=clamp(Number.isFinite(dt)?dt:0,0,.1);phase=W.advancePhases(phase,selected.model.wheels,speed,elapsed);}
 // Stored x is the neutral hub, layout applies the same axle width and offset formula as R11.
