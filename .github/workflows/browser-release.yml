@@ -17,6 +17,7 @@ jobs:
       - run: python3 -m pip install 'Pillow>=11.1,<13'
       - run: node crime-rush/tests/t1-r12-review.test.cjs
       - run: python3 tools/verify-t1-yaichnitsa.py
+      - run: python3 tools/verify-t1-yaichnitsa-r5.py
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium webkit
       - run: |
