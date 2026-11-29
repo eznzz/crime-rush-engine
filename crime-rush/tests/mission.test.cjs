@@ -53,3 +53,6 @@ assert.throws(()=>model.nativeVehicle(m,'?nativeVehicle=',registry));
 assert.equal(model.nativeVehicle(project.missions.find(x=>x.id==='reference-mission'),'?nativeVehicle='+variant.id,registry),null);
 assert.equal(model.nativeVehicle(project.missions.find(x=>x.id==='beta-preview'),'?nativeVehicle='+variant.id,registry),null);
 assert.equal(m.settings.nativeVehicle,white.id);console.log('T1 registered mission vehicle selection OK');}
+
+// Native garage lazy-loader must include the same lighting dependencies as the R13 renderer.
+{const source=fs.readFileSync(path.join(root,'engine/vehicles/t1-r11/garage-preview.js'),'utf8');const names=['lighting-passport.js','lighting-runtime.js','lighting-masks.js','t1-r13/drive-preview.js','runtime.js'];let previous=-1;for(const name of names){const index=source.indexOf("['"+name+"'");assert.ok(index>previous,'Missing or misordered native garage dependency '+name);previous=index;}console.log('Native garage lighting dependency order OK');}

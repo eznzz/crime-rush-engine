@@ -8,6 +8,10 @@
 
 Этот раздел имеет приоритет над прежними расширенными архитектурными планами ниже. Цель — завершить небольшую игровую систему на Canvas 2D, а не универсальный движок или симулятор. Существующие работающие механики переиспользовать; не переписывать их ради чистоты абстракций. Новая сложность допустима только для конкретного игрового сценария или воспроизводимой ошибки.
 
+### STANCE RUSH — FINAL на Legacy (решение владельца)
+
+STANCE RUSH завершена и исключена из дальнейшего ROADMAP. Не переносить в игру ENGINE 2.0; не изменять код, графику, ресурсы, баланс, механики и Legacy-зависимости игры. Разрешены только регрессионные проверки без изменения игры. ENGINE 2.0, LIBRARY, инструменты и эталонная T1-миссия — самостоятельная платформа для будущих игр. Исторические формулировки о последующей интеграции STANCE RUSH больше не действуют. Дерево `stance-rush/` в рабочей ветке и main `f09ca2f` одинаково (`87a835361773bf00b16f2f23b288fff9c2f14c0c`); общие Legacy-зависимости дополнительно защищены регрессионными тестами.
+
 ### Обязательные условия простоты
 
 - Минимальное работающее решение для конкретной игровой задачи; переиспользование существующего кода, данных и ресурсов прежде новых абстракций.
@@ -364,3 +368,7 @@ World/atmosphere `1faae99` full CI PASS (`46292052901`); minimal animation clip 
 ### Optimization & Release — native mission verification candidate
 
 `175e0fa` unit/catalog PASS; browser/release still running at inspection. Fix temporary native departure renderer ownership (dispose on completion, cancellation, load error, idempotent cleanup), preserve existing visuals. Extend actual native mission browser test with one-open/one-dispose assertion and 6 performance samples: three scripted atmosphere points per model, desktop White and mobile-emulated landscape Yaichnitsa. No FPS target asserted before measurements; no new system. Retain normal driving and outcome tests; accelerated result routing does not replace full six-minute owner playthrough. CI, visual/gameplay approval and real-device review still gates. No merge/main or Stable tag.
+
+### Release stabilization — native garage startup blocker
+
+`175e0fa` and `d098b52` unit/catalog PASS, browser/release FAIL only on native-mission-browser (waiting for `#missionStart`; release skipped). Static dependency audit: garage T1 lazy loader omitted required lighting passport/runtime/masks before R13 factory, which validates passport and builds masks during prepare. Add those dependencies in order, protect temporary renderer cleanup, bump garage loader cache, assert dependency order and improve actual garage readiness/error reporting. No change to Legacy garage startup or STANCE RUSH subtree. Pending CI confirms whether this resolves the observed timeout. Mission performance artifact has no completed samples; do not claim integrated mission FPS. Lab lighting and suspension suites passed (see PERFORMANCE.md). Owner visual/play acceptance and release still open.

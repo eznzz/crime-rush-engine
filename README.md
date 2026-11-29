@@ -2,6 +2,10 @@
 
 Development platform: [Engine](crime-rush/), [Library](crime-rush-library/), [Mission Lab](crime-rush/mission-lab/), [STANCE RUSH](stance-rush/).
 
+## Frozen game boundary — STANCE RUSH FINAL (Legacy)
+
+Owner decision 2026-11-29: STANCE RUSH is final on Legacy. No ENGINE 2.0 integration, game updates, balance, art, resource or gameplay changes are planned. Do not modify `stance-rush/` or its Legacy behavior/dependencies for ENGINE 2.0 work. ENGINE 2.0, LIBRARY and its reference T1 mission/tools are a separate development target for future games. Existing game regression tests remain read-only acceptance checks. The frozen `stance-rush/` subtree at main `f09ca2f` is `87a835361773bf00b16f2f23b288fff9c2f14c0c`; the working branch matches it. This subtree check is not proof of full shared-dependency equivalence; preserve Legacy behavior and verify regressions before any release.
+
 ## Development principles — simplicity first
 
 CRIME RUSH ENGINE supports a simple pixel-art game using JavaScript and Canvas 2D. It is not intended to become a general-purpose engine or a physical simulator. These rules were approved by the owner on 2026-11-29 and govern V1 development.

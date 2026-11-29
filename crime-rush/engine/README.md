@@ -4,6 +4,10 @@
 
 Shared classic JavaScript / Canvas 2D runtime for Scene Preview and STANCE CRIME. Both pages load the same core, world, vehicles, renderer and input scripts; adapters preserve their different menus and startup behavior. No bundler. Existing asset paths and public HTML URLs stay unchanged.
 
+## Frozen Legacy game boundary
+
+STANCE RUSH is FINAL on Legacy by owner decision. ENGINE 2.0 will not be integrated into that game. No changes to the game, its assets, balance, mechanics or Legacy behavior. Only ENGINE 2.0, LIBRARY, tools and reference T1 mission stabilization remain in scope. Historical references below do not authorize game migration. Keep Legacy regression coverage.
+
 ## Simplicity-first rules (current V1)
 
 - Prefer the smallest working solution that meets a concrete gameplay need; reuse existing code, assets and data before adding abstractions.
