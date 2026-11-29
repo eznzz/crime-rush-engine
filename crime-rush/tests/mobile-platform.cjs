@@ -1,0 +1,40 @@
+const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict');
+const base=process.env.BASE_URL||'http://127.0.0.1:8000';
+const sizes=[{width:320,height:568},{width:390,height:844},{width:568,height:320},{width:844,height:390}];
+const pages=[
+ ['/', '.platform-grid .cr-button','workspace'],
+ ['/crime-rush/','.cr-button','workspace'],
+ ['/crime-rush/sandbox/','.cr-button','workspace'],
+ ['/crime-rush-library/','#filter','workspace'],
+ ['/crime-rush/mission-lab/','a','workspace'],
+ ['/crime-rush/scene-lab/','#addCar','editor'],
+ ['/crime-rush/scene-lab/road/','#roadFullscreen','editor'],
+ ['/crime-rush/scene-lab/driving/','#expand','editor'],
+ ['/crime-rush/vehicle-lab/','nav.lab-tabs button','editor']
+];
+async function geometry(page,path,selector,kind){
+ const v=await page.evaluate(({selector})=>{const el=document.querySelector(selector),b=el?.getBoundingClientRect();return {mode:document.documentElement.dataset.crMobile,width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,gate:!!document.querySelector('#crimeRushOrientation[open]'),button:b&&{left:b.left,right:b.right,height:b.height},tag:el?.tagName,cls:el?.className};},{selector});
+ assert.equal(v.mode,kind,path);assert.ok(v.scroll<=v.width+2&&v.body<=v.width+2,path+' horizontal overflow '+JSON.stringify(v));
+ assert.equal(v.gate,false,path+' workspace blocked');assert.ok(v.button&&v.button.left>=-1&&v.button.right<=v.width+1,path+' unreachable '+JSON.stringify(v));
+ if(v.tag==='BUTTON'||String(v.cls).split(' ').includes('cr-button'))assert.ok(v.button.height>=43,path+' touch target '+JSON.stringify(v));
+}
+(async()=>{for(const engine of [chromium,webkit]){const browser=await engine.launch(engine===chromium?{args:['--no-sandbox']}:{});
+ try{const context=await browser.newContext({viewport:sizes[0],isMobile:true,hasTouch:true,deviceScaleFactor:2});
+ const page=await context.newPage();
+ for(const [path,selector,kind] of pages){
+  await page.setViewportSize(sizes[0]);await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:60000});
+  await page.locator(selector).first().waitFor({state:'attached',timeout:30000});
+  for(const size of sizes){await page.setViewportSize(size);await geometry(page,path,selector,kind);}
+  if(path.includes('/road/')||path.includes('/driving/')){
+    await page.setViewportSize(sizes[1]);const frame=page.locator('iframe').first();
+    const normal=await frame.boundingBox();assert.ok(normal&&normal.height>=259,path+' embedded preview too short');
+    const expand=page.locator(selector);await expand.tap();
+    const expanded=await frame.boundingBox();assert.ok(expanded&&expanded.height>0&&expanded.y>=0&&expanded.y+expanded.height<=sizes[1].height+2,path+' expanded viewport '+JSON.stringify(expanded));
+    await page.setViewportSize(sizes[3]);const rotated=await frame.boundingBox();assert.ok(rotated&&rotated.height>0&&rotated.y+rotated.height<=sizes[3].height+2,path+' rotated expanded preview '+JSON.stringify(rotated));
+    await expand.tap();assert.equal(await page.locator('.lab-expanded,.road-expanded,:fullscreen').count(),0,path+' exit');
+  }
+  console.log(engine.name()+' mobile layout PASS '+path);
+ }
+ await context.close();
+ }finally{await browser.close();}}
+})().catch(e=>{console.error(e);process.exitCode=1});

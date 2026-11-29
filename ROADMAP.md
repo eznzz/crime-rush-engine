@@ -460,3 +460,7 @@ Reviewed artifacts from 18637b7 (6 native mission frames, 3 traffic frames, 10 r
 ### Final regression — benchmark fixture isolation
 
 `770ddf4` lighting-emission-browser PASS (cache parity/invalidation corrected), native-mission-browser failed after nine captures due to detached drive iframe; exact terminal cause not logged. Random lethal events can end an extended profiling run. Test-only disable existing obstacle damage during profiling, reset condition/fuel/temperature and speed per case, restore original setting before accelerated outcome checks; normal mission unchanged. Final acceptance document updated, full CI pending. Do not claim six-minute gameplay acceptance or Stable.
+
+### ENGINE 2.0 — mandatory mobile platform acceptance
+
+Owner identified missing platform-wide mobile adaptation. Add shared opt-in responsive workspace/runtime CSS, editor portrait/landscape reflow, usable embedded/fullscreen road previews, native mission safe-area/menu adaptation and Chromium/WebKit layout regression. [Mobile Platform Standard](crime-rush/docs/MOBILE-PLATFORM-STANDARD.md) becomes a release gate for ENGINE, LIBRARY and future resource-based projects. Preserve STANCE RUSH source tree, Legacy behavior, approved render/physics and versions. CI and physical device acceptance pending; no Stable claim.

@@ -1,0 +1,90 @@
+/* ENGINE mobile platform contract v1. Explicit opt-in; no STANCE RUSH or Legacy selectors.
+   CSS pixels, not backing-raster pixels. Never hide horizontal overflow to mask a layout bug. */
+@media (max-width: 900px), (any-pointer: coarse) and (max-height: 600px) {
+  html:is([data-cr-mobile="workspace"],[data-cr-mobile="editor"]) body {
+    box-sizing:border-box; max-width:100%; margin-inline:auto;
+    padding: max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px))
+      max(16px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+    overflow-wrap:anywhere;
+  }
+  html:is([data-cr-mobile="workspace"],[data-cr-mobile="editor"]) :is(main,header,section,article,fieldset,details,.cr-panel,.lab-fields,.fields,.panel) {
+    box-sizing:border-box; min-width:0; max-width:100%;
+  }
+  html:is([data-cr-mobile="workspace"],[data-cr-mobile="editor"]) :is(button,.cr-button,summary,select) {
+    box-sizing:border-box; min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere;
+  }
+  html:is([data-cr-mobile="workspace"],[data-cr-mobile="editor"]) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select) {
+    box-sizing:border-box; font-size:16px; min-width:0; max-width:100%;
+  }
+  html:is([data-cr-mobile="workspace"],[data-cr-mobile="editor"]) input[type=range] { min-width:0; max-width:100%; min-height:32px; }
+  html:is([data-cr-mobile="workspace"],[data-cr-mobile="editor"]) :is(pre,code) { max-width:100%; overflow-wrap:anywhere; white-space:pre-wrap; }
+  html:is([data-cr-mobile="workspace"],[data-cr-mobile="editor"]) :is(img,canvas,video,iframe) { max-width:100%; }
+  html[data-cr-mobile="workspace"] .platform-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+  html[data-cr-mobile="workspace"] #grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr)); }
+  html[data-cr-mobile="workspace"] #filter { width:min(100%,480px); margin-bottom:8px; }
+  html[data-cr-mobile="editor"] body>main { display:grid; grid-template-columns:minmax(0,1fr); }
+  html[data-cr-mobile="editor"] :is(.preview,.lab-preview) { position:static; min-width:0; }
+  html[data-cr-mobile="editor"] :is(.lab-toolbar,.road-actions,.actions,.cal-toggles,nav.lab-tabs) { flex-wrap:wrap; min-width:0; }
+  html[data-cr-mobile="editor"] .lab-toolbar>div { display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
+  html[data-cr-mobile="editor"] :is(#roadFrame,#driveFrame) {
+    display:block; width:100%; height:auto; aspect-ratio:2/1; min-height:260px; box-sizing:border-box;
+  }
+  html[data-cr-mobile="editor"] :is(#roadPreview.road-expanded,#roadPreview:fullscreen,#preview.lab-expanded) {
+    position:fixed; inset:0; width:100%; height:100vh; height:100dvh; box-sizing:border-box;
+    max-width:none; max-height:none; display:flex; flex-direction:column;
+    padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px))
+      max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
+    overflow:hidden; z-index:9999;
+  }
+  html[data-cr-mobile="editor"] :is(#roadPreview.road-expanded,#roadPreview:fullscreen,#preview.lab-expanded) iframe {
+    flex:1 1 0; min-height:0; height:0; aspect-ratio:auto;
+  }
+  html[data-cr-mobile="editor"] #preview.lab-expanded .lab-telemetry { flex:0 0 auto; max-height:96px; overflow:auto; }
+  html[data-cr-mobile="editor"] #preview.lab-expanded .lab-toolbar { flex:0 0 auto; }
+  html[data-cr-mobile="editor"] body:has(.lab-expanded,.road-expanded) { overflow:hidden; }
+}
+@media (max-width:480px) {
+  html[data-cr-mobile="editor"] :is(.lab-fields,.copy-fields,.fields,.controls) { grid-template-columns:minmax(0,1fr); }
+  html[data-cr-mobile="editor"] :is(.cr-panel,.panel) { padding:10px; }
+  html[data-cr-mobile="editor"] .lab-toolbar { gap:5px; }
+  html[data-cr-mobile="editor"] .lab-expanded .lab-telemetry { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (any-pointer:coarse), (max-width:820px) {
+  html[data-cr-mobile="mission"] #stage {
+    box-sizing:border-box; min-height:100vh; min-height:100dvh; overflow-wrap:anywhere;
+    padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  }
+  html[data-cr-mobile="mission"] #stage:has(>iframe:only-child) { gap:0; }
+  html[data-cr-mobile="mission"] #stage>iframe {
+    flex:none; width:100%; height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+    height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  }
+  html[data-cr-mobile="mission"] #stage>:is(h1,h2,p,button) { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+  html[data-cr-mobile="mission"] #stage>button { min-height:44px; }
+  html[data-cr-mobile="mission"] #stage>canvas { max-width:100%; width:100%!important; height:auto!important; top:auto!important; bottom:0!important; object-fit:contain!important; }
+  html:is([data-cr-mobile="drive"],[data-cr-mobile="garage"]) #settingsDialog {
+    max-width:calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
+    max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  }
+  html:is([data-cr-mobile="drive"],[data-cr-mobile="garage"]) #settingsDialog :is(button,select) { min-height:44px; max-width:100%; overflow-wrap:anywhere; }
+  html:is([data-cr-mobile="drive"],[data-cr-mobile="garage"]) #settingsDialog label.range {
+    width:100%; grid-template-columns:minmax(0,1fr) minmax(55px,1fr) minmax(28px,auto);
+  }
+  html:is([data-cr-mobile="drive"],[data-cr-mobile="garage"]) #settingsDialog label.range input { width:100%; min-width:0; }
+  html[data-cr-mobile="drive"] .drive-hud.reference-hud { box-sizing:border-box; padding-left:max(5px,env(safe-area-inset-left,0px)); padding-right:max(5px,env(safe-area-inset-right,0px)); }
+  html[data-cr-mobile="drive"] #mobileDrive button { min-width:44px; min-height:44px; }
+}
+@media (any-pointer:coarse) and (max-height:480px) and (orientation:landscape) {
+  html[data-cr-mobile="garage"] #stanceRushNav.mission-pair {
+    top:max(6px,env(safe-area-inset-top,0px)); width:min(560px,calc(100% - 2 * max(62px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))));
+    gap:0;
+  }
+  html[data-cr-mobile="garage"] #stanceRushNav.mission-pair .menu-title-spacer { display:none; }
+  html[data-cr-mobile="garage"] #stanceRushNav.mission-pair #racePair { padding:7px; }
+  html[data-cr-mobile="garage"] #stanceRushNav.mission-pair .stance-rush-menu-items { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  html[data-cr-mobile="garage"] #stanceRushNav.mission-pair .character-row { grid-column:1/-1; grid-template-columns:44px minmax(0,1fr) 44px; }
+  html[data-cr-mobile="garage"] #stanceRushNav.mission-pair #racePair button { min-height:44px; height:auto; min-width:0; white-space:normal; overflow-wrap:anywhere; }
+  html[data-cr-mobile="drive"] #mobileDrive .drive-steer,html[data-cr-mobile="drive"] #mobileDrive .drive-pedals { gap:6px; }
+  html[data-cr-mobile="drive"] #mobileDrive button { width:clamp(44px,12vh,60px); height:clamp(44px,14vh,62px); }
+  html[data-cr-mobile="drive"] #mobileDrive .gas-pedal { height:clamp(50px,19vh,74px); width:clamp(44px,12vh,56px); }
+}
