@@ -34,3 +34,5 @@ Wheel projection, independent axle tuning, suspension travel/ground limits, cont
 ### Wheel-arch backing and visibility
 
 The shared T1 compositor now derives a dark inner-wheel-arch backing from each original body alpha silhouette and neutral wheel calibration, before rendering wheels and body. It follows body displacement/roll, is cached per view and invalidated on passport changes; no source WebP is modified. Rear-turn-01 on both T1 models requires a front-axle wheel. Yaichnitsa's provisional hub coordinates were extrapolated from adjacent frames; raster review is required before acceptance. Visual verification must cover all ten views, both mirrors, lowered/raised bodies and moving wheels, across Scene Lab, Vehicle Lab, garage and mission.
+
+All scenes consume the shared wheel module and T1 compositor; scene code must never paint its own wheel-arch backing. Layer order: body-anchored inner arch, wheels, body, lighting. The native garage uses the same captured composite and canonical VLS model ID; character selection does not select a legacy vehicle or donor.
