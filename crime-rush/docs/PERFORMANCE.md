@@ -25,3 +25,7 @@ CI `46287253153` (`ff27535`) PASS, 10 scenarios, quality 1, stable mask cache. C
 
 ### Feature freeze
 The simplified projection browser suites step passed on run `46287858093`; release verification was not complete at inspection. Texture-reuse run `46288127135` model/catalog passed, browser/release pending. The baseline result remains the only measured comparison available at freeze; optimized performance reports are not yet available. No measured speedup or 60 FPS guarantee across devices is asserted. Continue only with acceptance and bug fixes; additional lighting features are outside V1.
+
+### Measured simplified projection — run 46287858093 (93749a1)
+
+Full CI/release PASS. All 10 cases quality 1, cache stable. Active road-light CPU P95 0.1 ms vs baseline 0.2 ms (timer precision limited). Clear FPS: Master White OFF/LOW/HIGH 60.00/59.51/59.51; Yaichnitsa 59.51/59.02/60.00. Storm OFF/HIGH: Master White 52.56/51.43; Yaichnitsa 52.17/50.71. Storm high frame P95 33.4/33.3 ms. Baseline OFF also faster than current OFF, so runner/world-render variation is a confounder; overall FPS improvement not demonstrated, no causal regression assigned to lighting. Simplification is retained for bounded work and maintainability; real-device visual/performance acceptance and final texture-sharing CI remain open. No universal 60 FPS claim.
