@@ -402,5 +402,91 @@
     "referenceDiameterMm": 550,
     "loweringMm": 65
   },
-  "standard": "T1-SG-1.8"
+  "standard": "T1-SG-1.8",
+  "lighting": {
+    "schemaVersion": 1,
+    "rearRedSource": "views.brakes",
+    "views": {
+      "side-90": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "front-00": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "front-turn-01": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "front-turn-02": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "rear-00": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "rear-turn-01": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "rear-turn-02": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "rear-turn-03": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "rear-turn-04": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "rear-turn-05": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      }
+    }
+  }
 }

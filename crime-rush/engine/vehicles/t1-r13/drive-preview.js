@@ -4,6 +4,7 @@
 const registry=typeof module==='object'&&module.exports?require('../../../../crime-rush-library/vehicles/catalog.js').unified:root.CrimeRushVehicleRegistry;
 const W=typeof module==='object'&&module.exports?require('../wheel-runtime.js'):root.CrimeRushWheelRuntime;
 const Suspension=typeof module==='object'&&module.exports?require('../suspension-runtime.js'):root.CrimeRushSuspension;
+const LightingPassport=typeof module==='object'&&module.exports?require('../lighting-passport.js'):root.CrimeRushLightingPassport;
 const Lighting=typeof module==='object'&&module.exports?require('../lighting-runtime.js'):root.CrimeRushVehicleLighting;
 const standard=registry.typeProfiles.t1,angles=standard.rearYaw,ids=standard.views,modelIds=Object.freeze(registry.nativeModels.filter(d=>d.renderer==='t1-r13').map(d=>d.id)),clone=x=>JSON.parse(JSON.stringify(x)),clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),scale=349/2424;
 function select(angle,rearNose='right',previous=null){
@@ -19,7 +20,7 @@ function validateView(v){if(!v||!Array.isArray(v.wheels)||v.wheels.length<2||v.w
  for(const b of v.brakes){if(!Array.isArray(b)||b.length!==4||!b.every(Number.isInteger)||b[0]<0||b[1]<0||b[2]<1||b[3]<1||b[0]+b[2]>600||b[1]+b[3]>256)throw Error('Неверная область оптики');}return clone(v);
 }
 const maxLowering=c=>Suspension.maxLowering(c,standard),bodyDisplacement=c=>Suspension.bodyDisplacement(c,standard);
-function validateConfig(input){const c=clone(input);if(!c||typeof c.id!=='string'||!/^t1-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.id)||typeof c.title!=='string'||!c.title.trim()||c.title.length>120||!['left','right'].includes(c.rearNose)||!Number.isInteger(c.bodyDy)||c.bodyDy< -20||c.bodyDy>10||!c.views||Object.keys(c.views).length!==ids.length||ids.some(v=>!Object.hasOwn(c.views,v))||!c.wheels)throw Error('Неверный паспорт R13');for(const id of ids)c.views[id]=validateView(c.views[id]);for(const key of ['design','tireStyle','rimColor','retroCapScalePct'])if(!Object.hasOwn(c.wheels,key))throw Error('Отсутствует '+key);W.validateAxles(c.wheels);Suspension.validate(c,standard);W.validateContactViews(c,standard);return c;}
+function validateConfig(input){const c=clone(input);if(!c||typeof c.id!=='string'||!/^t1-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.id)||typeof c.title!=='string'||!c.title.trim()||c.title.length>120||!['left','right'].includes(c.rearNose)||!Number.isInteger(c.bodyDy)||c.bodyDy< -20||c.bodyDy>10||!c.views||Object.keys(c.views).length!==ids.length||ids.some(v=>!Object.hasOwn(c.views,v))||!c.wheels)throw Error('Неверный паспорт R13');for(const id of ids)c.views[id]=validateView(c.views[id]);for(const key of ['design','tireStyle','rimColor','retroCapScalePct'])if(!Object.hasOwn(c.wheels,key))throw Error('Отсутствует '+key);W.validateAxles(c.wheels);Suspension.validate(c,standard);W.validateContactViews(c,standard);LightingPassport.validate(c,standard);return c;}
 function layout(model,id){const v=model.views[id];return {bodyDy:bodyDisplacement(model),wheels:W.geometry(model.wheels,v,standard.wheelProjection),brakes:v.brakes};}
 const renderScale=height=>height/199;
 function footprintFor(bounds,height){return (bounds[2]-bounds[0])*renderScale(height);}
