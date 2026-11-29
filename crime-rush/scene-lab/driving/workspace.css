@@ -1,0 +1,26 @@
+/* Driving Lab 2.0: shared pixel tokens; no runtime/physics overrides. */
+body{max-width:1540px}
+body>header{padding:0 0 12px}
+body>header h1{margin:8px 0 0;color:var(--cr-ui-text)}
+body>header p{margin:4px 0;color:#c5b7c7}
+body>main{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}
+#preview{min-width:0}
+#workspaceControls{gap:10px}
+.lab-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;position:sticky;top:8px;z-index:2;background:var(--cr-ui-bg);padding:8px 0}
+.lab-tabs .cr-button{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:44px;font-size:12px;padding:6px;white-space:normal}
+.lab-tabs .cr-button[aria-current="location"]{outline:2px solid var(--cr-ui-focus)}
+#workspaceControls .lab-group{scroll-margin-top:215px;margin:0}
+#workspaceControls fieldset{min-width:0;grid-column:1/-1;display:grid;gap:8px;border:1px solid var(--cr-ui-border);padding:10px}
+#workspaceControls fieldset[hidden],#timelinePanel[hidden]{display:none!important}
+#workspaceControls .lab-fields>p,#workspaceControls .lab-fields>canvas,#workspaceControls .lab-fields>section,#workspaceControls .lab-fields>button{grid-column:1/-1}
+#timelinePanel{padding:10px;min-width:0}
+#timelineTracks input,#timelineTracks select{flex:1 1 80px;width:80px}
+#timelinePanel .road-actions{display:flex;flex-wrap:wrap;gap:8px}
+#timelinePanel h2{font-size:16px}
+#preview .lab-toolbar{margin-bottom:8px}
+#preview .lab-telemetry{grid-template-columns:repeat(3,minmax(0,1fr))}
+#preview:not(.lab-expanded){position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;scrollbar-gutter:stable}
+#preview.lab-expanded{max-height:none;overflow:hidden;scrollbar-gutter:auto}
+#calibrationDock,#diagnostics{scroll-margin-top:12px}
+@media(max-width:900px),(any-pointer:coarse) and (max-height:600px){body>main{grid-template-columns:minmax(0,1fr)}#preview:not(.lab-expanded){position:static;max-height:none;overflow:visible;scrollbar-gutter:auto}.lab-tabs{grid-template-columns:repeat(4,minmax(0,1fr));position:static}.lab-tabs .cr-button{font-size:11px}#workspaceControls .lab-group{scroll-margin-top:8px}}
+@media(max-width:480px){.lab-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
