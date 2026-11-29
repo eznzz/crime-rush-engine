@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "standard": "T1-SG-1.8",
-  "status": "experimental-wheel-fit-v2-unapproved",
+  "status": "experimental-r11-wheel-settings-unapproved-fit",
   "canvas": {
     "width": 600,
     "height": 256,
@@ -25,12 +25,22 @@
       "directory": "master-white/sprites",
       "rearNose": "left",
       "wheels": {
+        "retroCapScalePct": 144,
         "design": "W03",
-        "tireStyle": "T01",
         "rimColor": "#969B9D",
-        "rimDiameterInch": 13,
-        "tireOuterDiameterMm": 550,
-        "retroCapScalePct": 144
+        "tireStyle": "T01",
+        "front": {
+          "rimDiameterInch": 13,
+          "tireOuterDiameterMm": 550,
+          "tireWidthMm": 200,
+          "outwardOffsetMm": 70
+        },
+        "rear": {
+          "rimDiameterInch": 13,
+          "tireOuterDiameterMm": 550,
+          "tireWidthMm": 215,
+          "outwardOffsetMm": 65
+        }
       },
       "bodyDy": 5,
       "views": {
@@ -43,7 +53,7 @@
               "face": 1,
               "dir": 0,
               "depth": 0,
-              "treadPx": 0
+              "referenceRadius": 47.5
             },
             {
               "id": "RL",
@@ -52,7 +62,7 @@
               "face": 1,
               "dir": 0,
               "depth": 0,
-              "treadPx": 0
+              "referenceRadius": 47.5
             }
           ],
           "brakes": []
@@ -61,53 +71,54 @@
           "wheels": [
             {
               "id": "FR",
-              "x": 205,
+              "x": 211.055,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "FL",
-              "x": 395,
+              "x": 388.945,
               "ground": 240,
               "face": 0,
               "dir": 1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             }
           ],
-          "brakes": []
+          "brakes": [],
+          "outwardOffsetMm": 30
         },
         "front-turn-01": {
           "wheels": [
             {
               "id": "RL",
-              "x": 442,
+              "x": 431.769,
               "ground": 222,
               "face": 0.12,
               "dir": 1,
               "depth": -1,
-              "treadPx": 9
+              "referenceRadius": 40
             },
             {
               "id": "FR",
-              "x": 164,
+              "x": 175.753,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "FL",
-              "x": 389,
+              "x": 377.59,
               "ground": 240,
               "face": 0.24,
               "dir": 1,
               "depth": 0,
-              "treadPx": 14
+              "referenceRadius": 47
             }
           ],
           "brakes": []
@@ -116,30 +127,30 @@
           "wheels": [
             {
               "id": "RL",
-              "x": 448,
+              "x": 437.903,
               "ground": 222,
               "face": 0.2,
               "dir": 1,
               "depth": -1,
-              "treadPx": 11
+              "referenceRadius": 40
             },
             {
               "id": "FR",
-              "x": 150,
+              "x": 161.753,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "FL",
-              "x": 366,
+              "x": 354.865,
               "ground": 240,
               "face": 0.32,
               "dir": 1,
               "depth": 0,
-              "treadPx": 15
+              "referenceRadius": 47
             }
           ],
           "brakes": []
@@ -148,21 +159,21 @@
           "wheels": [
             {
               "id": "RR",
-              "x": 204,
+              "x": 211.123,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "RL",
-              "x": 396,
+              "x": 388.877,
               "ground": 240,
               "face": 0,
               "dir": 1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -178,36 +189,37 @@
               50,
               15
             ]
-          ]
+          ],
+          "outwardOffsetMm": 30
         },
         "rear-turn-01": {
           "wheels": [
             {
               "id": "FL",
-              "x": 157,
+              "x": 166.942,
               "ground": 221,
               "face": 0.11,
               "dir": -1,
               "depth": -1,
-              "treadPx": 8
+              "referenceRadius": 40
             },
             {
               "id": "RL",
-              "x": 199,
+              "x": 210.813,
               "ground": 240,
               "face": 0.22,
               "dir": -1,
               "depth": 0,
-              "treadPx": 12
+              "referenceRadius": 47
             },
             {
               "id": "RR",
-              "x": 427,
+              "x": 414.891,
               "ground": 240,
               "face": 0,
               "dir": 1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -229,30 +241,30 @@
           "wheels": [
             {
               "id": "FL",
-              "x": 139,
+              "x": 148.839,
               "ground": 224,
               "face": 0.18,
               "dir": -1,
               "depth": -1,
-              "treadPx": 9
+              "referenceRadius": 40
             },
             {
               "id": "RL",
-              "x": 212,
+              "x": 223.551,
               "ground": 240,
               "face": 0.3,
               "dir": -1,
               "depth": 0,
-              "treadPx": 14
+              "referenceRadius": 47
             },
             {
               "id": "RR",
-              "x": 449,
+              "x": 436.891,
               "ground": 240,
               "face": 0,
               "dir": 1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -274,30 +286,30 @@
           "wheels": [
             {
               "id": "FL",
-              "x": 137,
+              "x": 146.685,
               "ground": 225,
               "face": 0.25,
               "dir": -1,
               "depth": -1,
-              "treadPx": 10
+              "referenceRadius": 40
             },
             {
               "id": "RL",
-              "x": 229,
+              "x": 240.297,
               "ground": 240,
               "face": 0.36,
               "dir": -1,
               "depth": 0,
-              "treadPx": 15
+              "referenceRadius": 47
             },
             {
               "id": "RR",
-              "x": 455,
+              "x": 442.891,
               "ground": 240,
               "face": 0,
               "dir": 1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -319,30 +331,30 @@
           "wheels": [
             {
               "id": "FL",
-              "x": 135,
+              "x": 144.603,
               "ground": 225,
               "face": 0.28,
               "dir": -1,
               "depth": -1,
-              "treadPx": 10
+              "referenceRadius": 40
             },
             {
               "id": "RL",
-              "x": 236,
+              "x": 247.098,
               "ground": 240,
               "face": 0.4,
               "dir": -1,
               "depth": 0,
-              "treadPx": 15
+              "referenceRadius": 47
             },
             {
               "id": "RR",
-              "x": 461,
+              "x": 448.891,
               "ground": 240,
               "face": 0,
               "dir": 1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -364,30 +376,30 @@
           "wheels": [
             {
               "id": "FL",
-              "x": 129,
+              "x": 138.407,
               "ground": 226,
               "face": 0.34,
               "dir": -1,
               "depth": -1,
-              "treadPx": 12
+              "referenceRadius": 40
             },
             {
               "id": "RL",
-              "x": 251,
+              "x": 261.752,
               "ground": 240,
               "face": 0.46,
               "dir": -1,
               "depth": 0,
-              "treadPx": 16
+              "referenceRadius": 47
             },
             {
               "id": "RR",
-              "x": 471,
+              "x": 458.891,
               "ground": 240,
               "face": 0,
               "dir": 1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -414,12 +426,22 @@
       "directory": "yaichnitsa-r5/sprites",
       "rearNose": "right",
       "wheels": {
+        "retroCapScalePct": 144,
         "design": "W03",
+        "rimColor": "#969B9D",
         "tireStyle": "T01",
-        "rimColor": "#353535",
-        "rimDiameterInch": 13,
-        "tireOuterDiameterMm": 550,
-        "retroCapScalePct": 144
+        "front": {
+          "rimDiameterInch": 13,
+          "tireOuterDiameterMm": 550,
+          "tireWidthMm": 200,
+          "outwardOffsetMm": 70
+        },
+        "rear": {
+          "rimDiameterInch": 13,
+          "tireOuterDiameterMm": 550,
+          "tireWidthMm": 215,
+          "outwardOffsetMm": 65
+        }
       },
       "bodyDy": 8,
       "views": {
@@ -432,7 +454,7 @@
               "face": 1,
               "dir": 0,
               "depth": 0,
-              "treadPx": 0
+              "referenceRadius": 47.5
             },
             {
               "id": "RL",
@@ -441,7 +463,7 @@
               "face": 1,
               "dir": 0,
               "depth": 0,
-              "treadPx": 0
+              "referenceRadius": 47.5
             }
           ],
           "brakes": []
@@ -450,44 +472,45 @@
           "wheels": [
             {
               "id": "FR",
-              "x": 205,
+              "x": 211.055,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "FL",
-              "x": 398,
+              "x": 391.945,
               "ground": 240,
               "face": 0,
               "dir": 1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             }
           ],
-          "brakes": []
+          "brakes": [],
+          "outwardOffsetMm": 30
         },
         "front-turn-01": {
           "wheels": [
             {
               "id": "FR",
-              "x": 194,
+              "x": 205.753,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "FL",
-              "x": 392,
+              "x": 380.38,
               "ground": 240,
               "face": 0.15,
               "dir": 1,
               "depth": 0,
-              "treadPx": 10
+              "referenceRadius": 47
             }
           ],
           "brakes": []
@@ -496,30 +519,30 @@
           "wheels": [
             {
               "id": "RL",
-              "x": 429,
+              "x": 418.769,
               "ground": 221,
               "face": 0.12,
               "dir": 1,
               "depth": -1,
-              "treadPx": 8
+              "referenceRadius": 40
             },
             {
               "id": "FR",
-              "x": 180,
+              "x": 191.753,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "FL",
-              "x": 380,
+              "x": 368.484,
               "ground": 240,
               "face": 0.2,
               "dir": 1,
               "depth": 0,
-              "treadPx": 12
+              "referenceRadius": 47
             }
           ],
           "brakes": []
@@ -528,21 +551,21 @@
           "wheels": [
             {
               "id": "RR",
-              "x": 200,
+              "x": 207.123,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "RL",
-              "x": 401,
+              "x": 393.877,
               "ground": 240,
               "face": 0,
               "dir": 1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -558,27 +581,28 @@
               54,
               16
             ]
-          ]
+          ],
+          "outwardOffsetMm": 30
         },
         "rear-turn-01": {
           "wheels": [
             {
               "id": "RR",
-              "x": 184,
+              "x": 196.109,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "RL",
-              "x": 412,
+              "x": 400.047,
               "ground": 240,
               "face": 0.16,
               "dir": 1,
               "depth": 0,
-              "treadPx": 10
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -600,30 +624,30 @@
           "wheels": [
             {
               "id": "FL",
-              "x": 451,
+              "x": 441.082,
               "ground": 222,
               "face": 0.13,
               "dir": 1,
               "depth": -1,
-              "treadPx": 8
+              "referenceRadius": 40
             },
             {
               "id": "RR",
-              "x": 164,
+              "x": 176.109,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "RL",
-              "x": 400,
+              "x": 388.307,
               "ground": 240,
               "face": 0.26,
               "dir": 1,
               "depth": 0,
-              "treadPx": 13
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -645,30 +669,30 @@
           "wheels": [
             {
               "id": "FL",
-              "x": 463,
+              "x": 453.242,
               "ground": 223,
               "face": 0.22,
               "dir": 1,
               "depth": -1,
-              "treadPx": 10
+              "referenceRadius": 40
             },
             {
               "id": "RR",
-              "x": 138,
+              "x": 150.109,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "RL",
-              "x": 376,
+              "x": 364.703,
               "ground": 240,
               "face": 0.36,
               "dir": 1,
               "depth": 0,
-              "treadPx": 15
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -690,30 +714,30 @@
           "wheels": [
             {
               "id": "FL",
-              "x": 483,
+              "x": 473.369,
               "ground": 224,
               "face": 0.27,
               "dir": 1,
               "depth": -1,
-              "treadPx": 11
+              "referenceRadius": 40
             },
             {
               "id": "RR",
-              "x": 121,
+              "x": 133.109,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "RL",
-              "x": 362,
+              "x": 351.126,
               "ground": 240,
               "face": 0.44,
               "dir": 1,
               "depth": 0,
-              "treadPx": 15
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -735,30 +759,30 @@
           "wheels": [
             {
               "id": "FL",
-              "x": 502,
+              "x": 492.63,
               "ground": 224,
               "face": 0.35,
               "dir": 1,
               "depth": -1,
-              "treadPx": 12
+              "referenceRadius": 40
             },
             {
               "id": "RR",
-              "x": 93,
+              "x": 105.109,
               "ground": 240,
               "face": 0,
               "dir": -1,
               "depth": 0,
-              "treadPx": 20
+              "referenceRadius": 47
             },
             {
               "id": "RL",
-              "x": 334,
+              "x": 323.731,
               "ground": 240,
               "face": 0.53,
               "dir": 1,
               "depth": 0,
-              "treadPx": 16
+              "referenceRadius": 47
             }
           ],
           "brakes": [
@@ -778,5 +802,13 @@
         }
       }
     }
-  ]
+  ],
+  "wheelSettingsSource": {
+    "file": "vehicles/t1/t1-master-white/t1-master-white.json",
+    "revision": "R11",
+    "straightOutwardOffsetMm": {
+      "front": 30,
+      "rear": 30
+    }
+  }
 }

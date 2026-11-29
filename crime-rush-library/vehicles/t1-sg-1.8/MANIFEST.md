@@ -41,3 +41,7 @@ R13 и R5 доступны в Driving Lab как отдельные экспер
 ### Experimental wheel fit v2
 
 Координата x — центр полной проекции шины; treadPx — ширина протектора; ground — индивидуальный контакт дальней/ближней осей. Кузов опущен на 5 px (White) / 8 px (R5). Стартовая оценка, требует визуальной приёмки. Растры неизменны.
+
+### White R11 wheel baseline
+
+Both experimental models now use the exact wheels object from the published White R11 passport (W03, T01, #969B9D, cap 144%, front 13/550/200 mm/+70 mm, rear 13/550/215 mm/+65 mm, straight front/rear offset +30 mm). Radius, tread and offset use the R11 formulas, with separate neutral hubs, face and ground estimates for each raster. No automatic copy of R11 suspension lowering or R11 frame coordinates. Initial bodyDy corrections from wheel-fit v2 are provisional. Mission routing is unchanged in this change.
