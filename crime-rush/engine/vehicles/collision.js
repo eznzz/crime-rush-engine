@@ -42,7 +42,9 @@ function playerTrafficPosition(){
  const calibrated=native?{footprint:native.footprint(frame,h)}:experimental?CrimeRushVehiclePose.layout(frame,px,PLAYER_GROUND_Y,h):null;
  if(calibrated)px=motorwayPreviewPlayerX(W/2+x*450,z,calibrated.footprint/(2*p.half));
  const bounds=calibrated?{left:px-calibrated.footprint/2,right:px+calibrated.footprint/2}:collisionBounds(frame,px,h);
- const halfWidth=calibrated||asset?.naturalWidth?Math.max(px-bounds.left,bounds.right-px)/p.half:.13;
+ // Keep the existing minimum T1 road safety envelope even for narrow artwork.
+ const measuredHalfWidth=calibrated||asset?.naturalWidth?Math.max(px-bounds.left,bounds.right-px)/p.half:.13;
+ const halfWidth=native?Math.max(.13,measuredHalfWidth):measuredHalfWidth;
  return {z,lane:typeof logicalLane==='function'?logicalLane(z,(px-p.center)/p.half):(px-p.center)/p.half,halfWidth,px,w:bounds.right-bounds.left,h,...bounds};
 }
 let impactTime=0,impactDirection=1,gameOver=false;
