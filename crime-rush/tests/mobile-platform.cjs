@@ -28,7 +28,21 @@ async function geometry(page,path,selector,kind){
   if(path.includes('/road/')||path.includes('/driving/')){
     await page.setViewportSize(sizes[3]);const frame=page.locator('iframe').first();await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});
     const normal=await frame.boundingBox();assert.ok(normal&&normal.height>=259,path+' embedded preview too short');
-    const expand=page.locator(selector);await expand.tap();
+    const expand=page.locator(selector);
+    // Chromium's real fullscreen window cannot be resized through setViewportSize.
+    // Exercise its actual enter/exit path first; rotate the supported CSS fallback separately.
+    if(path.includes('/road/')){
+      await expand.tap();
+      await page.waitForFunction(()=>document.fullscreenElement||document.querySelector('.road-expanded'));
+      const nativeBox=await frame.boundingBox();
+      assert.ok(nativeBox&&nativeBox.height>0&&nativeBox.y>=0,path+' fullscreen preview missing');
+      await expand.tap();
+      await page.waitForFunction(()=>!document.fullscreenElement&&!document.querySelector('.road-expanded'));
+      // Make the existing requestFullscreen failure path deterministic in both browsers.
+      await page.locator('#roadPreview').evaluate(el=>Object.defineProperty(el,'requestFullscreen',{configurable:true,value:()=>Promise.reject(new Error('QA: fullscreen unavailable'))}));
+    }
+    await expand.tap();
+    await page.waitForFunction(()=>!!document.querySelector('.lab-expanded,.road-expanded'));
     const expanded=await frame.boundingBox();assert.ok(expanded&&expanded.height>0&&expanded.y>=0&&expanded.y+expanded.height<=sizes[3].height+2,path+' expanded viewport '+JSON.stringify(expanded));
     await page.setViewportSize(sizes[1]);await page.locator('#crimeRushOrientation').waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});const rotated=await frame.boundingBox();assert.ok(rotated&&rotated.height>0&&rotated.y+rotated.height<=sizes[3].height+2,path+' rotated expanded preview '+JSON.stringify(rotated));
     await expand.tap();await page.waitForFunction(()=>!document.fullscreenElement&&!document.querySelector('.lab-expanded,.road-expanded'),{},{timeout:10000});

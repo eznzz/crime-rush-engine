@@ -87,3 +87,5 @@ Only navigation/catalog menus allow portrait. All active laboratories, scene/dri
 ### Mobile regression follow-up
 
 On `2c7bf21`, browser CI reported the intentionally hidden legacy Scene Lab action (#addCar) and native garage selection arrows at 44×36 CSS px on 568×320. The current mobile tests select the actual active #addT1 action; native mobile CSS now explicitly overrides the higher-specificity arrow size rules to enforce 44×44. The assertion is retained. Same-SHA CI and physical-device acceptance remain pending.
+
+Browser CI on `5a8bdeb` passed the navigation/Scene Lab mobile orientation and font checks in Chromium before stopping on a Playwright `Browser.setWindowBounds` protocol error: a native fullscreen window cannot be resized by `setViewportSize`. The new regression checks native fullscreen enter/exit separately, then explicitly exercises the supported CSS fallback through portrait/landscape rotation. Real-device native fullscreen rotation remains a manual acceptance item; the older garage 44×36 failure is addressed by `e77907b`.
