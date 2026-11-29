@@ -452,3 +452,7 @@ Grain `9e42152` all CI PASS, exact raster parity and reduced measured grain CPU 
 ### Final Performance Review — completed measurement, regression correction
 
 18637b7 native mission PASS, 24 matched blocks / 480 draws, five of six mean CPU improvements, aggregate 3.6% with equal case weight. Full CI FAIL due to invalid lowering fixture, not a demonstrated runtime defect; correct test with valid body raise and rejected-edit invariance, keep all geometry limits. See PERFORMANCE.md. Stop speculative optimization; proceed with final regression and owner acceptance only after same-SHA CI. No Stable publication, no changes to STANCE RUSH or main.
+
+### Final acceptance — visual review and owner checklist
+
+Reviewed artifacts from 18637b7 (6 native mission frames, 3 traffic frames, 10 road-light frames and 4 suspension sheets). No obvious blocking issue in overview images; not a full dynamic or owner acceptance. Current 770ddf4 unit/catalog and frozen-tree guard PASS, browser/release still running at inspection. Added [FINAL-ACCEPTANCE.md](crime-rush/docs/FINAL-ACCEPTANCE.md) with evidence links, exact local startup URLs, complete uninterrupted 360-second owner playthrough, physical device and standalone package checklist. No runtime, asset, version or STANCE RUSH changes. Keep release approval open until verified same-SHA CI and owner acceptance. No more feature work.

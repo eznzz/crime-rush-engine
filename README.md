@@ -27,3 +27,7 @@ CRIME RUSH ENGINE supports a simple pixel-art game using JavaScript and Canvas 2
 The [current minimal ROADMAP](ROADMAP.md) supersedes earlier expanded plans. See also the [engine README](crime-rush/engine/README.md) and [architecture scope](crime-rush/docs/ARCHITECTURE-TARGET.md). Stable releases and merges into main require verified tests and owner approval.
 
 Serve the repository root with `python3 -m http.server 8000`. The engine depends on the sibling library, not on a game. Games consume the drive API and shared resources. Versions are tracked independently. Historical code and original paths remain in `backup/alpha28-before-reconstruction`. Browser acceptance has passed on the last green code; current optimization and final owner/device acceptance remain open.
+
+## Final acceptance
+
+See [ENGINE 2.0 RC acceptance checklist](crime-rush/docs/FINAL-ACCEPTANCE.md): actual browser screenshot review, repeatable local startup, owner playthrough/physical-device checklist and independent release gates. Final performance feature work frozen. Last corrected CI is in progress at inspection; Stable not approved.
