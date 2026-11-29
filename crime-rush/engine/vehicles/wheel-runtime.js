@@ -7,11 +7,19 @@ function options(wheels,view,w){const {front,rear,...style}=wheels,axis=w.id[0]=
 function validateAxles(wheels){for(const [axis] of axes){const a=wheels?.[axis];if(!a||!Number.isFinite(a.rimDiameterInch)||!Number.isFinite(a.tireOuterDiameterMm)||!Number.isFinite(a.tireWidthMm)||a.tireWidthMm<135||a.tireWidthMm>325||!Number.isFinite(a.outwardOffsetMm)||a.outwardOffsetMm< -40||a.outwardOffsetMm>120)throw Error('Неверные параметры оси '+axis);raster.normalize({...wheels,...a});}}
 function geometry(wheels,view,profile){const {pixelsPerMm,referenceRadiusPx,referenceDiameterMm,neutralWidthMm}=profile;return view.wheels.map(w=>{const config=options(wheels,view,w),project=Math.sqrt(1-w.face*w.face),factor=w.referenceRadius/referenceRadiusPx,r=w.referenceRadius*config.tireOuterDiameterMm/referenceDiameterMm,tread=config.tireWidthMm*pixelsPerMm*factor*project,x=w.x+w.dir*(config.outwardOffsetMm+(config.tireWidthMm-neutralWidthMm)/2)*pixelsPerMm*factor*project;return {...w,x,r,rx:r*w.face,tread,config,y:w.ground-r};}).sort((a,b)=>a.depth-b.depth);}
 // Road-aligned wheel centres, derived from canonical views, not the current camera or yaw frame.
+function validateContactViews(model,profile){
+ for(const id of profile.views){const view=model.views[id],raw=view.wheels,projected=geometry(model.wheels,view,profile.wheelProjection);
+  if(id===profile.wheelProjection.sideView){if(raw.length!==2||raw.filter(w=>w.id.startsWith('F')).length!==1||raw.filter(w=>w.id.startsWith('R')).length!==1||Math.abs(projected[0].x-projected[1].x)<1)throw Error('Неверная база колёс: '+id);continue;}
+  const axle=id.startsWith('front-')?'F':'R',l=raw.find(w=>w.id===axle+'L'),r=raw.find(w=>w.id===axle+'R'),pl=projected.find(w=>w.id===axle+'L'),pr=projected.find(w=>w.id===axle+'R');
+  if(!l||!r||id.endsWith('-00')&&raw.length!==2||Math.abs(l.x-r.x)<1||Math.abs(pl.x-pr.x)<1||Math.sign(l.x-r.x)!==Math.sign(pl.x-pr.x))throw Error('Неверная колея ракурса: '+id);
+ }
+ return contactGeometry(model,profile);
+}
 function contactGeometry(model,profile){const p=profile.contactProjection;if(!p||!['referenceTrackPx','referenceHalfTrackLane','referenceWheelbasePx','referenceWheelbaseWorld'].every(k=>Number.isFinite(p[k])&&p[k]>0))throw Error('Invalid contact projection');
  const track=id=>{const w=geometry(model.wheels,model.views[id],profile.wheelProjection);if(w.length!==2)throw Error('Invalid axle contact geometry');return Math.abs(w[0].x-w[1].x);};
  const side=geometry(model.wheels,model.views[profile.wheelProjection.sideView],profile.wheelProjection),f=side.find(w=>w.id.startsWith('F')),r=side.find(w=>w.id.startsWith('R'));if(!f||!r)throw Error('Missing wheelbase geometry');
  const wheelbaseWorld=Math.abs(f.x-r.x)/p.referenceWheelbasePx*p.referenceWheelbaseWorld,frontHalfTrackLane=track('front-00')/p.referenceTrackPx*p.referenceHalfTrackLane,rearHalfTrackLane=track('rear-00')/p.referenceTrackPx*p.referenceHalfTrackLane;
- if(![wheelbaseWorld,frontHalfTrackLane,rearHalfTrackLane].every(v=>Number.isFinite(v)&&v>0))throw Error('Invalid wheel contacts');return Object.freeze({wheelbaseWorld,frontHalfTrackLane,rearHalfTrackLane});
+ if(![wheelbaseWorld,frontHalfTrackLane,rearHalfTrackLane].every(v=>Number.isFinite(v)&&v>0)||wheelbaseWorld>200||frontHalfTrackLane>.5||rearHalfTrackLane>.5)throw Error('Invalid wheel contacts');return Object.freeze({wheelbaseWorld,frontHalfTrackLane,rearHalfTrackLane});
 }
 function advancePhases(phase,wheels,kmh,dt){return Object.fromEntries(axes.map(([axis,key])=>[key,raster.advance(phase[key],kmh,dt,wheels[axis].tireOuterDiameterMm)]));}
 function cornerRadius(profile,view,width,radius){const p=profile.straightTireRounding;if(!p?.views.includes(view)||width<=0||radius<=0)return 0;return Math.min(p.maxPx,width*p.widthRatio,radius*p.radiusRatio,width/2,radius);}
@@ -29,5 +37,5 @@ function wheel(g,w,id,phase,speed){const side=id===profile.sideView,outer=w.x+w.
 
 return Object.freeze({draw:wheel,clear:renderer.clear,stats:renderer.stats});
 }
-const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,contactGeometry,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
+const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
 })(globalThis);

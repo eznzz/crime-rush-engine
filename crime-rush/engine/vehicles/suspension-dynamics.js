@@ -9,11 +9,18 @@ function estimateLateral(before,after,dt,{roadUnit,worldPerKmh}){
  if(!Number.isFinite(dt)||dt<=0||dt>.25||![roadUnit,worldPerKmh].every(v=>Number.isFinite(v)&&v>0)||![before,after].every(s=>s&&['lateralVelocity','curvature','speedKmh'].every(k=>Number.isFinite(s[k]))&&s.speedKmh>=0))throw Error('Invalid lateral motion sample');
  if(after.speedKmh===0)return {steeringMps2:0,curveMps2:0,accelerationMps2:0};
  const unitsPerMetre=worldPerKmh*3.6,steeringMps2=(after.lateralVelocity-before.lateralVelocity)/dt*roadUnit/unitsPerMetre,worldSpeed=mean(before.speedKmh,after.speedKmh)*worldPerKmh,curveMps2=worldSpeed*worldSpeed*mean(before.curvature,after.curvature)/unitsPerMetre;
- return {steeringMps2,curveMps2,accelerationMps2:steeringMps2+curveMps2};
+ const accelerationMps2=steeringMps2+curveMps2;if(![steeringMps2,curveMps2,accelerationMps2].every(Number.isFinite))throw Error('Nonfinite lateral acceleration');return {steeringMps2,curveMps2,accelerationMps2};
 }
-function settings(profile,input={}){const b=profile.suspensionProjection.bench,out={};for(const key of ['frequencyHz','dampingRatio','strength']){const range=b[key],v=input[key]??range.default;if(!Number.isFinite(v)||v<range.min||v>range.max)throw Error('Invalid suspension '+key);out[key]=v;}const axes={};for(const axis of ['front','rear']){const a=input[axis]??{};if(typeof a!=='object'||Array.isArray(a))throw Error('Invalid suspension axle');const values={};for(const key of ['frequencyHz','dampingRatio','strength']){const range=b[key],v=a[key]??out[key];if(!Number.isFinite(v)||v<range.min||v>range.max)throw Error('Invalid suspension '+axis+' '+key);values[key]=v;}axes[axis]=Object.freeze(values);}const wheels=wheelMap(id=>{const a=input.wheels?.[id]??{},values={};if(typeof a!=='object'||Array.isArray(a))throw Error('Invalid wheel tuning');for(const key of ['frequencyHz','dampingRatio','strength']){const range=b[key],v=a[key]??axes[axisFor(id)][key];if(!Number.isFinite(v)||v<range.min||v>range.max)throw Error('Invalid suspension '+id+' '+key);values[key]=v;}return Object.freeze(values);});return Object.freeze({...out,...axes,wheels:Object.freeze(wheels)});}
+const tuningKeys=['frequencyHz','dampingRatio','strength'];
+function validateOverrides(profile,input){
+ const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===null||Object.getPrototypeOf(v)?.constructor?.name==='Object'),check=(v,keys)=>{if(!plain(v)||Object.keys(v).some(k=>!keys.includes(k)))throw Error('Invalid suspension overrides');},b=profile.suspensionProjection.bench;
+ const tuning=(v,keys=tuningKeys)=>{check(v,keys);for(const key of tuningKeys)if(Object.hasOwn(v,key)&&(!Number.isFinite(v[key])||v[key]<b[key].min||v[key]>b[key].max))throw Error('Invalid suspension '+key);};
+ tuning(input,[...tuningKeys,'front','rear','wheels']);for(const axis of ['front','rear'])if(Object.hasOwn(input,axis))tuning(input[axis]);if(Object.hasOwn(input,'wheels')){check(input.wheels,wheelIds);for(const v of Object.values(input.wheels))tuning(v);}
+ return input;
+}
+function settings(profile,input={}){validateOverrides(profile,input);const b=profile.suspensionProjection.bench,out={};for(const key of ['frequencyHz','dampingRatio','strength']){const range=b[key],v=input[key]??range.default;if(!Number.isFinite(v)||v<range.min||v>range.max)throw Error('Invalid suspension '+key);out[key]=v;}const axes={};for(const axis of ['front','rear']){const a=input[axis]??{};if(typeof a!=='object'||Array.isArray(a))throw Error('Invalid suspension axle');const values={};for(const key of ['frequencyHz','dampingRatio','strength']){const range=b[key],v=a[key]??out[key];if(!Number.isFinite(v)||v<range.min||v>range.max)throw Error('Invalid suspension '+axis+' '+key);values[key]=v;}axes[axis]=Object.freeze(values);}const wheels=wheelMap(id=>{const a=input.wheels?.[id]??{},values={};if(typeof a!=='object'||Array.isArray(a))throw Error('Invalid wheel tuning');for(const key of ['frequencyHz','dampingRatio','strength']){const range=b[key],v=a[key]??axes[axisFor(id)][key];if(!Number.isFinite(v)||v<range.min||v>range.max)throw Error('Invalid suspension '+id+' '+key);values[key]=v;}return Object.freeze(values);});return Object.freeze({...out,...axes,wheels:Object.freeze(wheels)});}
 function settingsFor(profile,model,overrides={}){
- const saved=S.dynamicsPassport(model,profile),patch={...overrides};
+ validateOverrides(profile,overrides);const saved=S.dynamicsPassport(model,profile),patch={...overrides};
  // Explicit temporary global/axle overrides precede saved axle settings;
  // saved wheel overrides remain unless explicitly overridden per wheel.
  for(const axis of ['front','rear']){patch[axis]={...saved[axis]};for(const key of ['frequencyHz','dampingRatio','strength'])if(overrides[key]!==undefined)patch[axis][key]=overrides[key];Object.assign(patch[axis],overrides[axis]??{});}
@@ -53,5 +60,5 @@ function create(profile){
  }
  return Object.freeze({start,startDriven,reset,advance,snapshot});
 }
-const api=Object.freeze({create,settings,settingsFor,scenarios,wheelIds,estimateLateral});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushSuspensionDynamics=api;
+const api=Object.freeze({create,settings,settingsFor,validateOverrides,scenarios,wheelIds,estimateLateral});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushSuspensionDynamics=api;
 })(globalThis);

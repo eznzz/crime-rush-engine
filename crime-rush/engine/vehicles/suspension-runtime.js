@@ -33,7 +33,11 @@ function bodyRoll(model,profile,view,bob=0,differencePx=0,{mirror=false}={}){
  const p=profile.suspensionProjection,r=p.roll,offset=renderOffset(model,profile,bob),base={angleDeg:0,offsetPx:offset,pivotX:r?.pivotX??profile.canvas.anchorX,pivotY:p.referenceBodyBottomY,limited:false};
  if(!Number.isFinite(differencePx))throw Error('Invalid body roll difference');
  if(!r||differencePx===0||!(/^(front|rear)-/.test(view)))return base;
- const direction=(view.startsWith('front-')?-1:1)*(mirror?-1:1),requested=Math.atan2(differencePx,r.referenceTrackPx)*180/Math.PI*direction,bounds=travelLimits(model,profile),upper=bounds.max,lower=bounds.min,angleLimit=model.suspension?.dynamics?.maxRollDeg??r.maxAngleDeg,span=r.referenceHalfWidthPx;
+ // Use the visible primary axle's calibrated hub labels. A mirrored
+ // artwork represents the opposite side, so swap the local L/R mapping.
+ const axle=view.startsWith('front-')?'F':'R',hubs=model.views[view]?.wheels??[],left=hubs.find(w=>w.id===axle+'L'),right=hubs.find(w=>w.id===axle+'R');
+ if(!left||!right||left.x===right.x)throw Error('Invalid roll handedness');
+ const direction=Math.sign(right.x-left.x)*(mirror?-1:1),requested=Math.atan2(differencePx,r.referenceTrackPx)*180/Math.PI*direction,bounds=travelLimits(model,profile),upper=bounds.max,lower=bounds.min,angleLimit=model.suspension?.dynamics?.maxRollDeg??r.maxAngleDeg,span=r.referenceHalfWidthPx;
  const maxAngle=Math.asin(Math.min(1,(upper-lower)/(2*span)))*180/Math.PI,angleDeg=Math.max(-Math.min(angleLimit,maxAngle),Math.min(angleLimit,maxAngle,requested)),edge=span*Math.abs(Math.sin(angleDeg*Math.PI/180)),offsetPx=Math.max(lower+edge,Math.min(upper-edge,offset));
  return {...base,angleDeg:angleDeg||0,offsetPx:offsetPx||0,limited:Math.abs(angleDeg-requested)>1e-9||Math.abs(offsetPx-offset)>1e-9};
 }
