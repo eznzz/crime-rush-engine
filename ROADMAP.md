@@ -128,3 +128,7 @@ Vehicle Lab Standard v1, профиль типа T1 v1 (исторический
 ### Engine 2.0 — Input / Renderer Migration
 
 Выделены Input State, Projection State и Canvas Surface с независимым состоянием и тестами. Старый рендерер пока работает через адаптер; следующий шаг — перенос оставшихся зависимостей рендера, мира и транспорта в экземпляры.
+
+### Engine 2.0 — Unified Engine Instance
+
+Публичный API композиции экземпляра: initialize/start/pause/resume/stop/tick/snapshot/dispose; адаптер сцены управляет собственным рендерером и ресурсами. Приёмка двух экземпляров Scene Runtime в одном документе. Полный дорожный экземпляр остаётся следующим этапом.
