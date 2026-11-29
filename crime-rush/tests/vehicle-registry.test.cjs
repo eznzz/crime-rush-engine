@@ -21,6 +21,6 @@ const vehicleRoot=path.join(lib,'vehicles'),standardsRoot=path.join(vehicleRoot,
 assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),['README.md','catalog.js','physics','standards','t1']);
 assert.deepEqual(fs.readdirSync(standardsRoot).sort(),['t1.json','vehicle-lab-standard.json']);
 for(const name of ['VEHICLE-STANDARD.md','VEHICLE-T1-STANDARD.md'])assert.ok(fs.existsSync(path.join(lib,'docs',name)),name);
-assert.ok(!s.CrimeRushResourceManifest.some(p=>/^vehicles\\/t1-sg-/.test(p)));
+assert.ok(!s.CrimeRushResourceManifest.some(p=>p.startsWith('vehicles/t1-sg-')));
 for(const d of U.nativeModels){const dir=path.dirname(path.join(lib,d.passport));assert.deepEqual(fs.readdirSync(dir).sort(),['artwork.json','sprites','vehicle.json']);assert.deepEqual(fs.readdirSync(path.join(dir,'sprites')).sort(),t1.generationArchive.files.slice().sort());}
 console.log('Current VLS structure: only two canonical T1 models, ten original frames each; historical standards excluded');
