@@ -15,6 +15,7 @@ async function start(){
      const travel=experimental?root.CrimeRushDrivingLab.advance(dt,command.gas,command.brake):dt*driveVelocity*3*DRIVE_WORLD_SPEED;
      const next=world.advance(dt,travel);t=next.time;distance=next.distance;
      root.CrimeRushRoadLab.tickDrive(dt);
+     root.CrimeRushDrivingLab.publishVehicleState();
     }
     simulationMs+=performance.now()-mark;
    },

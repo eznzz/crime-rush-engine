@@ -41,7 +41,7 @@ async function open(library,id){
  function draw(ctx,view,x,y,width,opts={}){assertSize(width);const image=frame(view,opts),s=width/d.canvas.width;ctx.save();try{ctx.imageSmoothingEnabled=false;ctx.translate(x,y);if(opts.mirror)ctx.scale(-1,1);ctx.drawImage(image,-d.canvas.anchorX*s,-d.canvas.anchorY*s,d.canvas.width*s,d.canvas.height*s);}finally{ctx.restore();}}
  function dispose(){if(!disposed){disposed=true;instance.dispose();}}
  function live(fn){return (...args)=>{if(disposed)throw Error('Vehicle runtime disposed: '+d.id);return fn(...args);};}
- return Object.freeze({definition:d,load,preload:()=>Promise.all(d.views.map(load)),frame,capture,draw,dispose,getConfig:live(instance.getConfig),setView:live(instance.setView),setBodyDy:live(instance.setBodyDy),validateView:live(instance.validateView),installConfig:live(instance.installConfig)});
+ return Object.freeze({definition:d,load,preload:()=>Promise.all(d.views.map(load)),frame,capture,draw,dispose,getConfig:live(instance.getConfig),setView:live(instance.setView),setBodyDy:live(instance.setBodyDy),validateView:live(instance.validateView),installConfig:live(instance.installConfig),snapshot:live(instance.vehicleSnapshot),updateState:live(instance.updateVehicleState),applySnapshot:live(instance.applyVehicleSnapshot)});
 }
 root.CrimeRushVehicleRuntime=Object.freeze({open,measure,drawCaptured});
 })(globalThis);
