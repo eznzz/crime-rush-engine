@@ -43,14 +43,20 @@ def verify():
             n=v["file"]
             b=z.read(n) if z else (ROOT/REF["bodyDirectory"]/n).read_bytes()
             rgba,alpha,bbox,counts,chunks=inspect(b)
-            require(sha(alpha)==v["alphaSHA256"] and bbox==v["alpha128Bounds"] and counts==v["alphaCounts"], n+": alpha differs")
-            if not z:
-                require(len(b)==v["bytes"] and sha(b)==v["sha256"] and sha(rgba)==v["rgbaSHA256"] and chunks==v["riffChunks"], n+": master bytes differ")
-                require(hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==v["gitBlobSHA1"] and f"{zlib.crc32(b):08x}"==v["crc32"], n+": Git/CRC mismatch")
+            if REF.get("integrityPolicy")=="git-blob-sha1-pinned-decode-bounds":
+                original=(ROOT/REF["bodyDirectory"]/n).read_bytes()
+                require(len(original)==v["bytes"] and hashlib.sha1(b"blob "+str(len(original)).encode()+b"\0"+original).hexdigest()==v["gitBlobSHA1"], n+": canonical Git blob differs")
+                _, original_alpha, original_bbox, _, _=inspect(original)
+                require(alpha==original_alpha and bbox==original_bbox, n+": alpha differs from current master")
+            else:
+                require(sha(alpha)==v["alphaSHA256"] and bbox==v["alpha128Bounds"] and counts==v["alphaCounts"], n+": alpha differs")
+                if not z:
+                    require(len(b)==v["bytes"] and sha(b)==v["sha256"] and sha(rgba)==v["rgbaSHA256"] and chunks==v["riffChunks"], n+": master bytes differ")
+                    require(hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==v["gitBlobSHA1"] and f"{zlib.crc32(b):08x}"==v["crc32"], n+": Git/CRC mismatch")
             print(n, "OK")
     finally:
         if z:
             z.close()
-    print("R13 OPTICS verified; artistic geometry/yaw acceptance separate.")
+    print("Current T1 master verified; artistic geometry/yaw acceptance separate.")
 if __name__=="__main__":
     verify()
