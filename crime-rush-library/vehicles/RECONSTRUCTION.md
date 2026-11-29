@@ -1,6 +1,6 @@
 # Vehicle Registry v3 — migration contract
 
-Phase 1 adds the unified discovery API in vehicles/catalog.js. The existing CrimeRushNativeVehicles R11 API, definitionFor, views, installer markers and IndexedDB records stay intact. New callers use CrimeRushVehicleRegistry (Node: catalog.unified). The unified API merges the existing personal legacy roster and published R11/R13 definitions, preserving owner, physical donor, generation and view paths. Traffic is separate. A capability gate denotes implemented paths, not a promise of finished calibration. R13 is available in Driving Lab and Scene Lab; full Vehicle Lab, garage and mission are still gated. Current physics is deliberately the existing shared baseline, not an individual car simulation. Alpha masks and original binaries are unchanged.
+Phase 1 adds the unified discovery API in vehicles/catalog.js. The existing CrimeRushNativeVehicles R11 API, definitionFor, views, installer markers and IndexedDB records stay intact. New callers use CrimeRushVehicleRegistry (Node: catalog.unified). The unified API merges the existing personal legacy roster and published R11/R13 definitions, preserving owner, physical donor, generation and view paths. Traffic is separate. A capability gate denotes implemented paths, not a promise of finished calibration. R13 is available in Driving Lab and Scene Lab; garage and mission are still gated. Current physics is deliberately the existing shared baseline, not an individual car simulation. Alpha masks and original binaries are unchanged.
 
 ## Migration order
 1. Unified catalog, discovery, selection and angle-control regression.
@@ -15,3 +15,9 @@ Do not promote experimental R13/R5 to production or copy R11 calibration coordin
 ## Phase 2a — scene compositor
 
 `engine/vehicles/runtime.js` dispatches native rendering by registry generation, with one R13 instance per model. Scene Lab keeps its existing preset schema, native R11 defaults, character rendering and per-frame cache; both R13 models are now selectable with all ten views. Their calibration remains experimental. The same adapter can subsequently serve the garage, Vehicle Lab and mission departure. No old files or saved scene IDs are migrated.
+
+## Phase 3 — Vehicle Lab 3.0
+
+R11 remains on its original editor and IndexedDB v2. A new R13 tab uses the registry, its own versioned IndexedDB, original WebP bytes and the shared instance renderer. Both published R13 models can be calibrated as local copies; published assets are not writable. New R13 variants require exactly ten root lossless WebP files and exact decoded alpha comparison with White R13. Independent R5 is grandfathered only by its published byte hashes; no exception for new imports. Working-copy JSON/ZIP exports are review artifacts, not a deployment installer. Physics, exhaust and automatic publication are not yet migrated.
+
+JSON calibration import is supported for the matching ID/source. The review ZIP is not an automatic library installation package. Browser checks from PR #209: signed-angle Driving Lab passed; Scene Lab selection test timed out. This branch adds explicit state/error assertions after each scene selection; the failure must be resolved before release.
