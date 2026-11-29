@@ -133,16 +133,12 @@ window.DriveScenery=(()=>{
   }
   c.restore();
  }
- function verge(c,project,distance,depth,W,queue,forest=false,earlyCull=false){
+ function verge(c,project,distance,depth,W,queue,forest=false){
   c.save();c.imageSmoothingEnabled=false;
-  // Both road projections use q=1/(1+z/155). Keep the original .085
-  // visibility threshold and an extra whole row at the floating-point boundary.
-  const step=31,first=Math.floor(distance/step),fullLast=Math.ceil((distance+depth)/step),last=earlyCull?Math.min(fullLast,Math.ceil((distance+Math.min(depth,155*(1/.085-1)))/step)+1):fullLast;
-  const route=earlyCull?window.CrimeRushMissionBridge?.worldRoute?.():null;
+  const step=31,first=Math.floor(distance/step),last=Math.ceil((distance+depth)/step);
   for(let i=last;i>=first;i--)for(const side of [-1,1])for(let j=0;j<7;j++){
    const n=i*173+side*53+j*31,z=i*step+hash(n+1)*step-distance;
-   if(earlyCull&&(z<0||z>depth||1/(1+z/155)<.085||hash(n+6)<.22))continue;
-   const localForest=(earlyCull?route:window.CrimeRushMissionBridge?.worldRoute?.())?window.CrimeRushEnvironment.routeAt(distance+z)==='forest':forest;if(earlyCull&&j>=(localForest?7:2))continue;if(window.CrimeRushFuelPickups?.accessAt(distance+z,side,15))continue;if(j>=(localForest?7:2)||window.CrimeRushEnvironment?.layerAt?.('grass',distance+z,true)===false)continue;if((!earlyCull&&(z<0||z>depth||hash(n+6)<.22))||DriveCrossroads.blocked(distance+z,35))continue;
+   const localForest=window.CrimeRushMissionBridge?.worldRoute?.()?window.CrimeRushEnvironment.routeAt(distance+z)==='forest':forest;if(window.CrimeRushFuelPickups?.accessAt(distance+z,side,15))continue;if(j>=(localForest?7:2)||window.CrimeRushEnvironment?.layerAt?.('grass',distance+z,true)===false)continue;if(z<0||z>depth||hash(n+6)<.22||DriveCrossroads.blocked(distance+z,35))continue;
    const p=project(z);if(p.q<.085)continue;
    const lane=j<2?1.29+j*.19+hash(n+2)*.13:1.85+(j-2)*.86+hash(n+2)*.72;
    const x=p.center+side*p.half*lane;

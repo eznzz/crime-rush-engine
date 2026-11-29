@@ -6,7 +6,7 @@
 
 ## Актуальный статус — 29.11.2026
 
-**CRIME RUSH ENGINE 2.0: Release Candidate, этап Performance Optimization.** Функциональный объём V1 закрыт; продолжаются проверка производительности и финальная приёмка. Это не публикация Stable и не изменение VERSION. Состояние кода на `fd1eeb8`. Ниже зафиксирован актуальный статус; прежние записи ROADMAP — история работ, а не новые обязательства. 
+**CRIME RUSH ENGINE 2.0: Release Candidate, этап Performance Optimization.** Функциональный объём V1 закрыт; продолжаются проверка производительности и финальная приёмка. Это не публикация Stable и не изменение VERSION. Предыдущий снимок `fd1eeb8`; актуализация отражает успешную проверку wet/sky, отказ от verge и кандидат Vehicle Render. Ниже зафиксирован актуальный статус; прежние записи ROADMAP — история работ, а не новые обязательства. 
 
 ### Выполненные работы
 
@@ -30,13 +30,13 @@
 |---|---|---|
 | Профилирование | Расширены замеры FPS, P50/P95/P99, симуляции, landscape/painter, количества слоёв, зернистости, неба, мокрой поверхности, дождя, света и verge. | Фиксированное качество 1 только в тестовых окнах; обычная адаптация сохранена. |
 | Road Surface | `9e42152`: подтверждено уменьшение среднего CPU времени зернистости в нескольких сравнениях при одинаковом качестве; общий FPS неоднозначен. | Полный CI PASS; 6 точных растровых сравнений; кеш до 320 строк, 180 КиБ числовых данных. |
-| Sky & Atmosphere | `c408767`: кеш точных палитр до 24 записей. Unit/catalog PASS; расширенный тест остановился из-за отсутствия дальнейшего движения. | `11a742d` исправляет методику замера; повторная растровая проверка и CI ещё не подтверждены. |
-| Wet Surface & Rain | `11a742d`: кеш неизменных выборок (64 строки/22.5 КиБ числовых данных) и до 320 цветов; отдельно измеряются дождь и стекло, частицы не упрощены. | Unit/catalog PASS; browser/release выполняется на момент проверки. |
-| World Scenery | `fd1eeb8`: ранний отбор уже невидимой придорожной травы при прежнем q=.085, без изменения порога. | Unit/catalog PASS; browser/release выполняется. 22 замера, проверки зернистости, неба, мокрого слоя, verge pixel/order parity предусмотрены тестом. |
-| Vehicle Render | Следующий кандидат — только после анализа предыдущих замеров; проверить композицию кузова/колёс, не менять паспорта/исходные спрайты. | Не реализовано. |
+| Sky & Atmosphere | `c408767`: кеш точных палитр до 24 записей. Unit/catalog PASS; расширенный тест остановился из-за отсутствия дальнейшего движения. | `11a742d`: полный CI PASS; 16 точных растровых сравнений неба. |
+| Wet Surface & Rain | `11a742d`: кеш неизменных выборок (64 строки/22.5 КиБ числовых данных) и до 320 цветов; отдельно измеряются дождь и стекло, частицы не упрощены. | `11a742d`: полный CI PASS; 16 растровых сравнений мокрого слоя. Дождь/стекло ~0,15–0,17 мс в дождь, дальнейшее упрощение не требуется. |
+| World Scenery | Кандидат `fd1eeb8` отвергнут: замеры не подтвердили пользу; один растровый тест не содержал травы. Исходный алгоритм восстановлен. | Сохранены тайминги verge; полный CI после восстановления pending. |
+| Vehicle Render | Точный кеш раскладки кузова/колёс текущего паспорта и ракурса (до 10 записей на экземпляр); очистка при смене/редактировании/освобождении. | Реализовано; проверки 20 ракурсов и измерение composition CPU pending. |
 | Final Performance Review | Сопоставить локальные времена стадий, FPS/P95/P99, качество, позицию, объём кешей и визуальное совпадение. | Оставить только оправданные изменения; стабильные 60 FPS пока не доказаны. |
 
-Последний полностью зелёный коммит кода: [9e42152](https://github.com/eznzz/crime-rush-engine/commit/9e42152f6ca7abef5821d19f99de8bcc8d8d2d4f), [CI 46300117097](https://github.com/eznzz/crime-rush-engine/actions/runs/46300117097). Текущие проверки: [wet](https://github.com/eznzz/crime-rush-engine/actions/runs/46301450393), [scenery](https://github.com/eznzz/crime-rush-engine/actions/runs/46301802847). Не переносить успешность предыдущего SHA на новый. Измерения и ограничения: [PERFORMANCE.md](crime-rush/docs/PERFORMANCE.md).
+Последний подтверждённый полностью зелёный коммит кода: [11a742d](https://github.com/eznzz/crime-rush-engine/commit/11a742dd97b5925bddf2d03c8a50e3610b301183), [CI 46301450393](https://github.com/eznzz/crime-rush-engine/actions/runs/46301450393). [Scenery CI](https://github.com/eznzz/crime-rush-engine/actions/runs/46301802847) FAIL (непустой verge case отсутствовал); кандидат снят. Новый CI pending. Не переносить успешность предыдущего SHA на новый. Измерения и ограничения: [PERFORMANCE.md](crime-rush/docs/PERFORMANCE.md).
 
 ### Будущие работы — в порядке выполнения
 
@@ -440,3 +440,7 @@ Grain `9e42152` all CI PASS, exact raster parity and reduced measured grain CPU 
 ### Performance Optimization — World Scenery candidate
 
 `11a742d` unit/catalog PASS, browser/release and sky/wet benchmark still pending at inspection. Native grass verge uses early rejection of already-invisible candidates before route/fuel/junction checks; conservative depth cutoff from existing perspective q=.085, preserve all final tests and pixel output. Measure verge submission and compare previous combined caches vs all in clear day; add isolated verge raster and queue-order parity. Legacy defaults unchanged. No new game systems or STANCE RUSH edits. New CI pending; do not claim FPS gains until verified.
+
+### Performance Optimization — candidate review / Vehicle Render
+
+`11a742d` all CI PASS, exact sky/wet parity. `fd1eeb8` no demonstrated verge benefit and failed nonempty grass test; restore original scenery.js byte-for-byte, retain profiling and prior 20 captures and parity. Add private native selected-view layout cache (10 entries/instance), invalidation and all-view exact raster checks, composition timings. No changes to STANCE RUSH, resources or geometry. Vehicle gain unconfirmed; next final controlled performance comparison, visual/device acceptance and release gates.
