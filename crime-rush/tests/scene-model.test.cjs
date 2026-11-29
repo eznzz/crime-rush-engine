@@ -58,6 +58,6 @@ assert.equal(atmos.resolve({time:'sunset',weather:'fog'},ap).fogColor,'#ebcec1')
  scene.actors=scene.actors.filter(o=>o.kind==='vehicles');for(const o of scene.actors)o.shadow=true;scene.actors.push({...a,id:'second',x:550,mirror:false});
  assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-turn-05']);renderer.draw(0,false);
  assert.ok(calls.some(c=>c[0]==='translate'&&c[1]===a.x&&c[2]===a.y));assert.ok(calls.some(c=>c[0]==='scale'&&c[1]===-1&&c[2]===1));
- assert.ok(calls.some(c=>c[0]==='drawImage'&&c[2]===-150&&c[3]===-120&&c[4]===300&&c[5]===128));
- assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-20']);console.log('T1 Scene Lab: ten views, legacy catalog isolation, mirror, shared frame cache and garage scale OK');
+ const scale=a.height/199;assert.equal(model.registry.get(a.sprite).referenceHeight,199);assert.ok(calls.some(c=>c[0]==='drawImage'&&[-300*scale,-240*scale,600*scale,256*scale].every((v,i)=>Math.abs(c[i+2]-v)<1e-9)));
+ assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-turn-05']);console.log('T1 Scene Lab: ten views, legacy catalog isolation, mirror, shared frame cache and garage scale OK');
 })().catch(e=>{console.error(e);process.exitCode=1;});

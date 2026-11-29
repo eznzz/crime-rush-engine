@@ -20,7 +20,7 @@ for v in m["views"]:
     require(len(b)==v["bytes"] and hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==v["gitBlobSHA1"], n+": Git blob mismatch")
     _, alpha, bounds, counts, _ = inspect(b)
     require(counts["zero"] > 0 and counts["partial"]+counts["opaque"] > 0, n+": invalid transparency")
-    _, master_alpha, _, _, _ = inspect((root/ref["bodyDirectory"]/n).read_bytes())
+    _, master_alpha, _, _, _ = inspect((root/"t1-master-white"/ref["bodyDirectory"]/n).read_bytes())
     delta = sum(a!=b for a,b in zip(alpha,master_alpha))
     print(n, "OK", bounds, "alpha differences", delta)
 print("Current Yaichnitsa bodies verified; wheel and light fit requires visual review.")
