@@ -84,6 +84,11 @@
   html[data-cr-mobile="garage"] #stanceRushNav.mission-pair .stance-rush-menu-items { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
   html[data-cr-mobile="garage"] #stanceRushNav.mission-pair .character-row { grid-column:1/-1; grid-template-columns:44px minmax(0,1fr) 44px; }
   html[data-cr-mobile="garage"] #stanceRushNav.mission-pair #racePair button { min-height:44px; height:auto; min-width:0; white-space:normal; overflow-wrap:anywhere; }
+  /* Existing mission menu has three-ID rules for these arrows. Match that
+     specificity plus the native mobile scope; never alter the frozen game. */
+  html[data-cr-mobile="garage"] #stanceRushNav.mission-pair #racePair :is(#pairPrev,#pairNext) {
+    box-sizing:border-box; min-height:44px; height:44px; width:100%; min-width:44px;
+  }
   html[data-cr-mobile="drive"] #mobileDrive .drive-steer,html[data-cr-mobile="drive"] #mobileDrive .drive-pedals { gap:6px; }
   html[data-cr-mobile="drive"] #mobileDrive button { width:clamp(44px,12vh,60px); height:clamp(44px,14vh,62px); }
   html[data-cr-mobile="drive"] #mobileDrive .gas-pedal { height:clamp(50px,19vh,74px); width:clamp(44px,12vh,56px); }

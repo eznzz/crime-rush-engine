@@ -83,3 +83,7 @@ The previous same-SHA unit/catalog/browser CI passed on abb0077. It does not cer
 ### Landscape First v1.1 — owner-confirmed orientation gate
 
 Only navigation/catalog menus allow portrait. All active laboratories, scene/drive/garage previews and every ENGINE mission stage use the original STANCE rotate-device dialog. Same-origin iframe stages inherit the top-level gate; pause motion and clear input on portrait, resume without reload or changing manual pause. New orientation regression and physical-device acceptance required. No STANCE RUSH source, artwork, physics or version changes. CI pending.
+
+### Mobile regression follow-up
+
+On `2c7bf21`, browser CI reported the intentionally hidden legacy Scene Lab action (#addCar) and native garage selection arrows at 44×36 CSS px on 568×320. The current mobile tests select the actual active #addT1 action; native mobile CSS now explicitly overrides the higher-specificity arrow size rules to enforce 44×44. The assertion is retained. Same-SHA CI and physical-device acceptance remain pending.
