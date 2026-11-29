@@ -196,6 +196,12 @@
         "nearWidth": 0.045,
         "farWidth": 0.34,
         "alpha": 0.84
+      },
+      "atmosphere": {
+        "ambientContrast": 0.65,
+        "rainLoss": 0.18,
+        "wetReflection": 0.24,
+        "reflectionWidth": 0.24
       }
     }
   }
