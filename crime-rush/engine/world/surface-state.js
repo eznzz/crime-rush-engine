@@ -19,5 +19,16 @@ function wheelContacts({from,to,lane,fromLane=lane,geometry,environment,shoulder
  const wheels={};for(const [axis,offset,half] of [['front',g.wheelbaseWorld,g.frontHalfTrackLane],['rear',0,g.rearHalfTrackLane]])for(const [side,sign] of [['Left',-1],['Right',1]]){const lateral=half*sign;wheels[axis+side]={...wheelSweep(from+offset,to+offset,fromLane+lateral,lane+lateral,environment,{shoulderAt}),world:to+offset,lane:lane+lateral};}
  const combine=(a,b)=>({...(a.load>=b.load?a:b),load:(a.load+b.load)/2});return {front:combine(wheels.frontLeft,wheels.frontRight),rear:combine(wheels.rearLeft,wheels.rearRight),wheels};
 }
-const api=Object.freeze({hash,noise,shoulder,stepFor,feature,sample,sweep,axles,wheelContacts});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushSurfaceState=api;
+// A conservative envelope for a road-aligned vehicle. Permission is supplied
+// by the environment catalog, not by the optional suspension subsystem.
+function shoulderBounds({allowed,world,halfWidth,wheelbaseWorld,available=()=>false,blocked=()=>true}){
+ if(![world,halfWidth,wheelbaseWorld].every(Number.isFinite)||halfWidth<=0||halfWidth>=.97||wheelbaseWorld<=0||wheelbaseWorld>200)throw Error('Invalid shoulder driving geometry');
+ const base=.97-halfWidth,normal={min:-base,max:base,active:false,reason:'terrain'};
+ if(allowed!==true)return normal;
+ const p=profile.shoulderDriving;if(blocked(world,world+wheelbaseWorld,p.junctionMarginWorld))return {...normal,reason:'junction'};
+ const steps=Math.max(1,Math.ceil(wheelbaseWorld/p.sampleStepWorld));let left=p.maxOuterLane,right=p.maxOuterLane;
+ for(let i=0;i<=steps;i++){const at=world+wheelbaseWorld*i/steps;if(!available(at))return {...normal,reason:'no-soil'};left=Math.min(left,1+shoulder(at,-1).soilEnd);right=Math.min(right,1+shoulder(at,1).soilEnd);}
+ const min=-Math.max(base,left-halfWidth),max=Math.max(base,right-halfWidth);return {min,max,active:min<normal.min||max>normal.max,reason:'soil'};
+}
+const api=Object.freeze({hash,noise,shoulder,stepFor,feature,sample,sweep,axles,wheelContacts,shoulderBounds});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushSurfaceState=api;
 })(globalThis);
