@@ -29,3 +29,9 @@ Additional isolated source execution (not browser profiling): both published T1 
 ## Release gate
 
 Fix SUS-A01–A04 and add regression tests, perform missing-script and lifecycle checks, profile real browser performance with effect toggles and both vehicles, verify all supported views and wheel contact alignment visually with owner, and pass all three CI groups at the resulting commit. Keep published passports/art/Legacy unchanged and do not merge main without approval. Stable designation is limited to the agreed visual suspension scope.
+
+## Stabilization changes
+
+SUS-A01: roll sign now derives from the labelled primary axle's calibrated coordinates per view, with explicit mirrored L/R remapping. Regression verifies displacement sign for both labelled sides, all supported views and mirrors. Manual owner acceptance remains necessary because the original artwork/labels are unchanged.
+
+SUS-A02: validate required primary axle pairs, exact direct-view hub counts, side axle membership and distinct projected centres before accepting a configuration. Cache immutable contact geometry and invalidate on accepted install/setView. SUS-A03: reject unknown keys, nulls and malformed override objects before merging, reject nonfinite lateral estimates. SUS-A04: clear settings, transient inputs and flags on disposal; guard every suspension mutator; test disable/re-enable/dispose and loading the road client with the dynamics implementation replaced by an empty script. Static stance stays mandatory. Hot-loop readiness uses hasRoadSuspension instead of a full snapshot. These fixes do not certify whole-engine optionality, browser performance, physical collision or visual acceptance. CI is the next gate.
