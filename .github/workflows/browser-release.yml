@@ -7,7 +7,7 @@ on:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
@@ -20,19 +20,26 @@ jobs:
       - run: node crime-rush/tests/t1-r13-drive.test.cjs
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium webkit
-      - run: |
+      - name: Browser suites (report every failure)
+        run: |
           python3 -m http.server 8000 > /tmp/crime-http.log 2>&1 &
-          node crime-rush/tests/browser-smoke.cjs
-          node crime-rush/tests/mobile-webkit.cjs
-          node crime-rush/tests/mobile-selection.cjs
-          node crime-rush/tests/scene-lab-browser.cjs
-          node crime-rush/tests/t1-r13-drive-browser.cjs
-          node crime-rush/tests/vehicle-registry-browser.cjs
-          node crime-rush/tests/vehicle-lab-r13-browser.cjs
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+          failed=0
+          for suite in browser-smoke mobile-webkit mobile-selection scene-lab-browser t1-r13-drive-browser vehicle-registry-browser vehicle-lab-r13-browser; do
+            echo "::group::$suite"
+            if node "crime-rush/tests/$suite.cjs"; then echo "PASS $suite"; else echo "::error::$suite failed"; failed=1; fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
       - run: |
+          python3 -m http.server 8000 > /tmp/crime-http-engine.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true; mv /tmp/stance-rush stance-rush' EXIT
           mv stance-rush /tmp/stance-rush
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
           ENGINE_ONLY=1 node crime-rush/tests/browser-smoke.cjs
-          mv /tmp/stance-rush stance-rush
       - run: python3 tools/build-release.py all
       - uses: actions/upload-artifact@v6
         with:

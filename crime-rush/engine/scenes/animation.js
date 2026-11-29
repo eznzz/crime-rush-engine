@@ -78,7 +78,7 @@ async function prepareDeparture(bg,car,vehicleId,geometry,cancelled=()=>false){
 }
 // Native departure uses the same ground anchor and side-wheel library as Garage.
 function nativeDepartureState(travel,pixelsPerSecond,height,elapsed,config,mmScale){
- const s=height/224,perMm=s*mmScale,phase={F:0,R:0};
+ const s=height/199,perMm=s*mmScale,phase={F:0,R:0};
  for(const [key,axis] of [['F','front'],['R','rear']])phase[key]=-travel/(perMm*config.wheels[axis].tireOuterDiameterMm/2);
  return {phase,speed:Math.max(0,pixelsPerSecond/perMm*.0036),bodyBob:Math.round(Math.sin(elapsed*.035)*.8),scale:s};
 }
