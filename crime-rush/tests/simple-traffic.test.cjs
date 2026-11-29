@@ -4,3 +4,12 @@ t.step(1/60,0);for(const [i,c] of t.snapshot().entries()){assert.equal(c.lane,be
 t.reset();t.step(1/60,66*S.WORLD_PER_KMH/60);const d=t.snapshot();assert.ok(d[0].z<before[0].z&&d[1].z>before[1].z&&d[2].z<before[2].z&&d[3].z<before[3].z);
 for(let i=0;i<36000;i++)t.step(1/60,66*S.WORLD_PER_KMH/60);for(const c of t.snapshot()){assert.ok(c.z>=T.near&&c.z<=T.far&&c.cycles>0);assert.equal(c.lane,before[c.id].lane);}
 assert.deepEqual(T.lanes.map(l=>T.physicalLane(l,.23)),[.48,.98,-.48,-.98]);t.reset();assert.deepEqual(t.snapshot(),before);t.snapshot()[0].lane=0;assert.equal(t.snapshot()[0].lane,.25);assert.throws(()=>t.step(.2,0));assert.throws(()=>t.step(.01,-1));console.log('Simple traffic fixed lanes, directions, speed, bounded recycle, reset OK');
+
+// Contact: a faster player catches the slower car in the same lane.
+// Neighbor lanes and recycled off-screen jumps must not create false hits.
+const c=T.create(S.WORLD_PER_KMH),player={z:100,lane:.25,halfWidth:.13},travel=120*S.WORLD_PER_KMH/60;
+let hits=[];for(let i=0;i<600;i++){hits=c.step(1/60,travel,player);if(hits.length)break;}assert.equal(hits.length,1);assert.equal(hits[0].id,0);assert.equal(c.collisionSnapshot().count,1);
+const stay=48*S.WORLD_PER_KMH/60;for(let i=0;i<120;i++)assert.deepEqual(c.step(1/60,stay,player),[]);assert.equal(c.collisionSnapshot().count,1);
+c.reset();for(let i=0;i<2000;i++)assert.deepEqual(c.step(1/60,travel,{...player,lane:1.5}),[]);assert.equal(c.collisionSnapshot().count,0);
+c.reset();let opposite=[];for(let i=0;i<600;i++){opposite=c.step(1/60,travel,{...player,lane:-.25});if(opposite.length)break;}assert.equal(opposite[0].direction,-1);assert.equal(opposite[0].id,2);
+c.reset();assert.deepEqual(c.collisionSnapshot(),{count:0,last:null});assert.throws(()=>c.step(1/60,0,{z:NaN,lane:0,halfWidth:.13}));console.log('Simple traffic: contact, one event per overlap, opposite, no false off-lane hit, reset OK');
