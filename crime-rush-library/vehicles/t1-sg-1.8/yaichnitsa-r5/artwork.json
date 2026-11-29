@@ -1,20 +1,15 @@
 {
   "schemaVersion": 1,
   "id": "t1-yaichnitsa-r5",
-  "title": "Яичница R5 · original views",
+  "title": "Яичница",
   "type": "t1",
   "owner": "schoolboy",
   "physicsDonor": "yaichnitsa",
   "referenceStandard": "T1-SG-1.8",
   "referenceRevision": "R13 OPTICS",
-  "status": "artwork-review-only-independent-calibration-required",
-  "runtimeEnabled": false,
+  "status": "current-upload-pixel-revalidation-required",
+  "runtimeEnabled": true,
   "canonicalAlphaMatch": false,
-  "sourceArchive": {
-    "name": "t1-yaichnitsa-r5-original-views-webp.zip",
-    "sha256": "37dccfe72b7ba6eb273903de0bf104d3dd60b0c60d18abc79a3abff106a53573",
-    "crcVerified": true
-  },
   "canvas": {
     "width": 600,
     "height": 256,
@@ -30,17 +25,8 @@
     {
       "id": "side-90",
       "file": "body-side-90.webp",
-      "bytes": 126970,
-      "sha256": "0582196f25e0e8ba187313c7bf5deca6bc4a95a8b16c179dc8c884034c698c34",
-      "gitBlobSHA1": "41df58b89740a16a8af51305fde7f5cd8f792a8b",
-      "alphaSHA256": "c4d9dd921b9d985393498c6e420f0db50948575cfe65caf10b03039e69be1176",
-      "alpha128Bounds": [
-        39,
-        41,
-        560,
-        211
-      ],
-      "alphaDifferentPixels": 35155,
+      "bytes": 147664,
+      "gitBlobSHA1": "a687de3493b3857afb5db92883a6239eb5717eed",
       "targetYaw": 90,
       "format": "WebP Lossless",
       "width": 600,
@@ -49,17 +35,8 @@
     {
       "id": "front-00",
       "file": "body-front-00.webp",
-      "bytes": 68046,
-      "sha256": "099fe87d343c34c3f9ed14f5f06b808036511acd5b4722e4742cffda3762c5e3",
-      "gitBlobSHA1": "68f54d2a56969ad88f321cc555b9db11b2492473",
-      "alphaSHA256": "e3c0837cf05f421b4e545bb5f924ec23d5aa45a27884a756774743d2e8dabf3d",
-      "alpha128Bounds": [
-        178,
-        41,
-        423,
-        216
-      ],
-      "alphaDifferentPixels": 25392,
+      "bytes": 73368,
+      "gitBlobSHA1": "28f2ddac84a6d266b9d9c04cd0ef16a4811da977",
       "targetYaw": 0,
       "format": "WebP Lossless",
       "width": 600,
@@ -68,17 +45,8 @@
     {
       "id": "front-turn-01",
       "file": "body-front-turn-01.webp",
-      "bytes": 75908,
-      "sha256": "caf26aeb03dfdf6f591447ab24485c368a75d610fa6fd2f6a22d810cae7d9ba7",
-      "gitBlobSHA1": "921489134b29aba54e190b603fbbf122a43fdba7",
-      "alphaSHA256": "f9a52ef9e1443a2dc8f07b8f5e7b282381d20033ea826078d50e86972aa8cd84",
-      "alpha128Bounds": [
-        171,
-        41,
-        428,
-        215
-      ],
-      "alphaDifferentPixels": 29428,
+      "bytes": 82024,
+      "gitBlobSHA1": "7435f113e227a89c82cbfa2f5c6ffd4a0024b726",
       "targetYaw": 3,
       "format": "WebP Lossless",
       "width": 600,
@@ -87,17 +55,8 @@
     {
       "id": "front-turn-02",
       "file": "body-front-turn-02.webp",
-      "bytes": 80052,
-      "sha256": "73399fc4c14f5bae426d836e9286ed683b8e31319ea76a2390bb5ee421514629",
-      "gitBlobSHA1": "f7b344f034b20f0ff445cb1e61f7c4f973e444d4",
-      "alphaSHA256": "c4dbe297e88face60e9ee2fea51888c761cf25fc0256336f07ab08accca1f476",
-      "alpha128Bounds": [
-        162,
-        41,
-        438,
-        215
-      ],
-      "alphaDifferentPixels": 34215,
+      "bytes": 85822,
+      "gitBlobSHA1": "56920ce8a954a454cf03d24ce8dd633f389eaff2",
       "targetYaw": 6,
       "format": "WebP Lossless",
       "width": 600,
@@ -106,17 +65,8 @@
     {
       "id": "rear-00",
       "file": "body-rear-00.webp",
-      "bytes": 67704,
-      "sha256": "974aae492815f707e937605df8a248e2f34dfdda55d1e01ef719885dbb9ce00e",
-      "gitBlobSHA1": "b21479c78217852c8c9b6b718e06b2c72f647625",
-      "alphaSHA256": "d4346606fa05099834be8b0f6739a528f430f739e34f457771b7d815085f70b1",
-      "alpha128Bounds": [
-        174,
-        41,
-        427,
-        216
-      ],
-      "alphaDifferentPixels": 19772,
+      "bytes": 73234,
+      "gitBlobSHA1": "07191339bdf4c56883b333307d2021e39cae5b8f",
       "targetYaw": 0,
       "format": "WebP Lossless",
       "width": 600,
@@ -125,17 +75,8 @@
     {
       "id": "rear-turn-01",
       "file": "body-rear-turn-01.webp",
-      "bytes": 75988,
-      "sha256": "2d810427faaa01c8954f4e82c11432ff9ece3ed5bd1ddc47a3cd2a6d693fd271",
-      "gitBlobSHA1": "2e086a84321cd8fe6c4393424d927a8014005109",
-      "alphaSHA256": "6e80c633bf2cb3407a729ba1c48b88c79f74ed6c66f7d501eb9917657969898a",
-      "alpha128Bounds": [
-        161,
-        41,
-        439,
-        216
-      ],
-      "alphaDifferentPixels": 24875,
+      "bytes": 81256,
+      "gitBlobSHA1": "5d954b452244d1e53f031d1a0dff7c80f0e4087c",
       "targetYaw": 3,
       "format": "WebP Lossless",
       "width": 600,
@@ -144,17 +85,8 @@
     {
       "id": "rear-turn-02",
       "file": "body-rear-turn-02.webp",
-      "bytes": 86976,
-      "sha256": "cd5ecdac04a9d09da0f8e629a252072d1ff296d8eb33c681485bf5d365b1700a",
-      "gitBlobSHA1": "af2c2c1a3bed20a7b0d06b33f06bf26ca4e065a3",
-      "alphaSHA256": "6253eb6965ca416ed6d0030cb8a8e2379e4a55bc84c0da1365d8f682d0c7e89e",
-      "alpha128Bounds": [
-        141,
-        41,
-        459,
-        216
-      ],
-      "alphaDifferentPixels": 27628,
+      "bytes": 93714,
+      "gitBlobSHA1": "47e74363b9822aef128d5465535fb83d286411bf",
       "targetYaw": 6,
       "format": "WebP Lossless",
       "width": 600,
@@ -163,17 +95,8 @@
     {
       "id": "rear-turn-03",
       "file": "body-rear-turn-03.webp",
-      "bytes": 100540,
-      "sha256": "8a25e3cece5383a3bf3f26643a7be00c570d207f24d4deb20812da1e09856c49",
-      "gitBlobSHA1": "b34c14cc68aa0c4c05ea1100c52ff0fa11fc3d7c",
-      "alphaSHA256": "0fb562ed050b500fcd9d2012afc7b58a4d5cc0fb0812603f8550a4efe590485a",
-      "alpha128Bounds": [
-        114,
-        41,
-        485,
-        219
-      ],
-      "alphaDifferentPixels": 27612,
+      "bytes": 109096,
+      "gitBlobSHA1": "dba8ee40f475c703e3d355fda2053801592488bb",
       "targetYaw": 9,
       "format": "WebP Lossless",
       "width": 600,
@@ -182,17 +105,8 @@
     {
       "id": "rear-turn-04",
       "file": "body-rear-turn-04.webp",
-      "bytes": 108488,
-      "sha256": "a4817aa550843297276ae03a914da3bbff8089727dd8f5bb31e3b7d12167f228",
-      "gitBlobSHA1": "fafc6f98cc40250f584b52e34bd45dda26cd128f",
-      "alphaSHA256": "e07ae71a9dbf0fe42dc0f3642f0200966d9c4119b369b56d6209bc7b2a523b38",
-      "alpha128Bounds": [
-        97,
-        41,
-        503,
-        219
-      ],
-      "alphaDifferentPixels": 32173,
+      "bytes": 117238,
+      "gitBlobSHA1": "cbce4861d8ef0d3eeedbdc4b7cd1bd3bc188736f",
       "targetYaw": 11,
       "format": "WebP Lossless",
       "width": 600,
@@ -201,21 +115,14 @@
     {
       "id": "rear-turn-05",
       "file": "body-rear-turn-05.webp",
-      "bytes": 119406,
-      "sha256": "b4c3a96bc4cbcd6a2ffd9a1f5a6f6dbe3f6c7da09df580cce34c5d9d012a84b1",
-      "gitBlobSHA1": "c3f0749d4d7a926fb67db3c5118c64fa655a1bbc",
-      "alphaSHA256": "9a1cfb9d2ca01f12cafef036aad6798bf218ad89cfb76ecadfb6f8c3790c7726",
-      "alpha128Bounds": [
-        72,
-        41,
-        527,
-        219
-      ],
-      "alphaDifferentPixels": 40479,
+      "bytes": 128276,
+      "gitBlobSHA1": "fea059116944cd342ad05c6e74b737f13261654e",
       "targetYaw": 15,
       "format": "WebP Lossless",
       "width": 600,
       "height": 256
     }
-  ]
+  ],
+  "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
+  "sourceCommit": "e92aeccb222a32856dafbbf7e09fb8415e4070c0"
 }

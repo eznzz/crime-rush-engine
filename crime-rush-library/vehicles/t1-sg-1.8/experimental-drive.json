@@ -20,7 +20,7 @@
   "models": [
     {
       "id": "t1-master-white-r13",
-      "title": "T1 MASTER WHITE · R13 OPTICS",
+      "title": "Классика 1",
       "manifest": "reference.json",
       "directory": "master-white/sprites",
       "rearNose": "left",
@@ -425,7 +425,7 @@
     },
     {
       "id": "t1-yaichnitsa-r5",
-      "title": "Яичница · R5",
+      "title": "Яичница",
       "manifest": "yaichnitsa-r5/artwork.json",
       "directory": "yaichnitsa-r5/sprites",
       "rearNose": "right",
