@@ -113,7 +113,8 @@
         "default": 1
       },
       "pulseSeconds": 0.18,
-      "rearDelaySeconds": 0.22
+      "rearDelaySeconds": 0.22,
+      "liveAccelerationMps2": 3
     }
   }
 }

@@ -1,6 +1,6 @@
 /* Engine 2.0 road preview adapter. Legacy game loop remains unchanged. */
 (function(root){'use strict';
-let engine=null,world=null,fleet=null,initializing=null,simulationMs=0,visualDelta=0,lastRender=null,disposed=false;
+let engine=null,world=null,fleet=null,initializing=null,simulationMs=0,visualDelta=0,lastRender=null,disposed=false,suspensionSettings=null;
 async function start(){
  if(disposed)throw Error('Road preview disposed');
  if(!engine){
@@ -11,10 +11,11 @@ async function start(){
     if(root.CrimeRushOrientation?.blocked()!==true&&root.CrimeRushRoadLab.moving()){
      prepareRoadFrame();DriveCrossroads.prepareFrame(distance-3000,distance+FOG_DEPTH+4000);
      const experimental=root.CrimeRushDrivingLab.active()&&root.CrimeRushRoadLab.driveMode()==='manual';
-     const command=root.CrimeRushDriveInput.sample();
+     const command=root.CrimeRushDriveInput.sample(),beforeKmh=CrimeRushSpeed.toDisplaySpeed(driveVelocity);
      const travel=experimental?root.CrimeRushDrivingLab.advance(dt,command.gas,command.brake):dt*driveVelocity*3*DRIVE_WORLD_SPEED;
      const next=world.advance(dt,travel);t=next.time;distance=next.distance;
      root.CrimeRushRoadLab.tickDrive(dt);
+     if(suspensionSettings){const native=root.CrimeRushT1R13Drive;if(!native.roadSuspensionSnapshot())native.configureRoadSuspension(true,suspensionSettings);native.stepRoadSuspension(dt,experimental?(CrimeRushSpeed.toDisplaySpeed(driveVelocity)-beforeKmh)/(3.6*dt):0);}
      root.CrimeRushDrivingLab.publishVehicleState();fleet.step(dt);
     }
     simulationMs+=performance.now()-mark;
@@ -39,6 +40,8 @@ function dispose(){if(disposed)return;disposed=true;root.CrimeRushDriveInput.cle
 document.addEventListener('visibilitychange',()=>{if(!engine||disposed)return;if(document.hidden)pause();else start().catch(e=>{if(!disposed)reportDriveError(e);});});
 root.addEventListener('pagehide',e=>{if(e.persisted)pause();else if(engine)dispose();});
 root.addEventListener('pageshow',e=>{if(e.persisted&&engine&&!disposed)start().catch(e=>{if(!disposed)reportDriveError(e);});});
-function resetWorld(next){if(!world)return;const s=world.reset(next);fleet?.clear();t=s.time;distance=s.distance;}
-root.CrimeRushRoadRuntime=Object.freeze({start,pause,dispose,resetWorld,world:()=>world?.snapshot()??null,stats:()=>engine?.stats()??null,snapshot:()=>engine?.snapshot()??null,addVehicle:options=>{if(!fleet||disposed)throw Error('Road fleet unavailable');return fleet.add(options);},removeVehicle:id=>fleet?.remove(id)??false,setVehicleInput:(id,value)=>fleet?.setInput(id,value),vehicles:()=>fleet?.snapshot()??[],fleetStats:()=>fleet?.stats()??null,queueVehicles:enqueue=>fleet?.queue({ctx:c,project,worldDistance:distance,physicalLane:(z,lane)=>motorwayLabActive()?lane+Math.sign(lane)*routeRoadGeometry(distance+z).inner:lane,referenceHeight:SpriteLibrary.driveReferenceHeight(I),scale:TRAFFIC_CAR_SCALE,enqueue})});
+function resetWorld(next){if(!world)return;const s=world.reset(next);fleet?.clear();root.CrimeRushT1R13Drive?.resetRoadSuspension();if(suspensionSettings)root.CrimeRushT1R13Drive?.configureRoadSuspension(true,suspensionSettings);t=s.time;distance=s.distance;}
+function configureSuspension(enabled,settings={}){if(!engine||disposed)throw Error('Road suspension unavailable');if(typeof enabled!=='boolean')throw Error('Invalid suspension enabled flag');const native=root.CrimeRushT1R13Drive;const next=enabled?root.CrimeRushSuspensionDynamics.settings(root.CrimeRushVehicleRegistry.typeProfiles.t1,settings):null;native.configureRoadSuspension(enabled,next??{});suspensionSettings=next;return suspensionSnapshot();}
+function suspensionSnapshot(){return {enabled:suspensionSettings!==null,state:root.CrimeRushT1R13Drive?.roadSuspensionSnapshot()??null};}
+root.CrimeRushRoadRuntime=Object.freeze({configureSuspension,suspensionSnapshot,start,pause,dispose,resetWorld,world:()=>world?.snapshot()??null,stats:()=>engine?.stats()??null,snapshot:()=>engine?.snapshot()??null,addVehicle:options=>{if(!fleet||disposed)throw Error('Road fleet unavailable');return fleet.add(options);},removeVehicle:id=>fleet?.remove(id)??false,setVehicleInput:(id,value)=>fleet?.setInput(id,value),vehicles:()=>fleet?.snapshot()??[],fleetStats:()=>fleet?.stats()??null,queueVehicles:enqueue=>fleet?.queue({ctx:c,project,worldDistance:distance,physicalLane:(z,lane)=>motorwayLabActive()?lane+Math.sign(lane)*routeRoadGeometry(distance+z).inner:lane,referenceHeight:SpriteLibrary.driveReferenceHeight(I),scale:TRAFFIC_CAR_SCALE,enqueue})});
 })(globalThis);
