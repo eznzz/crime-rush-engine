@@ -43,7 +43,7 @@ function dispose(){clear();loaded.clear();assetScope?.dispose();assetScope=null;
 function frame(angle,forced=false){if(!selected)return null;const v=select(angle,selected.model.rearNose,forced?null:previous);previous=v.index;currentFrame=v;return v;}
 function resetRoadSuspension(){liveSuspension?.reset();liveSuspension=null;suspensionBob=0;}
 function configureRoadSuspension(enabled,settings={}){if(!enabled){resetRoadSuspension();return null;}if(!selected||!root.CrimeRushSuspensionDynamics)throw Error('Road suspension unavailable');const next=root.CrimeRushSuspensionDynamics.create(standard);next.startDriven(settings);liveSuspension=next;suspensionBob=0;return liveSuspension.snapshot(selected.model);}
-function stepRoadSuspension(dt,acceleration,road){if(!liveSuspension||!selected)return null;const s=liveSuspension.advance(dt,selected.model,acceleration,road);suspensionBob=s.renderPx;return s;}
+function stepRoadSuspension(dt,acceleration,road,lateralAcceleration=0){if(!liveSuspension||!selected)return null;const s=liveSuspension.advance(dt,selected.model,acceleration,road,lateralAcceleration);suspensionBob=s.renderPx;return s;}
 function roadSuspensionSnapshot(){return liveSuspension&&selected?liveSuspension.snapshot(selected.model):null;}
 function tick(dt,kmh){if(!selected)return;speed=Math.max(0,Number.isFinite(kmh)?kmh:0);const elapsed=clamp(Number.isFinite(dt)?dt:0,0,.1);phase=W.advancePhases(phase,selected.model.wheels,speed,elapsed);}
 // Stored x is the neutral hub, layout applies the same axle width and offset formula as R11.

@@ -115,6 +115,10 @@
       "pulseSeconds": 0.18,
       "rearDelaySeconds": 0.22,
       "liveAccelerationMps2": 3
+    },
+    "lateral": {
+      "referenceAccelerationMps2": 4,
+      "strength": 0.65
     }
   },
   "contactProjection": {
