@@ -17,3 +17,9 @@ The default Sandbox garage opens the shared Scene Lab garage composition; Drive 
 ## Donor-free road preview
 
 In explicit `vehicleLab=1&roadLab=1&drivingLab=1` mode, the drive adapter skips Legacy personal and traffic sprite setup and rare-traffic decoding. It loads world assets and the selected VLS body set only, requires the selected model's own physics passport and does not fall back to a Legacy frame. The established road projection reference 204 is preserved as a calibration value, not obtained from a donor. Diagnostics report the asset mode and any Legacy vehicle keys loaded into the drive image store. Legacy game and mission adapters still use the historical bootstrap; their migration is separate.
+
+## Engine 2.0 foundation
+
+The scoped Asset Manager (`engine/assets/manager.js`) deduplicates concurrent loads within one document, validates pinned Git blob hashes and decoded dimensions, returns independent JSON and byte copies, tracks references and bounds idle entries. Decoded images are shared read-only by convention. Scene Lab and Vehicle Runtime use it, including T1 published asset loading. It is not yet wired into all world/audio/editor byte loading or shared across iframe realms. Scene renderer and vehicle runtime support disposal.
+
+Engine Core (`engine/core/engine.js`) provides independent lifecycle, a 60 Hz fixed-step clock, bounded catch-up, manual stepping, and injectable scheduling. Scene Lab is the first consumer; its existing visual animation uses the original timestamp to preserve appearance. Road/game simulation still runs its existing loop until physics and state migration is tested. Engine 2.0 is a target version, not a stable release. Existing classic scripts remain browser-compatible; migration to ES Modules will be incremental.
