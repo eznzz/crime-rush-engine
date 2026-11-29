@@ -61,5 +61,21 @@
     "optics": "Side front headlamp narrow convex vertical ellipse, silver/cool gray chrome and lens, no red; separate amber repeaters. Rear lens rectangular in edge-on view, red, thin chrome surround, no glow.",
     "style": "White master; thin natural contours; no wheels, exhaust, baked shadows, glow, or external background. No change to geometry, panel seams, or light locations.",
     "runtime": "Independent wheel, light and smoke calibration required before switching R11/R12. This artwork acceptance does not certify physical yaw."
+  },
+  "wheelProjection": {
+    "pixelsPerMm": 0.14397689768976898,
+    "referenceRadiusPx": 47.5,
+    "referenceDiameterMm": 660,
+    "neutralWidthMm": 175,
+    "sideView": "side-90",
+    "straightTireRounding": {
+      "views": [
+        "front-00",
+        "rear-00"
+      ],
+      "maxPx": 2,
+      "widthRatio": 0.16,
+      "radiusRatio": 0.055
+    }
   }
 }

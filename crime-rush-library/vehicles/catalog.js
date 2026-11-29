@@ -28,7 +28,8 @@ const registry=createRegistry(publishedDefinitions);
 const r13Views=Object.freeze(['side-90','front-00','front-turn-01','front-turn-02','rear-00','rear-turn-01','rear-turn-02','rear-turn-03','rear-turn-04','rear-turn-05']);
 const rearYaw=Object.freeze([0,3,6,9,11,15]);
 const vehicleLabStandard=Object.freeze({id:'vehicle-lab-standard',title:'Vehicle Lab Standard',version:1});
-const t1Profile=Object.freeze({id:'t1',version:1,enabled:true,standard:vehicleLabStandard.id,renderer:'t1-r13',views:r13Views,rearYaw,referenceId:defaultId,canvas,referenceHeight:199});
+const t1WheelProjection=Object.freeze({pixelsPerMm:349/2424,referenceRadiusPx:47.5,referenceDiameterMm:660,neutralWidthMm:175,sideView:'side-90',straightTireRounding:Object.freeze({views:Object.freeze(['front-00','rear-00']),maxPx:2,widthRatio:.16,radiusRatio:.055})});
+const t1Profile=Object.freeze({wheelProjection:t1WheelProjection,id:'t1',version:1,enabled:true,standard:vehicleLabStandard.id,renderer:'t1-r13',views:r13Views,rearYaw,referenceId:defaultId,canvas,referenceHeight:199});
 const typeProfiles=Object.freeze({t1:t1Profile,t2:Object.freeze({id:'t2',enabled:false}),t3:Object.freeze({id:'t3',enabled:false})});
 function acceptsPassportEnvelope(p){
  if(!p||p.schemaVersion!==1)return false;

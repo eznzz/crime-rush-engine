@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id),W=CrimeRushR13Workspace,U=CrimeRushVehicleRegistry,R=CrimeRushT1R13Drive,S=CrimeRushSideWheels,ref=U.typeProfiles.t1.referenceId,clone=x=>JSON.parse(JSON.stringify(x));
+const $=id=>document.getElementById(id),W=CrimeRushR13Workspace,U=CrimeRushVehicleRegistry,R=CrimeRushT1R13Drive,S=CrimeRushWheelRuntime,ref=U.typeProfiles.t1.referenceId,clone=x=>JSON.parse(JSON.stringify(x));
 let record=null,active=null,working=null,locals=[],busy=false,initialized=false,speed=0,phase={F:0,R:0},last=0;
 const setOptions=(id,items,value)=>{$(id).replaceChildren(...items.map(([v,t])=>new Option(t,v)));if(value!==undefined)$(id).value=value;};
 const msg=s=>{$('r13Status').textContent=s;$('workspaceStatus').textContent=s;},dirty=()=>!!record&&JSON.stringify(record.config)!==JSON.stringify(working),canLeave=()=>!dirty()||confirm('Несохранённые изменения T1 будут потеряны. Продолжить?');
@@ -41,7 +41,7 @@ setOptions('r13NewOwner',[['','Без владельца'],...Object.keys(SPRITE
 document.querySelector('[data-tab="r13"]').addEventListener('click',()=>{if(initialized)return;run(async()=>{const requested=U.canonicalId(new URLSearchParams(location.search).get('vehicle'));await refreshCatalog(ref);const target=[...$('r13Catalog').options].some(o=>o.value===requested)?requested:ref;await choose(target);initialized=true;});});
 window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue='';}});
 CrimeRushEditorSnapshot.mount($('chatExport'),{editor:'vehicle-lab',sourceFiles:['crime-rush/vehicle-lab/r13-editor.js','crime-rush-library/vehicles/catalog.js'],capture:()=>({configuration:working,context:{modelId:record?.id,view:$('r13View').value,dirty:dirty(),version:record?.version??0}})});
-syncButtons();function animate(t){const dt=Math.min(.1,Math.max(0,(t-last)/1000));last=t;if(active&&speed>0&&!document.hidden&&!$('tab-r13').hidden){for(const [axis,key] of [['front','F'],['rear','R']])phase[key]=S.advance(phase[key],speed,dt,working.wheels[axis].tireOuterDiameterMm);draw();}requestAnimationFrame(animate);}requestAnimationFrame(animate);
+syncButtons();function animate(t){const dt=Math.min(.1,Math.max(0,(t-last)/1000));last=t;if(active&&speed>0&&!document.hidden&&!$('tab-r13').hidden){phase=S.advancePhases(phase,working.wheels,speed,dt);draw();}requestAnimationFrame(animate);}requestAnimationFrame(animate);
 })();
 
 queueMicrotask(()=>{const button=document.querySelector('[data-tab="r13"]');button?.click();if(new URLSearchParams(location.search).get('mode')==='calibration'){document.querySelector('h1').textContent='КАЛИБРОВКА КОЛЁС';document.getElementById('r13RegisterForm')?.closest('details')?.setAttribute('hidden','');}});

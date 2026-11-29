@@ -55,3 +55,7 @@ The VLS driving adapter uses Vehicle Motion's split-step binding for longitudina
 ### Experimental multi-vehicle road composition
 
 Vehicle Fleet owns independently loaded VLS vehicle runtimes with their own motion, wheel phase and instance identity. The active road adapter exposes explicit add/remove/input/snapshot operations; additional cars update at the fixed step and enter the existing depth queue via the common projection. The default fleet is empty, clears on restart and disposes on navigation. The feature is an opt-in API preview: no traffic generation, collision response, AI, front-facing vehicles, route-specific lane constraints or UI yet. Legacy traffic remains disabled in active VLS labs.
+
+### Unified Wheel Runtime
+
+The common wheel module owns axle validation, calibrated projected geometry, rotation and projected tire/rim rendering. T1 projection constants are declared in the library type profile and its JSON contract. Existing side-wheel raster functions remain the shared compatibility backend; no second wheel style catalog. All current T1 views retain their dimensions, contact anchors and prior geometry. At the owner's request, only straight front-00 and rear-00 tread bands use a subtle rounded clip (maximum 2 logical pixels, additionally limited by width and radius); the flat ground contact remains, highlights and moving tread are clipped to the same contour. Other views retain the previous drawing path. Published body bytes are unchanged. Suspension extraction is a subsequent step; T2/T3 remain disabled.
