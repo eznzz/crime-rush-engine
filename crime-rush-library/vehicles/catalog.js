@@ -79,7 +79,7 @@ const r13Definitions=Object.freeze([
  id:m.id,title:m.title,owner:m.owner,type:'t1',standard:'T1-SG-1.8',calibrationRevision:'R13',renderer:'t1-r13',status:'experimental',reference:m.alphaPolicy==='canonical',alphaPolicy:m.alphaPolicy,rearNose:m.rearNose,
  passport:dir+'experimental-drive.json',artwork:dir+m.artwork,bodyDirectory,bodyPrefix:'body-',bodyExtension:'webp',canvas,referenceHeight:199,physicsDonor:'yaichnitsa',physicsProfile:'legacy-default',views:r13Views,
  bodyPaths:Object.freeze(Object.fromEntries(r13Views.map(v=>[v,bodyDirectory+'/body-'+v+'.webp']))),
- capabilities:Object.freeze({drivingLab:true,physicsLab:true,artworkReview:true,vehicleLab:false,sceneLab:false,garage:false,mission:false,production:false})
+ capabilities:Object.freeze({drivingLab:true,physicsLab:true,artworkReview:true,vehicleLab:false,sceneLab:true,garage:false,mission:false,production:false})
 });}));
 const r11Models=Object.freeze(registry.list().map(d=>Object.freeze({...d,renderer:'t1-r11',status:'published',reference:d.id===defaultId,alphaPolicy:'r11',physicsProfile:'legacy-default',capabilities:Object.freeze({drivingLab:false,legacyPreview:true,physicsLab:false,artworkReview:true,vehicleLab:true,sceneLab:true,garage:true,mission:true,production:false})})));
 const nativeModels=Object.freeze([...r11Models,...r13Definitions]);

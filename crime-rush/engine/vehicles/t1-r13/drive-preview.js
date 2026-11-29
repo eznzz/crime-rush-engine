@@ -1,5 +1,5 @@
 /* Isolated R13 native experimental drive adapter. Never mutates R11 or production catalog. */
-(function(root,factory){const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushT1R13Drive=api;})(globalThis,root=>{
+(function(root,factory){const api=Object.freeze({...factory(root),createInstance:()=>factory(root)});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushT1R13Drive=api;})(globalThis,root=>{
 'use strict';
 const registry=typeof module==='object'&&module.exports?require('../../../../crime-rush-library/vehicles/catalog.js').unified:root.CrimeRushVehicleRegistry;
 const standard=registry.standards['T1-SG-1.8'],angles=standard.rearYaw,ids=standard.views,modelIds=Object.freeze(registry.nativeModels.filter(d=>d.renderer==='t1-r13').map(d=>d.id)),clone=x=>JSON.parse(JSON.stringify(x)),clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),scale=349/2424;
@@ -46,8 +46,9 @@ function info(f,height){if(!selected||!f?.nativeId)return null;const b=selected.
 function getConfig(){return selected?clone(selected.model):null;}
 function setView(id,value){if(!selected||!ids.includes(id))throw Error('Нет ракурса R13');const v=validateView(value===null?initial.views[id]:value);selected.model.views[id]=v;selected.masks.set(id,brakeMask(selected.images.get(id),v.brakes));return clone(v);}
 function setBodyDy(n){if(!selected||!Number.isInteger(n)||n< -20||n>10)throw Error('Смещение кузова: -20…10 px');selected.model.bodyDy=n;}
-function sideFrame({rotation=0,kmh=0,bob=0}={}){if(!selected)throw Error('R13 not loaded');phase=rotation;speed=kmh;return compose('side-90',false,false,bob);}
+function renderView(id,{rotation=0,kmh=0,bob=0,brake=false,debug=false}={}){if(!selected||!ids.includes(id))throw Error('R13 view not loaded: '+id);phase=rotation;speed=kmh;return compose(id,brake,debug,bob);}
+function sideFrame(opts={}){return renderView('side-90',opts);}
 function drawSide(target,x,y,width,opts={}){const s=width/600;target.save();target.imageSmoothingEnabled=false;target.drawImage(sideFrame(opts),x-300*s,y-240*s,width,256*s);target.restore();}
 function preview(target,id){if(!selected||!ids.includes(id))return false;const g=target.getContext('2d');g.clearRect(0,0,600,256);g.imageSmoothingEnabled=false;g.drawImage(compose(id,false,true),0,0);return true;}
-return Object.freeze({ids,angles,modelIds,select,layout,validateView,renderScale,footprintFor,projectContacts,prepare,clear,active,frame,tick,draw,footprint,effects,info,getConfig,setView,setBodyDy,preview,sideFrame,drawSide,selectedId:()=>selected?.model.id??null});
+return Object.freeze({ids,angles,modelIds,select,layout,validateView,renderScale,footprintFor,projectContacts,prepare,clear,active,frame,tick,draw,footprint,effects,info,getConfig,setView,setBodyDy,preview,renderView,sideFrame,drawSide,selectedId:()=>selected?.model.id??null});
 });

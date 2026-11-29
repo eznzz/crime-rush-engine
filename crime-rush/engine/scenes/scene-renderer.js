@@ -1,8 +1,8 @@
 // Generic canvas renderer, independent of STANCE RUSH and its garage.
 (()=>{function create(canvas,library,catalog,assets){const ctx=canvas.getContext('2d'),cache=new Map();let scene=null,images=null,version=0,ordered=[],dirty=true,lastAnimate=null;const model=CrimeRushSceneModel;const nativeRuntimes=new Map(),nativeFrames=new Map();
 function load(path){if(!cache.has(path)){const p=new Promise((ok,fail)=>{const img=new Image();img.onload=()=>ok(img);img.onerror=()=>fail(Error('Ресурс не загружен: '+path));img.src=new URL(path,library);});cache.set(path,p);p.catch(()=>cache.delete(path));}return cache.get(path);}
-// Compose wheel-less bodies through the approved R11 runtime, not as bare sprites.
-function getNativeRuntime(id){if(!nativeRuntimes.has(id)){const p=window.CrimeRushT1R11.open(library,id);nativeRuntimes.set(id,p);p.catch(()=>nativeRuntimes.delete(id));}return nativeRuntimes.get(id);}
+// Compose wheel-less bodies through the generation-aware per-model runtime.
+function getNativeRuntime(id){if(!nativeRuntimes.has(id)){const p=window.CrimeRushVehicleRuntime.open(library,id);nativeRuntimes.set(id,p);p.catch(()=>nativeRuntimes.delete(id));}return nativeRuntimes.get(id);}
 function loadNative(id,view){const key=id+':'+view;if(!nativeFrames.has(key)){const p=(async()=>{const r=await getNativeRuntime(id);await r.load(view);const source=r.frame(view,{speed:0,phase:0,showShadow:false,showFx:false});const image=document.createElement('canvas');image.width=600;image.height=256;const g=image.getContext('2d');g.drawImage(source,0,0);const pixels=g.getImageData(0,0,600,256).data;let left=600,right=-1;for(let y=0;y<256;y++)for(let x=0;x<600;x++)if(pixels[(y*600+x)*4+3]>=128){left=Math.min(left,x);right=Math.max(right,x);}if(right<0)throw Error('Пустой кадр T1: '+view);return {canvas:image,width:right-left+1};})();nativeFrames.set(key,p);p.catch(()=>nativeFrames.delete(key));}return nativeFrames.get(key);}
 const pathFor=o=>model.isNative(o)?'native:'+o.sprite+':'+o.view:o.kind?catalog[o.kind][o.sprite][o.view]:o.asset;
 function loadActorPath(p){return p.startsWith('native:')?loadNative(...p.slice(7).split(':')):load(p);}
