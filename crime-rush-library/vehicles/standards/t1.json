@@ -119,6 +119,12 @@
     "lateral": {
       "referenceAccelerationMps2": 4,
       "strength": 0.65
+    },
+    "roll": {
+      "maxAngleDeg": 0.35,
+      "referenceTrackPx": 200,
+      "pivotX": 300,
+      "referenceHalfWidthPx": 300
     }
   },
   "contactProjection": {
