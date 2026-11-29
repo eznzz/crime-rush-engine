@@ -32,3 +32,7 @@ The standalone sandbox now loads its own catalog, registry and sprite library fr
 
 ## ENGINE 2.0 lighting (experimental)
 See [Lighting runtime and world integration](docs/LIGHTING.md) for the current T1 passport, independent masks, opt-in emission, road projection, atmosphere inputs and release gates. The existing legacy rendering path remains the default.
+
+## Current V1 development scope
+
+Owner-approved 2026-11-29: keep this a simple pixel-art Canvas game. The minimal plan at the top of [ROADMAP](../../ROADMAP.md) takes precedence over historical broad engine targets. Reuse existing Vehicle, World, Atmosphere and rendering mechanisms; implement only bounded simple traffic and an authorable basic animation clip foundation. Do not require a universal engine rewrite, advanced physics/AI, full animation editor, or multiple independently composed worlds for V1. Preserve compatibility, asset integrity, tests and release approval. This change documents scope only; it does not modify runtime.
