@@ -22,11 +22,11 @@ function dynamicsPassport(model,profile){
 }
 function travelLimits(model,profile){
  const p=profile.suspensionProjection,d=model.suspension?.dynamics;
- return {min:-(d?.travel.reboundPx??p.preview.maxTravelPx),max:Math.max(0,Math.min(d?.travel.compressionPx??p.preview.maxTravelPx,measure(model,profile).clearancePx))};
+ return {min:-(d?.travel.reboundPx??p.preview.maxTravelPx)||0,max:Math.max(0,Math.min(d?.travel.compressionPx??p.preview.maxTravelPx,measure(model,profile).clearancePx))};
 }
 function validate(model,profile){const p=profile.suspensionProjection,s=model.suspension;if(!Number.isInteger(model.bodyDy)||model.bodyDy<p.bodyOffsetPx.min||model.bodyDy>p.bodyOffsetPx.max)throw Error('Недопустимое смещение кузова');if(s===undefined)return;if(!s||!Number.isFinite(s.referenceDiameterMm)||s.referenceDiameterMm<p.referenceDiameterMm.min||s.referenceDiameterMm>p.referenceDiameterMm.max||!Number.isFinite(s.loweringMm)||s.loweringMm<0||s.loweringMm>maxLowering(model,profile)||baseBodyDy(model,profile)>p.groundY-p.referenceBodyBottomY)throw Error('Недопустимое занижение: кузов касается земли');if(s.dynamics!==undefined)validateDynamics(s.dynamics,profile);}
 function measure(model,profile){const p=profile.suspensionProjection,scale=profile.wheelProjection.pixelsPerMm,bodyDy=bodyDisplacement(model,profile),clearancePx=p.groundY-p.referenceBodyBottomY-bodyDy;return Object.freeze({meanDiameterMm:meanDiameter(model),referenceDiameterMm:model.suspension?.referenceDiameterMm??null,loweringMm:model.suspension?.loweringMm??0,maxLoweringMm:maxLowering(model,profile),bodyDy,clearancePx,clearanceEquivalentMm:clearancePx/scale,groundY:p.groundY,referenceBodyBottomY:p.referenceBodyBottomY});}
-function renderOffset(model,profile,bob=0){const bounds=travelLimits(model,profile),lower=-Math.floor(-bounds.min+1e-9),upper=Math.floor(bounds.max+1e-9);return Math.max(lower,Math.min(upper,Math.round(Number.isFinite(bob)?bob:0)));}
+function renderOffset(model,profile,bob=0){const bounds=travelLimits(model,profile),lower=-Math.floor(-bounds.min+1e-9),upper=Math.floor(bounds.max+1e-9);return Math.max(lower,Math.min(upper,Math.round(Number.isFinite(bob)?bob:0)))||0;}
 // Rigid body-only rotation around the reference underside line. The line's
 // full canvas-width endpoints must remain within visual travel/clearance.
 function bodyRoll(model,profile,view,bob=0,differencePx=0,{mirror=false}={}){
@@ -35,7 +35,7 @@ function bodyRoll(model,profile,view,bob=0,differencePx=0,{mirror=false}={}){
  if(!r||differencePx===0||!(/^(front|rear)-/.test(view)))return base;
  const direction=(view.startsWith('front-')?-1:1)*(mirror?-1:1),requested=Math.atan2(differencePx,r.referenceTrackPx)*180/Math.PI*direction,bounds=travelLimits(model,profile),upper=bounds.max,lower=bounds.min,angleLimit=model.suspension?.dynamics?.maxRollDeg??r.maxAngleDeg,span=r.referenceHalfWidthPx;
  const maxAngle=Math.asin(Math.min(1,(upper-lower)/(2*span)))*180/Math.PI,angleDeg=Math.max(-Math.min(angleLimit,maxAngle),Math.min(angleLimit,maxAngle,requested)),edge=span*Math.abs(Math.sin(angleDeg*Math.PI/180)),offsetPx=Math.max(lower+edge,Math.min(upper-edge,offset));
- return {...base,angleDeg,offsetPx,limited:Math.abs(angleDeg-requested)>1e-9||Math.abs(offsetPx-offset)>1e-9};
+ return {...base,angleDeg:angleDeg||0,offsetPx:offsetPx||0,limited:Math.abs(angleDeg-requested)>1e-9||Math.abs(offsetPx-offset)>1e-9};
 }
  // Independent critically damped visual preview, not a chassis force model.
 function createPreview(profile){const {maxTravelPx:limit,frequencyHz}=profile.suspensionProjection.preview,omega=2*Math.PI*frequencyHz;let displacement=0,velocity=0;
