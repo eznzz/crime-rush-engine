@@ -77,5 +77,22 @@
       "widthRatio": 0.16,
       "radiusRatio": 0.055
     }
+  },
+  "suspensionProjection": {
+    "groundY": 240,
+    "referenceBodyBottomY": 219,
+    "referenceDiameterMm": {
+      "min": 480,
+      "max": 700
+    },
+    "maxLoweringMm": 360,
+    "bodyOffsetPx": {
+      "min": -20,
+      "max": 10
+    },
+    "preview": {
+      "maxTravelPx": 1,
+      "frequencyHz": 3
+    }
   }
 }
