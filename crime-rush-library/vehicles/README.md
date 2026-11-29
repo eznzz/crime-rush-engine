@@ -41,3 +41,7 @@ The expanded 12-view reference uses ordinal turn names, not nominal yaw numbers.
 ## T1-SG-1.8 / R13 OPTICS
 
 The user-approved final artwork reference is documented in [R13 manifest](t1-sg-1.8/MANIFEST.md) and [per-file byte and alpha metadata](t1-sg-1.8/reference.json). The ten-frame generation standard is independent of R11/R12; runtime migration is pending. Upload original R13 sprites into the dedicated directory and run `python3 tools/verify-t1-r13.py` before accepting the asset commit.
+
+## Yaichnitsa R5 original views
+
+[Independent artwork set](t1-sg-1.8/yaichnitsa-r5/README.md), not alpha-compatible with R13; review-only. R4 remains active.
