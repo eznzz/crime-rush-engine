@@ -23,7 +23,7 @@ function footprintFor(bounds,height){return (bounds[2]-bounds[0])*renderScale(he
 function projectContacts(wheels,mirror,x,y,height){const s=renderScale(height);return wheels.map(w=>({x:x+(mirror?-1:1)*(w.x-300)*s,y:y+(w.ground-240)*s}));}
 let missionMode=false,selected=null,loaded=new Map(),request=0,phase={F:0,R:0},speed=0,previous=null,currentFrame=null,library=null,definitions=null,renderer=null,canvas=null,ctx=null,initial=null;
 function active(){return !!selected&&(missionMode||root.CrimeRushDrivingLab?.active()===true);}
-async function loadJSON(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status+' '+url.pathname);return r.json();}
+async function loadJSON(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status+' '+url.pathname);return r.json();}
 function makeCanvas(){const c=document.createElement('canvas');c.width=600;c.height=256;return c;}
 function brakeMask(im,boxes){const out=makeCanvas(),g=out.getContext('2d'),src=makeCanvas(),sc=src.getContext('2d');sc.drawImage(im,0,0);const a=sc.getImageData(0,0,600,256),d=g.createImageData(600,256);for(const [x,y,w,h] of boxes)for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){const k=(j*600+i)*4,[r,b,c,alpha]=a.data.subarray(k,k+4);if(alpha>=128&&r>110&&r>b*1.85&&r>c*1.6){d.data[k]=255;d.data[k+1]=45;d.data[k+2]=30;d.data[k+3]=Math.round(alpha*.65);}}g.putImageData(d,0,0);return out;}
 async function prepare(id,pageURL,{mission=false,libraryURL=null}={}){if(!modelIds.includes(id))throw Error('Unknown R13 artwork');const token=++request;library=libraryURL?new URL(libraryURL):new URL('../../../crime-rush-library/vehicles/t1-sg-1.8/',pageURL);
