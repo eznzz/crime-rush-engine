@@ -24,7 +24,8 @@ function shoulderPermission(z=playerDepth(),half=playerTrafficPosition().halfWid
  const environment=environmentAt(distance+z),allowed=(vehicleLabOnly||nativeMission)&&window.CrimeRushEnvironmentModel?.allowsShoulderExit(environment)===true,normal={allowed,min:-.97+half,max:.97-half,active:false,reason:'terrain'};
  if(!allowed||motorwayLabActive()||(!nativeMission&&window.CrimeRushRoadLab?.driveMode()!=='manual'))return normal;
  const g=window.CrimeRushT1R13Drive?.contactGeometry();if(!g)return {...normal,reason:'geometry'};
- const envelope=Math.max(half,g.frontHalfTrackLane,g.rearHalfTrackLane);
+ // Terrain support is a tire-contact constraint, not a body-overhang constraint.
+ const envelope=Math.max(g.frontHalfTrackLane,g.rearHalfTrackLane);
  const bounds=window.CrimeRushSurfaceState.shoulderBounds({allowed,world:distance+z,halfWidth:envelope,wheelbaseWorld:g.wheelbaseWorld,available:world=>window.CrimeRushEnvironmentModel.allowsShoulderExit(environmentAt(world))&&sceneryControls.soil.checked&&window.CrimeRushEnvironment.layerAt('soil',world,true)!==false,blocked:(from,to,margin)=>DriveCrossroads.intersects(from,to,margin)});
  return {...bounds,allowed};
 }
