@@ -6,7 +6,7 @@ async function open(library,id){
  if(d.renderer==='t1-r11')return root.CrimeRushT1R11.open(library,id);
  if(d.renderer!=='t1-r13')throw Error('Unsupported renderer: '+d.renderer);
  const instance=root.CrimeRushT1R13Drive.createInstance();
- const directory=new URL('./',new URL(d.passport,library));
+ const directory=new URL('./',library);
  if(!await instance.prepare(id,directory.href,{libraryURL:directory}))throw Error('Vehicle loading cancelled: '+id);
  function load(view){if(!d.views.includes(view))return Promise.reject(Error('Unknown view: '+view));return Promise.resolve();}
  function frame(view,opts={}){if(!d.views.includes(view))throw Error('Unknown view: '+view);const phase=typeof opts.phase==='number'?opts.phase:0;return instance.renderView(view,{rotation:phase,kmh:opts.speed??0,bob:opts.bodyBob??0,brake:!!opts.brake,debug:!!opts.debug});}

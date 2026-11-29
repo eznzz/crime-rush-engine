@@ -73,11 +73,11 @@ const standards=Object.freeze({
  'T1-SG-1.8':Object.freeze({id:'T1-SG-1.8',renderer:'t1-r13',views:r13Views,rearYaw,referenceId:'t1-master-white-r13',canvas,referenceHeight:199})
 });
 const r13Definitions=Object.freeze([
- {id:'t1-master-white-r13',title:'Классика 1',owner:null,directory:'master-white/sprites',artwork:'reference.json',alphaPolicy:'canonical',rearNose:'left'},
- {id:'t1-yaichnitsa-r5',title:'Яичница',owner:'schoolboy',directory:'yaichnitsa-r5/sprites',artwork:'yaichnitsa-r5/artwork.json',alphaPolicy:'independent',rearNose:'right'}
-].map(m=>{const dir='vehicles/t1-sg-1.8/',bodyDirectory=dir+m.directory;return Object.freeze({
+ {id:'t1-master-white-r13',title:'Классика 1',owner:null,directory:'t1-master-white',alphaPolicy:'canonical',rearNose:'left'},
+ {id:'t1-yaichnitsa-r5',title:'Яичница',owner:'schoolboy',directory:'t1-yaichnitsa',alphaPolicy:'independent',rearNose:'right'}
+].map(m=>{const dir='vehicles/t1/'+m.directory+'/',bodyDirectory=dir+'sprites';return Object.freeze({
  id:m.id,title:m.title,owner:m.owner,type:'t1',standard:'T1-SG-1.8',calibrationRevision:'R13',renderer:'t1-r13',status:'experimental',reference:m.alphaPolicy==='canonical',alphaPolicy:m.alphaPolicy,rearNose:m.rearNose,
- passport:dir+'experimental-drive.json',artwork:dir+m.artwork,bodyDirectory,bodyPrefix:'body-',bodyExtension:'webp',canvas,referenceHeight:199,physicsDonor:'yaichnitsa',physicsProfile:m.id,views:r13Views,
+ passport:dir+'vehicle.json',artwork:dir+'artwork.json',bodyDirectory,bodyPrefix:'body-',bodyExtension:'webp',canvas,referenceHeight:199,physicsDonor:'yaichnitsa',physicsProfile:m.id,views:r13Views,
  bodyPaths:Object.freeze(Object.fromEntries(r13Views.map(v=>[v,bodyDirectory+'/body-'+v+'.webp']))),
  capabilities:Object.freeze({drivingLab:true,physicsLab:true,artworkReview:true,vehicleLab:true,sceneLab:true,garage:false,mission:false,production:false})
 });}));
