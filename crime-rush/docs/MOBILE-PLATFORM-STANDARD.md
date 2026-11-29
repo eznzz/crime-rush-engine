@@ -23,3 +23,5 @@ Interactive workspace controls target at least 44 CSS px in height; driving butt
 Status of this change: implementation and new automated checks submitted; CI and manual visual/device review pending.
 
 The native mission browser regression also exercises the small-landscape garage button geometry, host-owned portrait orientation prompt, inherited child pause, departure animation freeze, mobile steering/pedal clearance above the HUD, drive pause/resume and result screen orientation. Manual Lab mode must not reserve space for its intentionally hidden HUD.
+
+The rotate-device dialog must use the original BeetlePixel font from the shared `crime-rush-library/support/preview-font.css`, including Vehicle Lab. The browser regression verifies the font face is loaded, not merely named in CSS; no system-font substitution is intended.
