@@ -18,3 +18,7 @@ Dedicated CI capture `lighting-performance`: both T1 models, clear night OFF/LOW
 ### Pixel-art road light budget (candidate)
 
 Shared depth sampling reduces two-lamp `project`/roadBounds calls from 42 to 13 per active frame; gradient creation from 2 dry / 4 wet to 1; gradient stops from 42 dry / 84 wet to 13; polygon fills from 12 dry / 14 wet to 6 dry / 8 wet. Direct path emission avoids temporary ribbon arrays in the draw loop; zero strength returns before geometry. These are operation counts from the old/new code and new unit assertions, not elapsed-time measurements. Existing paired performance capture remains the benchmark. Wet ribbon now reuses the main gradient and three bands may appear more stepped; visual acceptance is required. No FPS claim before CI data.
+
+### Confirmed pre-simplification baseline
+
+CI `46287253153` (`ff27535`) PASS, 10 scenarios, quality 1, stable mask cache. Clear night OFF/LOW/HIGH approximately 60 FPS for both T1; storm OFF/HIGH Master White 57.60/56.25 FPS, Yaichnitsa 58.07/56.69 FPS. Active road-light CPU submission P95 0.2 ms; storm HIGH frame P95 33.3 ms for both. The effect is not a demonstrated bottleneck on this runner; simplification is motivated by bounded work and maintainability. Compare optimized benchmark before asserting a measured improvement. Identical low/high emission canvases now shared (independent masks/commands unchanged); browser test checks texture count and distinct-lens fallback. No GPU/memory-device benchmark claimed.
