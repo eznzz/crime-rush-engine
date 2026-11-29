@@ -88,3 +88,8 @@
   html[data-cr-mobile="drive"] #mobileDrive button { width:clamp(44px,12vh,60px); height:clamp(44px,14vh,62px); }
   html[data-cr-mobile="drive"] #mobileDrive .gas-pedal { height:clamp(50px,19vh,74px); width:clamp(44px,12vh,56px); }
 }
+
+/* Lab manual mode has no HUD; don't reserve the hidden dashboard's height. */
+@media (any-pointer:coarse) {
+  html[data-cr-mobile="drive"].road-lab-manual main #mobileDrive :is(.drive-steer,.drive-pedals) { bottom:max(8px,env(safe-area-inset-bottom,0px)); }
+}

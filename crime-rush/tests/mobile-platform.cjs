@@ -31,7 +31,7 @@ async function geometry(page,path,selector,kind){
     const expand=page.locator(selector);await expand.tap();
     const expanded=await frame.boundingBox();assert.ok(expanded&&expanded.height>0&&expanded.y>=0&&expanded.y+expanded.height<=sizes[1].height+2,path+' expanded viewport '+JSON.stringify(expanded));
     await page.setViewportSize(sizes[3]);const rotated=await frame.boundingBox();assert.ok(rotated&&rotated.height>0&&rotated.y+rotated.height<=sizes[3].height+2,path+' rotated expanded preview '+JSON.stringify(rotated));
-    await expand.tap();assert.equal(await page.locator('.lab-expanded,.road-expanded,:fullscreen').count(),0,path+' exit');
+    await expand.tap();await page.waitForFunction(()=>!document.fullscreenElement&&!document.querySelector('.lab-expanded,.road-expanded'),{},{timeout:10000});
   }
   console.log(engine.name()+' mobile layout PASS '+path);
  }

@@ -20,3 +20,5 @@ Interactive workspace controls target at least 44 CSS px in height; driving butt
 - Resource and derived game PRs: specify the layout contract, test changed entrypoints at mobile and desktop widths, attach evidence for changed visuals, preserve approved artwork and gameplay. If a resource is usable only on desktop, document the explicit owner-approved exception before release. Never claim stable or physical acceptance on CI alone.
 
 Status of this change: implementation and new automated checks submitted; CI and manual visual/device review pending.
+
+The native mission browser regression also exercises the small-landscape garage button geometry, portrait orientation prompt, mobile steering/pedal clearance above the HUD and orientation pause/resume. Manual Lab mode must not reserve space for its intentionally hidden HUD.
