@@ -133,5 +133,11 @@
     "referenceHalfTrackLane": 0.1,
     "referenceWheelbasePx": 331,
     "referenceWheelbaseWorld": 52
+  },
+  "lighting": {
+    "schemaVersion": 1,
+    "blinkPeriodSeconds": 1,
+    "blinkDuty": 0.5,
+    "positionAlpha": 0.3
   }
 }

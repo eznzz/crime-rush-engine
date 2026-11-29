@@ -29,7 +29,7 @@ async function open(library,id){
  const instance=root.CrimeRushT1R13Drive.createInstance(),directory=new URL('./',library);
  try{if(!await instance.prepare(d.id,directory.href,{libraryURL:directory}))throw Error('Vehicle loading cancelled: '+id);}catch(e){instance.dispose();throw e;}
  function load(view){try{check(view);return Promise.resolve();}catch(e){return Promise.reject(e);}}
- function frame(view,opts={}){check(view);return instance.renderView(view,{rotation:opts.phase??0,kmh:opts.speed??0,bob:opts.bodyBob??0,brake:!!opts.brake,debug:!!opts.debug});}
+ function frame(view,opts={}){check(view);return instance.renderView(view,{rotation:opts.phase??0,kmh:opts.speed??0,bob:opts.bodyBob??0,brake:!!opts.brake,debug:!!opts.debug,atmosphere:opts.atmosphere??null});}
  function capture(view,opts={}){
   const source=frame(view,opts),{width,height,anchorX,anchorY}=d.canvas,image=document.createElement('canvas');image.width=width;image.height=height;
   const g=image.getContext('2d');g.drawImage(source,0,0);const pixels=g.getImageData(0,0,width,height).data;let left=width,right=-1;
@@ -40,11 +40,11 @@ async function open(library,id){
  // Keep the existing dynamic draw path allocation-free.
  function draw(ctx,view,x,y,width,opts={}){assertSize(width);const image=frame(view,opts),s=width/d.canvas.width;ctx.save();try{ctx.imageSmoothingEnabled=false;ctx.translate(x,y);if(opts.mirror)ctx.scale(-1,1);ctx.drawImage(image,-d.canvas.anchorX*s,-d.canvas.anchorY*s,d.canvas.width*s,d.canvas.height*s);}finally{ctx.restore();}}
  let motion=null;
- function createMotion(initial){if(disposed||motion)throw Error('Vehicle motion unavailable');const driver=instance.createMotion(initial);motion=Object.freeze({step(dt,input,road){const value=driver.step(dt,input,road);instance.tick(dt,value.state.speedKmh);return value;},snapshot:driver.snapshot,diagnostics:driver.diagnostics});return motion;}
+ function createMotion(initial){if(disposed||motion)throw Error('Vehicle motion unavailable');const driver=instance.createMotion(initial);motion=Object.freeze({step(dt,input,road){const value=driver.step(dt,input,road);instance.tick(dt,value.state.speedKmh);instance.stepLighting(dt);return value;},snapshot:driver.snapshot,diagnostics:driver.diagnostics});return motion;}
  function drawMotion(ctx,x,y,height){if(disposed)throw Error('Vehicle runtime disposed');assertSize(height);const value=instance.vehicleSnapshot().state,view=instance.frame(value.yawDeg),image=instance.renderMotionView(view.nativeId,value.braking),s=height/d.referenceHeight;ctx.save();try{ctx.imageSmoothingEnabled=false;ctx.translate(x,y);if(view.mirror)ctx.scale(-1,1);ctx.filter='brightness(.88) saturate(.72)';ctx.drawImage(image,-d.canvas.anchorX*s,-d.canvas.anchorY*s,d.canvas.width*s,d.canvas.height*s);}finally{ctx.restore();}}
  function dispose(){if(!disposed){disposed=true;instance.dispose();}}
  function live(fn){return (...args)=>{if(disposed)throw Error('Vehicle runtime disposed: '+d.id);return fn(...args);};}
- return Object.freeze({definition:d,load,preload:()=>Promise.all(d.views.map(load)),frame,capture,draw,dispose,getConfig:live(instance.getConfig),setView:live(instance.setView),setBodyDy:live(instance.setBodyDy),validateView:live(instance.validateView),installConfig:live(instance.installConfig),snapshot:live(instance.vehicleSnapshot),updateState:live(instance.updateVehicleState),applySnapshot:live(instance.applyVehicleSnapshot),createMotion,drawMotion});
+ return Object.freeze({definition:d,load,preload:()=>Promise.all(d.views.map(load)),frame,capture,draw,dispose,getConfig:live(instance.getConfig),setView:live(instance.setView),setBodyDy:live(instance.setBodyDy),validateView:live(instance.validateView),installConfig:live(instance.installConfig),snapshot:live(instance.vehicleSnapshot),updateState:live(instance.updateVehicleState),applySnapshot:live(instance.applyVehicleSnapshot),configureLighting:live(instance.configureLighting),lightingSnapshot:live(instance.lightingSnapshot),stepLighting:live(instance.stepLighting),createMotion,drawMotion});
 }
 root.CrimeRushVehicleRuntime=Object.freeze({open,measure,drawCaptured});
 })(globalThis);
