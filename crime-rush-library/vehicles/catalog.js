@@ -64,6 +64,37 @@ const publishedDefinitions = [
 ];
 // END PUBLISHED DEFINITIONS
 const registry=createRegistry(publishedDefinitions);
-const api=Object.freeze({...registry,createRegistry,definitionFor,types,defaultId,standard,views});
-if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CrimeRushNativeVehicles=api;
+// The original API above remains an R11 compatibility facade for installer and local archives.
+// The unified registry below is the only new discovery API; capability flags prevent premature activation.
+const r13Views=Object.freeze(['side-90','front-00','front-turn-01','front-turn-02','rear-00','rear-turn-01','rear-turn-02','rear-turn-03','rear-turn-04','rear-turn-05']);
+const rearYaw=Object.freeze([0,3,6,9,11,15]);
+const standards=Object.freeze({
+ 'T1-SG-1.6':Object.freeze({id:'T1-SG-1.6',renderer:'t1-r11',views,referenceId:defaultId,canvas,referenceHeight:224}),
+ 'T1-SG-1.8':Object.freeze({id:'T1-SG-1.8',renderer:'t1-r13',views:r13Views,rearYaw,referenceId:'t1-master-white-r13',canvas,referenceHeight:199})
+});
+const r13Definitions=Object.freeze([
+ {id:'t1-master-white-r13',title:'T1 MASTER WHITE · R13 OPTICS',owner:null,directory:'master-white/sprites',artwork:'reference.json',alphaPolicy:'canonical',rearNose:'left'},
+ {id:'t1-yaichnitsa-r5',title:'Яичница · R5',owner:'schoolboy',directory:'yaichnitsa-r5/sprites',artwork:'yaichnitsa-r5/artwork.json',alphaPolicy:'independent',rearNose:'right'}
+].map(m=>{const dir='vehicles/t1-sg-1.8/',bodyDirectory=dir+m.directory;return Object.freeze({
+ id:m.id,title:m.title,owner:m.owner,type:'t1',standard:'T1-SG-1.8',calibrationRevision:'R13',renderer:'t1-r13',status:'experimental',reference:m.alphaPolicy==='canonical',alphaPolicy:m.alphaPolicy,rearNose:m.rearNose,
+ passport:dir+'experimental-drive.json',artwork:dir+m.artwork,bodyDirectory,bodyPrefix:'body-',bodyExtension:'webp',canvas,referenceHeight:199,physicsDonor:'yaichnitsa',physicsProfile:'legacy-default',views:r13Views,
+ bodyPaths:Object.freeze(Object.fromEntries(r13Views.map(v=>[v,bodyDirectory+'/body-'+v+'.webp']))),
+ capabilities:Object.freeze({drivingLab:true,physicsLab:true,artworkReview:true,vehicleLab:false,sceneLab:true,garage:false,mission:false,production:false})
+});}));
+const r11Models=Object.freeze(registry.list().map(d=>Object.freeze({...d,renderer:'t1-r11',status:'published',reference:d.id===defaultId,alphaPolicy:'r11',physicsProfile:'legacy-default',capabilities:Object.freeze({drivingLab:false,legacyPreview:true,physicsLab:false,artworkReview:true,vehicleLab:true,sceneLab:true,garage:true,mission:true,production:false})})));
+const nativeModels=Object.freeze([...r11Models,...r13Definitions]);
+const nativeById=new Map(nativeModels.map(d=>[d.id,d]));
+function legacyModels(spriteCatalog=root.SPRITE_CATALOG,spriteRegistry=root.CrimeRushSpriteRegistry,pairs=root.CrimeRushRacePairs){
+ const cars=spriteCatalog?.vehicles||{},people=Array.isArray(pairs)?pairs:(spriteRegistry?.pairs||[]).map(p=>({man:p.character,car:p.vehicle}));
+ return Object.entries(cars).filter(([id,v])=>!id.startsWith('traffic-')&&v.side&&v.rear).map(([id,v])=>{
+  const owner=people.find(p=>p.car===id)?.man??(id==='m412-01'?'redjacket-01':null);
+  return Object.freeze({id,title:spriteRegistry?.vehicles?.[id]?.label||id,owner,type:'legacy',standard:'legacy',renderer:'legacy',status:'published',reference:false,physicsDonor:id,physicsProfile:'legacy-default',views:Object.freeze(Object.keys(v)),bodyPaths:Object.freeze({...v}),capabilities:Object.freeze({drivingLab:true,physicsLab:true,sceneLab:true,garage:true,mission:true,production:true})});
+ });
+}
+function all(context={}){return [...legacyModels(context.catalog,context.registry,context.pairs),...nativeModels];}
+function resolve(id,context={}){return nativeById.get(id)||legacyModels(context.catalog,context.registry,context.pairs).find(d=>d.id===id)||null;}
+function listFor(capability,context={}){return all(context).filter(d=>d.capabilities[capability]===true);}
+const unified=Object.freeze({standards,nativeModels,all,resolve,listFor,legacyModels});
+const api=Object.freeze({...registry,createRegistry,definitionFor,types,defaultId,standard,views,unified});
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else {root.CrimeRushNativeVehicles=api;root.CrimeRushVehicleRegistry=unified;}
 })(globalThis);
