@@ -14,3 +14,7 @@ Alpha.15: constant wheel tint baked into cached overlay frames instead of per-dr
 ## ENGINE 2.0 Lighting stabilization
 
 Dedicated CI capture `lighting-performance`: both T1 models, clear night OFF/LOW/HIGH and storm OFF/HIGH, same 864×432 render target expected (actual dimensions reported), speed 66, world section 14000, 45-frame warm-up and 120 measured frames. Reports p50/p95/p99 frame times, render/simulation p95, road-light CPU submission p95/mean, active beam frames, adaptive quality and unchanged cache revisions. Baseline OFF is opt-in with command off, not the historic atmospheric pool. This does not measure GPU time or prove mobile hardware performance. Compare like-for-like weather/model/quality before setting a numeric release budget. CI integrity checks are not FPS acceptance. Results pending until the artifact is produced and reviewed.
+
+### Pixel-art road light budget (candidate)
+
+Shared depth sampling reduces two-lamp `project`/roadBounds calls from 42 to 13 per active frame; gradient creation from 2 dry / 4 wet to 1; gradient stops from 42 dry / 84 wet to 13; polygon fills from 12 dry / 14 wet to 6 dry / 8 wet. Direct path emission avoids temporary ribbon arrays in the draw loop; zero strength returns before geometry. These are operation counts from the old/new code and new unit assertions, not elapsed-time measurements. Existing paired performance capture remains the benchmark. Wet ribbon now reuses the main gradient and three bands may appear more stepped; visual acceptance is required. No FPS claim before CI data.

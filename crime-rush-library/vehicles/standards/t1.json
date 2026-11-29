@@ -183,8 +183,8 @@
     },
     "roadBeam": {
       "frontOffset": 38,
-      "segments": 20,
-      "edgeBands": 6,
+      "segments": 12,
+      "edgeBands": 3,
       "low": {
         "range": 580,
         "nearWidth": 0.045,
