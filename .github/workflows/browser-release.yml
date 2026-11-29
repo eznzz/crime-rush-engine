@@ -46,6 +46,12 @@ jobs:
           name: suspension-performance
           path: artifacts/suspension-performance.json
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: suspension-visual-review
+          path: artifacts/suspension-visual/*.png
+          if-no-files-found: warn
       - run: python3 tools/build-release.py all
       - uses: actions/upload-artifact@v6
         with:
