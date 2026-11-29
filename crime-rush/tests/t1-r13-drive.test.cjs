@@ -14,3 +14,8 @@ for(const m of cfg.models){const c=JSON.parse(JSON.stringify(m));c.suspension={r
 const approved={config:cfg.models[0]};assert.equal(approved.config.suspension.loweringMm,65);assert.equal(approved.config.wheels.front.tireOuterDiameterMm,480);assert.equal(approved.config.wheels.rear.tireOuterDiameterMm,495);assert.equal(R.maxLowering(approved.config),65);
 
 const r5={config:cfg.models[1]};assert.equal(r5.config.suspension.loweringMm,55);assert.equal(r5.config.wheels.design,'W02');assert.equal(r5.config.wheels.front.tireOuterDiameterMm,509);assert.equal(r5.config.wheels.rear.tireOuterDiameterMm,494);
+
+for(const m of cfg.models)assert.ok(m.views['rear-turn-01'].wheels.some(w=>w.id.startsWith('F')&&w.depth<0),'turn 1 front wheel '+m.id);
+
+// A synthetic body with a wheel cutout must gain opaque backing only inside the silhouette.
+{const W=require('../engine/vehicles/wheel-runtime.js'),P=require('../../crime-rush-library/vehicles/standards/t1.json').wheelProjection,b=new Uint8ClampedArray(600*256*4);for(let x=60;x<=220;x++)for(let y=100;y<=(Math.abs(x-140)<32?180:219);y++)b[(y*600+x)*4+3]=255;const a=W.archPixels(b,600,256,{wheels:[{x:140,ground:240,referenceRadius:47.5,face:1}]},P);assert.equal(a[(198*600+140)*4+3],255);assert.equal(a[(225*600+140)*4+3],0);assert.equal(a[(198*600+20)*4+3],0);assert.equal(a[(150*600+140)*4+3],0);}
