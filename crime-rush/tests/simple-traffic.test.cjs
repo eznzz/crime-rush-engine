@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict'),T=require('../engine/vehicles/simple-traffic.js'),S=require('../engine/vehicles/speed-experience.js');
 const t=T.create(S.WORLD_PER_KMH),before=t.snapshot();assert.equal(before.length,4);assert.deepEqual(before.map(c=>c.lane),[.25,.75,-.25,-.75]);assert.equal(new Set(before.map(c=>c.modelId)).size,2);
-t.step(1/60,0);for(const [i,c] of t.snapshot().entries()){assert.equal(c.lane,before[i].lane);assert.ok(Math.abs(c.z-before[i].z-c.direction*c.speedKmh*S.WORLD_PER_KMH/60)<1e-8);assert.ok(c.phase>0);}
+t.step(1/60,0);for(const [i,c] of t.snapshot().entries()){assert.equal(c.lane,before[i].lane);assert.ok(Math.abs(c.z-before[i].z-c.direction*c.speedKmh*S.WORLD_PER_KMH/60)<1e-8);assert.ok(Math.abs(c.phase-before[i].speedKmh/(3.6*.3*60))<1e-10);}
 t.reset();t.step(1/60,66*S.WORLD_PER_KMH/60);const d=t.snapshot();assert.ok(d[0].z<before[0].z&&d[1].z>before[1].z&&d[2].z<before[2].z&&d[3].z<before[3].z);
-for(let i=0;i<36000;i++)t.step(1/60,66*S.WORLD_PER_KMH/60);for(const c of t.snapshot()){assert.ok(c.z>=T.near&&c.z<=T.far&&c.cycles>0);assert.equal(c.lane,before[c.id].lane);}
+for(let i=0;i<36000;i++)t.step(1/60,66*S.WORLD_PER_KMH/60);for(const c of t.snapshot()){assert.ok(c.z>=T.near&&c.z<=T.far&&c.cycles>0);assert.ok(c.phase>=0&&c.phase<2*Math.PI);assert.equal(c.lane,before[c.id].lane);}
 assert.deepEqual(T.lanes.map(l=>T.physicalLane(l,.23)),[.48,.98,-.48,-.98]);t.reset();assert.deepEqual(t.snapshot(),before);t.snapshot()[0].lane=0;assert.equal(t.snapshot()[0].lane,.25);assert.throws(()=>t.step(.2,0));assert.throws(()=>t.step(.01,-1));console.log('Simple traffic fixed lanes, directions, speed, bounded recycle, reset OK');
 
 // Contact: a faster player catches the slower car in the same lane.
