@@ -1,6 +1,6 @@
 # ENGINE 2.0 — Lighting runtime and world integration
 
-Status: experimental on reconstruction/t1-library-paths. This is a current technical contract, not visual acceptance. See root ROADMAP for chronological CI history.
+Status: stabilization candidate (experimental opt-in) on reconstruction/t1-library-paths. This is a current technical contract, not visual acceptance. See root ROADMAP for chronological CI history.
 
 ## Ownership and order
 
@@ -19,3 +19,10 @@ Road contrast = 1 - ambient * ambientContrast; rain transmission = 1 - precipita
 Driving Lab: choose a native T1, enable independent road lighting, choose OFF/POSITION/LOW/HIGH/AUTO and time/weather. Smooth checkbox enables 5-second transitions. Default mode off; selection resets experiment. Vehicle Lab has separate lens opt-in. No game rollout.
 
 CI: model/catalog, mobile/desktop browser, mask parity + every calibrated region nonempty, emission locality + premultiplied brightness, mirror/brake/flash, road geometry and atmospheric raster comparisons. Artifacts lighting-mask-review, lighting-emission-review, road-light-projection-review contain original/actual renders and reports. A green CI is necessary but not visual approval. Remaining: owner review for all calibrated sections, unresolved position/reverse, world-object illumination design, dedicated lighting performance measurements, full release verification and explicit approval before Stable/main.
+
+## Stable acceptance checklist
+
+- Automated: all model, shared catalog, browser, standalone-engine and release steps pass on the same commit. Prior individual successes are evidence, not a release verdict.
+- Performance: dedicated `lighting-performance` JSON, two T1 models, identical viewport/section/speed, clear night OFF/LOW/HIGH and storm OFF/HIGH, 45 warm-up + 120 measured frames per case. Report p50/p95/p99 frame time, simulation/render p95, road-light CPU submission p95/mean, active frames, max beams, adaptive quality and cache revisions. Road-light timings are CPU-side Canvas submission, not GPU time. OFF means opt-in enabled with lamp command off (no legacy pool). Tests require valid samples, two active beams when on, no beam when off, and unchanged mask revisions; no absolute FPS gate until comparable measurements are reviewed.
+- Manual owner acceptance: compare original and mask overlays for every calibrated view, inspect amber/rearRed separation, low/high intensity, brake priority, mirrored signals and suspension, road clipping and dry/wet/fog transitions in real Driving Lab. Confirm whether unresolved frontPosition/reverse should be calibrated or explicitly excluded from V1. World-object lighting is not implemented; explicit scope decision required.
+- Release: review desktop/mobile hardware performance and visual evidence; no production enablement, stable tag or main merge until explicitly approved.
