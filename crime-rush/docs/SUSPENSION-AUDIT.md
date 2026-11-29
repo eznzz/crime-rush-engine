@@ -1,0 +1,31 @@
+# Suspension Runtime audit — 2026-11-29
+
+Audited baseline: `5200441faa63558352a63e633bf5ab8faa313c47` on reconstruction/t1-library-paths. Decision: **experimental; stable gate not met**. No published passports, artwork, physics, or implementation changes in this audit.
+
+## Verified baseline
+
+All three workflows succeeded: [unit](https://github.com/eznzz/crime-rush-engine/actions/runs/46276686239), [catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/46276686356), [browser/release](https://github.com/eznzz/crime-rush-engine/actions/runs/46276686268). Existing regression coverage includes static stance, clearance, four channels, symmetry, surface contacts, terrain policy, lateral load, rigid body/mask transformation, local JSON/ZIP persistence and historical passport compatibility.
+
+Additional isolated source execution (not browser profiling): both published T1 vehicles, frequency 1/6 Hz, damping .5/1.5, compression/rebound 0/.25/1 px, all 24 combinations across two models, 3600 external 1/60 s updates per combination, fixed LCG seed 123 (1664525, 1013904223, uint32), four random surface loads [0,1), longitudinal [-15,15) and lateral [-20,20) m/s². 86,400 external updates / 172,800 internal steps, 1,440 total simulated seconds; no nonfinite channel displacement/velocity and no limit violations. Maximum observed absolute displacement 1 px, velocity 43.134 px/s. Timing is environment-specific, not a frame budget result.
+
+## Confirmed defects
+
+| ID | Priority | Evidence / reproduction | Required acceptance |
+|---|---|---|---|
+| SUS-A01 | High | suspension-runtime.js bodyRoll uses opposite front/rear signs. Both published front-00 and rear-00 put *R hubs at smaller x than *L hubs. For rightward load (right-minus-left = -1), white front angle +.109074°, rear -.109074°. Rotation displacement at front FL +.1693px, rear RL -.1692px relative to shared pivot; yellow same sign reversal. Rear sign disagrees with calibrated hub IDs; physical labels must be verified visually rather than blindly changing a sign. | Derive handedness from calibrated view geometry or explicit validated metadata; tests for loaded side in front/rear and mirrored obliques, brake mask alignment, no wheel-anchor shift; manual raster acceptance. |
+| SUS-A02 | High | drive-preview.js validateConfig accepts degenerate contact geometry: set front-00 both x=300, dir=0 => WheelRuntime.contactGeometry throws Invalid wheel contacts; side-90 FL/FR only => Missing wheelbase geometry; add RL as third front hub => Invalid axle contact geometry. These were reproduced by executing exact modules with published yellow passport. | Reject invalid contact geometry on install/import/save before runtime. Validate required hub IDs/count, distinct centers, reasonable converted bounds and side axle membership; invalid input preserves previous working model. |
+| SUS-A03 | Medium | suspension-dynamics.js settingsFor accepts {front:{frequencyHz:null}}, {front:{typo:4}}, {wheels:{spare:{frequencyHz:3}}}, [] and string "invalid", all silently resolve default front settings. Persisted passport validation is stricter. | Explicitly validate plain override objects, keys, values and wheel IDs before merging; reject malformed input atomically. |
+| SUS-A04 | Medium | road-preview-runtime.js dispose leaves suspensionSettings and surface/wheel/lateral/roll flags set. A mocked adapter lifecycle executing exact file returned enabled:true,state:null after dispose and allowed configureSurface(true). configureSuspension guards disposed, other config setters do not. | Clear transient state/flags during disposal, consistent guard on all mutators, lifecycle test for disable/re-enable/dispose and independent instances. |
+
+## Remaining acceptance gaps / limitations
+
+- Numeric input guard: estimateLateral accepts finite but extreme curvature 1e308 and returns Infinity; not reachable through current bounded road configuration, but public helper should reject nonfinite results or bound input. Surface API should reject unreasonable world positions and unknown terrain instead of relying on caller. 
+- Runtime uses snapshot allocation as a readiness test every fixed step and again during advance; contactGeometry recalculates calibrated wheel geometry in steering and sampling. Cache immutable per-config geometry with invalidation on install, expose readiness without full snapshots, profile real frame timing and resource retention before making performance claims.
+- Surface loads use swept approximate envelopes, not exact rendered patch/crack polygons or a height field. Material label represents maximum encountered load, while world/lane report end of sweep. Distinguish sampled contact coordinates from current location if exposed externally. Center-line and wheel contact modes have different fidelity. Motorway surface remains unsupported; shoulder policy is rural-only, approximate, not roadside collision detection.
+- Integer heave intentionally suppresses subpixel-only motion when both allowed travel limits are below 1px. This is not a numerical failure; document the visible consequence in Vehicle Lab. Roll clearance protects a reference line, not actual alpha hull, and side-90 has no roll; do not claim physical clearance or real chassis angle.
+- Optional feature toggles work in current browser paths, but physically omitting the dynamics script is not tested, and common fleet/scene adapters do not integrate live suspension. Static suspension geometry is mandatory. Add minimal road/no-dynamics-script browser test and multi-instance lifecycle isolation; decide whether fleet dynamics is required for stable scope or expressly excluded. 
+- No tire-force feedback, grip/physical spring rates, real mass transfer or pitch rendering. These are known scope exclusions, not bugs in a visual preview.
+
+## Release gate
+
+Fix SUS-A01–A04 and add regression tests, perform missing-script and lifecycle checks, profile real browser performance with effect toggles and both vehicles, verify all supported views and wheel contact alignment visually with owner, and pass all three CI groups at the resulting commit. Keep published passports/art/Legacy unchanged and do not merge main without approval. Stable designation is limited to the agreed visual suspension scope.
