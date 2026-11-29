@@ -191,7 +191,7 @@ Vehicle Lab Standard v1, профиль типа T1 v1 (исторический
 - Не запекать колёса, тени и дым в кузов. Зеркалировать весь составной автомобиль без shear.
 - Не перекодировать утверждённые WebP без необходимости; проверять размеры, хеши, маски и границы. Ревизии опубликованных ресурсов хранить в Git, а не в дублирующих активных каталогах.
 
-Источник стандарта: `crime-rush-library/vehicles/standards/T1-MANIFEST.md`.
+Источник стандарта: `crime-rush-library/docs/VEHICLE-T1-STANDARD.md`.
 
 ## 5. Регламент автономной разработки
 
@@ -468,3 +468,5 @@ Owner identified missing platform-wide mobile adaptation. Add shared opt-in resp
 ### Landscape First v1.1 — owner-confirmed orientation gate
 
 Only navigation/catalog menus allow portrait. All active laboratories, scene/drive/garage previews and every ENGINE mission stage use the original STANCE rotate-device dialog. Same-origin iframe stages inherit the top-level gate; pause motion and clear input on portrait, resume without reload or changing manual pause. New orientation regression and physical-device acceptance required. No STANCE RUSH source, artwork, physics or version changes. CI pending.
+
+Актуальные стандарты ресурсов находятся в `crime-rush-library/docs/`; JSON-профили — в `vehicles/standards/`. Старые T1-SG 1.5/1.6 удалены из текущей библиотеки; сохранена совместимость исторического формата импорта, а не прежние требования. Новые типы не входят в Stable.
