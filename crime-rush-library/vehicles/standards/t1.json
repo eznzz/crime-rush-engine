@@ -138,6 +138,48 @@
     "schemaVersion": 1,
     "blinkPeriodSeconds": 1,
     "blinkDuty": 0.5,
-    "positionAlpha": 0.3
+    "positionAlpha": 0.3,
+    "emission": {
+      "frontPosition": {
+        "rgb": [
+          255,
+          239,
+          205
+        ],
+        "alpha": 0.34
+      },
+      "lowBeam": {
+        "rgb": [
+          255,
+          239,
+          205
+        ],
+        "alpha": 0.56
+      },
+      "highBeam": {
+        "rgb": [
+          255,
+          239,
+          205
+        ],
+        "alpha": 0.92
+      },
+      "turnLeft": {
+        "rgb": [
+          255,
+          160,
+          24
+        ],
+        "alpha": 0.85
+      },
+      "turnRight": {
+        "rgb": [
+          255,
+          160,
+          24
+        ],
+        "alpha": 0.85
+      }
+    }
   }
 }
