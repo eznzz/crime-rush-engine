@@ -10,8 +10,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-      - name: Verify frozen STANCE RUSH source tree
-        run: test "$(git rev-parse HEAD:stance-rush)" = 87a835361773bf00b16f2f23b288fff9c2f14c0c
+      - name: Verify independent frozen game snapshot
+        run: test "$(git rev-parse HEAD:final-games/stance-rush/stance-rush)" = 87a835361773bf00b16f2f23b288fff9c2f14c0c
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
@@ -41,8 +41,9 @@ jobs:
       - run: |
           python3 -m http.server 8000 > /tmp/crime-http-engine.log 2>&1 &
           server=$!
-          trap 'kill "$server" || true; mv /tmp/stance-rush stance-rush' EXIT
+          trap 'kill "$server" || true; mv /tmp/stance-rush stance-rush; mv /tmp/final-games final-games' EXIT
           mv stance-rush /tmp/stance-rush
+          mv final-games /tmp/final-games
           for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
           ENGINE_ONLY=1 node crime-rush/tests/browser-smoke.cjs
       - uses: actions/upload-artifact@v6
