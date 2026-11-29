@@ -119,3 +119,7 @@ The run passed native mission steering, rural shoulder contact and the all-view 
 ### Driving Lab 2.0 workspace (separate review)
 
 Reorganize existing live controls into named groups and a shared-token navigation. Add real road start/seed/visibility and supported rural shoulder and motorway test-site shortcuts. Integrate the existing atmosphere timeline editor and automatic cycle through the shared RoadLab bridge; keep manual weather and original control IDs, calibration and dynamics tests. No new physical model; controls are actual runtime inputs. Road Lab remains a compatibility entry until migrated and verified. Browser/physical acceptance required.
+
+### Unified LAB visual review workspace
+
+Shared opt-in pixel UI tokens, section navigation and control styling now cover Vehicle Lab, Scene Lab, Driving Lab, auxiliary Road editor and Mission Lab. The Sandbox garage and drive entries now launch actual VLS gameplay modules rather than editors; Scene Lab remains the dedicated scene editor. Road is removed from the primary menu while its additional atmosphere controls remain accessible for regression/inspection until migration completes. `crime-rush/acceptance/` provides direct links to the actual modules, both T1 models, all LABs, wheel calibration and the two six-minute missions. This is a review build, not Stable. Verify the shared appearance, controls, ten views and wheel arches on real devices. Frozen game snapshot unchanged; full removal of legacy compatibility and complete migration of remaining road event/atmosphere controls are outstanding.

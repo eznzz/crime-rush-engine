@@ -1,0 +1,32 @@
+/* LAB visual standard v1 — scoped to active ENGINE workspaces only. */
+html[data-cr-lab] body{background:var(--cr-ui-bg);color:var(--cr-ui-text);font:14px/1.5 var(--cr-ui-font)}
+html[data-cr-lab] :is(h1,h2,h3){font-weight:400;color:var(--cr-ui-text)}
+html[data-cr-lab] h1{font-size:clamp(20px,3vw,28px);margin:12px 0}
+html[data-cr-lab] :is(p,small,label){color:#d2c3d0}
+html[data-cr-lab] a:not(.cr-button){color:#f0bc79}
+html[data-cr-lab] :is(.panel,.cr-panel,article,details){border:1px solid var(--cr-ui-border);border-radius:0;background:var(--cr-ui-panel);box-sizing:border-box;min-width:0}
+html[data-cr-lab] details{padding:0;margin:8px 0}
+html[data-cr-lab] details>summary{box-sizing:border-box;background:var(--cr-ui-toolbar-bg);color:var(--cr-ui-text);font:13px/1.4 var(--cr-ui-font);padding:10px;cursor:pointer}
+html[data-cr-lab] details:not(.lab-group)>:not(summary){margin-inline:10px}
+html[data-cr-lab] details:not(.lab-group)>:last-child{margin-bottom:10px}
+html[data-cr-lab] :is(input,select,textarea){color:var(--cr-ui-text);background:var(--cr-ui-bg);border:1px solid var(--cr-ui-border);border-radius:0;accent-color:var(--cr-ui-top);box-sizing:border-box;font-family:var(--cr-ui-font);max-width:100%;min-width:0}
+html[data-cr-lab] textarea{font-family:monospace}
+html[data-cr-lab] :is(button,a.cr-button){border-radius:0;font-family:var(--cr-ui-font);min-height:44px;box-sizing:border-box}
+html[data-cr-lab] button:not(.cr-button){background:var(--cr-ui-button);border:1px solid var(--cr-ui-top);color:var(--cr-ui-text);padding:8px;cursor:pointer}
+html[data-cr-lab] button:disabled{opacity:.5;cursor:default}
+html[data-cr-lab] :is(button,a,summary,input,select,textarea):focus-visible{outline:2px solid var(--cr-ui-focus);outline-offset:2px}
+html[data-cr-lab] canvas{border-radius:0;border:1px solid var(--cr-ui-border);box-sizing:border-box;image-rendering:pixelated;max-width:100%}
+.cr-lab-section-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:10px 0}
+.cr-lab-section-nav a,.lab-tabs a.cr-button{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:12px}
+.cr-lab-section-nav a[aria-current=location]{outline:2px solid var(--cr-ui-focus)}
+.cr-lab-preview-frame{padding:8px;background:var(--cr-ui-bg);border:1px solid var(--cr-ui-border)}
+.cr-lab-caption{margin:6px 0 0;font-size:12px}
+html[data-cr-lab=vehicle] main{max-width:1400px}
+html[data-cr-lab=vehicle] .panel{padding:12px}
+html[data-cr-lab=vehicle] .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+html[data-cr-lab=vehicle] .cr-lab-preview-frame{max-width:900px;margin:auto}
+html[data-cr-lab=vehicle] details>label{padding-block:4px}
+html[data-cr-lab=mission] #missions article{padding:16px}
+html[data-cr-lab=mission] #missions select{display:block;margin:8px 0 16px;padding:10px;min-height:44px}
+html[data-cr-lab=mission] #missions a.cr-button{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:900px),(any-pointer:coarse) and (max-height:600px){html[data-cr-lab] :is(button,select,summary,a.cr-button){min-height:44px}html[data-cr-lab] .cr-lab-section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-cr-lab=vehicle] main{padding:4px}html[data-cr-lab] :is(.panel,.cr-panel){max-width:100%;min-width:0}html[data-cr-lab] :is(input,select,textarea){max-width:100%}}
