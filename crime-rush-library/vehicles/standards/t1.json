@@ -116,5 +116,11 @@
       "rearDelaySeconds": 0.22,
       "liveAccelerationMps2": 3
     }
+  },
+  "contactProjection": {
+    "referenceTrackPx": 200,
+    "referenceHalfTrackLane": 0.1,
+    "referenceWheelbasePx": 331,
+    "referenceWheelbaseWorld": 52
   }
 }
