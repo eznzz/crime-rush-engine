@@ -51,7 +51,8 @@ assert.equal(atmos.resolve({time:'sunset',weather:'fog'},ap).fogColor,'#ebcec1')
  const calls=[],loads=[],pixel=new Uint8ClampedArray(600*256*4);pixel[(100*600+100)*4+3]=255;pixel[(100*600+499)*4+3]=255;
  function fakeCanvas(){const cv={width:600,height:256};const c={getImageData:()=>({data:pixel})};for(const n of ['drawImage','save','restore','translate','scale','beginPath','ellipse','fill','fillRect','moveTo','lineTo','stroke'])c[n]=(...args)=>{if(n==='ellipse'){assert.ok(args.length>=7,'Canvas ellipse requires seven arguments');assert.ok(args.slice(0,7).every(Number.isFinite));}calls.push([n,...args]);};cv.getContext=()=>c;return cv;}
  class FakeImage{constructor(){this.naturalWidth=864;this.naturalHeight=486;}set src(v){this.onload();}}
- const scope={CrimeRushSceneModel:model,URL,Image:FakeImage,fetch:async()=>({ok:true,json:async()=>({})}),document:{hidden:false,createElement:fakeCanvas},CrimeRushBreathing:breath,window:{CrimeRushVehicleRuntime:{open:async(_,id)=>{assert.equal(id,model.nativeId);return {load:async v=>loads.push(v),frame:()=>fakeCanvas()};}}}};
+ const scope={CrimeRushSceneModel:model,URL,Image:FakeImage,document:{hidden:false,createElement:fakeCanvas},CrimeRushBreathing:breath,CrimeRushVehicleRegistry:{resolveRenderable:id=>model.registry.get(id)},CrimeRushT1R13Drive:{createInstance:()=>({prepare:async()=>true,renderView:v=>{loads.push(v);return fakeCanvas();},clear(){}})}};scope.window=scope;
+ vm.runInNewContext(fs.readFileSync(path.join(root,'crime-rush/engine/vehicles/runtime.js'),'utf8'),scope);
  vm.runInNewContext(fs.readFileSync(path.join(root,'crime-rush/engine/scenes/scene-renderer.js'),'utf8'),scope);
  const canvas=fakeCanvas(),renderer=scope.window.CrimeRushSceneRenderer.create(canvas,new URL('https://example.test/crime-rush-library/'),catalog,assets);
  // Test without animated legacy character, preserving the original scene in the earlier checks.
