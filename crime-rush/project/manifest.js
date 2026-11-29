@@ -15,10 +15,10 @@ window.CrimeRushProject={schemaVersion:1,id:'reference',title:'CRIME RUSH',modul
 window.CrimeRushProject.modules.push({id:'vehicle-lab-t1',kind:'tool',title:'VEHICLE LAB',entry:'vehicle-lab/index.html',enabled:true});
 
 // Optional garage integration test; not a mission or character vehicle.
-window.CrimeRushProject.modules.push({id:'t1-garage-preview',kind:'tool',title:'T1 / ТЕСТ В ГАРАЖЕ',entry:'modules/garage/index.html',query:'t1Preview=1',enabled:true});
+
 
 // R11 visual-only road test through the existing Driving Lab.
-window.CrimeRushProject.modules.push({id:'t1-drive-preview',kind:'tool',title:'T1 / ТЕСТ НА ДОРОГЕ',entry:'scene-lab/driving/index.html',query:'t1Preview=1',enabled:true});
+
 
 // Native vehicle integration mission; keep the original and beta missions unchanged.
-{const list=window.CrimeRushProject.missions,source=list.find(m=>m.id==='reference-mission'),native=JSON.parse(JSON.stringify(source));native.id='t1-native-mission';native.title='T1 MASTER WHITE / 6 MIN';native.settings={...native.settings,nativeVehicle:'t1-master-white'};native.stages.find(s=>s.id==='intro').config.text='T1 R11 · Шесть минут в пути.';list.splice(list.findIndex(m=>m.id==='beta-preview'),0,native);}
+{const list=window.CrimeRushProject.missions,source=list.find(m=>m.id==='reference-mission'),native=JSON.parse(JSON.stringify(source));native.id='t1-native-mission';native.title='T1 / 6 MIN';native.settings={...native.settings,nativeVehicle:'t1-master-white'};native.stages.find(s=>s.id==='intro').config.text='T1 · Шесть минут в пути.';list.splice(list.findIndex(m=>m.id==='beta-preview'),0,native);}
