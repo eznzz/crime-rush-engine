@@ -166,6 +166,15 @@
     "rear-turn-01": {
       "wheels": [
         {
+          "id": "FL",
+          "x": 412.707,
+          "ground": 221,
+          "face": 0.065,
+          "dir": 1,
+          "depth": -1,
+          "referenceRadius": 40
+        },
+        {
           "id": "RR",
           "x": 188.511,
           "ground": 240,

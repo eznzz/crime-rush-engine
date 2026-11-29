@@ -101,3 +101,7 @@ Stable is blocked by new owner-observed defects. First fix batch: remove JSON ex
 ### Independent game snapshot — migration phase 1
 
 Archived STANCE RUSH and its exact dependencies from main f09ca2f under `final-games/stance-rush/`. Development menu no longer links to the old game. Direct game browser checks replaced by native VLS smoke and WebKit checks; generic architecture no longer imports the game config. Active release `all` builds ENGINE and LIBRARY only; explicit `game` builds the pinned archive. Mixed compatibility suites and the original root game directory remain temporarily until their native replacements and extracted-game verification are complete. Do not consider the migration finished yet.
+
+### Reopened visual acceptance after PR 220 merge
+
+Owner reports rear-turn-01 front wheel missing on Yaichnitsa, no arch backing, hidden Scene Lab grading and unchanged driving physics/Legacy choices. PR 220 merged into reconstruction/t1-library-paths, not main. This follow-up adds a provisional FL calibration extrapolated from Yaichnitsa's adjacent rear frames (original raster could not be retrieved for visual inspection in the editing session), shared alpha-silhouette arch backing behind wheels, expanded explicit grading controls, cache-busted adapter and VLS default runtime choices. No actual visual acceptance yet; compare all ten views and both mirrors, test wheel visibility on the actual raster and mission steering/shoulder dynamics. Freeze STANCE RUSH snapshot unchanged. Stable remains blocked.

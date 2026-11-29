@@ -14,3 +14,5 @@ for(const m of cfg.models){const c=JSON.parse(JSON.stringify(m));c.suspension={r
 const approved={config:cfg.models[0]};assert.equal(approved.config.suspension.loweringMm,65);assert.equal(approved.config.wheels.front.tireOuterDiameterMm,480);assert.equal(approved.config.wheels.rear.tireOuterDiameterMm,495);assert.equal(R.maxLowering(approved.config),65);
 
 const r5={config:cfg.models[1]};assert.equal(r5.config.suspension.loweringMm,55);assert.equal(r5.config.wheels.design,'W02');assert.equal(r5.config.wheels.front.tireOuterDiameterMm,509);assert.equal(r5.config.wheels.rear.tireOuterDiameterMm,494);
+
+for(const m of cfg.models)assert.ok(m.views['rear-turn-01'].wheels.some(w=>w.id.startsWith('F')&&w.depth<0),'turn 1 front wheel '+m.id);
