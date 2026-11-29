@@ -15,15 +15,20 @@ function sparse(w,boxes,alphaAt){
 }
 function build(source,w,h,view){
  validate(source,w,h,view);
- // Preserve the exact historical RGBA selection and intensity. Rear envelope
- // overlaps amber rectangles, so legacy pixels own that intersection.
- const rearRGBA=L.redLensPixels(source,w,h,view.rearRed);
- const masks={rearRed:sparse(w,view.rearRed,p=>rearRGBA[p*4+3])};
- for(const key of channels.slice(1)){
-  const indicator=key==='turnLeft'||key==='turnRight';
-  masks[key]=sparse(w,view[key],p=>{const k=p*4,r=source[k],g=source[k+1],b=source[k+2],a=source[k+3];if(a<128||rearRGBA[k+3])return 0;return (indicator?amber(r,g,b):neutral(r,g,b))?a:0;});
+ // Historical output is immutable. The experimental red layer is a separate
+ // copy: calibrated amber sections own their eligible pixels, not the legacy
+ // broad red search envelope. Never transfer pixels outside these rectangles.
+ const rearRGBA=L.redLensPixels(source,w,h,view.rearRed),independentRearRGBA=rearRGBA.slice();
+ const masks={};
+ for(const key of ['turnLeft','turnRight']){
+  masks[key]=sparse(w,view[key],p=>{const k=p*4,r=source[k],g=source[k+1],b=source[k+2],a=source[k+3];return a>=128&&amber(r,g,b)?a:0;});
+  for(const p of masks[key].indices)independentRearRGBA.fill(0,p*4,p*4+4);
  }
- return {masks,rearRGBA};
+ masks.rearRed=sparse(w,view.rearRed,p=>independentRearRGBA[p*4+3]);
+ for(const key of ['frontPosition','lowBeam','highBeam','reverse']){
+  masks[key]=sparse(w,view[key],p=>{const k=p*4,r=source[k],g=source[k+1],b=source[k+2],a=source[k+3];if(a<128||rearRGBA[k+3])return 0;return neutral(r,g,b)?a:0;});
+ }
+ return {masks:Object.fromEntries(channels.map(k=>[k,masks[k]])),rearRGBA,independentRearRGBA};
 }
 function copyMasks(masks){return Object.fromEntries(channels.map(k=>{const m=masks[k];return [k,{indices:m.indices.slice(),alpha:m.alpha.slice(),pixels:m.pixels,bounds:m.bounds?.slice()??null,regions:m.regions.slice()}];}));}
 const api=Object.freeze({channels,build,copyMasks});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushLightingMasks=api;

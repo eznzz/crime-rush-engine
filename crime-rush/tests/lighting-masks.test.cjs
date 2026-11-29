@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict'),M=require('../engine/vehicles/lighting-masks.js'),L=require('../engine/vehicles/lighting-runtime.js');
-const source=new Uint8ClampedArray([200,30,20,255,210,120,20,200,170,165,150,255,220,170,20,127,20,20,20,255,200,30,20,180]);
+const source=new Uint8ClampedArray([200,30,20,255,210,85,20,200,170,165,150,255,220,170,20,127,20,20,20,255,200,30,20,180]);
 const view={rearRed:[[0,0,2,1]],frontPosition:[],lowBeam:[[2,0,3,1]],highBeam:[[2,0,3,1]],turnLeft:[[0,0,2,1]],turnRight:[[5,0,1,1]],reverse:[]};
 const a=M.build(source,6,1,view),m=a.masks;
-assert.deepEqual(a.rearRGBA,L.redLensPixels(source,6,1,view.rearRed));
+assert.deepEqual(a.rearRGBA,L.redLensPixels(source,6,1,view.rearRed));assert.equal(a.rearRGBA[7],130);assert.deepEqual([...a.independentRearRGBA.slice(4,8)],[0,0,0,0]);assert.equal(a.independentRearRGBA[3],166);assert.notEqual(a.rearRGBA,a.independentRearRGBA);
 assert.deepEqual([...m.rearRed.indices],[0]);assert.deepEqual([...m.rearRed.alpha],[166]);
 assert.deepEqual([...m.turnLeft.indices],[1]);assert.deepEqual([...m.turnLeft.alpha],[200]);
 assert.deepEqual([...m.lowBeam.indices],[2]);assert.deepEqual(m.lowBeam,m.highBeam);assert.notEqual(m.lowBeam.indices,m.highBeam.indices);assert.notEqual(m.lowBeam.alpha,m.highBeam.alpha);

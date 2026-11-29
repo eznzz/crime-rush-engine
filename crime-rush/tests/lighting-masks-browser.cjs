@@ -23,7 +23,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
       for(let j=0;j<m.regions.length;j++)if(!m.regions[j])issues.push(tag+' '+key+' region '+j+' empty');
       const seen=new Set();
       for(let j=0;j<m.pixels;j++){const p=m.indices[j],x=p%600,y=Math.floor(p/600),k=p*4;check(p<600*256&&pixels[k+3]>=128&&m.alpha[j]>0&&!seen.has(p),tag+' invalid pixel '+key);seen.add(p);check(v[key].some(([bx,by,bw,bh])=>x>=bx&&x<bx+bw&&y>=by&&y<by+bh),tag+' outside '+key);const previous=owners.get(p);check(!previous||previous==='lowBeam'&&key==='highBeam',tag+' overlapping '+previous+' '+key);owners.set(p,key);if(key==='rearRed')check(m.alpha[j]===red[k+3],tag+' rear alpha');if(key!=='highBeam'||!v.lowBeam.some(([bx,by,bw,bh])=>x>=bx&&x<bx+bw&&y>=by&&y<by+bh)){d.data.set([...colors[key],220],k);}}
-      if(key==='rearRed'){let n=0;for(let k=3;k<red.length;k+=4)if(red[k])n++;check(n===m.pixels,tag+' historical red count');}
+      if(key==='rearRed'){const amberPixels=new Set([...s.masks.turnLeft.indices,...s.masks.turnRight.indices]);let historical=0,removed=0;for(let k=3;k<red.length;k+=4)if(red[k]){historical++;const p=(k-3)/4;if(amberPixels.has(p)){removed++;check(expected.independentRearRGBA[k]===0&&!seen.has(p),tag+' amber ownership');}else check(expected.independentRearRGBA[k]===red[k]&&seen.has(p),tag+' red retention');}check(historical-removed===m.pixels,tag+' independent red count');check(red.every((v,i)=>v===expected.rearRGBA[i]),tag+' historical RGBA parity');counts[key].historicalPixels=historical;counts[key].reassignedAmberPixels=removed;}
      }
      if(same(v.lowBeam,v.highBeam))check(same([...s.masks.lowBeam.indices],[...s.masks.highBeam.indices]),tag+' common lens parity');
      oc.putImageData(d,0,0);const top=50+i*280;g.fillStyle='#fff';g.fillText(id+' | '+M.channels.map(k=>k+':'+counts[k].pixels).join(' '),10,top+14);g.drawImage(src,0,top+20);g.drawImage(src,600,top+20);g.drawImage(overlay,600,top+20);
@@ -41,8 +41,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  for(const s of result.sheets)fs.writeFileSync(path.join(out,s.model+'.png'),Buffer.from(s.png,'base64'));
  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({rows:result.rows,issues:result.issues},null,2));
  assert.equal(result.rows.length,20);
- // Empty candidate rectangles are explicitly reported for owner review; never
- // invent pixels. A wholly empty calibrated channel is a failed acceptance.
- const empty=result.issues.filter(x=>x.endsWith('no eligible pixels'));assert.deepEqual(empty,[],'Calibrated channels without selected pixels');
+ // Every region must contain eligible source pixels; no synthetic fallback.
+ assert.deepEqual(result.issues,[],'Every calibrated region must contain eligible pixels');
  console.log('Mask review: 20 views, cache and source parity; unresolved candidate rectangles:',result.issues);
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
