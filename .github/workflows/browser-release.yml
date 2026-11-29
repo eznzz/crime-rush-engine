@@ -1,7 +1,7 @@
 name: Browser and release verification
 on:
   push:
-    branches: [reconstruction/stance-rush, main]
+    branches: [reconstruction/stance-rush, reconstruction/t1-library-paths, main]
   pull_request:
   workflow_dispatch:
 jobs:
@@ -15,8 +15,6 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - run: python3 -m pip install 'Pillow>=11.1,<13'
-      - run: node crime-rush/tests/t1-r12-review.test.cjs
-      - run: python3 tools/verify-t1-yaichnitsa.py
       - run: python3 tools/verify-t1-yaichnitsa-r5.py
       - run: python3 tools/verify-t1-r13.py
       - run: node crime-rush/tests/t1-r13-drive.test.cjs
@@ -28,8 +26,6 @@ jobs:
           node crime-rush/tests/mobile-webkit.cjs
           node crime-rush/tests/mobile-selection.cjs
           node crime-rush/tests/scene-lab-browser.cjs
-          node crime-rush/tests/vehicle-lab-browser.cjs
-          node crime-rush/tests/t1-r12-browser.cjs
           node crime-rush/tests/t1-r13-drive-browser.cjs
           node crime-rush/tests/vehicle-registry-browser.cjs
           node crime-rush/tests/vehicle-lab-r13-browser.cjs

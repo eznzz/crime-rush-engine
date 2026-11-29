@@ -3,10 +3,10 @@
 import hashlib, json, runpy
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1] / "crime-rush-library/vehicles/t1-sg-1.8"
-folder = root / "yaichnitsa-r5"
+root = Path(__file__).resolve().parents[1] / "crime-rush-library/vehicles/t1"
+folder = root / "t1-yaichnitsa"
 m = json.loads((folder / "artwork.json").read_text(encoding="utf-8"))
-ref = json.loads((root / "reference.json").read_text(encoding="utf-8"))
+ref = json.loads((root / "t1-master-white/artwork.json").read_text(encoding="utf-8"))
 inspect = runpy.run_path(str(Path(__file__).with_name("verify-t1-r13.py")))["inspect"]
 def require(ok, message):
     if not ok:

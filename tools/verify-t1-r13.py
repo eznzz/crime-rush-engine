@@ -4,8 +4,8 @@ import argparse, hashlib, io, json, struct, zipfile, zlib
 from pathlib import Path
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1] / "crime-rush-library/vehicles/t1-sg-1.8"
-REF = json.loads((ROOT / "reference.json").read_text(encoding="utf-8"))
+ROOT = Path(__file__).resolve().parents[1] / "crime-rush-library/vehicles/t1/t1-master-white"
+REF = json.loads((ROOT / "artwork.json").read_text(encoding="utf-8"))
 def require(ok, msg):
     if not ok:
         raise ValueError(msg)

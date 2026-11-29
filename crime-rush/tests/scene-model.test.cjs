@@ -43,10 +43,10 @@ assert.equal(atmos.resolve({time:'sunset',weather:'fog'},ap).fogColor,'#ebcec1')
 
 ;(async()=>{
  const catalog=ctx.SPRITE_CATALOG,assets=ctx.CrimeRushResourceManifest,extended=model.withNativeCatalog(catalog);
- assert.ok(!Object.hasOwn(catalog.vehicles,model.nativeId));assert.equal(Object.keys(extended.vehicles[model.nativeId]).length,9);for(const id of ['t1-master-white-r13','t1-yaichnitsa-r5']){assert.equal(Object.keys(extended.vehicles[id]).length,10);const r=model.fromPreset(ctx.CrimeRushScenePresets.presets[0]);r.actors[0].sprite=id;for(const view of Object.keys(extended.vehicles[id])){r.actors[0].view=view;assert.equal(model.validate(r,catalog,assets),r);}r.actors[0].view='rear-20';assert.throws(()=>model.validate(r,catalog,assets));}
+ assert.ok(!Object.hasOwn(catalog.vehicles,model.nativeId));assert.equal(Object.keys(extended.vehicles[model.nativeId]).length,10);for(const id of ['t1-master-white','t1-yaichnitsa']){assert.equal(Object.keys(extended.vehicles[id]).length,10);const r=model.fromPreset(ctx.CrimeRushScenePresets.presets[0]);r.actors[0].sprite=id;for(const view of Object.keys(extended.vehicles[id])){r.actors[0].view=view;assert.equal(model.validate(r,catalog,assets),r);}r.actors[0].view='rear-20';assert.throws(()=>model.validate(r,catalog,assets));}
  const scene=model.fromPreset(ctx.CrimeRushScenePresets.presets[0]),a=scene.actors[0];a.sprite=model.nativeId;a.view='side-90';a.mirror=false;
  for(const view of model.nativeViews){a.view=view;assert.equal(model.validate(scene,catalog,assets),scene);assert.ok(fs.existsSync(path.join(root,'crime-rush-library',model.nativePath(view))));}
- a.view='rear-20';assert.throws(()=>model.validate(scene,catalog,assets.filter(p=>p!==model.nativePath(a.view))));a.mirror='yes';assert.throws(()=>model.validate(scene,catalog,assets));a.mirror=true;
+ a.view='rear-turn-05';assert.throws(()=>model.validate(scene,catalog,assets.filter(p=>p!==model.nativePath(a.view))));a.mirror='yes';assert.throws(()=>model.validate(scene,catalog,assets));a.mirror=true;
  const working=model.clone(scene);working.actors[0].mirror=false;assert.equal(a.mirror,true);
  const calls=[],loads=[],pixel=new Uint8ClampedArray(600*256*4);pixel[(100*600+100)*4+3]=255;pixel[(100*600+499)*4+3]=255;
  function fakeCanvas(){const cv={width:600,height:256};const c={getImageData:()=>({data:pixel})};for(const n of ['drawImage','save','restore','translate','scale','beginPath','ellipse','fill','fillRect','moveTo','lineTo','stroke'])c[n]=(...args)=>{if(n==='ellipse'){assert.ok(args.length>=7,'Canvas ellipse requires seven arguments');assert.ok(args.slice(0,7).every(Number.isFinite));}calls.push([n,...args]);};cv.getContext=()=>c;return cv;}
@@ -56,8 +56,8 @@ assert.equal(atmos.resolve({time:'sunset',weather:'fog'},ap).fogColor,'#ebcec1')
  const canvas=fakeCanvas(),renderer=scope.window.CrimeRushSceneRenderer.create(canvas,new URL('https://example.test/crime-rush-library/'),catalog,assets);
  // Test without animated legacy character, preserving the original scene in the earlier checks.
  scene.actors=scene.actors.filter(o=>o.kind==='vehicles');for(const o of scene.actors)o.shadow=true;scene.actors.push({...a,id:'second',x:550,mirror:false});
- assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-20']);renderer.draw(0,false);
+ assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-turn-05']);renderer.draw(0,false);
  assert.ok(calls.some(c=>c[0]==='translate'&&c[1]===a.x&&c[2]===a.y));assert.ok(calls.some(c=>c[0]==='scale'&&c[1]===-1&&c[2]===1));
  assert.ok(calls.some(c=>c[0]==='drawImage'&&c[2]===-150&&c[3]===-120&&c[4]===300&&c[5]===128));
- assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-20']);console.log('T1 Scene Lab: nine views, legacy catalog isolation, mirror, shared frame cache and garage scale OK');
+ assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-20']);console.log('T1 Scene Lab: ten views, legacy catalog isolation, mirror, shared frame cache and garage scale OK');
 })().catch(e=>{console.error(e);process.exitCode=1;});
