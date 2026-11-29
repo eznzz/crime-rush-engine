@@ -325,6 +325,8 @@ window.CrimeRushResourceManifest=Object.freeze([
   "support/preview-font.css",
   "support/preview-panel.svg",
   "vehicles/catalog.js",
+  "vehicles/standards/vehicle-lab-standard.json",
+  "vehicles/standards/t1.json",
   "vehicles/t1-sg-1.6/reference.json",
   "vehicles/t1-sg-1.6/vehicle-config.json",
   "vehicles/t1/t1-master-white/artwork.json",

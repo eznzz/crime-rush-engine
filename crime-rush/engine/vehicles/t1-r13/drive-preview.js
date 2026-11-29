@@ -2,7 +2,7 @@
 (function(root,factory){const api=Object.freeze({...factory(root),createInstance:()=>factory(root)});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushT1R13Drive=api;})(globalThis,root=>{
 'use strict';
 const registry=typeof module==='object'&&module.exports?require('../../../../crime-rush-library/vehicles/catalog.js').unified:root.CrimeRushVehicleRegistry;
-const standard=registry.standards['T1-SG-1.8'],angles=standard.rearYaw,ids=standard.views,modelIds=Object.freeze(registry.nativeModels.filter(d=>d.renderer==='t1-r13').map(d=>d.id)),clone=x=>JSON.parse(JSON.stringify(x)),clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),scale=349/2424;
+const standard=registry.typeProfiles.t1,angles=standard.rearYaw,ids=standard.views,modelIds=Object.freeze(registry.nativeModels.filter(d=>d.renderer==='t1-r13').map(d=>d.id)),clone=x=>JSON.parse(JSON.stringify(x)),clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),scale=349/2424;
 function select(angle,rearNose='right',previous=null){
  const a=clamp(Number.isFinite(angle)?angle:0,-15,15),abs=Math.abs(a);let i=angles.reduce((best,v,k)=>Math.abs(v-abs)<Math.abs(angles[best]-abs)?k:best,0);
  // Small hysteresis prevents oscillation around a frame boundary; no affine deformation.

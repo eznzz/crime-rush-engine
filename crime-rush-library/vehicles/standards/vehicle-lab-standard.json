@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "vehicle-lab-standard",
+  "title": "Vehicle Lab Standard",
+  "version": 1,
+  "families": [
+    "legacy",
+    "vehicle-lab"
+  ],
+  "types": {
+    "t1": {
+      "enabled": true,
+      "version": 1,
+      "profile": "vehicles/standards/t1.json",
+      "legacyImportAlias": "T1-SG-1.8"
+    },
+    "t2": {
+      "enabled": false
+    },
+    "t3": {
+      "enabled": false
+    }
+  },
+  "passportEnvelope": {
+    "schemaVersion": 1,
+    "required": [
+      "standard",
+      "standardVersion",
+      "type",
+      "typeVersion",
+      "id",
+      "sourceId",
+      "config"
+    ]
+  },
+  "publishedResources": [
+    "vehicle.json",
+    "artwork.json",
+    "sprites/"
+  ],
+  "storagePolicy": "Published resources immutable; local working copies isolated; historical imports validated before use."
+}

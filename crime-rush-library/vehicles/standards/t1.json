@@ -1,6 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "T1-SG-1.8",
+  "id": "t1",
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "typeVersion": 1,
+  "legacyStandard": "T1-SG-1.8",
+  "referenceHeight": 199,
   "referenceVehicle": "t1-master-white",
   "canvas": {
     "width": 600,
