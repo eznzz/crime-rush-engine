@@ -73,3 +73,11 @@ The experimental suspension dynamics module uses independent normalized spring/d
 ### Independent axle tuning / opt-in live road suspension
 
 The experimental dynamics integrator accepts independent front/rear frequency, damping and optional response strength, with previous flat settings as defaults. Driving Lab exposes opt-in continuous suspension; the active VLS fixed-step road adapter feeds the actual change in simulated speed divided by 3.6 and elapsed seconds (manual mode only). A provisional 3 m/s² normalization saturates visual demand. Static stance, wheel anchors, physics forces, speed and sprites remain unchanged; only bounded mean heave moves body and brake mask. Preview settings are not persisted. Restart resets transient state; vehicle selection recreates the state on the next moving tick. Additional fleet vehicles, real road bumps, pitch/roll drawing and Legacy are not switched to this experimental mode.
+
+### Approved unified atmosphere target
+
+One Atmosphere Runtime owns the per-world state and engine-clock updates. Weather, precipitation, wind, sky/celestial, time, clouds, visibility, lighting and transitions are internal composed components, not separate top-level runtimes. One Atmosphere Lab exposes manual, automatic and scripted controls. LIBRARY owns presets and artwork; the World/Surface runtime owns wetness accumulation, puddles and grip in the target architecture, consuming atmospheric conditions. Preserve existing renderer behavior during migration and avoid duplicate resource paths. No separate Weather Runtime/Lab. Implementation follows Vehicle Runtime.
+
+### Experimental surface coupling
+
+Shared world/surface-state generates the same asphalt wear descriptors used by RoadWear. A bounded swept sample estimates normalized axle excitation from a feature's approximate footprint, using a provisional 52-world-unit axle separation and shared library response coefficients. The player adapter uses this only if the separate surface toggle and experimental suspension are enabled in manual VLS mode. Motorway and non-asphalt samples are unsupported. No physical height field, wheel-track contact, grip changes or body rotation; the visible wear shapes and old static stance are preserved. No new artwork.

@@ -1,6 +1,6 @@
 /* Engine 2.0 road preview adapter. Legacy game loop remains unchanged. */
 (function(root){'use strict';
-let engine=null,world=null,fleet=null,initializing=null,simulationMs=0,visualDelta=0,lastRender=null,disposed=false,suspensionSettings=null;
+let engine=null,world=null,fleet=null,initializing=null,simulationMs=0,visualDelta=0,lastRender=null,disposed=false,suspensionSettings=null,surfaceEnabled=false,lastSurface=null;
 async function start(){
  if(disposed)throw Error('Road preview disposed');
  if(!engine){
@@ -11,11 +11,11 @@ async function start(){
     if(root.CrimeRushOrientation?.blocked()!==true&&root.CrimeRushRoadLab.moving()){
      prepareRoadFrame();DriveCrossroads.prepareFrame(distance-3000,distance+FOG_DEPTH+4000);
      const experimental=root.CrimeRushDrivingLab.active()&&root.CrimeRushRoadLab.driveMode()==='manual';
-     const command=root.CrimeRushDriveInput.sample(),beforeKmh=CrimeRushSpeed.toDisplaySpeed(driveVelocity);
+     const command=root.CrimeRushDriveInput.sample(),beforeKmh=CrimeRushSpeed.toDisplaySpeed(driveVelocity),beforeDistance=distance;
      const travel=experimental?root.CrimeRushDrivingLab.advance(dt,command.gas,command.brake):dt*driveVelocity*3*DRIVE_WORLD_SPEED;
      const next=world.advance(dt,travel);t=next.time;distance=next.distance;
      root.CrimeRushRoadLab.tickDrive(dt);
-     if(suspensionSettings){const native=root.CrimeRushT1R13Drive;if(!native.roadSuspensionSnapshot())native.configureRoadSuspension(true,suspensionSettings);native.stepRoadSuspension(dt,experimental?(CrimeRushSpeed.toDisplaySpeed(driveVelocity)-beforeKmh)/(3.6*dt):0);}
+     if(suspensionSettings){const native=root.CrimeRushT1R13Drive;if(!native.roadSuspensionSnapshot())native.configureRoadSuspension(true,suspensionSettings);const z=playerDepth(),p=project(z),lane=(W/2+x*450-p.center)/p.half;lastSurface=surfaceEnabled&&experimental&&distance>beforeDistance?root.CrimeRushSurfaceState.axles({from:beforeDistance+z,to:distance+z,lane,environment:root.CrimeRushEnvironment.get()}):null;native.stepRoadSuspension(dt,experimental?(CrimeRushSpeed.toDisplaySpeed(driveVelocity)-beforeKmh)/(3.6*dt):0,lastSurface?{front:lastSurface.front.load,rear:lastSurface.rear.load}:undefined);}
      root.CrimeRushDrivingLab.publishVehicleState();fleet.step(dt);
     }
     simulationMs+=performance.now()-mark;
@@ -40,8 +40,10 @@ function dispose(){if(disposed)return;disposed=true;root.CrimeRushDriveInput.cle
 document.addEventListener('visibilitychange',()=>{if(!engine||disposed)return;if(document.hidden)pause();else start().catch(e=>{if(!disposed)reportDriveError(e);});});
 root.addEventListener('pagehide',e=>{if(e.persisted)pause();else if(engine)dispose();});
 root.addEventListener('pageshow',e=>{if(e.persisted&&engine&&!disposed)start().catch(e=>{if(!disposed)reportDriveError(e);});});
-function resetWorld(next){if(!world)return;const s=world.reset(next);fleet?.clear();root.CrimeRushT1R13Drive?.resetRoadSuspension();if(suspensionSettings)root.CrimeRushT1R13Drive?.configureRoadSuspension(true,suspensionSettings);t=s.time;distance=s.distance;}
-function configureSuspension(enabled,settings={}){if(!engine||disposed)throw Error('Road suspension unavailable');if(typeof enabled!=='boolean')throw Error('Invalid suspension enabled flag');const native=root.CrimeRushT1R13Drive;const next=enabled?root.CrimeRushSuspensionDynamics.settings(root.CrimeRushVehicleRegistry.typeProfiles.t1,settings):null;native.configureRoadSuspension(enabled,next??{});suspensionSettings=next;return suspensionSnapshot();}
+function resetWorld(next){if(!world)return;const s=world.reset(next);fleet?.clear();lastSurface=null;root.CrimeRushT1R13Drive?.resetRoadSuspension();if(suspensionSettings)root.CrimeRushT1R13Drive?.configureRoadSuspension(true,suspensionSettings);t=s.time;distance=s.distance;}
+function configureSuspension(enabled,settings={}){if(!engine||disposed)throw Error('Road suspension unavailable');if(typeof enabled!=='boolean')throw Error('Invalid suspension enabled flag');const native=root.CrimeRushT1R13Drive;const next=enabled?root.CrimeRushSuspensionDynamics.settings(root.CrimeRushVehicleRegistry.typeProfiles.t1,settings):null;native.configureRoadSuspension(enabled,next??{});suspensionSettings=next;if(!enabled){surfaceEnabled=false;lastSurface=null;}return suspensionSnapshot();}
+function configureSurface(enabled){if(typeof enabled!=='boolean'||enabled&&!suspensionSettings)throw Error('Enable suspension first');surfaceEnabled=enabled;lastSurface=null;return surfaceSnapshot();}
+function surfaceSnapshot(){return {enabled:surfaceEnabled,contact:lastSurface?{front:{...lastSurface.front},rear:{...lastSurface.rear}}:null};}
 function suspensionSnapshot(){return {enabled:suspensionSettings!==null,state:root.CrimeRushT1R13Drive?.roadSuspensionSnapshot()??null};}
-root.CrimeRushRoadRuntime=Object.freeze({configureSuspension,suspensionSnapshot,start,pause,dispose,resetWorld,world:()=>world?.snapshot()??null,stats:()=>engine?.stats()??null,snapshot:()=>engine?.snapshot()??null,addVehicle:options=>{if(!fleet||disposed)throw Error('Road fleet unavailable');return fleet.add(options);},removeVehicle:id=>fleet?.remove(id)??false,setVehicleInput:(id,value)=>fleet?.setInput(id,value),vehicles:()=>fleet?.snapshot()??[],fleetStats:()=>fleet?.stats()??null,queueVehicles:enqueue=>fleet?.queue({ctx:c,project,worldDistance:distance,physicalLane:(z,lane)=>motorwayLabActive()?lane+Math.sign(lane)*routeRoadGeometry(distance+z).inner:lane,referenceHeight:SpriteLibrary.driveReferenceHeight(I),scale:TRAFFIC_CAR_SCALE,enqueue})});
+root.CrimeRushRoadRuntime=Object.freeze({configureSuspension,suspensionSnapshot,configureSurface,surfaceSnapshot,start,pause,dispose,resetWorld,world:()=>world?.snapshot()??null,stats:()=>engine?.stats()??null,snapshot:()=>engine?.snapshot()??null,addVehicle:options=>{if(!fleet||disposed)throw Error('Road fleet unavailable');return fleet.add(options);},removeVehicle:id=>fleet?.remove(id)??false,setVehicleInput:(id,value)=>fleet?.setInput(id,value),vehicles:()=>fleet?.snapshot()??[],fleetStats:()=>fleet?.stats()??null,queueVehicles:enqueue=>fleet?.queue({ctx:c,project,worldDistance:distance,physicalLane:(z,lane)=>motorwayLabActive()?lane+Math.sign(lane)*routeRoadGeometry(distance+z).inner:lane,referenceHeight:SpriteLibrary.driveReferenceHeight(I),scale:TRAFFIC_CAR_SCALE,enqueue})});
 })(globalThis);
