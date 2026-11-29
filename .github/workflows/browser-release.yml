@@ -30,7 +30,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
           failed=0
-          for suite in browser-smoke mobile-webkit mobile-selection scene-lab-browser t1-r13-drive-browser vehicle-registry-browser vehicle-lab-r13-browser simple-traffic-browser lighting-masks-browser lighting-emission-browser road-light-projection-browser lighting-performance-browser suspension-performance-browser; do
+          for suite in browser-smoke mobile-webkit mobile-selection scene-lab-browser t1-r13-drive-browser vehicle-registry-browser vehicle-lab-r13-browser simple-traffic-browser world-atmosphere-browser lighting-masks-browser lighting-emission-browser road-light-projection-browser lighting-performance-browser suspension-performance-browser; do
             echo "::group::$suite"
             if node "crime-rush/tests/$suite.cjs"; then echo "PASS $suite"; else echo "::error::$suite failed"; failed=1; fi
             echo "::endgroup::"
