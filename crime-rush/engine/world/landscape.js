@@ -31,6 +31,7 @@ const driveAsphaltColors=['#4d5358','#53595e','#666d72','#747b7e','#5d6469'];
 // Cache only invariant world-space random samples. Projection, raster density and
 // draw order remain unchanged. Native T1 only; the Legacy path computes as before.
 const nativeGrainRows=new Map(),NATIVE_GRAIN_LIMIT=320,NATIVE_GRAIN_STRIDE=6;
+let nativeSkyCacheEnabled=true;
 let nativeGrainCacheEnabled=true; // local switch for the paired browser benchmark
 function nativeGrainRow(i,count){
  let row=nativeGrainRows.get(i);
@@ -64,8 +65,8 @@ function drawDriveGrain(variable,atmosphere,optimized=false){
 }
 function landscape(queue){
  window.CrimeRushFuelPickups?.prepareAccess(distance-2000,distance+FOG_DEPTH+2000);
- c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';const currentSky=CrimeRushAtmosphere.get();if(currentSky?.dynamic)CrimeRushSky.draw(c,W,H,hy,currentSky);else c.drawImage(driveBackdrop,0,0,W,H);
- const skyAtmosphere=CrimeRushAtmosphere.get();if(skyAtmosphere)CrimeRushSky.animate(c,W,H,hy,skyAtmosphere,t);
+ c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';const currentSky=CrimeRushAtmosphere.get(),skyCached=nativeSkyCacheEnabled&&!!window.CrimeRushT1R13Drive?.active(),skyPerf=window.CrimeRushPerformance,skyMeasuring=skyPerf?.capturing?.(),skyStart=skyMeasuring?performance.now():0;if(currentSky?.dynamic)CrimeRushSky.draw(c,W,H,hy,currentSky,skyCached);else c.drawImage(driveBackdrop,0,0,W,H);
+ const skyAtmosphere=CrimeRushAtmosphere.get();if(skyAtmosphere)CrimeRushSky.animate(c,W,H,hy,skyAtmosphere,t,skyCached);if(skyMeasuring)skyPerf.sky(performance.now()-skyStart);
  CrimeRushEnvironment.ground(c,W,H,hy,project,driveRoadDepths,skyAtmosphere,distance);
  if(routeGeometryActive()||sceneryControls.fields.checked)DriveScenery.ground(c,project,distance,depth,W,queue);
  if(routeGeometryActive()||sceneryControls.soil.checked)RoadsideSoil.draw(c,project,distance,depth,W);

@@ -380,3 +380,7 @@ Commit `1155d90` passes all three groups (unit 46298577855, catalog 46298577868,
 ### Performance Optimization — road grain candidate
 
 Owner authorized focused FPS optimization before Stable. Add existing capture breakdown (landscape/painter/layers/grain), bounded native-only exact deterministic grain row cache, paired live baseline/optimized capture in the existing T1 mission and frozen-world road-grain pixel parity test. No changes to image assets, raster size, density, game balance or shared Legacy behavior. Scope limited to measurable work; no engine rewrite. Prior `fcb5464` unit/catalog/browser suites PASS, release pending at inspection. New CI and actual comparison pending. STANCE RUSH remains FINAL; frozen subtree guard retained. Stable requires owner acceptance, not a synthetic 60 FPS promise.
+
+### Performance Optimization — Sky & Atmosphere candidate
+
+Add opt-in native exact gradient palette reuse and sky timing; bounded 24-entry LRU, existing colors, row drawing and animated layers unchanged. Extend benchmark to baseline/grain-only/combined and 16 full-sky raster parity cases (8 per T1), keep grain parity. Previous grain CI unit/catalog green, browser still running. No confirmed speedup until measurements; no architecture or gameplay expansion. Legacy caller defaults unchanged, STANCE RUSH frozen.
