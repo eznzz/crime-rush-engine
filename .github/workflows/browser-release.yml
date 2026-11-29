@@ -18,6 +18,8 @@ jobs:
       - run: node crime-rush/tests/t1-r12-review.test.cjs
       - run: python3 tools/verify-t1-yaichnitsa.py
       - run: python3 tools/verify-t1-yaichnitsa-r5.py
+      - run: python3 tools/verify-t1-r13.py
+      - run: node crime-rush/tests/t1-r13-drive.test.cjs
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium webkit
       - run: |
@@ -28,6 +30,7 @@ jobs:
           node crime-rush/tests/scene-lab-browser.cjs
           node crime-rush/tests/vehicle-lab-browser.cjs
           node crime-rush/tests/t1-r12-browser.cjs
+          node crime-rush/tests/t1-r13-drive-browser.cjs
       - run: |
           mv stance-rush /tmp/stance-rush
           ENGINE_ONLY=1 node crime-rush/tests/browser-smoke.cjs

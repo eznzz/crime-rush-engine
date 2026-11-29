@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 1,
+  "standard": "T1-SG-1.8",
+  "status": "experimental-unapproved-calibration",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240
+  },
+  "rearYaw": [
+    0,
+    3,
+    6,
+    9,
+    11,
+    15
+  ],
+  "physicsDonor": "yaichnitsa",
+  "models": [
+    {
+      "id": "t1-master-white-r13",
+      "title": "T1 MASTER WHITE · R13 OPTICS",
+      "manifest": "reference.json",
+      "directory": "master-white/sprites",
+      "rearNose": "left",
+      "wheels": {
+        "design": "W03",
+        "tireStyle": "T01",
+        "rimColor": "#969B9D",
+        "rimDiameterInch": 13,
+        "tireOuterDiameterMm": 550,
+        "retroCapScalePct": 144
+      },
+      "bodyDy": 0,
+      "views": {
+        "side-90": {
+          "wheels": [
+            {
+              "id": "FL",
+              "x": 111,
+              "ground": 240,
+              "face": 1,
+              "dir": 0,
+              "depth": 0
+            },
+            {
+              "id": "RL",
+              "x": 445,
+              "ground": 240,
+              "face": 1,
+              "dir": 0,
+              "depth": 0
+            }
+          ],
+          "brakes": []
+        },
+        "front-00": {
+          "wheels": [
+            {
+              "id": "FR",
+              "x": 204,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "FL",
+              "x": 396,
+              "ground": 240,
+              "face": 0,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": []
+        },
+        "front-turn-01": {
+          "wheels": [
+            {
+              "id": "RL",
+              "x": 443,
+              "ground": 240,
+              "face": 0.22,
+              "dir": 1,
+              "depth": -1
+            },
+            {
+              "id": "FR",
+              "x": 169,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "FL",
+              "x": 391,
+              "ground": 240,
+              "face": 0.27,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": []
+        },
+        "front-turn-02": {
+          "wheels": [
+            {
+              "id": "RL",
+              "x": 451,
+              "ground": 240,
+              "face": 0.3,
+              "dir": 1,
+              "depth": -1
+            },
+            {
+              "id": "FR",
+              "x": 151,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "FL",
+              "x": 366,
+              "ground": 240,
+              "face": 0.37,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": []
+        },
+        "rear-00": {
+          "wheels": [
+            {
+              "id": "RR",
+              "x": 202,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RL",
+              "x": 398,
+              "ground": 240,
+              "face": 0,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              194,
+              148,
+              49,
+              15
+            ],
+            [
+              360,
+              148,
+              50,
+              15
+            ]
+          ]
+        },
+        "rear-turn-01": {
+          "wheels": [
+            {
+              "id": "FL",
+              "x": 157,
+              "ground": 240,
+              "face": 0.19,
+              "dir": -1,
+              "depth": -1
+            },
+            {
+              "id": "RL",
+              "x": 200,
+              "ground": 240,
+              "face": 0.26,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RR",
+              "x": 427,
+              "ground": 240,
+              "face": 0,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              230,
+              149,
+              48,
+              14
+            ],
+            [
+              392,
+              149,
+              46,
+              14
+            ]
+          ]
+        },
+        "rear-turn-02": {
+          "wheels": [
+            {
+              "id": "FL",
+              "x": 138,
+              "ground": 240,
+              "face": 0.26,
+              "dir": -1,
+              "depth": -1
+            },
+            {
+              "id": "RL",
+              "x": 215,
+              "ground": 240,
+              "face": 0.33,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RR",
+              "x": 451,
+              "ground": 240,
+              "face": 0,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              261,
+              149,
+              48,
+              14
+            ],
+            [
+              415,
+              148,
+              45,
+              15
+            ]
+          ]
+        },
+        "rear-turn-03": {
+          "wheels": [
+            {
+              "id": "FL",
+              "x": 137,
+              "ground": 240,
+              "face": 0.34,
+              "dir": -1,
+              "depth": -1
+            },
+            {
+              "id": "RL",
+              "x": 231,
+              "ground": 240,
+              "face": 0.4,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RR",
+              "x": 456,
+              "ground": 240,
+              "face": 0,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              284,
+              151,
+              46,
+              15
+            ],
+            [
+              423,
+              151,
+              44,
+              14
+            ]
+          ]
+        },
+        "rear-turn-04": {
+          "wheels": [
+            {
+              "id": "FL",
+              "x": 135,
+              "ground": 240,
+              "face": 0.38,
+              "dir": -1,
+              "depth": -1
+            },
+            {
+              "id": "RL",
+              "x": 236,
+              "ground": 240,
+              "face": 0.44,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RR",
+              "x": 461,
+              "ground": 240,
+              "face": 0,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              298,
+              152,
+              46,
+              14
+            ],
+            [
+              431,
+              151,
+              41,
+              14
+            ]
+          ]
+        },
+        "rear-turn-05": {
+          "wheels": [
+            {
+              "id": "FL",
+              "x": 130,
+              "ground": 240,
+              "face": 0.44,
+              "dir": -1,
+              "depth": -1
+            },
+            {
+              "id": "RL",
+              "x": 252,
+              "ground": 240,
+              "face": 0.5,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RR",
+              "x": 472,
+              "ground": 240,
+              "face": 0,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              325,
+              152,
+              43,
+              15
+            ],
+            [
+              446,
+              152,
+              36,
+              13
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "t1-yaichnitsa-r5",
+      "title": "Яичница · R5",
+      "manifest": "yaichnitsa-r5/artwork.json",
+      "directory": "yaichnitsa-r5/sprites",
+      "rearNose": "right",
+      "wheels": {
+        "design": "W03",
+        "tireStyle": "T01",
+        "rimColor": "#353535",
+        "rimDiameterInch": 13,
+        "tireOuterDiameterMm": 550,
+        "retroCapScalePct": 144
+      },
+      "bodyDy": 0,
+      "views": {
+        "side-90": {
+          "wheels": [
+            {
+              "id": "FL",
+              "x": 125,
+              "ground": 240,
+              "face": 1,
+              "dir": 0,
+              "depth": 0
+            },
+            {
+              "id": "RL",
+              "x": 439,
+              "ground": 240,
+              "face": 1,
+              "dir": 0,
+              "depth": 0
+            }
+          ],
+          "brakes": []
+        },
+        "front-00": {
+          "wheels": [
+            {
+              "id": "FR",
+              "x": 203,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "FL",
+              "x": 399,
+              "ground": 240,
+              "face": 0,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": []
+        },
+        "front-turn-01": {
+          "wheels": [
+            {
+              "id": "FR",
+              "x": 194,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "FL",
+              "x": 391,
+              "ground": 240,
+              "face": 0.17,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": []
+        },
+        "front-turn-02": {
+          "wheels": [
+            {
+              "id": "RL",
+              "x": 429,
+              "ground": 240,
+              "face": 0.17,
+              "dir": 1,
+              "depth": -1
+            },
+            {
+              "id": "FR",
+              "x": 180,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "FL",
+              "x": 382,
+              "ground": 240,
+              "face": 0.25,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": []
+        },
+        "rear-00": {
+          "wheels": [
+            {
+              "id": "RR",
+              "x": 199,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RL",
+              "x": 402,
+              "ground": 240,
+              "face": 0,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              190,
+              153,
+              55,
+              16
+            ],
+            [
+              357,
+              153,
+              54,
+              16
+            ]
+          ]
+        },
+        "rear-turn-01": {
+          "wheels": [
+            {
+              "id": "RR",
+              "x": 184,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RL",
+              "x": 412,
+              "ground": 240,
+              "face": 0.22,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              176,
+              153,
+              53,
+              16
+            ],
+            [
+              334,
+              155,
+              53,
+              15
+            ]
+          ]
+        },
+        "rear-turn-02": {
+          "wheels": [
+            {
+              "id": "FL",
+              "x": 451,
+              "ground": 240,
+              "face": 0.24,
+              "dir": 1,
+              "depth": -1
+            },
+            {
+              "id": "RR",
+              "x": 164,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RL",
+              "x": 400,
+              "ground": 240,
+              "face": 0.3,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              155,
+              155,
+              52,
+              14
+            ],
+            [
+              309,
+              155,
+              54,
+              15
+            ]
+          ]
+        },
+        "rear-turn-03": {
+          "wheels": [
+            {
+              "id": "FL",
+              "x": 464,
+              "ground": 240,
+              "face": 0.32,
+              "dir": 1,
+              "depth": -1
+            },
+            {
+              "id": "RR",
+              "x": 138,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RL",
+              "x": 377,
+              "ground": 240,
+              "face": 0.4,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              129,
+              157,
+              50,
+              16
+            ],
+            [
+              274,
+              157,
+              52,
+              17
+            ]
+          ]
+        },
+        "rear-turn-04": {
+          "wheels": [
+            {
+              "id": "FL",
+              "x": 482,
+              "ground": 240,
+              "face": 0.37,
+              "dir": 1,
+              "depth": -1
+            },
+            {
+              "id": "RR",
+              "x": 121,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RL",
+              "x": 362,
+              "ground": 240,
+              "face": 0.48,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              112,
+              157,
+              50,
+              16
+            ],
+            [
+              257,
+              157,
+              51,
+              17
+            ]
+          ]
+        },
+        "rear-turn-05": {
+          "wheels": [
+            {
+              "id": "FL",
+              "x": 500,
+              "ground": 240,
+              "face": 0.42,
+              "dir": 1,
+              "depth": -1
+            },
+            {
+              "id": "RR",
+              "x": 92,
+              "ground": 240,
+              "face": 0,
+              "dir": -1,
+              "depth": 0
+            },
+            {
+              "id": "RL",
+              "x": 337,
+              "ground": 240,
+              "face": 0.56,
+              "dir": 1,
+              "depth": 0
+            }
+          ],
+          "brakes": [
+            [
+              84,
+              158,
+              45,
+              15
+            ],
+            [
+              212,
+              158,
+              50,
+              16
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

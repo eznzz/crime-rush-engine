@@ -38,7 +38,8 @@ function playerTrafficPosition(){
  const frame=displayedPlayerFrame(px,PLAYER_GROUND_Y),asset=I[frame.name];
  const base=PLAYER_CAR_SCALE*p.q*SpriteLibrary.driveReferenceHeight(I);
  const experimental=!!window.CrimeRushDrivingLab?.active(),h=experimental?CrimeRushVehiclePose.playerBase(base):SpriteLibrary.drivePlayerHeight(I,frame.name,base,frame.visualAngle);
- const calibrated=experimental?CrimeRushVehiclePose.layout(frame,px,PLAYER_GROUND_Y,h):null;
+ const native=window.CrimeRushT1R13Drive?.active()&&frame.nativeId?window.CrimeRushT1R13Drive:null;
+ const calibrated=native?{footprint:native.footprint(frame,h)}:experimental?CrimeRushVehiclePose.layout(frame,px,PLAYER_GROUND_Y,h):null;
  if(calibrated)px=motorwayPreviewPlayerX(W/2+x*450,z,calibrated.footprint/(2*p.half));
  const bounds=calibrated?{left:px-calibrated.footprint/2,right:px+calibrated.footprint/2}:collisionBounds(frame,px,h);
  const halfWidth=asset?.naturalWidth?Math.max(px-bounds.left,bounds.right-px)/p.half:.13;
