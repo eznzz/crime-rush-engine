@@ -10,24 +10,24 @@ function drawCaptured(ctx,f,x,y,height,opts={}){
  if(f.pixelSnap&&!opts.mirror){ctx.drawImage(f.image,Math.round(x-f.anchorX*s),Math.round(y-f.anchorY*s),Math.round(g.width),Math.round(g.height));return;}
  ctx.save();try{ctx.imageSmoothingEnabled=false;ctx.translate(x,y);if(opts.mirror)ctx.scale(-1,1);ctx.drawImage(f.image,-f.anchorX*s,-f.anchorY*s,g.width,g.height);}finally{ctx.restore();}
 }
-function loadImage(url){return new Promise((ok,fail)=>{const image=new Image();image.onload=()=>ok(image);image.onerror=()=>fail(Error('Vehicle resource unavailable: '+url));image.src=url.href;});}
+
 async function open(library,id){
  const d=root.CrimeRushVehicleRegistry.resolveRenderable(id);
  if(!d)throw Error('Unknown vehicle: '+id);
  let disposed=false;
  const check=view=>{if(disposed)throw Error('Vehicle runtime disposed: '+d.id);if(!d.views.includes(view))throw Error('Unknown view: '+view);};
  if(d.renderer==='legacy'){
-  const pending=new Map(),images=new Map();
-  async function load(view){check(view);if(!pending.has(view)){const p=loadImage(new URL(d.bodyPaths[view],library)).then(image=>{check(view);images.set(view,image);});pending.set(view,p);p.catch(()=>pending.delete(view));}return pending.get(view);}
+  const pending=new Map(),images=new Map(),scope=root.CrimeRushAssets.shared.scope();
+  async function load(view){check(view);if(!pending.has(view)){const p=scope.image(new URL(d.bodyPaths[view],library)).then(image=>{check(view);images.set(view,image);});pending.set(view,p);p.catch(()=>pending.delete(view));}return pending.get(view);}
   function frame(view){check(view);const image=images.get(view);if(!image)throw Error('Vehicle view not loaded: '+view);return image;}
   function capture(view){const image=frame(view),w=image.naturalWidth,h=image.naturalHeight;return geometry(image,w,h,w/2,h,h,w,true);}
   function draw(ctx,view,x,y,width,opts={}){assertSize(width);const f=capture(view);drawCaptured(ctx,f,x,y,width*f.referenceHeight/f.width,opts);}
-  function dispose(){disposed=true;pending.clear();images.clear();}
+  function dispose(){disposed=true;pending.clear();images.clear();scope.dispose();}
   return Object.freeze({definition:d,load,preload:()=>Promise.all(d.views.map(load)),frame,capture,draw,dispose});
  }
  if(d.renderer!=='t1-r13')throw Error('Unsupported renderer: '+d.renderer);
  const instance=root.CrimeRushT1R13Drive.createInstance(),directory=new URL('./',library);
- if(!await instance.prepare(d.id,directory.href,{libraryURL:directory}))throw Error('Vehicle loading cancelled: '+id);
+ try{if(!await instance.prepare(d.id,directory.href,{libraryURL:directory}))throw Error('Vehicle loading cancelled: '+id);}catch(e){instance.dispose();throw e;}
  function load(view){try{check(view);return Promise.resolve();}catch(e){return Promise.reject(e);}}
  function frame(view,opts={}){check(view);return instance.renderView(view,{rotation:opts.phase??0,kmh:opts.speed??0,bob:opts.bodyBob??0,brake:!!opts.brake,debug:!!opts.debug});}
  function capture(view,opts={}){
@@ -39,7 +39,7 @@ async function open(library,id){
  }
  // Keep the existing dynamic draw path allocation-free.
  function draw(ctx,view,x,y,width,opts={}){assertSize(width);const image=frame(view,opts),s=width/d.canvas.width;ctx.save();try{ctx.imageSmoothingEnabled=false;ctx.translate(x,y);if(opts.mirror)ctx.scale(-1,1);ctx.drawImage(image,-d.canvas.anchorX*s,-d.canvas.anchorY*s,d.canvas.width*s,d.canvas.height*s);}finally{ctx.restore();}}
- function dispose(){if(!disposed){disposed=true;instance.clear();}}
+ function dispose(){if(!disposed){disposed=true;instance.dispose();}}
  function live(fn){return (...args)=>{if(disposed)throw Error('Vehicle runtime disposed: '+d.id);return fn(...args);};}
  return Object.freeze({definition:d,load,preload:()=>Promise.all(d.views.map(load)),frame,capture,draw,dispose,getConfig:live(instance.getConfig),setView:live(instance.setView),setBodyDy:live(instance.setBodyDy),validateView:live(instance.validateView),installConfig:live(instance.installConfig)});
 }
