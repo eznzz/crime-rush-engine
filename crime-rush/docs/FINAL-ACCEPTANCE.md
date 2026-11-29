@@ -8,12 +8,12 @@
 | Проверка | Статус на момент фиксации |
 |---|---|
 | Unit, каталог на 770ddf4 | PASS: [unit](https://github.com/eznzz/crime-rush-engine/actions/runs/46303902628), [catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/46303902537) |
-| Browser/release на 770ddf4 | [46303902630](https://github.com/eznzz/crime-rush-engine/actions/runs/46303902630) выполняется; результат не подтверждён |
+| Browser/release на 770ddf4 | [46303902630](https://github.com/eznzz/crime-rush-engine/actions/runs/46303902630) FAIL: lighting-emission исправлен и PASS; native mission profiling прервался из-за удаления iframe после 9 замеров первой модели; причина завершения точно не записана. Новый тест изолирует урон препятствий только в замерах. |
 | Frozen STANCE RUSH | Контроль дерева в CI PASS; SHA дерева 87a835361773bf00b16f2f23b288fff9c2f14c0c совпадает с main f09ca2f |
 | 18637b7 | 15 из 16 браузерных наборов PASS, включая native mission, WebKit, suspension и road lighting; lighting-emission FAIL из-за некорректной тестовой правки bodyDy; release пропущен |
 | Последний полностью зелёный runtime | 11a742d, [46301450393](https://github.com/eznzz/crime-rush-engine/actions/runs/46301450393) |
 | Final Performance Review | 24 блока/480 отрисовок; снижение среднего CPU submission на 3.6% при равном весе шести сценариев, 5/6 лучше; не прирост FPS и не гарантия 60 FPS |
-| Vehicle layout cache | Исправленный тест должен подтвердить все ракурсы, редактирование, отклонение недопустимой правки, восстановление и disposal |
+| Vehicle layout cache | lighting-emission-browser PASS на 770ddf4: все ракурсы, редактирование, отклонение недопустимой правки, восстановление и disposal. Полный CI ещё не зелёный. |
 | Release | Не утверждён; текущая сборка ожидает завершения CI |
 
 Подробные замеры: [PERFORMANCE](PERFORMANCE.md). Работы по новым функциям и экспериментальным оптимизациям заморожены. Устранять только подтверждённые регрессии.
