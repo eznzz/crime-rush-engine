@@ -1,5 +1,7 @@
 # CRIME RUSH — engine migration 2
 
+> Historical migration baseline. Current architecture contract: [approved target](../docs/ARCHITECTURE-TARGET.md). Current game is STANCE RUSH; the five Legacy pairs remain supported and Vehicle Lab is the procedural family.
+
 Shared classic JavaScript / Canvas 2D runtime for Scene Preview and STANCE CRIME. Both pages load the same core, world, vehicles, renderer and input scripts; adapters preserve their different menus and startup behavior. No bundler. Existing asset paths and public HTML URLs stay unchanged.
 
 ## Structure
