@@ -50,3 +50,7 @@ See [Lighting runtime and world integration](docs/LIGHTING.md) for the current T
 ## Current V1 development scope
 
 Owner-approved 2026-11-29: keep this a simple pixel-art Canvas game. The minimal plan at the top of [ROADMAP](../../ROADMAP.md) takes precedence over historical broad engine targets. Reuse existing Vehicle, World, Atmosphere and rendering mechanisms; implement only bounded simple traffic and an authorable basic animation clip foundation. Do not require a universal engine rewrite, advanced physics/AI, full animation editor, or multiple independently composed worlds for V1. Preserve compatibility, asset integrity, tests and release approval. This change documents scope only; it does not modify runtime.
+
+## Release candidate evidence
+
+The native T1 reference mission is the ENGINE 2.0 integration target, not STANCE RUSH. `1155d90` passed all CI groups including native mission browser smoke and engine-only smoke; see [performance evidence](../docs/PERFORMANCE.md) and [ROADMAP](../../ROADMAP.md). Automated result routing is accelerated, not a full manual six-minute playthrough. Final visual/device acceptance and owner release approval remain outstanding. Do not publish a new STANCE RUSH release or alter its Legacy configuration.

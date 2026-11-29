@@ -37,3 +37,18 @@ Use the actual existing T1 mission (garage/departure/drive/result) rather than a
 ### Latest laboratory evidence (d098b52, run 46297633186)
 
 Browser/release overall FAIL: native-mission-browser timed out waiting for garage start, so no integrated mission measurements and release skipped. Other 15 browser suites PASS. Lighting: clear night White OFF/LOW/HIGH 59.51/58.54/58.54 FPS; Yaichnitsa 59.02/58.54/58.54. Storm OFF/HIGH White 51.43/50.71; Yaichnitsa 51.80/50.00. Active road-light CPU P95 0.1 ms. Suspension static/full White 59.50/58.54 FPS, Yaichnitsa 58.54/58.54, full suspension P95 0.2 ms on both; full render P95 14.6/14.5 ms. All these captures 120 frames, 864×432 DPR1, quality 1. Not a controlled real-device comparison and not a 60 FPS guarantee. Fix garage loader dependency blocker before interpreting mission performance.
+
+## Integrated T1 mission — verified results (1155d90)
+
+All three CI groups PASS: [unit](https://github.com/eznzz/crime-rush-engine/actions/runs/46298577855), [catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/46298577868), [browser/release](https://github.com/eznzz/crime-rush-engine/actions/runs/46298577880). [Raw measurements](https://github.com/eznzz/crime-rush-engine/actions/runs/46298577880/artifacts/15325167156), Chromium 159.0.8154.6, 45 warm-up / 120 capture frames, four T1 traffic cars, quality 1, DPR1. Weather timeline held during each capture; normal road movement. White desktop viewport 1280×900 raster 758×432; Yaichnitsa emulated touch landscape 844×390 raster 864×432. Different model/viewport configurations; not a controlled device comparison.
+
+| Model / scenario | FPS | Frame P95 / P99 ms | Simulation P95 ms | Render P95 ms | Road light P95 ms |
+|---|---:|---:|---:|---:|---:|
+| White clear day | 49.66 | 33.4 / 33.4 | 0.4 | 17.5 | 0 |
+| White rain evening | 45.57 | 33.4 / 50.0 | 0.3 | 17.8 | 0.2 |
+| White clear night | 57.15 | 16.8 / 33.4 | 0.3 | 15.0 | 0.1 |
+| Yaichnitsa clear day | 52.56 | 33.4 / 33.4 | 0.4 | 17.8 | 0 |
+| Yaichnitsa rain evening | 43.90 | 33.4 / 33.5 | 0.4 | 18.9 | 0.2 |
+| Yaichnitsa clear night | 54.55 | 33.3 / 33.4 | 0.4 | 15.1 | 0.1 |
+
+Measured rendering dominates simulation CPU; light projection is small. Stable 60 FPS is not demonstrated, no physical mobile benchmark or GPU timing. Do not expand the renderer just to chase a synthetic number. Browser mission test passed real garage/departure, both models, actual travel, AUTO and accelerated outcome routing. Full six-minute uninterrupted user playthrough remains required for owner acceptance. Latest visual captures used DOM screenshots that may be overlapped/clipped by lab layout; switch acceptance captures to the backing Canvas PNG, and collect mission frames too. This is an evidence-only change, no runtime or balance modifications.
