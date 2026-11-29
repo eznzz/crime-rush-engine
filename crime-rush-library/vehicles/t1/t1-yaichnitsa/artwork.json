@@ -5,7 +5,7 @@
   "type": "t1",
   "owner": "schoolboy",
   "physicsDonor": "yaichnitsa",
-  "referenceStandard": "T1-SG-1.8",
+  "referenceStandard": "vehicle-lab-standard",
   "status": "current-upload-pixel-revalidation-required",
   "runtimeEnabled": true,
   "canonicalAlphaMatch": false,
@@ -123,5 +123,8 @@
     }
   ],
   "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
-  "sourceCommit": "e92aeccb222a32856dafbbf7e09fb8415e4070c0"
+  "sourceCommit": "e92aeccb222a32856dafbbf7e09fb8415e4070c0",
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "typeVersion": 1
 }

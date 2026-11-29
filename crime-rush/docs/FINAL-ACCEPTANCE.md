@@ -75,3 +75,29 @@ python3 -m http.server 8000
 - [ ] Явное согласие владельца на публикацию Stable и, отдельно, merge/tag main.
 
 `python3 tools/build-release.py engine` и `python3 tools/build-release.py library` создают независимые архивы. CI `all` также собирает game для проверки совместимости; это не новый релиз STANCE RUSH, не разрешение на его публикацию. Никаких правок игры, переноса ENGINE 2.0 или изменения Legacy. После Stable — только поддержка самостоятельной платформы по конкретным запросам.
+
+## 6. Mobile platform release gate (added after abb0077)
+
+The previous same-SHA unit/catalog/browser CI passed on abb0077. It does not certify every editor layout or the subsequent mobile change. [Mobile Platform Standard](MOBILE-PLATFORM-STANDARD.md) is mandatory before Stable. Re-run all CI and the new mobile-platform browser suite on the candidate SHA, then verify all active workspaces and the native mission on physical iOS/Android in both orientations as specified. No new feature work or STANCE RUSH/Legacy changes. Status: pending.
+
+### Landscape First v1.1 — owner-confirmed orientation gate
+
+Only navigation/catalog menus allow portrait. All active laboratories, scene/drive/garage previews and every ENGINE mission stage use the original STANCE rotate-device dialog. Same-origin iframe stages inherit the top-level gate; pause motion and clear input on portrait, resume without reload or changing manual pause. New orientation regression and physical-device acceptance required. No STANCE RUSH source, artwork, physics or version changes. CI pending.
+
+### Mobile regression follow-up
+
+On `2c7bf21`, browser CI reported the intentionally hidden legacy Scene Lab action (#addCar) and native garage selection arrows at 44×36 CSS px on 568×320. The current mobile tests select the actual active #addT1 action; native mobile CSS now explicitly overrides the higher-specificity arrow size rules to enforce 44×44. The assertion is retained. Same-SHA CI and physical-device acceptance remain pending.
+
+Browser CI on `5a8bdeb` passed the navigation/Scene Lab mobile orientation and font checks in Chromium before stopping on a Playwright `Browser.setWindowBounds` protocol error: a native fullscreen window cannot be resized by `setViewportSize`. The new regression checks native fullscreen enter/exit separately, then explicitly exercises the supported CSS fallback through portrait/landscape rotation. Real-device native fullscreen rotation remains a manual acceptance item; the older garage 44×36 failure is addressed by `e77907b`.
+
+### Final LIBRARY structure cleanup
+
+Human-readable current vehicle standards are consolidated in LIBRARY `docs/VEHICLE-STANDARD.md` and `docs/VEHICLE-T1-STANDARD.md`. Machine-readable profiles remain under `vehicles/standards/`. Superseded generation/calibration documents and stale resource-manifest entries are removed; historical import compatibility and shared wheel renderer are preserved. Current sprite bytes and vehicle calibration are untouched. The obsolete nine-view installer and disabled tests using removed resources are removed. New structural assertions are mandatory in unit CI. Repeat all same-SHA checks before Stable; manual acceptance remains pending.
+
+## Acceptance reopened — owner feedback (2026-11-30)
+
+Stable is blocked by new owner-observed defects. First fix batch: remove JSON export toolbars from engine garage and drive screens; enable the existing T1 four-wheel suspension, surface, lateral and roll calculation in native missions using the same sampling path as Driving Lab; allow both halves of undivided roads and supported terrain shoulders in native missions, retain median/barrier constraints. These changes require new real-device and browser acceptance; no production release or claim of visual correctness. More work remains: VLS-only garage/drive setup, shared arch backing and per-view calibration, Driving Lab redesign with environment and surface tests, scene color grading, consistent LAB UI, independent final STANCE RUSH package and separation of game-specific tests/resources. Do not change the frozen game while migrating. No acceptance criteria are waived.
+
+### Independent game snapshot — migration phase 1
+
+Archived STANCE RUSH and its exact dependencies from main f09ca2f under `final-games/stance-rush/`. Development menu no longer links to the old game. Direct game browser checks replaced by native VLS smoke and WebKit checks; generic architecture no longer imports the game config. Active release `all` builds ENGINE and LIBRARY only; explicit `game` builds the pinned archive. Mixed compatibility suites and the original root game directory remain temporarily until their native replacements and extracted-game verification are complete. Do not consider the migration finished yet.

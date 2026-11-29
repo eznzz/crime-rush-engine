@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "standard": "T1-SG-1.8",
+  "id": "t1-master-white",
+  "title": "Классика 1",
+  "status": "current-upload-pixel-revalidation-required",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240,
+    "origin": "top-left",
+    "boundsConvention": "right/bottom exclusive",
+    "rgbaOrder": "row-major RGBA uint8",
+    "alphaOrder": "row-major uint8"
+  },
+  "geometry": {
+    "camera": "orthographic target",
+    "yawStatus": "target only; actual geometry not certified",
+    "widthComparison": "bounding rectangle of dimensional model, not silhouette acceptance",
+    "sideNose": "left",
+    "mirror": "whole assembly; x pixel index = 599-x; bbox x = 600-x-width",
+    "rearYaw": [
+      0,
+      3,
+      6,
+      9,
+      11,
+      15
+    ],
+    "frontYaw": [
+      0,
+      3,
+      6
+    ],
+    "roadPositions": 11
+  },
+  "bodyDirectory": "sprites",
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-front-turn-02.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp",
+      "body-rear-turn-02.webp",
+      "body-rear-turn-03.webp",
+      "body-rear-turn-04.webp",
+      "body-rear-turn-05.webp"
+    ],
+    "count": 10
+  },
+  "artworkPolicy": {
+    "alpha": "Exact decoded alpha equality for each corresponding frame; no thresholding, resizing, or re-registration. RGB-only stylization. Preserve arch openings and original alpha values, including partial alpha.",
+    "master": "Exact original bytes are authoritative; preserve VP8X/VP8L/PSAI on side-90. No re-encoding the master.",
+    "optics": "Side front headlamp narrow convex vertical ellipse, silver/cool gray chrome and lens, no red; separate amber repeaters. Rear lens rectangular in edge-on view, red, thin chrome surround, no glow.",
+    "style": "White master; thin natural contours; no wheels, exhaust, baked shadows, glow, or external background. No change to geometry, panel seams, or light locations.",
+    "runtime": "Independent wheel, light and smoke calibration required before switching R11/R12. This artwork acceptance does not certify physical yaw."
+  },
+  "views": [
+    {
+      "id": "side-90",
+      "file": "body-side-90.webp",
+      "targetYaw": 90,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 95492,
+      "gitBlobSHA1": "7cecf5018e6b73dcf63d14974d9f788314235f0d",
+      "boundingRectangleTargetWidthPx": 586.42
+    },
+    {
+      "id": "front-00",
+      "file": "body-front-00.webp",
+      "targetYaw": 0,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 60032,
+      "gitBlobSHA1": "c069c3e35f29e1566b3f748b88d1e225035ab6f5",
+      "boundingRectangleTargetWidthPx": 231.95
+    },
+    {
+      "id": "front-turn-01",
+      "file": "body-front-turn-01.webp",
+      "targetYaw": 3,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 74708,
+      "gitBlobSHA1": "cb5910ca3c427c6c6bc1ba9f6b7d7a3d578956fd",
+      "boundingRectangleTargetWidthPx": 262.32
+    },
+    {
+      "id": "front-turn-02",
+      "file": "body-front-turn-02.webp",
+      "targetYaw": 6,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 79246,
+      "gitBlobSHA1": "1fe4f039fbf86710fe610ee6575203ff377575e1",
+      "boundingRectangleTargetWidthPx": 291.97
+    },
+    {
+      "id": "rear-00",
+      "file": "body-rear-00.webp",
+      "targetYaw": 0,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 56594,
+      "gitBlobSHA1": "9eae4d44b449d0f4e7fe24049c688453b7c7a2c7",
+      "boundingRectangleTargetWidthPx": 231.95
+    },
+    {
+      "id": "rear-turn-01",
+      "file": "body-rear-turn-01.webp",
+      "targetYaw": 3,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 68450,
+      "gitBlobSHA1": "e794d691ea9bc129d0465f2763007114a21b616e",
+      "boundingRectangleTargetWidthPx": 262.32
+    },
+    {
+      "id": "rear-turn-02",
+      "file": "body-rear-turn-02.webp",
+      "targetYaw": 6,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 74914,
+      "gitBlobSHA1": "bfa13b028877c4e250529528a81b9aee158247c0",
+      "boundingRectangleTargetWidthPx": 291.97
+    },
+    {
+      "id": "rear-turn-03",
+      "file": "body-rear-turn-03.webp",
+      "targetYaw": 9,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 76014,
+      "gitBlobSHA1": "43615d274b2244c55e3b4fa7e5b6ddd28b8944c3",
+      "boundingRectangleTargetWidthPx": 320.83
+    },
+    {
+      "id": "rear-turn-04",
+      "file": "body-rear-turn-04.webp",
+      "targetYaw": 11,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 76826,
+      "gitBlobSHA1": "d2d3b32089f92454108ab87b614dde5234d2d4a8",
+      "boundingRectangleTargetWidthPx": 339.58
+    },
+    {
+      "id": "rear-turn-05",
+      "file": "body-rear-turn-05.webp",
+      "targetYaw": 15,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 79326,
+      "gitBlobSHA1": "85b678c7a987eeeae62bac8e90182f6b143ff48f",
+      "boundingRectangleTargetWidthPx": 375.82
+    }
+  ],
+  "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
+  "sourceCommit": "d74eb0621f4911484337c7a240e154c3b6b22b1f"
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "standard": "T1-SG-1.8",
+  "standard": "vehicle-lab-standard",
   "id": "t1-master-white",
   "title": "Классика 1",
   "status": "current-upload-pixel-revalidation-required",
@@ -54,11 +54,11 @@
     "count": 10
   },
   "artworkPolicy": {
-    "alpha": "Exact decoded alpha equality for each corresponding frame; no thresholding, resizing, or re-registration. RGB-only stylization. Preserve arch openings and original alpha values, including partial alpha.",
+    "alpha": "Exact decoded alpha equality for derivative recolors of the canonical model; no thresholding, resizing, or re-registration. Independent approved models retain their own artwork integrity metadata and calibration. Preserve arch openings and original alpha values, including partial alpha.",
     "master": "Exact original bytes are authoritative; preserve VP8X/VP8L/PSAI on side-90. No re-encoding the master.",
     "optics": "Side front headlamp narrow convex vertical ellipse, silver/cool gray chrome and lens, no red; separate amber repeaters. Rear lens rectangular in edge-on view, red, thin chrome surround, no glow.",
     "style": "White master; thin natural contours; no wheels, exhaust, baked shadows, glow, or external background. No change to geometry, panel seams, or light locations.",
-    "runtime": "Independent wheel, light and smoke calibration required before switching R11/R12. This artwork acceptance does not certify physical yaw."
+    "runtime": "Independent per-model wheel and lighting calibration required; runtime effects remain separate from body artwork. Artwork acceptance does not certify physical yaw."
   },
   "views": [
     {
@@ -173,5 +173,8 @@
     }
   ],
   "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
-  "sourceCommit": "d74eb0621f4911484337c7a240e154c3b6b22b1f"
+  "sourceCommit": "d74eb0621f4911484337c7a240e154c3b6b22b1f",
+  "standardVersion": 1,
+  "type": "t1",
+  "typeVersion": 1
 }

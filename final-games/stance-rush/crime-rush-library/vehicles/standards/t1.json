@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "T1-SG-1.8",
+  "referenceVehicle": "t1-master-white",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240,
+    "origin": "top-left",
+    "boundsConvention": "right/bottom exclusive",
+    "rgbaOrder": "row-major RGBA uint8",
+    "alphaOrder": "row-major uint8"
+  },
+  "geometry": {
+    "camera": "orthographic target",
+    "yawStatus": "target only; actual geometry not certified",
+    "widthComparison": "bounding rectangle of dimensional model, not silhouette acceptance",
+    "sideNose": "left",
+    "mirror": "whole assembly; x pixel index = 599-x; bbox x = 600-x-width",
+    "rearYaw": [
+      0,
+      3,
+      6,
+      9,
+      11,
+      15
+    ],
+    "frontYaw": [
+      0,
+      3,
+      6
+    ],
+    "roadPositions": 11
+  },
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-front-turn-02.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp",
+      "body-rear-turn-02.webp",
+      "body-rear-turn-03.webp",
+      "body-rear-turn-04.webp",
+      "body-rear-turn-05.webp"
+    ],
+    "count": 10
+  },
+  "artworkPolicy": {
+    "alpha": "Exact decoded alpha equality for each corresponding frame; no thresholding, resizing, or re-registration. RGB-only stylization. Preserve arch openings and original alpha values, including partial alpha.",
+    "master": "Exact original bytes are authoritative; preserve VP8X/VP8L/PSAI on side-90. No re-encoding the master.",
+    "optics": "Side front headlamp narrow convex vertical ellipse, silver/cool gray chrome and lens, no red; separate amber repeaters. Rear lens rectangular in edge-on view, red, thin chrome surround, no glow.",
+    "style": "White master; thin natural contours; no wheels, exhaust, baked shadows, glow, or external background. No change to geometry, panel seams, or light locations.",
+    "runtime": "Independent wheel, light and smoke calibration required before switching R11/R12. This artwork acceptance does not certify physical yaw."
+  }
+}

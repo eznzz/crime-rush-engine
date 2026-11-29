@@ -15,3 +15,12 @@ assert.equal(U.listByFamily('legacy',context).length,5);assert.equal(U.listByFam
 const envelope={schemaVersion:1,standard:contract.id,standardVersion:1,type:'t1',typeVersion:1};assert.ok(U.acceptsPassportEnvelope(envelope));assert.ok(U.acceptsPassportEnvelope({schemaVersion:1,standard:'T1-SG-1.8'}));for(const invalid of [{type:'t2'},{typeVersion:2},{standardVersion:2},{standard:'unknown'},{schemaVersion:2}])assert.equal(U.acceptsPassportEnvelope({...envelope,...invalid}),false);console.log('Vehicle Lab Standard contract, legacy family and T1 compatibility OK');
 
 assert.equal(U.resolve('traffic-01',context),null,'traffic must not enter personal roster');assert.equal(U.resolveRenderable('traffic-01',context).family,'legacy');assert.equal(U.resolveRenderable('traffic-01',context).type,'traffic');assert.equal(U.resolveRenderable('t1-master-white',context).family,'vehicle-lab');assert.equal(U.resolveRenderable('missing',context),null);
+
+// Stable resource structure: human docs in docs/, current machine profiles only.
+const vehicleRoot=path.join(lib,'vehicles'),standardsRoot=path.join(vehicleRoot,'standards');
+assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),['README.md','catalog.js','physics','standards','t1']);
+assert.deepEqual(fs.readdirSync(standardsRoot).sort(),['t1.json','vehicle-lab-standard.json']);
+for(const name of ['VEHICLE-STANDARD.md','VEHICLE-T1-STANDARD.md'])assert.ok(fs.existsSync(path.join(lib,'docs',name)),name);
+assert.ok(!s.CrimeRushResourceManifest.some(p=>p.startsWith('vehicles/t1-sg-')));
+for(const d of U.nativeModels){const dir=path.dirname(path.join(lib,d.passport));assert.deepEqual(fs.readdirSync(dir).sort(),['artwork.json','sprites','vehicle.json']);assert.deepEqual(fs.readdirSync(path.join(dir,'sprites')).sort(),t1.generationArchive.files.slice().sort());}
+console.log('Current VLS structure: only two canonical T1 models, ten original frames each; historical standards excluded');

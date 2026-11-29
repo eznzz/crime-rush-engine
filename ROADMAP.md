@@ -191,7 +191,7 @@ Vehicle Lab Standard v1, профиль типа T1 v1 (исторический
 - Не запекать колёса, тени и дым в кузов. Зеркалировать весь составной автомобиль без shear.
 - Не перекодировать утверждённые WebP без необходимости; проверять размеры, хеши, маски и границы. Ревизии опубликованных ресурсов хранить в Git, а не в дублирующих активных каталогах.
 
-Источник стандарта: `crime-rush-library/vehicles/standards/T1-MANIFEST.md`.
+Источник стандарта: `crime-rush-library/docs/VEHICLE-T1-STANDARD.md`.
 
 ## 5. Регламент автономной разработки
 
@@ -460,3 +460,13 @@ Reviewed artifacts from 18637b7 (6 native mission frames, 3 traffic frames, 10 r
 ### Final regression — benchmark fixture isolation
 
 `770ddf4` lighting-emission-browser PASS (cache parity/invalidation corrected), native-mission-browser failed after nine captures due to detached drive iframe; exact terminal cause not logged. Random lethal events can end an extended profiling run. Test-only disable existing obstacle damage during profiling, reset condition/fuel/temperature and speed per case, restore original setting before accelerated outcome checks; normal mission unchanged. Final acceptance document updated, full CI pending. Do not claim six-minute gameplay acceptance or Stable.
+
+### ENGINE 2.0 — mandatory mobile platform acceptance
+
+Owner identified missing platform-wide mobile adaptation. Add shared opt-in responsive workspace/runtime CSS, editor portrait/landscape reflow, usable embedded/fullscreen road previews, native mission safe-area/menu adaptation and Chromium/WebKit layout regression. [Mobile Platform Standard](crime-rush/docs/MOBILE-PLATFORM-STANDARD.md) becomes a release gate for ENGINE, LIBRARY and future resource-based projects. Preserve STANCE RUSH source tree, Legacy behavior, approved render/physics and versions. CI and physical device acceptance pending; no Stable claim.
+
+### Landscape First v1.1 — owner-confirmed orientation gate
+
+Only navigation/catalog menus allow portrait. All active laboratories, scene/drive/garage previews and every ENGINE mission stage use the original STANCE rotate-device dialog. Same-origin iframe stages inherit the top-level gate; pause motion and clear input on portrait, resume without reload or changing manual pause. New orientation regression and physical-device acceptance required. No STANCE RUSH source, artwork, physics or version changes. CI pending.
+
+Актуальные стандарты ресурсов находятся в `crime-rush-library/docs/`; JSON-профили — в `vehicles/standards/`. Старые T1-SG 1.5/1.6 удалены из текущей библиотеки; сохранена совместимость исторического формата импорта, а не прежние требования. Новые типы не входят в Stable.

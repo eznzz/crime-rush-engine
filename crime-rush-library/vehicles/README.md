@@ -1,5 +1,10 @@
 # Vehicle library
 
-Two families: **Legacy** (existing sprite vehicles and five game pairs) and **Vehicle Lab** (procedural vehicles). [Vehicle Lab Standard](standards/VEHICLE-LAB-STANDARD.md) defines the shared contract. T1 is the first enabled type; T2/T3 are reserved, not implemented. Current paths and IDs remain unchanged.
+Current resources only. See [Vehicle Standard](../docs/VEHICLE-STANDARD.md) and [T1 v1](../docs/VEHICLE-T1-STANDARD.md) for all developer requirements.
 
-Current T1 vehicles: `t1/t1-master-white` (Классика 1), `t1/t1-yaichnitsa` (Яичница). The ten `body-*.webp` files, `artwork.json` and `vehicle.json` form each current model. `standards/t1.json` specifies the shared geometry. Update the existing model rather than registering a revision. The old nine-view renderer and tests still use their compatibility files; these are not removed in this migration step.
+- `catalog.js`: canonical registry.
+- `physics/`: game-physics profiles.
+- `standards/`: machine-readable VLS and T1 specifications.
+- `t1/t1-master-white/` and `t1/t1-yaichnitsa/`: model passports, artwork integrity metadata and ten original body WebP files per model.
+
+Legacy resources remain in `../assets/sprites/vehicles/`. Historical versions are recoverable from Git history; they are not active resource folders. T2/T3 are reserved.

@@ -1,6 +1,6 @@
 # CRIME RUSH ENGINE
 
-Development platform: [Engine](crime-rush/), [Library](crime-rush-library/), [Mission Lab](crime-rush/mission-lab/), [STANCE RUSH](stance-rush/).
+Development platform: [Engine](crime-rush/), [Library](crime-rush-library/), [Mission Lab](crime-rush/mission-lab/), [Archived STANCE RUSH FINAL](final-games/stance-rush/).
 
 ## Current status — 2026-11-29
 
@@ -31,3 +31,7 @@ Serve the repository root with `python3 -m http.server 8000`. The engine depends
 ## Final acceptance
 
 See [ENGINE 2.0 RC acceptance checklist](crime-rush/docs/FINAL-ACCEPTANCE.md): actual browser screenshot review, repeatable local startup, owner playthrough/physical-device checklist and independent release gates. Final performance feature work frozen. Last corrected CI is in progress at inspection; Stable not approved.
+
+## Independent final game archive
+
+`final-games/stance-rush/` pins the final game and matching engine/library trees from main f09ca2f. It is not an ENGINE 2.0 client or a development menu entry. Engine/library packages exclude it; game builds use only that frozen snapshot and are not part of active ENGINE release CI. The previous root `stance-rush/` is retained temporarily during dependency/test migration and must be removed once the isolated launch and remaining legacy tests are migrated. No game changes are authorized.
