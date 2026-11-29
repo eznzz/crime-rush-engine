@@ -103,6 +103,12 @@ jobs:
           name: simple-traffic-review
           path: artifacts/simple-traffic-review/
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: native-mission-performance
+          path: artifacts/native-mission-performance.json
+          if-no-files-found: warn
       - run: python3 tools/build-release.py all
       - uses: actions/upload-artifact@v6
         with:
