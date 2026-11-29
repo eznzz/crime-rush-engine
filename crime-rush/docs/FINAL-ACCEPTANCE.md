@@ -79,3 +79,7 @@ python3 -m http.server 8000
 ## 6. Mobile platform release gate (added after abb0077)
 
 The previous same-SHA unit/catalog/browser CI passed on abb0077. It does not certify every editor layout or the subsequent mobile change. [Mobile Platform Standard](MOBILE-PLATFORM-STANDARD.md) is mandatory before Stable. Re-run all CI and the new mobile-platform browser suite on the candidate SHA, then verify all active workspaces and the native mission on physical iOS/Android in both orientations as specified. No new feature work or STANCE RUSH/Legacy changes. Status: pending.
+
+### Landscape First v1.1 — owner-confirmed orientation gate
+
+Only navigation/catalog menus allow portrait. All active laboratories, scene/drive/garage previews and every ENGINE mission stage use the original STANCE rotate-device dialog. Same-origin iframe stages inherit the top-level gate; pause motion and clear input on portrait, resume without reload or changing manual pause. New orientation regression and physical-device acceptance required. No STANCE RUSH source, artwork, physics or version changes. CI pending.

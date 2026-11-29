@@ -8,3 +8,6 @@
 #crimeRushOrientation .rotate-phone{transform-origin:48px 48px;animation:crime-rush-rotate 2s steps(6,end) infinite}
 @keyframes crime-rush-rotate{0%,15%{transform:rotate(0)}55%,85%{transform:rotate(90deg)}100%{transform:rotate(0)}}
 @media(prefers-reduced-motion:reduce){#crimeRushOrientation .rotate-phone{animation:none;transform:rotate(90deg)}}
+
+/* Active ENGINE workspaces and mission hosts use the original STANCE prompt. */
+html.orientation-blocked:is([data-cr-mobile="editor"],[data-cr-mobile="mission"],[data-cr-mobile="garage"],[data-cr-mobile="drive"]) {overflow:hidden;overscroll-behavior:none}

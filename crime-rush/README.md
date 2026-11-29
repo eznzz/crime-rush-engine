@@ -13,4 +13,4 @@ Release Candidate / Performance Optimization (2026-11-29). Feature scope impleme
 Next: validate the current grain/sky/wet/verge optimizations, consider Vehicle Render only if profiling supports it, repeat visual/functional regression, full six-minute manual playthrough and actual-device checks. Publish an independent ENGINE/LIBRARY release only after owner approval and same-commit green CI. STANCE RUSH is FINAL on Legacy; no changes or migration.
 
 
-Mobile adaptation is mandatory for all new engine modules, editors and integrations: [Mobile Platform Standard](docs/MOBILE-PLATFORM-STANDARD.md). Both orientations for workspaces; landscape gate for live gameplay. CI and physical device acceptance are required.
+Mobile adaptation is mandatory for all new engine modules, editors and integrations: [Mobile Platform Standard](docs/MOBILE-PLATFORM-STANDARD.md). Both orientations only for navigation/catalog menus; landscape gate for all active editors, rendered scenes and mission stages. CI and physical device acceptance are required.

@@ -11,3 +11,5 @@ LIBRARY remains the canonical data source, independent of a game. Legacy roster 
 Current VERSION alpha.29 unchanged. ENGINE 2.0 is in RC optimization/acceptance. Future LIBRARY work is limited to integrity/regression, standalone archive verification, documentation and approved release; new vehicle types or game content require a separate future request. STANCE RUSH is FINAL on Legacy, and its resource behavior must remain compatible. No game changes or new game package publication. See [current ROADMAP](../ROADMAP.md).
 
 Resource previews and derived projects must follow the [Mobile Platform Standard](../crime-rush/docs/MOBILE-PLATFORM-STANDARD.md). The local `support/mobile-platform.css` provides the shared opt-in responsive layout without changing source artwork.
+
+Landscape First v1.1: navigation/catalog menus may use portrait; all active resource editors, scene previews and mission stages require landscape on mobile.

@@ -13,7 +13,7 @@ async function start(){
   world=root.CrimeRushRoadState.create({time:t,distance});fleet=root.CrimeRushVehicleFleet.create({open:root.CrimeRushVehicleRuntime.open,library:new URL('../../../crime-rush-library/',location.href)});
   engine=root.CrimeRushEngine.create({canvas:cv,library:new URL('../../../crime-rush-library/',location.href),clock:{step:1/60,maxFrame:8/60,maxSteps:8,renderInterval:1000/60-1,onError:e=>{reportDriveError(e);root.FailrunLoading?.fail('Ошибка отрисовки сцены: '+e.message);}},adapter:()=>({
    update:dt=>{
-    const mark=performance.now();visualDelta+=dt;
+    const mark=performance.now();if(root.CrimeRushOrientation?.blocked()!==true)visualDelta+=dt;
     if(root.CrimeRushOrientation?.blocked()!==true&&root.CrimeRushRoadLab.moving()){
      prepareRoadFrame();DriveCrossroads.prepareFrame(distance-3000,distance+FOG_DEPTH+4000);
      const experimental=root.CrimeRushDrivingLab.active()&&root.CrimeRushRoadLab.driveMode()==='manual';
