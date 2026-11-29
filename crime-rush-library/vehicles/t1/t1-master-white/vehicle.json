@@ -577,48 +577,132 @@
         "frontPosition": [],
         "lowBeam": [],
         "highBeam": [],
-        "turnLeft": [],
-        "turnRight": [],
+        "turnLeft": [
+          [
+            196,
+            150,
+            20,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            386,
+            150,
+            22,
+            12
+          ]
+        ],
         "reverse": []
       },
       "rear-turn-01": {
         "frontPosition": [],
         "lowBeam": [],
         "highBeam": [],
-        "turnLeft": [],
-        "turnRight": [],
+        "turnLeft": [
+          [
+            232,
+            150,
+            20,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            416,
+            150,
+            20,
+            12
+          ]
+        ],
         "reverse": []
       },
       "rear-turn-02": {
         "frontPosition": [],
         "lowBeam": [],
         "highBeam": [],
-        "turnLeft": [],
-        "turnRight": [],
+        "turnLeft": [
+          [
+            263,
+            150,
+            22,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            438,
+            150,
+            20,
+            12
+          ]
+        ],
         "reverse": []
       },
       "rear-turn-03": {
         "frontPosition": [],
         "lowBeam": [],
         "highBeam": [],
-        "turnLeft": [],
-        "turnRight": [],
+        "turnLeft": [
+          [
+            285,
+            153,
+            21,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            446,
+            152,
+            19,
+            12
+          ]
+        ],
         "reverse": []
       },
       "rear-turn-04": {
         "frontPosition": [],
         "lowBeam": [],
         "highBeam": [],
-        "turnLeft": [],
-        "turnRight": [],
+        "turnLeft": [
+          [
+            300,
+            153,
+            20,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            452,
+            152,
+            18,
+            12
+          ]
+        ],
         "reverse": []
       },
       "rear-turn-05": {
         "frontPosition": [],
         "lowBeam": [],
         "highBeam": [],
-        "turnLeft": [],
-        "turnRight": [],
+        "turnLeft": [
+          [
+            327,
+            154,
+            19,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            463,
+            153,
+            17,
+            11
+          ]
+        ],
         "reverse": []
       }
     }
