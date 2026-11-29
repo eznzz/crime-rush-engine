@@ -115,3 +115,7 @@ In both standalone VLS garage and native mission garage, the sole vehicle select
 ### Follow-up to browser run 46315530304
 
 The run passed native mission steering, rural shoulder contact and the all-view T1 raster checks (Yaichnitsa turn-01 front wheel changed 1287 opaque pixels). Two regressions remained: town driving exceeded the historic .84 center-lane limit after measuring the native rendered footprint, and the roll alignment test assumed two transformed layers rather than the new three. Preserve a minimum .13 half-lane T1 safety envelope for body clearance, independently of rural wheel-contact terrain support. The roll test now requires all three transforms (arch backing, body and light mask) to be identical, the backing and body to use source-over, the lamp mask to use screen, and tire contact pixels to remain unchanged. No artwork or frozen game change. Same-SHA browser regression and visual acceptance remain required.
+
+### Driving Lab 2.0 workspace (separate review)
+
+Reorganize existing live controls into named groups and a shared-token navigation. Add real road start/seed/visibility and supported rural shoulder and motorway test-site shortcuts. Integrate the existing atmosphere timeline editor and automatic cycle through the shared RoadLab bridge; keep manual weather and original control IDs, calibration and dynamics tests. No new physical model; controls are actual runtime inputs. Road Lab remains a compatibility entry until migrated and verified. Browser/physical acceptance required.
