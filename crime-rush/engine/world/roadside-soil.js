@@ -1,8 +1,7 @@
 // Layered pixel-art shoulder. World-space noise keeps soil attached to the road.
 window.RoadsideSoil=(()=>{
- const hash=n=>{const v=Math.sin(n*127.1+78.233)*43758.5453;return v-Math.floor(v)};
- const noise=(v,seed)=>{const i=Math.floor(v),f=v-i,k=f*f*(3-2*f);return hash(i+seed)*(1-k)+hash(i+1+seed)*k};
- function extent(z,side){return .10+.065*noise(z/85,side*79)+.035*noise(z/19,side*131);}
+ const surface=window.CrimeRushSurfaceState,hash=surface.hash;
+ function extent(z,side){return surface.shoulder(z,side).extent;}
  const gravelColors=['#494641','#a0927a','#6b6257','#b0a088'],grassColors=['#596432','#768246','#847866'];
  function draw(c,project,distance,depth,width){
   c.save();c.imageSmoothingEnabled=false;
@@ -13,13 +12,12 @@ window.RoadsideSoil=(()=>{
    if(q<=0||q>1.001)continue;
    const z=Math.max(0,155*(1/q-1)),p=project(z),world=distance+z;if(window.CrimeRushEnvironment?.layerAt?.('soil',world,true)===false||DriveCrossroads.blocked(world))continue;
    for(const side of [-1,1]){
-    const edge=p.center+side*p.half,span=extent(world,side)*p.half;if(side<0?edge<0:edge>width)continue;
+    const edge=p.center+side*p.half,g=surface.shoulder(world,side),span=g.extent*p.half;if(side<0?edge<0:edge>width)continue;
     const band=(a,b,color)=>{const x1=Math.round(edge+side*a),x2=Math.round(edge+side*b);if(x1===x2)return;c.fillStyle=color;c.fillRect(Math.min(x1,x2),y,Math.abs(x2-x1),1)};
-    const rough=noise(world/12,side*219);
-    band(0,span*.26,'#514b46');
-    band(span*.26,span*(.70+rough*.12),'#807463');
-    band(span*(.70+rough*.12),span,'#6b6556');
-    band(span,span*(1.12+rough*.27),'#596432');
+    band(0,g.edgeEnd*p.half,'#514b46');
+    band(g.edgeEnd*p.half,g.gravelEnd*p.half,'#807463');
+    band(g.gravelEnd*p.half,span,'#6b6556');
+    band(span,g.grassEnd*p.half,'#596432');
    }
   }
   // Scattered soil/gravel pixels and green islands soften the transition.

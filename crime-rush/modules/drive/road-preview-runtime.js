@@ -15,7 +15,7 @@ async function start(){
      const travel=experimental?root.CrimeRushDrivingLab.advance(dt,command.gas,command.brake):dt*driveVelocity*3*DRIVE_WORLD_SPEED;
      const next=world.advance(dt,travel);t=next.time;distance=next.distance;
      root.CrimeRushRoadLab.tickDrive(dt);
-     if(suspensionSettings){const native=root.CrimeRushT1R13Drive;if(!native.roadSuspensionSnapshot())native.configureRoadSuspension(true,suspensionSettings);const z=playerDepth(),p=project(z),lane=(W/2+x*450-p.center)/p.half;lastSurface=surfaceEnabled&&experimental&&distance>beforeDistance?root.CrimeRushSurfaceState.axles({from:beforeDistance+z,to:distance+z,lane,environment:root.CrimeRushEnvironment.get()}):null;native.stepRoadSuspension(dt,experimental?(CrimeRushSpeed.toDisplaySpeed(driveVelocity)-beforeKmh)/(3.6*dt):0,lastSurface?{front:lastSurface.front.load,rear:lastSurface.rear.load}:undefined);}
+     if(suspensionSettings){const native=root.CrimeRushT1R13Drive;if(!native.roadSuspensionSnapshot())native.configureRoadSuspension(true,suspensionSettings);const z=playerDepth(),p=project(z),lane=(W/2+x*450-p.center)/p.half;lastSurface=surfaceEnabled&&experimental&&distance>beforeDistance?root.CrimeRushSurfaceState.axles({from:beforeDistance+z,to:distance+z,lane,environment:root.CrimeRushEnvironment.get(),shoulderAt:world=>sceneryControls.soil.checked&&root.CrimeRushEnvironment.layerAt('soil',world,true)!==false&&!DriveCrossroads.blocked(world)}):null;native.stepRoadSuspension(dt,experimental?(CrimeRushSpeed.toDisplaySpeed(driveVelocity)-beforeKmh)/(3.6*dt):0,lastSurface?{front:lastSurface.front.load,rear:lastSurface.rear.load}:undefined);}
      root.CrimeRushDrivingLab.publishVehicleState();fleet.step(dt);
     }
     simulationMs+=performance.now()-mark;
