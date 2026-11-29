@@ -20,5 +20,6 @@ for target in (groups if a.target=="all" else [a.target]):
                 if f.is_file() and "tests" not in f.relative_to(root).parts:
                     z.write(f,f.relative_to(root).as_posix())
         z.writestr("index.html",f'<!doctype html><meta charset="utf-8"><script>location.replace("{entry}")</script><a href="{entry}">Open</a>')
+        z.write(root/"manifest.webmanifest","manifest.webmanifest")
         z.write(root/"LICENSE","LICENSE")
     print(dest)
