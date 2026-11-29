@@ -384,3 +384,7 @@ Owner authorized focused FPS optimization before Stable. Add existing capture br
 ### Performance Optimization — Sky & Atmosphere candidate
 
 Add opt-in native exact gradient palette reuse and sky timing; bounded 24-entry LRU, existing colors, row drawing and animated layers unchanged. Extend benchmark to baseline/grain-only/combined and 16 full-sky raster parity cases (8 per T1), keep grain parity. Previous grain CI unit/catalog green, browser still running. No confirmed speedup until measurements; no architecture or gameplay expansion. Legacy caller defaults unchanged, STANCE RUSH frozen.
+
+### Performance Optimization — Wet Surface & Rain candidate
+
+Grain `9e42152` all CI PASS, exact raster parity and reduced measured grain CPU in several same-quality cases; overall FPS gain not established. Sky `c408767` partial benchmark only; failed because car coasted to stop, changing quality also confounded results. Restore speed at each case, lock detail at 1 only during explicit benchmark windows; keep normal game unchanged. Add native wet patch invariant sample and exact palette color caches (bounded 64 rows/320 colors), wet and rain/glass timings, compare separate sky-only and combined wet modes in rain, add wet raster parity. No particle density/resolution reductions or architecture change. All new evidence pending. STANCE RUSH remains frozen.

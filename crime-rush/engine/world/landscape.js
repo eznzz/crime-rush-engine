@@ -31,6 +31,7 @@ const driveAsphaltColors=['#4d5358','#53595e','#666d72','#747b7e','#5d6469'];
 // Cache only invariant world-space random samples. Projection, raster density and
 // draw order remain unchanged. Native T1 only; the Legacy path computes as before.
 const nativeGrainRows=new Map(),NATIVE_GRAIN_LIMIT=320,NATIVE_GRAIN_STRIDE=6;
+let nativeWetCacheEnabled=true;
 let nativeSkyCacheEnabled=true;
 let nativeGrainCacheEnabled=true; // local switch for the paired browser benchmark
 function nativeGrainRow(i,count){
@@ -90,7 +91,7 @@ function landscape(queue){
  if(measuring)perf.grain(performance.now()-grainStart);
  if(routeGeometryActive()||sceneryControls.grass.checked)DriveScenery.verge(c,project,distance,depth,W,queue,CrimeRushEnvironment.get()==='forest');
  if(variable)CrimeRushMotorwayPreview.wear(c,project,distance,depth,W);if(!variable||routeGeometryActive()&&CrimeRushEnvironment.get()!=='motorway')RoadWear.draw(c,project,distance,depth,W);
- if(atmosphere)CrimeRushAtmosphereDraw.wetRoad(c,project,atmosphere,depth,distance);
+ const wetStart=measuring?performance.now():0;if(atmosphere)CrimeRushAtmosphereDraw.wetRoad(c,project,atmosphere,depth,distance,nativeWetCacheEnabled&&!!window.CrimeRushT1R13Drive?.active());if(measuring)perf.wet(performance.now()-wetStart);
  // Junction markings remain above both road surfaces.
  const junctions=DriveCrossroads.visible(distance,FOG_DEPTH);
  function ordinaryLine(a,b,l,r,color,seed,dashed=false){
