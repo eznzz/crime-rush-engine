@@ -19,3 +19,5 @@ Do not promote experimental R13/R5 to production or copy R11 calibration coordin
 ## Phase 3 — Vehicle Lab 3.0
 
 R11 remains on its original editor and IndexedDB v2. A new R13 tab uses the registry, its own versioned IndexedDB, original WebP bytes and the shared instance renderer. Both published R13 models can be calibrated as local copies; published assets are not writable. New R13 variants require exactly ten root lossless WebP files and exact decoded alpha comparison with White R13. Independent R5 is grandfathered only by its published byte hashes; no exception for new imports. Working-copy JSON/ZIP exports are review artifacts, not a deployment installer. Physics, exhaust and automatic publication are not yet migrated.
+
+JSON calibration import is supported for the matching ID/source. The review ZIP is not an automatic library installation package. Browser checks from PR #209: signed-angle Driving Lab passed; Scene Lab selection test timed out. This branch adds explicit state/error assertions after each scene selection; the failure must be resolved before release.
