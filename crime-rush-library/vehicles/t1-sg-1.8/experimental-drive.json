@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "standard": "T1-SG-1.8",
-  "status": "experimental-white-r13-user-approved-r5-provisional",
+  "status": "experimental-white-r13-r5-user-calibrated",
   "canvas": {
     "width": 600,
     "height": 256,
@@ -431,18 +431,18 @@
       "rearNose": "right",
       "wheels": {
         "retroCapScalePct": 144,
-        "design": "W03",
-        "rimColor": "#969B9D",
+        "design": "W02",
+        "rimColor": "#2b2b2b",
         "tireStyle": "T01",
         "front": {
           "rimDiameterInch": 13,
-          "tireOuterDiameterMm": 550,
+          "tireOuterDiameterMm": 509,
           "tireWidthMm": 200,
           "outwardOffsetMm": 70
         },
         "rear": {
           "rimDiameterInch": 13,
-          "tireOuterDiameterMm": 550,
+          "tireOuterDiameterMm": 494,
           "tireWidthMm": 215,
           "outwardOffsetMm": 65
         }
@@ -500,10 +500,10 @@
           "wheels": [
             {
               "id": "FR",
-              "x": 205.753,
+              "x": 187.323,
               "ground": 240,
-              "face": 0,
-              "dir": -1,
+              "face": 0.15,
+              "dir": 1,
               "depth": 0,
               "referenceRadius": 47
             },
@@ -532,10 +532,10 @@
             },
             {
               "id": "FR",
-              "x": 191.753,
+              "x": 181.486,
               "ground": 240,
-              "face": 0,
-              "dir": -1,
+              "face": 0.2,
+              "dir": 1,
               "depth": 0,
               "referenceRadius": 47
             },
@@ -592,10 +592,10 @@
           "wheels": [
             {
               "id": "RR",
-              "x": 196.109,
+              "x": 188.511,
               "ground": 240,
-              "face": 0,
-              "dir": -1,
+              "face": 0.16,
+              "dir": 1,
               "depth": 0,
               "referenceRadius": 47
             },
@@ -639,8 +639,8 @@
               "id": "RR",
               "x": 176.109,
               "ground": 240,
-              "face": 0,
-              "dir": -1,
+              "face": 0.26,
+              "dir": 1,
               "depth": 0,
               "referenceRadius": 47
             },
@@ -682,10 +682,10 @@
             },
             {
               "id": "RR",
-              "x": 150.109,
+              "x": 154.826,
               "ground": 240,
-              "face": 0,
-              "dir": -1,
+              "face": 0.36,
+              "dir": 1,
               "depth": 0,
               "referenceRadius": 47
             },
@@ -727,10 +727,10 @@
             },
             {
               "id": "RR",
-              "x": 133.109,
+              "x": 149.773,
               "ground": 240,
-              "face": 0,
-              "dir": -1,
+              "face": 0.44,
+              "dir": 1,
               "depth": 0,
               "referenceRadius": 47
             },
@@ -772,10 +772,10 @@
             },
             {
               "id": "RR",
-              "x": 105.109,
+              "x": 137.719,
               "ground": 240,
-              "face": 0,
-              "dir": -1,
+              "face": 0.53,
+              "dir": 1,
               "depth": 0,
               "referenceRadius": 47
             },
@@ -804,6 +804,10 @@
             ]
           ]
         }
+      },
+      "suspension": {
+        "referenceDiameterMm": 550,
+        "loweringMm": 55
       }
     }
   ],
