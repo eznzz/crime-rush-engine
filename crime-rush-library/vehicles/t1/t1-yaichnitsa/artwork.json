@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "t1-yaichnitsa-r5",
+  "id": "t1-yaichnitsa",
   "title": "Яичница",
   "type": "t1",
   "owner": "schoolboy",
   "physicsDonor": "yaichnitsa",
   "referenceStandard": "T1-SG-1.8",
-  "referenceRevision": "R13 OPTICS",
   "status": "current-upload-pixel-revalidation-required",
   "runtimeEnabled": true,
   "canonicalAlphaMatch": false,
