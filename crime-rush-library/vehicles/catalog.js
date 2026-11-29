@@ -77,18 +77,18 @@ const r13Definitions=Object.freeze([
  {id:'t1-yaichnitsa-r5',title:'Яичница · R5',owner:'schoolboy',directory:'yaichnitsa-r5/sprites',artwork:'yaichnitsa-r5/artwork.json',alphaPolicy:'independent',rearNose:'right'}
 ].map(m=>{const dir='vehicles/t1-sg-1.8/',bodyDirectory=dir+m.directory;return Object.freeze({
  id:m.id,title:m.title,owner:m.owner,type:'t1',standard:'T1-SG-1.8',calibrationRevision:'R13',renderer:'t1-r13',status:'experimental',reference:m.alphaPolicy==='canonical',alphaPolicy:m.alphaPolicy,rearNose:m.rearNose,
- passport:dir+'experimental-drive.json',artwork:dir+m.artwork,bodyDirectory,bodyPrefix:'body-',bodyExtension:'webp',canvas,referenceHeight:199,physicsDonor:'yaichnitsa',physicsProfile:'legacy-default',views:r13Views,
+ passport:dir+'experimental-drive.json',artwork:dir+m.artwork,bodyDirectory,bodyPrefix:'body-',bodyExtension:'webp',canvas,referenceHeight:199,physicsDonor:'yaichnitsa',physicsProfile:m.id,views:r13Views,
  bodyPaths:Object.freeze(Object.fromEntries(r13Views.map(v=>[v,bodyDirectory+'/body-'+v+'.webp']))),
  capabilities:Object.freeze({drivingLab:true,physicsLab:true,artworkReview:true,vehicleLab:true,sceneLab:true,garage:false,mission:false,production:false})
 });}));
-const r11Models=Object.freeze(registry.list().map(d=>Object.freeze({...d,renderer:'t1-r11',status:'published',reference:d.id===defaultId,alphaPolicy:'r11',physicsProfile:'legacy-default',capabilities:Object.freeze({drivingLab:false,legacyPreview:true,physicsLab:false,artworkReview:true,vehicleLab:true,sceneLab:true,garage:true,mission:true,production:false})})));
+const r11Models=Object.freeze(registry.list().map(d=>Object.freeze({...d,renderer:'t1-r11',status:'published',reference:d.id===defaultId,alphaPolicy:'r11',physicsProfile:d.id,capabilities:Object.freeze({drivingLab:false,legacyPreview:true,physicsLab:true,artworkReview:true,vehicleLab:true,sceneLab:true,garage:true,mission:true,production:false})})));
 const nativeModels=Object.freeze([...r11Models,...r13Definitions]);
 const nativeById=new Map(nativeModels.map(d=>[d.id,d]));
 function legacyModels(spriteCatalog=root.SPRITE_CATALOG,spriteRegistry=root.CrimeRushSpriteRegistry,pairs=root.CrimeRushRacePairs){
  const cars=spriteCatalog?.vehicles||{},people=Array.isArray(pairs)?pairs:(spriteRegistry?.pairs||[]).map(p=>({man:p.character,car:p.vehicle}));
  return Object.entries(cars).filter(([id,v])=>!id.startsWith('traffic-')&&v.side&&v.rear).map(([id,v])=>{
   const owner=people.find(p=>p.car===id)?.man??(id==='m412-01'?'redjacket-01':null);
-  return Object.freeze({id,title:spriteRegistry?.vehicles?.[id]?.label||id,owner,type:'legacy',standard:'legacy',renderer:'legacy',status:'published',reference:false,physicsDonor:id,physicsProfile:'legacy-default',views:Object.freeze(Object.keys(v)),bodyPaths:Object.freeze({...v}),capabilities:Object.freeze({drivingLab:true,physicsLab:true,sceneLab:true,garage:true,mission:true,production:true})});
+  return Object.freeze({id,title:spriteRegistry?.vehicles?.[id]?.label||id,owner,type:'legacy',standard:'legacy',renderer:'legacy',status:'published',reference:false,physicsDonor:id,physicsProfile:id,views:Object.freeze(Object.keys(v)),bodyPaths:Object.freeze({...v}),capabilities:Object.freeze({drivingLab:true,physicsLab:true,sceneLab:true,garage:true,mission:true,production:true})});
  });
 }
 function all(context={}){return [...legacyModels(context.catalog,context.registry,context.pairs),...nativeModels];}
