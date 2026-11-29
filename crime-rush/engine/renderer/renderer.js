@@ -18,6 +18,7 @@ function racing(dt=0){
   if(frame){const factor=Math.max(80,Math.min(150,Number(trafficSpeedControl.value)))/100,npcSpeed=experimental&&motorwayLab?Math.abs(v.worldSpeed)/(3*DRIVE_WORLD_SPEED):experimental&&Number.isFinite(v.motionSpeed)?v.motionSpeed:(experimental?(v.cruiseSpeed??85):85)*factor;const wheelTravel=experimental?CrimeRushVehiclePose.wheelPhase(v,npcSpeed,motorwayLab):t*npcSpeed*3+lane*31;drawDriveCar(frame,xx,p.y,nh,3+lane*2,false,z,0,npcSpeed,wheelTravel);}c.restore();
  }
  for(const v of traffic)queue(v.z,()=>drawTraffic(v),3);
+ window.CrimeRushRoadRuntime?.queueVehicles?.(queue);
  const groundY=PLAYER_GROUND_Y,pos=lab&&!window.CrimeRushDrivingLab?.active()?motorwayPreviewPlayerX(W/2+x*450,pp.z,pp.halfWidth):pp.px,playerProjection=project(pp.z),renderPlayerLane=(pos-playerProjection.center)/playerProjection.half;const atmosphere=CrimeRushAtmosphere.get();
  const t1Preview=window.CrimeRushT1R13Drive?.active()?window.CrimeRushT1R13Drive:window.CrimeRushT1DrivePreview?.active()?window.CrimeRushT1DrivePreview:null;
  const player=displayedPlayerFrame(pos,groundY),baseHeight=PLAYER_CAR_SCALE*((groundY-hy)/(H-hy))*ref,height=(t1Preview||player.calibrated)?CrimeRushVehiclePose.playerBase(baseHeight):SpriteLibrary.drivePlayerHeight(I,player.name,baseHeight,player.visualAngle),asset=I[player.name],poseLayout=player.calibrated?CrimeRushVehiclePose.layout(player,pos,groundY,height):null;

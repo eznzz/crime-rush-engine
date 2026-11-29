@@ -51,3 +51,7 @@ Target character packages: `characters/<id>/character.json`, `artwork.json`, `sp
 ### Live Vehicle Motion integration
 
 The VLS driving adapter uses Vehicle Motion's split-step binding for longitudinal motion, steering and yaw, sharing the same implementation as independent Vehicle Motion. The split preserves the existing order of road projection, lane bounds and camera updates, including live calibration overrides and external speed changes. A newly selected published vehicle receives a new driving session; the camera configuration is retained. Legacy and mission paths retain their previous direct calls. The live adapter still synchronizes document-local speed and world bindings; this is not yet a fully independent multi-car road simulation.
+
+### Experimental multi-vehicle road composition
+
+Vehicle Fleet owns independently loaded VLS vehicle runtimes with their own motion, wheel phase and instance identity. The active road adapter exposes explicit add/remove/input/snapshot operations; additional cars update at the fixed step and enter the existing depth queue via the common projection. The default fleet is empty, clears on restart and disposes on navigation. The feature is an opt-in API preview: no traffic generation, collision response, AI, front-facing vehicles, route-specific lane constraints or UI yet. Legacy traffic remains disabled in active VLS labs.
