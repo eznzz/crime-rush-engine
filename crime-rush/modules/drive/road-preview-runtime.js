@@ -11,7 +11,8 @@ function start(){
     if(root.CrimeRushOrientation?.blocked()!==true&&root.CrimeRushRoadLab.moving()){
      prepareRoadFrame();DriveCrossroads.prepareFrame(distance-3000,distance+FOG_DEPTH+4000);
      const experimental=root.CrimeRushDrivingLab.active()&&root.CrimeRushRoadLab.driveMode()==='manual';
-     const travel=experimental?root.CrimeRushDrivingLab.advance(dt,drivePressed('ArrowUp'),drivePressed('ArrowDown')):dt*driveVelocity*3*DRIVE_WORLD_SPEED;
+     const command=root.CrimeRushDriveInput.sample();
+     const travel=experimental?root.CrimeRushDrivingLab.advance(dt,command.gas,command.brake):dt*driveVelocity*3*DRIVE_WORLD_SPEED;
      const next=state.advance(dt,travel);t=next.time;distance=next.distance;
      root.CrimeRushRoadLab.tickDrive(dt);
     }
@@ -29,8 +30,8 @@ function start(){
  }
  if(!document.hidden)engine.start();
 }
-function pause(){engine?.pause();simulationMs=0;visualDelta=0;lastRender=null;}
-function dispose(){if(disposed)return;disposed=true;engine?.dispose();root.CrimeRushT1R13Drive?.dispose();}
+function pause(){root.CrimeRushDriveInput.clear();engine?.pause();simulationMs=0;visualDelta=0;lastRender=null;}
+function dispose(){if(disposed)return;disposed=true;root.CrimeRushDriveInput.clear();engine?.dispose();root.CrimeRushT1R13Drive?.dispose();}
 document.addEventListener('visibilitychange',()=>{if(!engine||disposed)return;if(document.hidden)pause();else start();});
 root.addEventListener('pagehide',e=>{if(e.persisted)pause();else if(engine)dispose();});
 root.addEventListener('pageshow',e=>{if(e.persisted&&engine&&!disposed)start();});
