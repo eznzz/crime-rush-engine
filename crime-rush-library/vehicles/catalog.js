@@ -20,48 +20,7 @@ function createRegistry(definitions){
  return Object.freeze({get,list:()=>Object.values(entries),has:id=>!!get(id),bodyPath(id,view){const d=get(id);if(!d||!views.includes(view))throw Error('Unknown native vehicle/view: '+id+'/'+view);return d.bodyPaths[view];}});
 }
 // Published definitions are managed by tools/install-native-vehicle.py.
-const publishedDefinitions = [
-  {
-    "id": "t1-master-white",
-    "title": "T1 MASTER WHITE · R11",
-    "type": "t1",
-    "owner": null,
-    "standard": "T1-SG-1.6",
-    "calibrationRevision": "R11",
-    "passport": "vehicles/t1/t1-master-white/t1-master-white.json",
-    "bodyDirectory": "vehicles/t1/t1-master-white/sprites",
-    "bodyPrefix": "t1-master-white-",
-    "bodyExtension": "webp",
-    "canvas": {
-      "width": 600,
-      "height": 256,
-      "anchorX": 300,
-      "anchorY": 240
-    },
-    "referenceHeight": 224,
-    "physicsDonor": "yaichnitsa"
-  },
-  {
-    "id": "t1-yaichnitsa",
-    "title": "Яичница · R4",
-    "type": "t1",
-    "owner": "schoolboy",
-    "standard": "T1-SG-1.6",
-    "calibrationRevision": "R11",
-    "passport": "vehicles/t1/t1-yaichnitsa/t1-yaichnitsa.json",
-    "bodyDirectory": "vehicles/t1/t1-yaichnitsa/sprites",
-    "bodyPrefix": "t1-yaichnitsa-",
-    "bodyExtension": "webp",
-    "canvas": {
-      "width": 600,
-      "height": 256,
-      "anchorX": 300,
-      "anchorY": 240
-    },
-    "referenceHeight": 224,
-    "physicsDonor": "yaichnitsa"
-  }
-];
+const publishedDefinitions = [];
 // END PUBLISHED DEFINITIONS
 const registry=createRegistry(publishedDefinitions);
 // The original API above remains an R11 compatibility facade for installer and local archives.
@@ -70,19 +29,20 @@ const r13Views=Object.freeze(['side-90','front-00','front-turn-01','front-turn-0
 const rearYaw=Object.freeze([0,3,6,9,11,15]);
 const standards=Object.freeze({
  'T1-SG-1.6':Object.freeze({id:'T1-SG-1.6',renderer:'t1-r11',views,referenceId:defaultId,canvas,referenceHeight:224}),
- 'T1-SG-1.8':Object.freeze({id:'T1-SG-1.8',renderer:'t1-r13',views:r13Views,rearYaw,referenceId:'t1-master-white-r13',canvas,referenceHeight:199})
+ 'T1-SG-1.8':Object.freeze({id:'T1-SG-1.8',renderer:'t1-r13',views:r13Views,rearYaw,referenceId:'t1-master-white',canvas,referenceHeight:199})
 });
 const r13Definitions=Object.freeze([
- {id:'t1-master-white-r13',title:'Классика 1',owner:null,directory:'t1-master-white',alphaPolicy:'canonical',rearNose:'left'},
- {id:'t1-yaichnitsa-r5',title:'Яичница',owner:'schoolboy',directory:'t1-yaichnitsa',alphaPolicy:'independent',rearNose:'right'}
+ {id:'t1-master-white',title:'Классика 1',owner:null,directory:'t1-master-white',alphaPolicy:'canonical',rearNose:'left'},
+ {id:'t1-yaichnitsa',title:'Яичница',owner:'schoolboy',directory:'t1-yaichnitsa',alphaPolicy:'independent',rearNose:'right'}
 ].map(m=>{const dir='vehicles/t1/'+m.directory+'/',bodyDirectory=dir+'sprites';return Object.freeze({
- id:m.id,title:m.title,owner:m.owner,type:'t1',standard:'T1-SG-1.8',calibrationRevision:'R13',renderer:'t1-r13',status:'experimental',reference:m.alphaPolicy==='canonical',alphaPolicy:m.alphaPolicy,rearNose:m.rearNose,
+ id:m.id,title:m.title,owner:m.owner,type:'t1',standard:'T1-SG-1.8',renderer:'t1-r13',status:'experimental',reference:m.alphaPolicy==='canonical',alphaPolicy:m.alphaPolicy,rearNose:m.rearNose,
  passport:dir+'vehicle.json',artwork:dir+'artwork.json',bodyDirectory,bodyPrefix:'body-',bodyExtension:'webp',canvas,referenceHeight:199,physicsDonor:'yaichnitsa',physicsProfile:m.id,views:r13Views,
  bodyPaths:Object.freeze(Object.fromEntries(r13Views.map(v=>[v,bodyDirectory+'/body-'+v+'.webp']))),
- capabilities:Object.freeze({drivingLab:true,physicsLab:true,artworkReview:true,vehicleLab:true,sceneLab:true,garage:false,mission:false,production:false})
+ capabilities:Object.freeze({drivingLab:true,physicsLab:true,artworkReview:true,vehicleLab:true,sceneLab:true,garage:true,mission:true,production:false})
 });}));
 const r11Models=Object.freeze(registry.list().map(d=>Object.freeze({...d,renderer:'t1-r11',status:'published',reference:d.id===defaultId,alphaPolicy:'r11',physicsProfile:d.id,capabilities:Object.freeze({drivingLab:false,legacyPreview:true,physicsLab:true,artworkReview:true,vehicleLab:true,sceneLab:true,garage:true,mission:true,production:false})})));
-const nativeModels=Object.freeze([...r11Models,...r13Definitions]);
+const nativeModels=r13Definitions;
+const canonicalId=id=>({'t1-master-white-r13':'t1-master-white','t1-yaichnitsa-r5':'t1-yaichnitsa'})[id]??id;
 const nativeById=new Map(nativeModels.map(d=>[d.id,d]));
 function legacyModels(spriteCatalog=root.SPRITE_CATALOG,spriteRegistry=root.CrimeRushSpriteRegistry,pairs=root.CrimeRushRacePairs){
  const cars=spriteCatalog?.vehicles||{},people=Array.isArray(pairs)?pairs:(spriteRegistry?.pairs||[]).map(p=>({man:p.character,car:p.vehicle}));
@@ -92,9 +52,9 @@ function legacyModels(spriteCatalog=root.SPRITE_CATALOG,spriteRegistry=root.Crim
  });
 }
 function all(context={}){return [...legacyModels(context.catalog,context.registry,context.pairs),...nativeModels];}
-function resolve(id,context={}){return nativeById.get(id)||legacyModels(context.catalog,context.registry,context.pairs).find(d=>d.id===id)||null;}
+function resolve(id,context={}){return nativeById.get(canonicalId(id))||legacyModels(context.catalog,context.registry,context.pairs).find(d=>d.id===id)||null;}
 function listFor(capability,context={}){return all(context).filter(d=>d.capabilities[capability]===true);}
-const unified=Object.freeze({standards,nativeModels,all,resolve,listFor,legacyModels});
-const api=Object.freeze({...registry,createRegistry,definitionFor,types,defaultId,standard,views,unified});
+const unified=Object.freeze({standards,nativeModels,all,resolve,listFor,legacyModels,canonicalId});
+const api=Object.freeze({get:id=>nativeById.get(canonicalId(id))??null,list:()=>nativeModels.slice(),has:id=>nativeById.has(canonicalId(id)),bodyPath(id,view){const d=nativeById.get(canonicalId(id));if(!d?.bodyPaths[view])throw Error('Unknown T1 view');return d.bodyPaths[view];},createRegistry,definitionFor,types,defaultId,standard:'T1-SG-1.8',views:r13Views,unified});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else {root.CrimeRushNativeVehicles=api;root.CrimeRushVehicleRegistry=unified;}
 })(globalThis);

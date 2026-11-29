@@ -121,7 +121,7 @@ const entries=freeze([
   {
     "schemaVersion": 1,
     "id": "t1-master-white",
-    "title": "MASTER WHITE R11",
+    "title": "Классика 1",
     "status": "baseline-not-individually-calibrated",
     "maxSpeedKmh": 140,
     "longitudinal": {
@@ -144,53 +144,7 @@ const entries=freeze([
   {
     "schemaVersion": 1,
     "id": "t1-yaichnitsa",
-    "title": "Яичница R4",
-    "status": "baseline-not-individually-calibrated",
-    "maxSpeedKmh": 140,
-    "longitudinal": {
-      "power": 1,
-      "brake": 1,
-      "drag": 1,
-      "pedalRate": 9,
-      "body": 1,
-      "cameraSpeed": 0.5
-    },
-    "steering": {
-      "response": 7,
-      "returnRate": 10,
-      "maxLateral": 0.6,
-      "steeringYaw": 15,
-      "perspective": 0.42,
-      "warp": 0.65
-    }
-  },
-  {
-    "schemaVersion": 1,
-    "id": "t1-master-white-r13",
-    "title": "MASTER WHITE R13 OPTICS",
-    "status": "baseline-not-individually-calibrated",
-    "maxSpeedKmh": 140,
-    "longitudinal": {
-      "power": 1,
-      "brake": 1,
-      "drag": 1,
-      "pedalRate": 9,
-      "body": 1,
-      "cameraSpeed": 0.5
-    },
-    "steering": {
-      "response": 7,
-      "returnRate": 10,
-      "maxLateral": 0.6,
-      "steeringYaw": 15,
-      "perspective": 0.42,
-      "warp": 0.65
-    }
-  },
-  {
-    "schemaVersion": 1,
-    "id": "t1-yaichnitsa-r5",
-    "title": "Яичница R5",
+    "title": "Яичница",
     "status": "baseline-not-individually-calibrated",
     "maxSpeedKmh": 140,
     "longitudinal": {
