@@ -79,6 +79,7 @@
     }
   },
   "suspensionProjection": {
+    "passportVersion": 1,
     "groundY": 240,
     "referenceBodyBottomY": 219,
     "referenceDiameterMm": {

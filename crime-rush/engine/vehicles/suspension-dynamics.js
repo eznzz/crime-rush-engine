@@ -12,7 +12,15 @@ function estimateLateral(before,after,dt,{roadUnit,worldPerKmh}){
  return {steeringMps2,curveMps2,accelerationMps2:steeringMps2+curveMps2};
 }
 function settings(profile,input={}){const b=profile.suspensionProjection.bench,out={};for(const key of ['frequencyHz','dampingRatio','strength']){const range=b[key],v=input[key]??range.default;if(!Number.isFinite(v)||v<range.min||v>range.max)throw Error('Invalid suspension '+key);out[key]=v;}const axes={};for(const axis of ['front','rear']){const a=input[axis]??{};if(typeof a!=='object'||Array.isArray(a))throw Error('Invalid suspension axle');const values={};for(const key of ['frequencyHz','dampingRatio','strength']){const range=b[key],v=a[key]??out[key];if(!Number.isFinite(v)||v<range.min||v>range.max)throw Error('Invalid suspension '+axis+' '+key);values[key]=v;}axes[axis]=Object.freeze(values);}const wheels=wheelMap(id=>{const a=input.wheels?.[id]??{},values={};if(typeof a!=='object'||Array.isArray(a))throw Error('Invalid wheel tuning');for(const key of ['frequencyHz','dampingRatio','strength']){const range=b[key],v=a[key]??axes[axisFor(id)][key];if(!Number.isFinite(v)||v<range.min||v>range.max)throw Error('Invalid suspension '+id+' '+key);values[key]=v;}return Object.freeze(values);});return Object.freeze({...out,...axes,wheels:Object.freeze(wheels)});}
-function limits(model,profile){const p=profile.suspensionProjection;return {min:-p.preview.maxTravelPx,max:Math.min(p.preview.maxTravelPx,Math.max(0,S.measure(model,profile).clearancePx))};}
+function settingsFor(profile,model,overrides={}){
+ const saved=S.dynamicsPassport(model,profile),patch={...overrides};
+ // Explicit temporary global/axle overrides precede saved axle settings;
+ // saved wheel overrides remain unless explicitly overridden per wheel.
+ for(const axis of ['front','rear']){patch[axis]={...saved[axis]};for(const key of ['frequencyHz','dampingRatio','strength'])if(overrides[key]!==undefined)patch[axis][key]=overrides[key];Object.assign(patch[axis],overrides[axis]??{});}
+ patch.wheels=wheelMap(id=>({...saved.wheels?.[id],...overrides.wheels?.[id]}));
+ return settings(profile,patch);
+}
+function limits(model,profile){return S.travelLimits(model,profile);}
 function demand(scenario,t,profile,strength){if(scenario.startsWith('turn-'))return {front:0,rear:0};const b=profile.suspensionProjection.bench,amplitude=profile.suspensionProjection.preview.maxTravelPx*strength,window=(start)=>{const u=(t-start)/b.pulseSeconds;return u>0&&u<1?Math.sin(Math.PI*u):0;};if(scenario.startsWith('bump'))return {front:amplitude*window(.15),rear:amplitude*window(.15+b.rearDelaySeconds)};const envelope=t<.15?0:t<.35?(t-.15)/.2:t<1.05?1:t<1.25?(1.25-t)/.2:0,load=amplitude*envelope,sign=scenario==='braking'?1:-1;return {front:sign*load,rear:-sign*load};}
 function create(profile){
  const b=profile.suspensionProjection.bench,step=1/b.stepHz,rest=()=>wheelMap(()=>({x:0,v:0,target:0,load:0}));
@@ -36,7 +44,7 @@ function create(profile){
    const load=driven?clamp(actualAcceleration/b.liveAccelerationMps2,-1,1)*amplitude:0,raw=driven?{front:-load,rear:load}:demand(scenario,t,profile,1);
    const lateralProfile=profile.suspensionProjection.lateral,turn=scenario.startsWith('turn-'),envelope=t<.15?0:t<.35?(t-.15)/.2:t<1.05?1:t<1.25?(1.25-t)/.2:0;
    lateralAcceleration=driven?lateralMps2:turn?(scenario==='turn-right'?1:-1)*lateralProfile.referenceAccelerationMps2*envelope:0;
-   lateralLoad=clamp(lateralAcceleration/lateralProfile.referenceAccelerationMps2,-1,1)*lateralProfile.strength;
+   lateralLoad=clamp(lateralAcceleration/lateralProfile.referenceAccelerationMps2,-1,1)*(model.suspension?.dynamics?.lateralStrength??lateralProfile.strength);
    contactMode=(driven&&(road.wheels!==undefined||lateralLoad!==0))||scenario==='bump-left'||scenario==='bump-right'||turn?'wheels':'axles';
    wheels=wheelMap(id=>{const axis=axisFor(id),roadLoad=driven?(road.wheels?.[id]??road[axis]):0,selected=scenario==='bump-left'?id.endsWith('Left'):scenario==='bump-right'?id.endsWith('Right'):true,tuning=config.wheels[id],target=(selected?raw[axis]+roadLoad*amplitude+(id.endsWith('Left')?1:-1)*lateralLoad*amplitude:0)*tuning.strength;return advanceWheel(wheels[id],target,roadLoad,bounds,tuning);});
    if(!driven&&t>=b.durationSeconds){scenario=null;wheels=rest();accumulator=0;contactMode='axles';lateralAcceleration=0;lateralLoad=0;}
@@ -45,5 +53,5 @@ function create(profile){
  }
  return Object.freeze({start,startDriven,reset,advance,snapshot});
 }
-const api=Object.freeze({create,settings,scenarios,wheelIds,estimateLateral});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushSuspensionDynamics=api;
+const api=Object.freeze({create,settings,settingsFor,scenarios,wheelIds,estimateLateral});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushSuspensionDynamics=api;
 })(globalThis);
