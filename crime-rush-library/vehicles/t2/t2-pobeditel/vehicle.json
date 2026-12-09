@@ -396,8 +396,7 @@
             31
           ]
         ],
-        "turnLeft": [],
-        "turnRight": [
+        "turnLeft": [
           [
             34,
             174,
@@ -405,6 +404,7 @@
             12
           ]
         ],
+        "turnRight": [],
         "reverse": []
       },
       "front-00": {
