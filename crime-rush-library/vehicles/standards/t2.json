@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "t2",
+  "title": "Победитель",
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "typeVersion": 1,
+  "status": "draft-calibration-profile-not-runtime-registered",
+  "referenceHeight": 199,
+  "referenceVehicle": "t2-pobeditel",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240,
+    "origin": "top-left",
+    "boundsConvention": "right/bottom exclusive",
+    "rgbaOrder": "row-major RGBA uint8",
+    "alphaOrder": "row-major uint8"
+  },
+  "geometry": {
+    "camera": "orthographic target",
+    "yawStatus": "target only; actual geometry not certified",
+    "widthComparison": "bounding rectangle of dimensional model, not silhouette acceptance",
+    "sideNose": "left",
+    "mirror": "whole assembly; x pixel index = 599-x; bbox x = 600-x-width",
+    "rearYaw": [
+      0,
+      3
+    ],
+    "frontYaw": [
+      0,
+      3
+    ],
+    "roadPositions": 3
+  },
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp"
+    ],
+    "count": 5
+  },
+  "artworkPolicy": {
+    "alpha": "Independent model; exact published bytes during calibration.",
+    "master": "Exact original bytes are authoritative; preserve VP8X/VP8L/PSAI on side-90. No re-encoding the master.",
+    "optics": "Side front headlamp narrow convex vertical ellipse, silver/cool gray chrome and lens, no red; separate amber repeaters. Rear lens rectangular in edge-on view, red, thin chrome surround, no glow.",
+    "style": "White master; thin natural contours; no wheels, exhaust, baked shadows, glow, or external background. No change to geometry, panel seams, or light locations.",
+    "runtime": "Independent per-model wheel and lighting calibration required; runtime effects remain separate from body artwork. Artwork acceptance does not certify physical yaw."
+  },
+  "runtimeIntegration": {
+    "enabled": false,
+    "baseContract": "vehicles/standards/t1.json",
+    "numericCalibration": "Preliminary per-model passport for Vehicle Lab; not certified for gameplay."
+  },
+  "referenceArtwork": {
+    "sourceCommit": "b5caeb262bcc7ce5c0f17022e5137d24856bc039",
+    "proposedDirectory": "vehicles/t2/t2-pobeditel/sprites",
+    "sourceStatus": "Pinned owner-uploaded Git blobs; browser decode and visual calibration pending",
+    "views": [
+      {
+        "id": "side-90",
+        "file": "body-side-90.webp",
+        "targetYaw": 90,
+        "format": "WebP Lossless",
+        "width": 600,
+        "height": 256,
+        "bytes": 104470,
+        "gitBlobSHA1": "a7e5728c04ff35a943dc63935efa0107ea72dcbf"
+      },
+      {
+        "id": "front-00",
+        "file": "body-front-00.webp",
+        "targetYaw": 0,
+        "format": "WebP Lossless",
+        "width": 600,
+        "height": 256,
+        "bytes": 61628,
+        "gitBlobSHA1": "6871223a4ea59a282cb991c117721783aa5d3ad1"
+      },
+      {
+        "id": "front-turn-01",
+        "file": "body-front-turn-01.webp",
+        "targetYaw": 3,
+        "format": "WebP Lossless",
+        "width": 600,
+        "height": 256,
+        "bytes": 74848,
+        "gitBlobSHA1": "9f895406b0ab0a5740e76fb544860f6e6b8663f2"
+      },
+      {
+        "id": "rear-00",
+        "file": "body-rear-00.webp",
+        "targetYaw": 0,
+        "format": "WebP Lossless",
+        "width": 600,
+        "height": 256,
+        "bytes": 58848,
+        "gitBlobSHA1": "7117183a2dee164697c07a6308caf9106740cbff"
+      },
+      {
+        "id": "rear-turn-01",
+        "file": "body-rear-turn-01.webp",
+        "targetYaw": 3,
+        "format": "WebP Lossless",
+        "width": 600,
+        "height": 256,
+        "bytes": 72482,
+        "gitBlobSHA1": "39f610b75ba4c9ca54c2594327e4d6d7cff3555d"
+      }
+    ]
+  },
+  "calibrationEnabled": true
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "t3-vasilek",
+  "title": "Василёк",
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "type": "t3",
+  "typeVersion": 1,
+  "status": "calibration-draft-owner-uploaded",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240,
+    "origin": "top-left",
+    "boundsConvention": "right/bottom exclusive",
+    "rgbaOrder": "row-major RGBA uint8",
+    "alphaOrder": "row-major uint8"
+  },
+  "geometry": {
+    "camera": "orthographic target",
+    "yawStatus": "target only; actual geometry not certified",
+    "widthComparison": "bounding rectangle of dimensional model, not silhouette acceptance",
+    "sideNose": "left",
+    "mirror": "whole assembly; x pixel index = 599-x; bbox x = 600-x-width",
+    "rearYaw": [
+      0,
+      3
+    ],
+    "frontYaw": [
+      0,
+      3
+    ],
+    "roadPositions": 3
+  },
+  "bodyDirectory": "sprites",
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp"
+    ],
+    "count": 5
+  },
+  "artworkPolicy": {
+    "alpha": "Independent published source: exact Git blob integrity; no new derivative imports enabled.",
+    "master": "Exact original bytes are authoritative; preserve VP8X/VP8L/PSAI on side-90. No re-encoding the master.",
+    "optics": "Side front headlamp narrow convex vertical ellipse, silver/cool gray chrome and lens, no red; separate amber repeaters. Rear lens rectangular in edge-on view, red, thin chrome surround, no glow.",
+    "style": "White master; thin natural contours; no wheels, exhaust, baked shadows, glow, or external background. No change to geometry, panel seams, or light locations.",
+    "runtime": "Independent per-model wheel and lighting calibration required; runtime effects remain separate from body artwork. Artwork acceptance does not certify physical yaw."
+  },
+  "views": [
+    {
+      "id": "side-90",
+      "file": "body-side-90.webp",
+      "targetYaw": 90,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 90134,
+      "gitBlobSHA1": "4c5fb2565b3bf5a28e96b88ef492ab6060f749c3"
+    },
+    {
+      "id": "front-00",
+      "file": "body-front-00.webp",
+      "targetYaw": 0,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 56246,
+      "gitBlobSHA1": "4d5e20b3ab0e92fa4c028a0a2dc3bd7991e94561"
+    },
+    {
+      "id": "front-turn-01",
+      "file": "body-front-turn-01.webp",
+      "targetYaw": 3,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 65008,
+      "gitBlobSHA1": "518dddb8184dd192efdb9b9c191a3e550e66f32b"
+    },
+    {
+      "id": "rear-00",
+      "file": "body-rear-00.webp",
+      "targetYaw": 0,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 56566,
+      "gitBlobSHA1": "4e95596baec0f00b88e9d6315d95af10ad71a62b"
+    },
+    {
+      "id": "rear-turn-01",
+      "file": "body-rear-turn-01.webp",
+      "targetYaw": 3,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 63484,
+      "gitBlobSHA1": "30165efe8ac9a365c7b08cb7da2d391ca382d785"
+    }
+  ],
+  "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
+  "sourceCommit": "b5caeb262bcc7ce5c0f17022e5137d24856bc039"
+}

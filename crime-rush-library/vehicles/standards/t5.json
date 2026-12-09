@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "t5",
+  "title": "Космич",
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "typeVersion": 1,
+  "status": "draft-generation-profile-not-runtime-registered",
+  "referenceHeight": 199,
+  "referenceVehicle": "t5-kosmich",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240,
+    "origin": "top-left",
+    "boundsConvention": "right/bottom exclusive",
+    "rgbaOrder": "row-major RGBA uint8",
+    "alphaOrder": "row-major uint8"
+  },
+  "geometry": {
+    "camera": "orthographic target",
+    "yawStatus": "target only; actual geometry not certified",
+    "widthComparison": "bounding rectangle of dimensional model, not silhouette acceptance",
+    "sideNose": "left",
+    "mirror": "whole assembly; x pixel index = 599-x; bbox x = 600-x-width",
+    "rearYaw": [
+      0,
+      3
+    ],
+    "frontYaw": [
+      0,
+      3
+    ],
+    "roadPositions": 3
+  },
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp"
+    ],
+    "count": 5,
+    "maxBytes": 33554432,
+    "encoding": "static WebP Lossless VP8L"
+  },
+  "artworkPolicy": {
+    "alpha": "Exact decoded alpha equality for recolors of the selected approved model; no thresholding, resizing or re-registration. Independent models require separate approved geometry and calibration.",
+    "master": "Preserve exact approved reference bytes. Do not re-encode or overwrite the master.",
+    "optics": "Two round silver/cool-gray main headlights, one per side, in a black rectangular grille surround with horizontal chrome bars and fine vertical grille slats. Separate small amber lamps beneath outer headlights. Rear: narrow upright tapered red lenses above outboard ends of horizontal rectangular red lamp assemblies, with clear inboard reverse-lens sections. Preserve lens geometry and placement across views; no baked emission. A single auxiliary round lamp is optional only with explicit approval.",
+    "style": "Thin natural contours, restrained highlights, open transparent wheel arches; no wheels, exhaust, baked shadows, glow or background.",
+    "runtime": "Individual wheel, suspension, arch, lighting and physics calibration required; runtime effects separate; artwork acceptance does not certify yaw."
+  },
+  "family": {
+    "description": "Космич — four-door classic sedan",
+    "geometry": "Three-box four-door sedan with original hood and trunk, narrow pillars, curved roof, distinct front grille, rear corner fins and original wheel openings. Keep continuous lower panels and approved bumper geometry.",
+    "canonicalIdentity": "Orange paint, chrome bumpers without vertical guards, two round main headlights, horizontal chrome grille bars, small amber front lamps, rear upright tapered red lenses and horizontal red/clear clusters, brown interior, small hanging ornament, blank plate area.",
+    "variantOptions": "Paint, livery, interior trim and approved accessories; geometry or alpha changes require independent approval."
+  },
+  "registration": {
+    "nominalGroundY": 240,
+    "nominalBodyBottomY": 219,
+    "nominalHeightPolicy": "199 px target; preserve actual approved bytes, independent geometric calibration required."
+  },
+  "referenceArtwork": {
+    "sourceCommit": "b5caeb262bcc7ce5c0f17022e5137d24856bc039",
+    "proposedDirectory": "vehicles/t5/t5-kosmich/sprites",
+    "sourceStatus": "Pinned owner-uploaded Git blobs; browser decode and visual calibration pending",
+    "views": [
+      {
+        "id": "side-90",
+        "file": "body-side-90.webp",
+        "targetYaw": 90,
+        "format": "WebP Lossless",
+        "width": 600,
+        "height": 256,
+        "bytes": 89300,
+        "gitBlobSHA1": "910a0651715f01f11e2888bc17c8f0dd98d9291f"
+      },
+      {
+        "id": "front-00",
+        "file": "body-front-00.webp",
+        "targetYaw": 0,
+        "format": "WebP Lossless",
+        "width": 600,
+        "height": 256,
+        "bytes": 72022,
+        "gitBlobSHA1": "97f40cdc0435209d32f35b6ee51d9e837fdbefd0"
+      },
+      {
+        "id": "front-turn-01",
+        "file": "body-front-turn-01.webp",
+        "targetYaw": 3,
+        "format": "WebP Lossless",
+        "width": 600,
+        "height": 256,
+        "bytes": 75292,
+        "gitBlobSHA1": "569aac05a974d2291a8058ec30a13cccbe8d8504"
+      },
+      {
+        "id": "rear-00",
+        "file": "body-rear-00.webp",
+        "targetYaw": 0,
+        "format": "WebP Lossless",
+        "width": 600,
+        "height": 256,
+        "bytes": 63274,
+        "gitBlobSHA1": "4930d0f76ece6b1ed6059c9799f01adadba55633"
+      },
+      {
+        "id": "rear-turn-01",
+        "file": "body-rear-turn-01.webp",
+        "targetYaw": 3,
+        "format": "WebP Lossless",
+        "width": 600,
+        "height": 256,
+        "bytes": 69394,
+        "gitBlobSHA1": "597241221daf1ac91a4579d9f97d35579aa94de2"
+      }
+    ]
+  },
+  "variantModes": {
+    "recolor": {
+      "alphaEquality": "exact against selected approved model",
+      "geometryChanges": false
+    },
+    "independent": {
+      "alphaEquality": "own approved silhouette",
+      "geometryChanges": true,
+      "requires": [
+        "owner visual approval",
+        "per-model artwork integrity metadata",
+        "per-model vehicle passport",
+        "wheel/arch/light/suspension/physics calibration",
+        "runtime registration and regression tests"
+      ]
+    }
+  },
+  "runtimeIntegration": {
+    "enabled": false,
+    "baseContract": "vehicles/standards/t1.json",
+    "numericCalibration": "Preliminary per-model passport for Vehicle Lab; not certified for gameplay.",
+    "requiredPublishedResources": [
+      "vehicle.json",
+      "artwork.json",
+      "sprites/"
+    ],
+    "requiredReview": [
+      "catalog and type registry",
+      "all five views and both mirrors",
+      "shared compositor and wheel contacts",
+      "garage, Scene Lab, Vehicle Lab, mission",
+      "CI and owner acceptance"
+    ]
+  },
+  "generationPrompt": "CRIME RUSH ENGINE 2.0 — T5 v1 / Космич (t5-kosmich)\nSubject: [unique model ID, model name, year, paint, trim and variant mode].\nFamily: Космич — four-door classic sedan.\nUse the five t5-kosmich WebP files as geometry and orientation reference after their visual approval.\nGeometry: Three-box four-door sedan with original hood and trunk, narrow pillars, curved roof, distinct front grille, rear corner fins and original wheel openings. Keep continuous lower panels and approved bumper geometry.\nOptics: Two round silver/cool-gray main headlights, one per side, in a black rectangular grille surround with horizontal chrome bars and fine vertical grille slats. Separate small amber lamps beneath outer headlights. Rear: narrow upright tapered red lenses above outboard ends of horizontal rectangular red lamp assemblies, with clear inboard reverse-lens sections. Preserve lens geometry and placement across views; no baked emission. A single auxiliary round lamp is optional only with explicit approval.\nCanonical identity: Orange paint, chrome bumpers without vertical guards, two round main headlights, horizontal chrome grille bars, small amber front lamps, rear upright tapered red lenses and horizontal red/clear clusters, brown interior, small hanging ornament, blank plate area.\nPermitted variant details: Paint, livery, interior trim and approved accessories; geometry or alpha changes require independent approval.\nFor a recolor or surface-only variant, keep the exact decoded alpha (including partial alpha) of all five references, without any resize, shift, crop or threshold. For a new independent model within this family, use its own approved consistent silhouette; obtain approval and individual wheel, suspension, lighting and physics calibration before integration. Do not copy reference hashes or wheel offsets into a new model.\nOutput five separate static lossless WebP (VP8L) RGBA images, 600 x 256 each. Anchor (300,240), road Y=240, nominal reference render height 199 px, nominal main body bottom Y=219. Preserve uniform scale and proportions; no shear or anisotropic scaling. The nominal height is not a mandatory resize of the approved reference; accessories may change full alpha bounds.\nbody-side-90.webp — exact side profile, nose left.\nbody-front-00.webp — straight front.\nbody-front-turn-01.webp — subtle front yaw target 3 degrees, reference orientation.\nbody-rear-00.webp — straight rear.\nbody-rear-turn-01.webp — subtle rear yaw target 3 degrees, reference orientation.\nUse restrained game sprite detail, thin natural contours, neutral lighting, open transparent wheel arches. No wheels, tires, hubcaps, exhaust, license plate text, baked shadows, smoke, emission, glow, external background, captions, watermarks or mirrored duplicates. Runtime supplies wheels, plates, lighting and effects.\nPack exactly the five named files at ZIP root, maximum 32 MiB. No folders, previews or JSON. Validate decoded size, alpha, encoding, names, consistency and integrity; visual approval and runtime testing are separate. Target yaw is not certified by image generation.\n",
+  "calibrationEnabled": true
+}
