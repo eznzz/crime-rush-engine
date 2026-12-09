@@ -74,6 +74,15 @@
     "front-turn-01": {
       "wheels": [
         {
+          "id": "RL",
+          "x": 404,
+          "ground": 221,
+          "face": 0.09,
+          "dir": 1,
+          "depth": -1,
+          "referenceRadius": 40
+        },
+        {
           "id": "FR",
           "x": 187.323,
           "ground": 240,
