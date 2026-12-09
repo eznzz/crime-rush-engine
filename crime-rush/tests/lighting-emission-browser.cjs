@@ -9,7 +9,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   for(const model of ['t1-master-white','t1-yaichnitsa']){
    const r=CrimeRushT1R13Drive.createInstance();
    try{
-    await r.prepare(model,location.href,{libraryURL:lib});check(r.lightEmissionEnabled(),'standard emission');const dy=r.bodyDisplacement(r.getConfig()),sheet=canvas(1800,50+10*280),g=sheet.getContext('2d');g.fillStyle='#29313b';g.fillRect(0,0,sheet.width,sheet.height);g.font='14px monospace';g.fillStyle='#fff';g.fillText(model+' | OFF / LOW + LEFT / HIGH + HAZARD',12,24);
+    await r.prepare(model,location.href,{libraryURL:lib});check(r.lightEmissionEnabled(),'standard emission');const dy=r.bodyDisplacement(r.getConfig()),sheet=canvas(1800,50+5*280),g=sheet.getContext('2d');g.fillStyle='#29313b';g.fillRect(0,0,sheet.width,sheet.height);g.font='14px monospace';g.fillStyle='#fff';g.fillText(model+' | OFF / LOW + LEFT / HIGH + HAZARD',12,24);
     const read=(id,opts={})=>new Uint8ClampedArray(r.renderView(id,opts).getContext('2d').getImageData(0,0,600,256).data);
     const set=(mode,signal='off',enabled=true)=>r.configureLighting({mode,signal,enabled});
     const allowed=(id,keys)=>{const m=r.lightingMaskSnapshot(id).masks,s=new Set(),src=canvas(600,256),sc=src.getContext('2d'),target=canvas(600,256),tc=target.getContext('2d'),d=sc.createImageData(600,256);for(const k of keys)for(const p of m[k].indices)d.data[p*4+3]=255;sc.putImageData(d,0,0);tc.imageSmoothingEnabled=false;tc.drawImage(src,0,dy);const support=tc.getImageData(0,0,600,256).data;for(let i=3;i<support.length;i+=4)if(support[i])s.add((i-3)/4);return s;};
@@ -40,5 +40,5 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  for(const s of result.sheets)fs.writeFileSync(path.join(out,s.model+'.png'),Buffer.from(s.png,'base64'));fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(result.rows,null,2));assert.equal(result.rows.length,20);
  // Check actual user-facing controls, not just the runtime API.
  await page.click('[data-tab="r13"]');await page.waitForFunction(()=>document.getElementById('r13Status').textContent.startsWith('T1 готов'),{},{timeout:60000});await page.locator('summary').filter({hasText:'Оптика · Unified Lighting'}).click();assert.equal(await page.locator('#r13LightEmission').count(),0);await page.selectOption('#r13LightMode','high');await page.waitForFunction(()=>document.getElementById('r13LightTelemetry').textContent.includes('дальний: вкл')&&document.getElementById('r13LightTelemetry').textContent.includes('маски: стандарт'));
- console.log('Independent emission: 20 views, mandatory standard, local masks, beam intensity, physical mirror, blink, brake and Lab controls OK');
+ console.log('Independent emission: 10 views, mandatory standard, local masks, beam intensity, physical mirror, blink, brake and Lab controls OK');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

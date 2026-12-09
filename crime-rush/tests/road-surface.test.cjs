@@ -15,3 +15,5 @@ assert.throws(()=>S.sample(1e100,0,'rural'));assert.throws(()=>S.shoulder(1e100,
 // Left and right shoulder access must remain independent near roadside barriers.
 for(const side of [-1,1]){const one=S.shoulderBounds({...boundsInput,available:(_world,s)=>s===side});assert.equal(one.active,true);assert.equal(side<0?one.max:one.min,side<0?.84:-.84);assert.ok(side<0?one.min<-.84:one.max>.84);const interrupted=S.shoulderBounds({...boundsInput,available:(world,s)=>s!==side||world<1020});assert.equal(side<0?interrupted.min:interrupted.max,side<0?-.84:.84);assert.ok(side<0?interrupted.max>.84:interrupted.min<-.84);}
 for(const environment of ['forest','industrial']){const lane=1+S.shoulder(1000,1).gravelEnd*.7;assert.equal(S.sample(1000,lane,environment,{shoulderAt:()=>true}).type,'gravel');assert.equal(S.sample(1000,lane,environment,{shoulderAt:()=>false}).type,'unsupported');}
+
+{const limited=S.shoulderBounds({...boundsInput,outerAt:(_w,side)=>side===1?1.02:Infinity});assert.ok(limited.max<=1.02-boundsInput.halfWidth+1e-9);assert.equal(P.shoulderDriving.maxOuterLane,1.08);}

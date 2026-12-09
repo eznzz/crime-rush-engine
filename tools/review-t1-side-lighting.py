@@ -7,8 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "crime-rush-library/vehicles/t1"
 OUT = ROOT / "artifacts/lighting-side-review"
 OUT.mkdir(parents=True, exist_ok=True)
-VIEWS = ("side-90", "front-00", "front-turn-01", "front-turn-02",
-         "rear-turn-01", "rear-turn-02", "rear-turn-03", "rear-turn-04", "rear-turn-05")
+VIEWS = ("side-90", "front-00", "front-turn-01", "rear-turn-01")
 COLORS = {"turnLeft": "#ffdc65", "turnRight": "#ff9346"}
 
 for model in ("t1-master-white", "t1-yaichnitsa"):

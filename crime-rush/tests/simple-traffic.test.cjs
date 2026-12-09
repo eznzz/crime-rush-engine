@@ -18,3 +18,5 @@ c.reset();assert.deepEqual(c.collisionSnapshot(),{count:0,last:null});assert.thr
 {const sim=T.create(S.WORLD_PER_KMH),obstacles=[{type:'horse',z:650,lane:.25,depth:30},{type:'roadwork',z:650,lane:.75,depth:30}];for(let i=0;i<600;i++)sim.step(1/60,0,null,{obstacles});const car=sim.snapshot()[0];assert.ok(car.z<=596+1e-8);assert.ok(car.speedKmh<.01);}
 // Stationary player ahead: protected approach, horn, and no contact.
 {const sim=T.create(S.WORLD_PER_KMH),player={z:650,lane:.25,halfWidth:.13,stopped:true};let horns=0;for(let i=0;i<600;i++)assert.deepEqual(sim.step(1/60,0,player,{obstacles:[{type:'roadwork',z:650,lane:.75,depth:30}],onHorn:()=>horns++}),[]);assert.ok(horns>=1&&horns<=4);assert.ok(sim.snapshot()[0].z<=604+1e-8);}
+
+{const sim=T.create(S.WORLD_PER_KMH),player={z:1000,lane:-.25,halfWidth:.13,stopped:true};for(let i=0;i<600;i++)assert.deepEqual(sim.step(1/60,0,player,{obstacles:[{type:'roadwork',z:1000,lane:-.75,depth:30}]}),[]);assert.ok(sim.snapshot()[2].z>=1046-1e-8);}
