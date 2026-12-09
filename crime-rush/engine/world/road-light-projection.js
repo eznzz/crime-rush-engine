@@ -6,12 +6,12 @@ function atmosphereFactors(atmosphere,profile,strength=1){const spec=profile.atm
 function transmission(distance,fog){return 1-(Fog??root.CrimeRushFog).opacity(Math.max(0,distance),fog);}
 function validate(p){if(!p||!finite(p.frontOffset)||p.frontOffset<0||!Number.isInteger(p.segments)||p.segments<4||p.segments>64||!Number.isInteger(p.edgeBands)||p.edgeBands<2||p.edgeBands>12)throw Error('Invalid road light profile');for(const k of ['low','high']){const s=p[k];if(!s||![s.range,s.nearWidth,s.farWidth,s.alpha].every(finite)||s.range<=0||s.nearWidth<=0||s.farWidth<s.nearWidth||s.alpha<0||s.alpha>1)throw Error('Invalid beam profile');}return p;}
 // Player-only adjustment; never mutate the shared profile or traffic settings.
-function playerProfile(profile){validate(profile);return {...profile,frontOffset:profile.frontOffset*.5,low:{...profile.low,range:profile.low.range*.5},high:{...profile.high,range:profile.high.range*.5}};}
+function playerProfile(profile){validate(profile);return {...profile,frontOffset:profile.frontOffset*.5,steeringGain:4,low:{...profile.low,range:profile.low.range*.5},high:{...profile.high,range:profile.high.range*.5}};}
 function geometry(project,{lane,z,angle=0,mode,anchors,profile,direction=1,roadBounds=()=>[-1,1]}){
  if(mode!=='low'&&mode!=='high')return [];
  validate(profile);if(typeof project!=='function'||![lane,z,angle].every(finite)||z<0||![-1,1].includes(direction)||!Array.isArray(anchors)||anchors.length>2||anchors.some(a=>!finite(a)))throw Error('Invalid beam pose');
  if(!anchors.length)return [];
- const s={...profile[mode],range:profile[mode].range*.5},front=Math.max(0,z+direction*profile.frontOffset),steer=Math.tan(clamp(angle,-20,20)*Math.PI/180)/600;
+ const s={...profile[mode],range:profile[mode].range*.5},front=Math.max(0,z+direction*profile.frontOffset),steer=Math.tan(clamp(angle,-20,20)*Math.PI/180)/600*(profile.steeringGain??1);
  // Both lamps share the same road slices. Only lateral lamp offsets differ.
  const slices=[];for(let i=0;i<=profile.segments;i++){
   const t=i/profile.segments,depth=Math.max(0,front+direction*t*s.range),p=project(depth),bounds=roadBounds(depth);

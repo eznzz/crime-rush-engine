@@ -91,9 +91,8 @@ function configureBodyRoll(enabled){if(typeof enabled!=='boolean')throw Error('I
 function bodyRollPose(id,bob=0,differencePx=0,mirror=false){if(!selected||!ids.includes(id))return null;return Suspension.bodyRoll(selected.model,standard,id,bob,differencePx,{mirror});}
 function roadBodyRollSnapshot(){const f=currentFrame??(selected?select(0,selected.model.rearNose):null);return {enabled:bodyRollEnabled,pose:bodyRollEnabled&&selected&&f?.nativeId?bodyRollPose(f.nativeId,suspensionBob,rollDifference,f.mirror):null};}
 function roadSuspensionSnapshot(){return liveSuspension&&selected?liveSuspension.snapshot(selected.model):null;}
-// Quantize once in sprite pixels. Baseline reaches one pixel only near the
-// positive peak, with a shorter duty cycle than the former symmetric shake.
-function roadVibrationOffset(kmh,roughness,phase){const speed=clamp(kmh/25,0,1),rough=clamp(roughness,0,1),wave=Math.sin(phase);return Math.round(speed*(.6*Math.max(0,wave)+3.5*rough*wave));}
+// Restore the original symmetric road vibration in sprite pixels.
+function roadVibrationOffset(kmh,roughness,phase){const speed=clamp(kmh/25,0,1),rough=clamp(roughness,0,1),wave=Math.sin(phase);return Math.round(speed*(.65+3.5*rough)*wave);}
 function tick(dt,kmh,roughness=0){if(!selected)return;speed=Math.max(0,Number.isFinite(kmh)?kmh:0);const elapsed=clamp(Number.isFinite(dt)?dt:0,0,.1);phase=W.advancePhases(phase,selected.model.wheels,speed,elapsed);if(elapsed>0){vibrationPhase=(vibrationPhase+elapsed*2*Math.PI*8)%(2*Math.PI);roadVibration=roadVibrationOffset(speed,roughness,vibrationPhase);}}
 // Stored x is the neutral hub, layout applies the same axle width and offset formula as R11.
 // Actual tire centres are individually calibrated to the R13/R5 art.

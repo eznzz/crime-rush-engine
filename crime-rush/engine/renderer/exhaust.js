@@ -20,12 +20,12 @@ window.DriveExhaust=(()=>{
  function draw(c){c.save();c.imageSmoothingEnabled=false;for(const p of particles){const f=p.age/p.life,d=p.size*(1+f*2.1);c.globalAlpha=p.alpha*(1-f);c.drawImage(art[p.sprite],Math.round(p.x-d/2),Math.round(p.y-d/2),Math.max(1,Math.round(d)),Math.max(1,Math.round(d)));}c.restore();}
 
  const dust=[],dustCredit=new Map();
- function updateDust(dt,kmh,contacts,height,wet=0){
+ function updateDust(dt,kmh,contacts,height,wet=0,heading=0){
   dt=Math.max(0,Math.min(.1,dt));
   for(let i=dust.length-1;i>=0;i--){const p=dust[i];p.age+=dt;if(p.age>=p.life){dust.splice(i,1);continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;}
   const active=new Set(contacts.map(p=>p.id));for(const id of dustCredit.keys())if(!active.has(id))dustCredit.delete(id);
   const power=Math.max(0,Math.min(1,kmh/65))*(1-Math.max(0,Math.min(1,wet))*.85);
-  for(const point of contacts){let credit=(dustCredit.get(point.id)??0)+dt*36*power;while(credit>=1){credit--;if(dust.length>=120)break;dust.push({x:point.x+(Math.random()-.5)*height*.045,y:point.y,vx:(Math.random()-.5)*height*.25,vy:height*(.18+Math.random()*.32),age:0,life:.55+Math.random()*.35,size:Math.max(3,height*(.035+Math.random()*.035)),alpha:.65*power});}dustCredit.set(point.id,Math.min(credit,1));}
+  for(const point of contacts){let credit=(dustCredit.get(point.id)??0)+dt*36*power;while(credit>=1){credit--;if(dust.length>=120)break;const angle=(heading===0?-(point.side??1)*40:-heading*2.7)*Math.PI/180,velocity=height*(.18+Math.random()*.32);dust.push({x:point.x+(Math.random()-.5)*height*.045,y:point.y,vx:velocity*Math.sin(angle),vy:velocity*Math.cos(angle),age:0,life:.55+Math.random()*.35,size:Math.max(3,height*(.035+Math.random()*.035)),alpha:.65*power});}dustCredit.set(point.id,Math.min(credit,1));}
  }
  function drawDust(c){c.save();try{c.imageSmoothingEnabled=false;for(const p of dust){const f=p.age/p.life,d=p.size*(1+2.7*f),x=Math.round(p.x-d/2),y=Math.round(p.y-d/2),w=Math.max(1,Math.round(d));c.globalAlpha=p.alpha*(1-f);c.fillStyle='#aa8c63';c.fillRect(x+Math.round(w*.15),y,w-Math.round(w*.3),w);c.fillRect(x,y+Math.round(w*.25),w,Math.max(1,Math.round(w*.5)));c.globalAlpha*=.45;c.fillStyle='#d5bc8e';c.fillRect(x+Math.round(w*.2),y+Math.round(w*.15),Math.max(1,Math.round(w*.45)),Math.max(1,Math.round(w*.35)));}}finally{c.restore();}}
  return {update,draw,updateDust,drawDust,dustSnapshot:()=>dust.map(p=>({...p}))};

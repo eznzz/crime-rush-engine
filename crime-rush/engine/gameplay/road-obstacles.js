@@ -99,6 +99,7 @@ window.RoadObstacles=(()=>{
  }
  function destroyCones(o,distance){
   if(consumed.has(o.id))return;
+  window.PreviewAudio?.play('crash');
   consumed.add(o.id);near.delete(o.id);
   for(let i=0;i<14;i++)debris.push({world:distance+o.z+(Math.random()-.5)*18,lane:o.lane,vx:(Math.random()-.5)*.55,height:18+Math.random()*48,size:4+Math.random()*8,age:0,color:['#d66932','#f0a15c','#e7d9b9','#38383a'][i%4]});
   if(debris.length>84)debris.splice(0,debris.length-84);
