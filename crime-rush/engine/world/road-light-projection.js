@@ -28,12 +28,13 @@ function draw(c,project,options){
  const near=beams[0][0],far=beams[0].at(-1);if(Math.abs(near.y-far.y)<1e-6)return empty;
  // A single shared gradient and a few nested polygons are enough for pixel art.
  // Wet pavement reuses the gradient with a narrower, dimmer highlight.
- const shape=t=>t<.12?t/.12:t<.52?1-(t-.12)/.4*.28:.72*(1-(t-.52)/.48);
+ const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
+ const shape=t=>smooth(t/.16)*(1-smooth((t-.16)/.84));
  const gradient=c.createLinearGradient(0,near.y,0,far.y);
  for(const r of beams[0]){const value=shape(r.t)*transmission(Math.abs(r.z-near.z),env.fog);gradient.addColorStop(clamp((near.y-r.y)/(near.y-far.y),0,1),'rgba(255,239,183,'+clamp(value,0,1)+')');}
  const paint=(rows,fraction)=>{c.beginPath();for(let i=0;i<rows.length;i++){const r=rows[i],x=clamp(r.center-r.halfWidth*fraction,r.min,r.max);if(i===0)c.moveTo(x,r.y);else c.lineTo(x,r.y);}for(let i=rows.length-1;i>=0;i--){const r=rows[i];c.lineTo(clamp(r.center+r.halfWidth*fraction,r.min,r.max),r.y);}c.closePath();c.fill();};
- const bandAlpha=1-Math.pow(1-alpha,1/p.edgeBands);
- c.save();try{c.globalCompositeOperation='screen';c.fillStyle=gradient;for(const rows of beams){c.globalAlpha=bandAlpha;for(let band=p.edgeBands;band>=1;band--)paint(rows,band/p.edgeBands);if(env.reflection>0){c.globalAlpha=alpha*env.reflection;paint(rows,env.reflectionWidth);}}}finally{c.restore();}
+ const bandAlpha=band=>1-Math.pow(1-alpha,(2*(p.edgeBands-band)+1)/(p.edgeBands*p.edgeBands));
+ c.save();try{c.globalCompositeOperation='screen';c.fillStyle=gradient;for(const rows of beams){for(let band=p.edgeBands;band>=1;band--){c.globalAlpha=bandAlpha(band);paint(rows,band/p.edgeBands);}if(env.reflection>0){c.globalAlpha=alpha*env.reflection;paint(rows,env.reflectionWidth);}}}finally{c.restore();}
  return {mode,beams:beams.length,range:s.range,environment:env};
 }
 const api=Object.freeze({validate,geometry,ribbon,atmosphereFactors,transmission,draw});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadLightProjection=api;
