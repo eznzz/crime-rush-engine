@@ -8,14 +8,8 @@ function create({maxEntries=16000}={}){
   frame={...value};geometries.clear();projections.clear();
  }
  function ready(){if(!frame)throw Error('Projection not prepared');return frame;}
- function compute(world){
-  const {layout:L,segments,motorway}=ready();
-  if(!segments)return L.at(world,motorway);
-  let i=segments.length-1;while(i>0&&world<segments[i].world)i--;const s=segments[i];
-  if(s.environment!=='motorway')return {...L.at(world,false),shoulder:1,rail:1};
-  const end=segments[i+1]?.world??Infinity,g=L.at(world),smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);},factor=Math.min(smooth((world-s.world)/2400),smooth((end-world)/2400)),level=g.level*factor,median=.23*Math.min(1,level),extra=.5*Math.max(0,level-1),outer=median+1+extra,innerRail=median-.085*Math.min(1,level);
-  return {...g,level,median,inner:median,outer,extra,innerRail,anchor:-(median+outer)/2*Math.min(1,level),shoulder:outer+.22*Math.min(1,level),rail:outer+.28*Math.min(1,level)};
- }
+ function compute(world){const {layout,segments,motorway}=ready();return geometryAt(layout,segments,motorway,world);}
+
  function geometry(world){if(geometries.has(world))return geometries.get(world);const g=compute(world);if(geometries.size<maxEntries)geometries.set(world,g);return g;}
  function project(z){
   if(projections.has(z))return projections.get(z);
@@ -27,5 +21,12 @@ function create({maxEntries=16000}={}){
  function clear(){frame=null;geometries.clear();projections.clear();}
  return Object.freeze({prepare,geometry,project,horizonX,clear,stats:()=>({geometries:geometries.size,projections:projections.size})});
 }
-const api=Object.freeze({create});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushProjectionState=api;
+function geometryAt(L,segments,motorway,world){
+  if(!segments)return L.at(world,motorway);
+  let i=segments.length-1;while(i>0&&world<segments[i].world)i--;const s=segments[i];
+  if(s.environment!=='motorway')return {...L.at(world,false),shoulder:1,rail:1};
+  const end=segments[i+1]?.world??Infinity,g=L.at(world),smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);},factor=Math.min(smooth((world-s.world)/2400),smooth((end-world)/2400)),level=g.level*factor,median=.23*Math.min(1,level),extra=.5*Math.max(0,level-1),outer=median+1+extra,innerRail=median-.085*Math.min(1,level);
+  return {...g,level,median,inner:median,outer,extra,innerRail,anchor:-(median+outer)/2*Math.min(1,level),shoulder:outer+.22*Math.min(1,level),rail:outer+.28*Math.min(1,level)};
+}
+const api=Object.freeze({create,geometryAt});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushProjectionState=api;
 })(globalThis);

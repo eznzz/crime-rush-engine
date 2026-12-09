@@ -6,7 +6,7 @@ function atmosphereFactors(atmosphere,profile,strength=1){const spec=profile.atm
 function transmission(distance,fog){return 1-(Fog??root.CrimeRushFog).opacity(Math.max(0,distance),fog);}
 function validate(p){if(!p||!finite(p.frontOffset)||p.frontOffset<0||!Number.isInteger(p.segments)||p.segments<4||p.segments>64||!Number.isInteger(p.edgeBands)||p.edgeBands<2||p.edgeBands>12)throw Error('Invalid road light profile');for(const k of ['low','high']){const s=p[k];if(!s||![s.range,s.nearWidth,s.farWidth,s.alpha].every(finite)||s.range<=0||s.nearWidth<=0||s.farWidth<s.nearWidth||s.alpha<0||s.alpha>1)throw Error('Invalid beam profile');}return p;}
 // Player-only adjustment; never mutate the shared profile or traffic settings.
-function playerProfile(profile){validate(profile);return {...profile,frontOffset:profile.frontOffset,steeringGain:4,low:{...profile.low,range:profile.low.range*.5},high:{...profile.high,range:profile.high.range*.5}};}
+function playerProfile(profile){validate(profile);return {...profile,frontOffset:12,steeringGain:6,edgeBands:10,playerSoft:true,low:{...profile.low,range:profile.low.range*.5,nearWidth:.075,farWidth:.46,alpha:profile.low.alpha*.8},high:{...profile.high,range:profile.high.range*.5,nearWidth:.075,farWidth:.40,alpha:profile.high.alpha*.8}};}
 function geometry(project,{lane,z,angle=0,mode,anchors,profile,direction=1,roadBounds=()=>[-1,1]}){
  if(mode!=='low'&&mode!=='high')return [];
  validate(profile);if(typeof project!=='function'||![lane,z,angle].every(finite)||z<0||![-1,1].includes(direction)||!Array.isArray(anchors)||anchors.length>2||anchors.some(a=>!finite(a)))throw Error('Invalid beam pose');
@@ -31,7 +31,7 @@ function draw(c,project,options){
  // A single shared gradient and a few nested polygons are enough for pixel art.
  // Wet pavement reuses the gradient with a narrower, dimmer highlight.
  const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
- const shape=t=>smooth(t/.16)*(1-smooth((t-.16)/.84));
+ const shape=t=>p.playerSoft?smooth(t/.07)*(1-smooth((t-.07)/.93)):smooth(t/.16)*(1-smooth((t-.16)/.84));
  const gradient=c.createLinearGradient(0,near.y,0,far.y);
  for(const r of beams[0]){const value=shape(r.t)*transmission(Math.abs(r.z-near.z),env.fog);gradient.addColorStop(clamp((near.y-r.y)/(near.y-far.y),0,1),'rgba(255,239,183,'+clamp(value,0,1)+')');}
  const paint=(rows,fraction)=>{c.beginPath();for(let i=0;i<rows.length;i++){const r=rows[i],x=clamp(r.center-r.halfWidth*fraction,r.min,r.max);if(i===0)c.moveTo(x,r.y);else c.lineTo(x,r.y);}for(let i=rows.length-1;i>=0;i--){const r=rows[i];c.lineTo(clamp(r.center+r.halfWidth*fraction,r.min,r.max),r.y);}c.closePath();c.fill();};
