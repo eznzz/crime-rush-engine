@@ -37,7 +37,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   }
   return {rows,sheets};
  });
- for(const s of result.sheets)fs.writeFileSync(path.join(out,s.model+'.png'),Buffer.from(s.png,'base64'));fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(result.rows,null,2));assert.equal(result.rows.length,20);
+ for(const s of result.sheets)fs.writeFileSync(path.join(out,s.model+'.png'),Buffer.from(s.png,'base64'));fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(result.rows,null,2));assert.equal(result.rows.length,10);
  // Check actual user-facing controls, not just the runtime API.
  await page.click('[data-tab="r13"]');await page.waitForFunction(()=>document.getElementById('r13Status').textContent.startsWith('T1 готов'),{},{timeout:60000});await page.locator('summary').filter({hasText:'Оптика · Unified Lighting'}).click();assert.equal(await page.locator('#r13LightEmission').count(),0);await page.selectOption('#r13LightMode','high');await page.waitForFunction(()=>document.getElementById('r13LightTelemetry').textContent.includes('дальний: вкл')&&document.getElementById('r13LightTelemetry').textContent.includes('маски: стандарт'));
  console.log('Independent emission: 10 views, mandatory standard, local masks, beam intensity, physical mirror, blink, brake and Lab controls OK');
