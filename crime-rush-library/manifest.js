@@ -334,21 +334,10 @@ window.CrimeRushResourceManifest=Object.freeze([
   "vehicles/t1/t1-master-white/sprites/body-side-90.webp",
   "vehicles/t1/t1-master-white/sprites/body-front-00.webp",
   "vehicles/t1/t1-master-white/sprites/body-front-turn-01.webp",
-  "vehicles/t1/t1-master-white/sprites/body-front-turn-02.webp",
   "vehicles/t1/t1-master-white/sprites/body-rear-00.webp",
   "vehicles/t1/t1-master-white/sprites/body-rear-turn-01.webp",
-  "vehicles/t1/t1-master-white/sprites/body-rear-turn-02.webp",
-  "vehicles/t1/t1-master-white/sprites/body-rear-turn-03.webp",
-  "vehicles/t1/t1-master-white/sprites/body-rear-turn-04.webp",
-  "vehicles/t1/t1-master-white/sprites/body-rear-turn-05.webp",
   "vehicles/t1/t1-yaichnitsa/sprites/body-side-90.webp",
   "vehicles/t1/t1-yaichnitsa/sprites/body-front-00.webp",
   "vehicles/t1/t1-yaichnitsa/sprites/body-front-turn-01.webp",
-  "vehicles/t1/t1-yaichnitsa/sprites/body-front-turn-02.webp",
   "vehicles/t1/t1-yaichnitsa/sprites/body-rear-00.webp",
-  "vehicles/t1/t1-yaichnitsa/sprites/body-rear-turn-01.webp",
-  "vehicles/t1/t1-yaichnitsa/sprites/body-rear-turn-02.webp",
-  "vehicles/t1/t1-yaichnitsa/sprites/body-rear-turn-03.webp",
-  "vehicles/t1/t1-yaichnitsa/sprites/body-rear-turn-04.webp",
-  "vehicles/t1/t1-yaichnitsa/sprites/body-rear-turn-05.webp"
-]);
+  "vehicles/t1/t1-yaichnitsa/sprites/body-rear-turn-01.webp"]);
