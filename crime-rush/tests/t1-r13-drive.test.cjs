@@ -42,5 +42,5 @@ assert.match(R.registration('vehicle-1'),/^[A-Z0-9]{6}$/);assert.equal(R.registr
  for(let x=85;x<=165;x++){const roof=165+Math.round(30*Math.pow(Math.abs(x-125)/40,2));for(let y=roof-2;y<=209;y++)assert.deepEqual([...mask.subarray(k(x,y),k(x,y)+4)],[35,39,43,255]);}
  for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(mask[k(x,y)+3])assert.ok(x>=76&&x<=175&&y>=150&&y<=209);
  assert.equal(mask[k(125,210)+3],0);assert.equal(mask[k(75,200)+3],0);assert.equal(mask[k(176,200)+3],0);
- const closed=body.slice();closed[k(125,209)+3]=255;assert.equal(W.solidSideArchPixels(closed,width,height,[opening]).some(Boolean),false);
+ const closed=body.slice();for(let x=opening.left;x<=opening.right;x++)closed[k(x,opening.sill)+3]=255;assert.equal(W.solidSideArchPixels(closed,width,height,[opening]).some(Boolean),false);
  assert.throws(()=>W.solidSideArchPixels(body,width,height,[{...opening,right:600}]));}
