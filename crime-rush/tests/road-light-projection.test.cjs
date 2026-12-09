@@ -15,8 +15,14 @@ const dry=R.atmosphereFactors({ambient:.3,fog:0,wet:0,precipitation:0},P),wet=R.
 let projections=0,boundCalls=0,gradients=0,stops=0,fills=0,saves=0,restores=0;
 const countedProject=z=>{projections++;return project(z);},bounds=()=>{boundCalls++;return [-1,1];};
 const ctx={save(){saves++;},restore(){restores++;},createLinearGradient(){gradients++;return {addColorStop(t){assert.ok(t>=0&&t<=1);stops++;}};},beginPath(){},moveTo(){},lineTo(){},closePath(){},fill(){fills++;}};
-const budget={...options,roadBounds:bounds};assert.equal(P.segments,12);assert.equal(P.edgeBands,3);
+const budget={...options,roadBounds:bounds};assert.equal(P.segments,12);assert.equal(P.edgeBands,6);
 assert.equal(R.draw(ctx,countedProject,{...budget,mode:'off'}).beams,0);assert.equal(R.draw(ctx,countedProject,{...budget,strength:0}).beams,0);assert.equal(projections,0);assert.equal(gradients,0);assert.equal(fills,0);
-assert.equal(R.draw(ctx,countedProject,{...budget,atmosphere:{wet:0}}).beams,2);assert.equal(projections,13);assert.equal(boundCalls,13);assert.equal(gradients,1);assert.equal(stops,13);assert.equal(fills,6);assert.equal(saves,1);assert.equal(restores,1);
-assert.equal(R.draw(ctx,countedProject,{...budget,atmosphere:{wet:1}}).beams,2);assert.equal(projections,26);assert.equal(boundCalls,26);assert.equal(gradients,2);assert.equal(stops,26);assert.equal(fills,14);assert.equal(saves,2);assert.equal(restores,2);
-console.log('Pixel lighting budget: shared 13 slices, one gradient, six dry/eight wet fills; OFF no work');
+assert.equal(R.draw(ctx,countedProject,{...budget,atmosphere:{wet:0}}).beams,2);assert.equal(projections,13);assert.equal(boundCalls,13);assert.equal(gradients,1);assert.equal(stops,13);assert.equal(fills,12);assert.equal(saves,1);assert.equal(restores,1);
+assert.equal(R.draw(ctx,countedProject,{...budget,atmosphere:{wet:1}}).beams,2);assert.equal(projections,26);assert.equal(boundCalls,26);assert.equal(gradients,2);assert.equal(stops,26);assert.equal(fills,26);assert.equal(saves,2);assert.equal(restores,2);
+console.log('Pixel lighting budget: shared 13 slices, one gradient, twelve dry/fourteen wet fills; OFF no work');
+
+// Opposing traffic projects toward the camera, without negative road depth.
+const incoming=R.geometry(project,{...options,z:400,direction:-1});
+assert.equal(incoming.length,2);for(const beam of incoming){assert.equal(beam[0].z,400-P.frontOffset);assert.equal(beam.at(-1).z,Math.max(0,400-P.frontOffset-P.low.range));for(let i=1;i<beam.length;i++){assert.ok(beam[i].z<=beam[i-1].z);assert.ok(beam[i].y>=beam[i-1].y);}}
+const nearIncoming=R.geometry(project,{...options,z:10,direction:-1});for(const beam of nearIncoming)for(const sample of beam)assert.equal(sample.z,0);
+assert.throws(()=>R.geometry(project,{...options,direction:0}));

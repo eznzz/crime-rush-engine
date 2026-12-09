@@ -35,6 +35,35 @@ function archPixels(body,width,height,view,profile){
    }
   }
  }return out;}
+// Model-specific cavity extraction: close only a wheel opening with actual
+// body shoulders, using the lower silhouette and a local sill chord.
+// No backing for an end-on wheel or an unbounded exterior gap.
+function silhouetteArchPixels(body,width,height,view,profile){
+ const out=new Uint8ClampedArray(width*height*4),bottom=new Int16Array(width).fill(-1);
+ for(let x=0;x<width;x++)for(let y=height-1;y>=0;y--)if(body[(y*width+x)*4+3]>=128){bottom[x]=y;break;}
+ for(const wheel of view.wheels){
+  if(wheel.face<.08)continue;
+  const r=wheel.referenceRadius,half=r*wheel.face+Math.sqrt(1-wheel.face*wheel.face)*profile.neutralWidthMm*profile.pixelsPerMm*(r/profile.referenceRadiusPx)/2+r*.35;
+  const lo=Math.max(0,Math.floor(wheel.x-half)),hi=Math.min(width-1,Math.ceil(wheel.x+half)),mid=Math.round(wheel.x);
+  if(mid<=lo||mid>=hi)continue;
+  const top=wheel.ground-r*2.25,lower=wheel.ground-r*.18;
+  let l=-1,q=-1;
+  for(let x=lo;x<mid;x++)if(bottom[x]>=top&&bottom[x]<=lower&&(l<0||bottom[x]>bottom[l]))l=x;
+  for(let x=mid+1;x<=hi;x++)if(bottom[x]>=top&&bottom[x]<=lower&&(q<0||bottom[x]>bottom[q]))q=x;
+  if(l<0||q<0||q-l<4)continue;
+  for(let x=l+1;x<q;x++){
+   const sill=Math.floor(bottom[l]+(bottom[q]-bottom[l])*(x-l)/(q-l));
+   if(bottom[x]<top||bottom[x]>=sill-1)continue;
+   for(let y=bottom[x]+1;y<=sill;y++){
+    const k=(y*width+x)*4;if(body[k+3])continue;
+    let a=x-1,b=x+1;while(a>=l&&body[(y*width+a)*4+3]<128)a--;while(b<=q&&body[(y*width+b)*4+3]<128)b++;
+    if(a<l||b>q)continue;
+    out[k]=35;out[k+1]=39;out[k+2]=43;out[k+3]=255;
+   }
+  }
+ }
+ return out;
+}
 function contactGeometry(model,profile){const p=profile.contactProjection;if(!p||!['referenceTrackPx','referenceHalfTrackLane','referenceWheelbasePx','referenceWheelbaseWorld'].every(k=>Number.isFinite(p[k])&&p[k]>0))throw Error('Invalid contact projection');
  const track=id=>{const w=geometry(model.wheels,model.views[id],profile.wheelProjection);if(w.length!==2)throw Error('Invalid axle contact geometry');return Math.abs(w[0].x-w[1].x);};
  const side=geometry(model.wheels,model.views[profile.wheelProjection.sideView],profile.wheelProjection),f=side.find(w=>w.id.startsWith('F')),r=side.find(w=>w.id.startsWith('R'));if(!f||!r)throw Error('Missing wheelbase geometry');
@@ -57,5 +86,5 @@ function wheel(g,w,id,phase,speed){const side=id===profile.sideView,outer=w.x+w.
 
 return Object.freeze({draw:wheel,clear:renderer.clear,stats:renderer.stats});
 }
-const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
+const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
 })(globalThis);

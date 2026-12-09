@@ -75,8 +75,8 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 404,
-          "ground": 221,
+          "x": 400,
+          "ground": 225.7,
           "face": 0.09,
           "dir": 1,
           "depth": -1,
@@ -107,8 +107,8 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 409.829,
-          "ground": 221,
+          "x": 403,
+          "ground": 222.7,
           "face": 0.12,
           "dir": 1,
           "depth": -1,
