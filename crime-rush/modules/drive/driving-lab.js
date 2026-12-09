@@ -26,7 +26,7 @@ function shoulderPermission(z=playerDepth(),half=playerTrafficPosition().halfWid
  const g=window.CrimeRushT1R13Drive?.contactGeometry();if(!g)return {...normal,reason:'geometry'};
  // Terrain support is a tire-contact constraint, not a body-overhang constraint.
  const envelope=Math.max(g.frontHalfTrackLane,g.rearHalfTrackLane);
- const bounds=window.CrimeRushSurfaceState.shoulderBounds({allowed,world:distance+z,halfWidth:envelope,wheelbaseWorld:g.wheelbaseWorld,available:world=>window.CrimeRushEnvironmentModel.allowsShoulderExit(environmentAt(world))&&sceneryControls.soil.checked&&window.CrimeRushEnvironment.layerAt('soil',world,true)!==false,blocked:(from,to,margin)=>DriveCrossroads.intersects(from,to,margin)});
+ const bounds=window.CrimeRushSurfaceState.shoulderBounds({allowed,world:distance+z,halfWidth:envelope,wheelbaseWorld:g.wheelbaseWorld,available:(world,side)=>window.CrimeRushEnvironment.shoulderClear(world,side)&&window.CrimeRushEnvironmentModel.allowsShoulderExit(environmentAt(world))&&sceneryControls.soil.checked&&window.CrimeRushEnvironment.layerAt('soil',world,true)!==false,blocked:(from,to,margin)=>DriveCrossroads.intersects(from,to,margin)});
  return {...bounds,allowed};
 }
 function update(input,dt,velocity){const z=playerDepth(),p=project(z),g=routeRoadGeometry(distance+z),kmh=CrimeRushSpeed.toDisplaySpeed(velocity),two=trafficMode.value==='two',divided=(motorwayLabActive()||routeGeometryActive())&&g.level>0,half=playerTrafficPosition().halfWidth;
