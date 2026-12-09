@@ -1,5 +1,6 @@
 // Adapted from STANCE CRIME BEETLE BRAWL audio.js: original procedural effects, new sunset cruise music. No external assets.
 const BEETLE_SOUNDS = Object.freeze({
+ horn:[[390,380,.24,'square',.30],[485,480,.16,'triangle',.24]],
  explosion:[[145,28,.48,'noise',.95],[85,22,.30,'sawtooth',.66]],near:[[740,920,.065,'triangle',.34],[1100,1480,.095,'triangle',.42]],
  menu:[[520,780,.055,'triangle',.32],[780,1040,.045,'square',.18]],start:[[220,330,.12],[330,440,.12],[440,660,.18]],
  dash:[[780,75,.22,'swing-heavy',.80]],swing:[[420,85,.16,'noise',.62]],hit:[[190,65,.105,'punch',1]],
