@@ -44,3 +44,6 @@ assert.match(R.registration('vehicle-1'),/^[A-Z0-9]{6}$/);assert.equal(R.registr
  assert.equal(mask[k(125,210)+3],0);assert.equal(mask[k(75,200)+3],0);assert.equal(mask[k(176,200)+3],0);
  const closed=body.slice();for(let x=opening.left;x<=opening.right;x++)closed[k(x,opening.sill)+3]=255;assert.equal(W.solidSideArchPixels(closed,width,height,[opening]).some(Boolean),false);
  assert.throws(()=>W.solidSideArchPixels(body,width,height,[{...opening,right:600}]));}
+
+// Rasterized road vibration must remain visible, not round to zero on asphalt.
+{const samples=Array.from({length:120},(_,i)=>i*Math.PI/60),asphalt=samples.map(p=>R.roadVibrationOffset(65,0,p)),shoulder=samples.map(p=>R.roadVibrationOffset(65,1,p));assert.ok(asphalt.includes(1)&&asphalt.includes(0));assert.equal(Math.min(...asphalt),0);assert.equal(Math.max(...asphalt),1);assert.ok(asphalt.filter(v=>v!==0).length<samples.length/3);assert.ok(Math.max(...shoulder)>=3&&Math.min(...shoulder)<=-3);assert.ok(samples.every(p=>R.roadVibrationOffset(0,1,p)===0));}
