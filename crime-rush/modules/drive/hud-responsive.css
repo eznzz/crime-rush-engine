@@ -921,3 +921,9 @@
  .drive-hud.reference-hud .climate-aux button{padding:2px 2px 1px}
  .drive-hud.reference-hud .climate-aux svg{max-height:14px}
 }
+
+/* Mobile only: enlarge internal scale artwork, never the instrument box. */
+@media(max-width:820px),(any-pointer:coarse),(hover:none),(orientation:portrait){
+ .reference-hud .gauge-fuel .gauge-value,.reference-hud .gauge-temp .gauge-value{font-size:9.66px}
+ .reference-hud #hudFuelNeedle>path,.reference-hud #hudTemperatureNeedle>path{transform:translate(0px,-1px) scale(1.2,1.05);transform-origin:0px 26px;transform-box:view-box}
+}
