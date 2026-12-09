@@ -1,0 +1,35 @@
+name: T2 pilot master build
+on:
+  pull_request:
+    paths:
+      - 'crime-rush-library/vehicles/t2/**'
+      - '.github/workflows/t2-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Build and validate reproducibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd crime-rush-library/vehicles/t2/classic-01
+          node source/build-master.mjs
+          sha256sum source/vehicle.glb textures/*.png rig/hardpoints.json > /tmp/t2.sha
+          node source/build-master.mjs
+          sha256sum -c /tmp/t2.sha
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const b=fs.readFileSync("source/vehicle.glb"); assert.equal(b.readUInt32LE(0),0x46546c67);assert.equal(b.readUInt32LE(4),2);assert.equal(b.readUInt32LE(8),b.length);const n=b.readUInt32LE(12);const g=JSON.parse(b.subarray(20,20+n));assert.equal(g.asset.version,"2.0");for(const id of ["FL","FR","RL","RR"])assert(g.nodes.some(x=>x.name===id));for(const a of g.accessors)assert(a.count>0);for(const v of g.bufferViews)assert(v.byteOffset+v.byteLength<=g.buffers[0].byteLength);for(const file of ["body-uv","body-base","body-mask"]){const p=fs.readFileSync("textures/"+file+".png");assert.equal(p.readUInt32BE(16),512);assert.equal(p.readUInt32BE(20),512)}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t2-classic-01-pilot
+          path: |
+            crime-rush-library/vehicles/t2/classic-01/source/vehicle.glb
+            crime-rush-library/vehicles/t2/classic-01/source/build-master.mjs
+            crime-rush-library/vehicles/t2/classic-01/textures/*.png
+            crime-rush-library/vehicles/t2/classic-01/rig/hardpoints.json
