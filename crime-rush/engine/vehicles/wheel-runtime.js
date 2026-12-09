@@ -99,6 +99,32 @@ function transferSideArchPixels(reference,body,width,height,referenceWheels,whee
  }
  return out;
 }
+// Side-only cavity backing: calibrated sill chord and continuous opaque spans.
+// Drawn BEHIND the untouched source, including a small overlap under its alpha edge.
+// The local lower silhouette must meet the sill on both sides; no exterior fill.
+function solidSideArchPixels(body,width,height,openings){
+ const out=new Uint8ClampedArray(width*height*4);
+ for(const {left,right,top,sill} of openings){
+  if(![left,right,top,sill].every(Number.isInteger)||left<0||right>=width||top<0||sill>=height||left>=right||top>=sill)throw Error('Invalid side arch opening');
+  // Locate the connected transparent opening at the sill, starting at its center.
+  const mid=Math.round((left+right)/2),alpha=(x,y)=>body[(y*width+x)*4+3];
+  let l=mid,r=mid;
+  if(alpha(mid,sill)>=128)continue;
+  while(l>left&&alpha(l-1,sill)<128)l--;
+  while(r<right&&alpha(r+1,sill)<128)r++;
+  // Include one column under each body shoulder to seal antialiased seams.
+  l=Math.max(left,l-1);r=Math.min(right,r+1);
+  for(let x=l;x<=r;x++){
+   let roof=-1;
+   for(let y=sill;y>=top;y--)if(alpha(x,y)>=128){roof=y;break;}
+   if(roof<0)continue;
+   for(let y=Math.max(top,roof-2);y<=sill;y++){
+    const k=(y*width+x)*4;out[k]=35;out[k+1]=39;out[k+2]=43;out[k+3]=255;
+   }
+  }
+ }
+ return out;
+}
 function contactGeometry(model,profile){const p=profile.contactProjection;if(!p||!['referenceTrackPx','referenceHalfTrackLane','referenceWheelbasePx','referenceWheelbaseWorld'].every(k=>Number.isFinite(p[k])&&p[k]>0))throw Error('Invalid contact projection');
  const track=id=>{const w=geometry(model.wheels,model.views[id],profile.wheelProjection);if(w.length!==2)throw Error('Invalid axle contact geometry');return Math.abs(w[0].x-w[1].x);};
  const side=geometry(model.wheels,model.views[profile.wheelProjection.sideView],profile.wheelProjection),f=side.find(w=>w.id.startsWith('F')),r=side.find(w=>w.id.startsWith('R'));if(!f||!r)throw Error('Missing wheelbase geometry');
@@ -121,5 +147,5 @@ function wheel(g,w,id,phase,speed){const side=id===profile.sideView,outer=w.x+w.
 
 return Object.freeze({draw:wheel,clear:renderer.clear,stats:renderer.stats});
 }
-const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,transferSideArchPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
+const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,transferSideArchPixels,solidSideArchPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
 })(globalThis);
