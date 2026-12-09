@@ -5,6 +5,8 @@ const Fog=typeof module==='object'&&module.exports?require('../atmosphere/fog.js
 function atmosphereFactors(atmosphere,profile,strength=1){const spec=profile.atmosphere;if(!spec||!['ambientContrast','rainLoss','wetReflection','reflectionWidth'].every(k=>finite(spec[k])&&spec[k]>=0&&spec[k]<=1)||spec.reflectionWidth<=0)throw Error('Invalid road light atmosphere profile');const n=(v,fallback=0,max=1)=>finite(v)?clamp(v,0,max):fallback,ambient=n(atmosphere?.ambient),fog=n(atmosphere?.fog,0,1.7),wet=n(atmosphere?.wet),precipitation=n(atmosphere?.precipitation,({clear:0,rain:.4,storm:1}[atmosphere?.rain]??0)),power=n(strength,1),contrast=1-ambient*spec.ambientContrast,rainTransmission=1-precipitation*spec.rainLoss;return {ambient,fog,wet,precipitation,power,contrast,rainTransmission,reflection:wet*spec.wetReflection,reflectionWidth:spec.reflectionWidth};}
 function transmission(distance,fog){return 1-(Fog??root.CrimeRushFog).opacity(Math.max(0,distance),fog);}
 function validate(p){if(!p||!finite(p.frontOffset)||p.frontOffset<0||!Number.isInteger(p.segments)||p.segments<4||p.segments>64||!Number.isInteger(p.edgeBands)||p.edgeBands<2||p.edgeBands>12)throw Error('Invalid road light profile');for(const k of ['low','high']){const s=p[k];if(!s||![s.range,s.nearWidth,s.farWidth,s.alpha].every(finite)||s.range<=0||s.nearWidth<=0||s.farWidth<s.nearWidth||s.alpha<0||s.alpha>1)throw Error('Invalid beam profile');}return p;}
+// Player-only adjustment; never mutate the shared profile or traffic settings.
+function playerProfile(profile){validate(profile);return {...profile,frontOffset:profile.frontOffset*.5,low:{...profile.low,range:profile.low.range*.5},high:{...profile.high,range:profile.high.range*.5}};}
 function geometry(project,{lane,z,angle=0,mode,anchors,profile,direction=1,roadBounds=()=>[-1,1]}){
  if(mode!=='low'&&mode!=='high')return [];
  validate(profile);if(typeof project!=='function'||![lane,z,angle].every(finite)||z<0||![-1,1].includes(direction)||!Array.isArray(anchors)||anchors.length>2||anchors.some(a=>!finite(a)))throw Error('Invalid beam pose');
@@ -37,5 +39,5 @@ function draw(c,project,options){
  c.save();try{c.globalCompositeOperation='screen';c.fillStyle=gradient;for(const rows of beams){for(let band=p.edgeBands;band>=1;band--){c.globalAlpha=bandAlpha(band);paint(rows,band/p.edgeBands);}if(env.reflection>0){c.globalAlpha=alpha*env.reflection;paint(rows,env.reflectionWidth);}}}finally{c.restore();}
  return {mode,beams:beams.length,range:s.range*.5,environment:env};
 }
-const api=Object.freeze({validate,geometry,ribbon,atmosphereFactors,transmission,draw});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadLightProjection=api;
+const api=Object.freeze({validate,playerProfile,geometry,ribbon,atmosphereFactors,transmission,draw});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadLightProjection=api;
 })(globalThis);
