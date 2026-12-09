@@ -32,3 +32,15 @@ assert.match(R.registration('vehicle-1'),/^[A-Z0-9]{6}$/);assert.equal(R.registr
 {const W=require('../engine/vehicles/wheel-runtime.js'),ref=new Uint8ClampedArray(600*256*4),body=ref.slice(),classic=cfg.models[0].views['side-90'].wheels,target=cfg.models[1].views['side-90'].wheels;const pixel=(x,y)=>(y*600+x)*4;for(const w of classic){ref.set([35,39,43,255],pixel(w.x,180));ref.set([35,39,43,255],pixel(w.x+1,180));}for(const w of target)body[pixel(w.x+1,180)+3]=255;const mask=W.transferSideArchPixels(ref,body,600,256,classic,target);for(const w of target){assert.equal(mask[pixel(w.x,180)+3],255);assert.equal(mask[pixel(w.x+1,180)+3],0);}assert.equal(mask.filter((_,i)=>i%4===3&&mask[i]).length,2);}
 // Dust: isolated emitters, no stationary emission, bounded particle pool, fading after asphalt.
 {const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),ctx={window:{},document:{createElement:()=>({getContext:()=>({fillRect(){}})})},Math};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../engine/renderer/exhaust.js'),'utf8'),ctx);const fx=ctx.window.DriveExhaust;fx.updateDust(.1,0,[{id:'rear1',x:200,y:300}],100,0);assert.equal(fx.dustSnapshot().length,0);fx.updateDust(.1,65,[{id:'rear1',x:200,y:300}],100,0);assert.ok(fx.dustSnapshot().length>=3);assert.ok(fx.dustSnapshot().every(p=>Math.abs(p.x-200)<3&&p.y===300));for(let i=0;i<100;i++)fx.updateDust(.1,100,[{id:'rear1',x:200,y:300},{id:'front1',x:210,y:280}],100,0);assert.ok(fx.dustSnapshot().length<=120);for(let i=0;i<12;i++)fx.updateDust(.1,100,[],100,0);assert.equal(fx.dustSnapshot().length,0);}
+
+// Solid side arch backing must seal transparent AND translucent edge pixels,
+// retain one uniform color throughout every vertical span, and stay above the sill.
+{const W=require('../engine/vehicles/wheel-runtime.js'),width=600,height=256,body=new Uint8ClampedArray(width*height*4),k=(x,y)=>(y*width+x)*4;
+ const opening={left:76,right:175,top:150,sill:209};
+ for(let x=65;x<=185;x++){const roof=Math.abs(x-125)<=40?165+Math.round(30*Math.pow(Math.abs(x-125)/40,2)):211;for(let y=100;y<=roof;y++)body[k(x,y)+3]=255;if(roof<209)body[k(x,roof+1)+3]=96;}
+ const before=body.slice(),mask=W.solidSideArchPixels(body,width,height,[opening]);assert.deepEqual(body,before);
+ for(let x=85;x<=165;x++){const roof=165+Math.round(30*Math.pow(Math.abs(x-125)/40,2));for(let y=roof-2;y<=209;y++)assert.deepEqual([...mask.subarray(k(x,y),k(x,y)+4)],[35,39,43,255]);}
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(mask[k(x,y)+3])assert.ok(x>=76&&x<=175&&y>=150&&y<=209);
+ assert.equal(mask[k(125,210)+3],0);assert.equal(mask[k(75,200)+3],0);assert.equal(mask[k(176,200)+3],0);
+ const closed=body.slice();closed[k(125,209)+3]=255;assert.equal(W.solidSideArchPixels(closed,width,height,[opening]).some(Boolean),false);
+ assert.throws(()=>W.solidSideArchPixels(body,width,height,[{...opening,right:600}]));}
