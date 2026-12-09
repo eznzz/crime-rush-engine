@@ -25,8 +25,8 @@ const publishedDefinitions = [];
 const registry=createRegistry(publishedDefinitions);
 // The original API above remains an R11 compatibility facade for installer and local archives.
 // The unified registry below is the only new discovery API; capability flags prevent premature activation.
-const r13Views=Object.freeze(['side-90','front-00','front-turn-01','front-turn-02','rear-00','rear-turn-01','rear-turn-02','rear-turn-03','rear-turn-04','rear-turn-05']);
-const rearYaw=Object.freeze([0,3,6,9,11,15]);
+const r13Views=Object.freeze(['side-90','front-00','front-turn-01','rear-00','rear-turn-01']);
+const rearYaw=Object.freeze([0,3]);
 const vehicleLabStandard=Object.freeze({id:'vehicle-lab-standard',title:'Vehicle Lab Standard',version:1});
 const t1WheelProjection=Object.freeze({pixelsPerMm:349/2424,referenceRadiusPx:47.5,referenceDiameterMm:660,neutralWidthMm:175,sideView:'side-90',straightTireRounding:Object.freeze({views:Object.freeze(['front-00','rear-00']),maxPx:2,widthRatio:.16,radiusRatio:.055})});
 const t1SuspensionProjection=Object.freeze({passportVersion:1,groundY:240,referenceBodyBottomY:219,referenceDiameterMm:Object.freeze({min:480,max:700}),maxLoweringMm:360,bodyOffsetPx:Object.freeze({min:-20,max:10}),preview:Object.freeze({maxTravelPx:1,frequencyHz:3}),bench:Object.freeze({stepHz:120,durationSeconds:3,frequencyHz:Object.freeze({min:1,max:6,default:3}),dampingRatio:Object.freeze({min:.5,max:1.5,default:1}),strength:Object.freeze({min:0,max:1,default:1}),pulseSeconds:.18,rearDelaySeconds:.22,liveAccelerationMps2:3}),lateral:Object.freeze({referenceAccelerationMps2:4,strength:.65}),roll:Object.freeze({maxAngleDeg:.35,referenceTrackPx:200,pivotX:300,referenceHalfWidthPx:300})});

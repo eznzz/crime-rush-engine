@@ -24,18 +24,13 @@
     "mirror": "whole assembly; x pixel index = 599-x; bbox x = 600-x-width",
     "rearYaw": [
       0,
-      3,
-      6,
-      9,
-      11,
-      15
+      3
     ],
     "frontYaw": [
       0,
-      3,
-      6
+      3
     ],
-    "roadPositions": 11
+    "roadPositions": 3
   },
   "generationArchive": {
     "format": "zip",
@@ -44,15 +39,10 @@
       "body-side-90.webp",
       "body-front-00.webp",
       "body-front-turn-01.webp",
-      "body-front-turn-02.webp",
       "body-rear-00.webp",
-      "body-rear-turn-01.webp",
-      "body-rear-turn-02.webp",
-      "body-rear-turn-03.webp",
-      "body-rear-turn-04.webp",
-      "body-rear-turn-05.webp"
+      "body-rear-turn-01.webp"
     ],
-    "count": 10
+    "count": 5
   },
   "artworkPolicy": {
     "alpha": "Exact decoded alpha equality for derivative recolors of the canonical model; no thresholding, resizing, or re-registration. Independent approved models retain their own artwork integrity metadata and calibration. Preserve arch openings and original alpha values, including partial alpha.",
@@ -202,6 +192,26 @@
         "wetReflection": 0.16,
         "reflectionWidth": 0.24
       }
+    }
+  },
+  "vehiclePassport": {
+    "maxSpeedKmh": {
+      "min": 80,
+      "max": 155,
+      "default": 140
+    },
+    "personalPlate": {
+      "pattern": "^[A-Z0-9]{6}$",
+      "nullable": true,
+      "scope": "player-only"
+    },
+    "engineTone": {
+      "values": [
+        "classic",
+        "bass",
+        "deep-bass"
+      ],
+      "default": "classic"
     }
   }
 }

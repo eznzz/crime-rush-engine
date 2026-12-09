@@ -52,16 +52,6 @@
       "height": 256
     },
     {
-      "id": "front-turn-02",
-      "file": "body-front-turn-02.webp",
-      "bytes": 85822,
-      "gitBlobSHA1": "56920ce8a954a454cf03d24ce8dd633f389eaff2",
-      "targetYaw": 6,
-      "format": "WebP Lossless",
-      "width": 600,
-      "height": 256
-    },
-    {
       "id": "rear-00",
       "file": "body-rear-00.webp",
       "bytes": 73234,
@@ -77,46 +67,6 @@
       "bytes": 81256,
       "gitBlobSHA1": "5d954b452244d1e53f031d1a0dff7c80f0e4087c",
       "targetYaw": 3,
-      "format": "WebP Lossless",
-      "width": 600,
-      "height": 256
-    },
-    {
-      "id": "rear-turn-02",
-      "file": "body-rear-turn-02.webp",
-      "bytes": 93714,
-      "gitBlobSHA1": "47e74363b9822aef128d5465535fb83d286411bf",
-      "targetYaw": 6,
-      "format": "WebP Lossless",
-      "width": 600,
-      "height": 256
-    },
-    {
-      "id": "rear-turn-03",
-      "file": "body-rear-turn-03.webp",
-      "bytes": 109096,
-      "gitBlobSHA1": "dba8ee40f475c703e3d355fda2053801592488bb",
-      "targetYaw": 9,
-      "format": "WebP Lossless",
-      "width": 600,
-      "height": 256
-    },
-    {
-      "id": "rear-turn-04",
-      "file": "body-rear-turn-04.webp",
-      "bytes": 117238,
-      "gitBlobSHA1": "cbce4861d8ef0d3eeedbdc4b7cd1bd3bc188736f",
-      "targetYaw": 11,
-      "format": "WebP Lossless",
-      "width": 600,
-      "height": 256
-    },
-    {
-      "id": "rear-turn-05",
-      "file": "body-rear-turn-05.webp",
-      "bytes": 128276,
-      "gitBlobSHA1": "fea059116944cd342ad05c6e74b737f13261654e",
-      "targetYaw": 15,
       "format": "WebP Lossless",
       "width": 600,
       "height": 256
