@@ -19,3 +19,5 @@ for(const m of cfg.models)assert.ok(m.views['rear-turn-01'].wheels.some(w=>w.id.
 
 // A synthetic body with a wheel cutout must gain opaque backing only inside the silhouette.
 {const W=require('../engine/vehicles/wheel-runtime.js'),P=require('../../crime-rush-library/vehicles/standards/t1.json').wheelProjection,b=new Uint8ClampedArray(600*256*4);for(let x=60;x<=220;x++)for(let y=100;y<=(Math.abs(x-140)<32?180:219);y++)b[(y*600+x)*4+3]=255;const a=W.archPixels(b,600,256,{wheels:[{x:140,ground:240,referenceRadius:47.5,face:1}]},P);assert.equal(a[(198*600+140)*4+3],255);assert.equal(a[(225*600+140)*4+3],0);assert.equal(a[(198*600+20)*4+3],0);assert.equal(a[(150*600+140)*4+3],0);}
+
+assert.match(R.registration('vehicle-1'),/^[A-Z0-9]{6}$/);assert.equal(R.registration('vehicle-1'),R.registration('vehicle-1'));assert.notEqual(R.registration('vehicle-1'),R.registration('vehicle-2'));

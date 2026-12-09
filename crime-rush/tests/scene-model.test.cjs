@@ -51,16 +51,16 @@ assert.equal(atmos.resolve({time:'sunset',weather:'fog'},ap).fogColor,'#ebcec1')
  const calls=[],loads=[],pixel=new Uint8ClampedArray(600*256*4);pixel[(100*600+100)*4+3]=255;pixel[(100*600+499)*4+3]=255;
  function fakeCanvas(){const cv={width:600,height:256};const c={getImageData:()=>({data:pixel})};for(const n of ['drawImage','save','restore','translate','scale','beginPath','ellipse','fill','fillRect','moveTo','lineTo','stroke'])c[n]=(...args)=>{if(n==='ellipse'){assert.ok(args.length>=7,'Canvas ellipse requires seven arguments');assert.ok(args.slice(0,7).every(Number.isFinite));}calls.push([n,...args]);};cv.getContext=()=>c;return cv;}
  class FakeImage{constructor(){this.naturalWidth=864;this.naturalHeight=486;}set src(v){this.onload();}}
- const scope={CrimeRushSceneModel:model,URL,Image:FakeImage,document:{hidden:false,createElement:fakeCanvas},CrimeRushBreathing:breath,CrimeRushVehicleRegistry:{resolveRenderable:id=>model.registry.get(id)},CrimeRushT1R13Drive:{createInstance:()=>({prepare:async()=>true,renderView:v=>{loads.push(v);return fakeCanvas();},dispose(){}})}};scope.window=scope;scope.CrimeRushAssets={shared:require('../engine/assets/manager.js').create({base:'https://example.test/',decodeImage:async()=>new FakeImage()})};
+ const scope={CrimeRushSceneModel:model,URL,Image:FakeImage,document:{hidden:false,createElement:fakeCanvas},CrimeRushBreathing:breath,CrimeRushVehicleRegistry:{resolveRenderable:id=>model.registry.get(id)},CrimeRushT1R13Drive:{createInstance:()=>({prepare:async()=>true,renderView:(v,opts)=>{loads.push([v,opts.mirror]);return fakeCanvas();},dispose(){}})}};scope.window=scope;scope.CrimeRushAssets={shared:require('../engine/assets/manager.js').create({base:'https://example.test/',decodeImage:async()=>new FakeImage()})};
  vm.runInNewContext(fs.readFileSync(path.join(root,'crime-rush/engine/vehicles/runtime.js'),'utf8'),scope);
  vm.runInNewContext(fs.readFileSync(path.join(root,'crime-rush/engine/scenes/scene-renderer.js'),'utf8'),scope);
  const canvas=fakeCanvas(),renderer=scope.window.CrimeRushSceneRenderer.create(canvas,new URL('https://example.test/crime-rush-library/'),catalog,assets);
  // Test without animated legacy character, preserving the original scene in the earlier checks.
  scene.actors=scene.actors.filter(o=>o.kind==='vehicles');for(const o of scene.actors)o.shadow=true;scene.actors.push({...a,id:'second',x:550,mirror:false});
- assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-turn-05']);renderer.draw(0,false);
+ assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,[['rear-turn-05',true],['rear-turn-05',false]]);renderer.draw(0,false);
  assert.ok(calls.some(c=>c[0]==='translate'&&c[1]===a.x&&c[2]===a.y));assert.ok(calls.some(c=>c[0]==='scale'&&c[1]===-1&&c[2]===1));
  const scale=a.height/199;assert.equal(model.registry.get(a.sprite).referenceHeight,199);assert.ok(calls.some(c=>c[0]==='drawImage'&&[-300*scale,-240*scale,600*scale,256*scale].every((v,i)=>Math.abs(c[i+2]-v)<1e-9)));
- assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,['rear-turn-05']);renderer.dispose();await assert.rejects(renderer.setScene(scene));console.log('T1 Scene Lab: ten views, legacy catalog isolation, mirror, shared frame cache and garage scale OK');
+ assert.equal(await renderer.setScene(scene),true);assert.deepEqual(loads,[['rear-turn-05',true],['rear-turn-05',false]]);renderer.dispose();await assert.rejects(renderer.setScene(scene));console.log('T1 Scene Lab: ten views, legacy catalog isolation, mirror, shared frame cache and garage scale OK');
 })().catch(e=>{console.error(e);process.exitCode=1;});
 
 // Scene/object grading is optional, bounded, alpha-preserving and neutral by default.
