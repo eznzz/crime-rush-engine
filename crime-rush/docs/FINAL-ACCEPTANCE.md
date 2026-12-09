@@ -64,7 +64,7 @@ python3 -m http.server 8000
 | Driving Lab: опциональная подвеска и свет | [ ] | [ ] |
 | Реальный телефон в landscape: сенсорные кнопки, HUD, повороты, пауза/возврат | [ ] | [ ] |
 
-Не считать полную динамическую подвеску требованием интегрированной миссии: там статический режим, динамика — опционально в лаборатории. При сбое записать SHA, устройство/OS/браузер, модель, время миссии, погоду, симптомы, шаги воспроизведения, скриншот/видео и ошибки консоли. Для FPS записать разрешение/детализацию, 2–3 повторяемых участка и наблюдаемую плавность; не сравнивать разные машины/экраны как контролируемый тест. Мобильный WebKit и эмуляция не заменяют устройство. Стабильные 60 FPS не доказаны.
+Проверять текущую четырёхколёсную подвеску и контакты в интегрированной миссии; лабораторные режимы не заменяют реальный заезд. При сбое записать SHA, устройство/OS/браузер, модель, время миссии, погоду, симптомы, шаги воспроизведения, скриншот/видео и ошибки консоли. Для FPS записать разрешение/детализацию, 2–3 повторяемых участка и наблюдаемую плавность; не сравнивать разные машины/экраны как контролируемый тест. Мобильный WebKit и эмуляция не заменяют устройство. Стабильные 60 FPS не доказаны.
 
 ## 5. Закрытие релиза
 
@@ -92,7 +92,6 @@ Browser CI on `5a8bdeb` passed the navigation/Scene Lab mobile orientation and f
 
 ### Final LIBRARY structure cleanup
 
-Human-readable current vehicle standards are consolidated in LIBRARY `docs/VEHICLE-STANDARD.md` and `docs/VEHICLE-T1-STANDARD.md`. Machine-readable profiles remain under `vehicles/standards/`. Superseded generation/calibration documents and stale resource-manifest entries are removed; historical import compatibility and shared wheel renderer are preserved. Current sprite bytes and vehicle calibration are untouched. The obsolete nine-view installer and disabled tests using removed resources are removed. New structural assertions are mandatory in unit CI. Repeat all same-SHA checks before Stable; manual acceptance remains pending.
 
 ## Acceptance reopened — owner feedback (2026-11-30)
 
@@ -104,9 +103,7 @@ Archived STANCE RUSH and its exact dependencies from main f09ca2f under `final-g
 
 ### Reopened visual acceptance after PR 220 merge
 
-Owner reports rear-turn-01 front wheel missing on Yaichnitsa, no arch backing, hidden Scene Lab grading and unchanged driving physics/Legacy choices. PR 220 merged into reconstruction/t1-library-paths, not main. This follow-up adds a provisional FL calibration extrapolated from Yaichnitsa's adjacent rear frames (original raster could not be retrieved for visual inspection in the editing session), shared alpha-silhouette arch backing behind wheels, expanded explicit grading controls, cache-busted adapter and VLS default runtime choices. No actual visual acceptance yet; compare all ten views and both mirrors, test wheel visibility on the actual raster and mission steering/shoulder dynamics. Freeze STANCE RUSH snapshot unchanged. Stable remains blocked.
-
-The new browser review compares rendered alpha/RGB with and without backing on all ten views, and with/without the front wheel on turn 1 for both models. A side arch with no visible backing or a front wheel with no changed pixels fails CI; pixel differences are not a substitute for owner visual calibration. It uploads an all-view mirrored contact sheet and JSON measurements. Native smoke also enters the actual rural mission segment and uses keyboard steering until a wheel samples a nonzero shoulder surface load. Road shoulder support is constrained by wheel contacts, not body overhang; native collision envelope is measured from the rendered footprint. The town segment deliberately retains curb constraints, motorway median/barrier constraints remain unchanged.
+See current.md for the active five-view review and current candidate. Earlier evidence remains in Git history.
 
 ### Native garage ownership
 
@@ -122,4 +119,4 @@ Reorganize existing live controls into named groups and a shared-token navigatio
 
 ### Unified LAB visual review workspace
 
-Shared opt-in pixel UI tokens, section navigation and control styling now cover Vehicle Lab, Scene Lab, Driving Lab, auxiliary Road editor and Mission Lab. The Sandbox garage and drive entries now launch actual VLS gameplay modules rather than editors; Scene Lab remains the dedicated scene editor. Road is removed from the primary menu while its additional atmosphere controls remain accessible for regression/inspection until migration completes. `crime-rush/acceptance/` provides direct links to the actual modules, both T1 models, all LABs, wheel calibration and the two six-minute missions. This is a review build, not Stable. Verify the shared appearance, controls, ten views and wheel arches on real devices. Frozen game snapshot unchanged; full removal of legacy compatibility and complete migration of remaining road event/atmosphere controls are outstanding.
+Shared opt-in pixel UI tokens, section navigation and control styling now cover Vehicle Lab, Scene Lab, Driving Lab, auxiliary Road editor and Mission Lab. The Sandbox garage and drive entries now launch actual VLS gameplay modules rather than editors; Scene Lab remains the dedicated scene editor. Road is removed from the primary menu while its additional atmosphere controls remain accessible for regression/inspection until migration completes. `crime-rush/acceptance/` provides direct links to the actual modules, both T1 models, all LABs, wheel calibration and the two six-minute missions. This is a review build, not Stable. Verify the shared appearance, controls, all five active views and wheel arches on real devices. Frozen game snapshot unchanged; full removal of legacy compatibility and complete migration of remaining road event/atmosphere controls are outstanding.
