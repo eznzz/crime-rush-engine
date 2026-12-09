@@ -8,10 +8,10 @@ const LightingPassport=typeof module==='object'&&module.exports?require('../ligh
 const Lighting=typeof module==='object'&&module.exports?require('../lighting-runtime.js'):root.CrimeRushVehicleLighting;
 const LightingMasks=typeof module==='object'&&module.exports?require('../lighting-masks.js'):root.CrimeRushLightingMasks;
 const standard=registry.typeProfiles.t1,angles=standard.rearYaw,ids=standard.views,modelIds=Object.freeze(registry.nativeModels.filter(d=>d.renderer==='t1-r13').map(d=>d.id)),clone=x=>JSON.parse(JSON.stringify(x)),clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),scale=349/2424;
-function select(angle,rearNose='right',previous=null){
- const a=clamp(Number.isFinite(angle)?angle:0,-15,15),abs=Math.abs(a);let i=angles.reduce((best,v,k)=>Math.abs(v-abs)<Math.abs(angles[best]-abs)?k:best,0);
+function select(angle,rearNose='right',previous=null,maxIndex=angles.length-1){
+ const a=clamp(Number.isFinite(angle)?angle:0,-15,15),abs=Math.abs(a);let i=angles.reduce((best,v,k)=>k<=maxIndex&&Math.abs(v-abs)<Math.abs(angles[best]-abs)?k:best,0);
  // Small hysteresis prevents oscillation around a frame boundary; no affine deformation.
- if(Number.isInteger(previous)&&previous>=0&&previous<angles.length&&i!==previous&&Math.abs(abs-angles[previous])<=Math.abs(abs-angles[i])+.5)i=previous;
+ if(Number.isInteger(previous)&&previous>=0&&previous<=maxIndex&&previous<angles.length&&i!==previous&&Math.abs(abs-angles[previous])<=Math.abs(abs-angles[i])+.5)i=previous;
  const id=i?'rear-turn-0'+i:'rear-00',flip=i>0&&a<0,mirror=i>0&&(rearNose==='left'?!flip:flip);
  return {name:'rear',nativeId:id,index:i,flip,mirror,visualAngle:abs,signedAngle:a,keyAngle:angles[i],shear:0,playerLoad:true,calibrated:false};
 }
@@ -83,7 +83,7 @@ function installConfig(value){if(!selected)throw Error('R13 not loaded');const c
 async function prepareLocal(value,images,bounds,libraryURL=null){const model=validateConfig(value);if(ids.some(id=>images.get(id)?.naturalWidth!==600||images.get(id)?.naturalHeight!==256||!Array.isArray(bounds.get(id))))throw Error('Неполный локальный набор');const optics=LightingPassport.resolve(model,standard).views,masks=new Map(ids.map(id=>[id,maskRecord(images.get(id),optics[id])])),contacts=W.contactGeometry(model,standard);const token=++request;if(libraryURL)plateFontReady=await loadPlateFont(new URL(libraryURL));if(token!==request)throw Error('Local vehicle loading cancelled');resetRoadSuspension();entity?.dispose();entity=null;initPlate(root.crypto?.randomUUID?.()??Math.random());selected={model,images,bounds,contacts,masks};clearLayouts();resetLighting();initial=clone(model);missionMode=false;previous=null;currentFrame=null;phase={F:0,R:0};speed=0;renderer??=W.createRenderer(standard.wheelProjection);canvas??=makeCanvas();ctx??=canvas.getContext('2d');return true;}
 function clear(){lighting?.dispose();lighting=null;independentEmission=true;roadBeamEnabled=false;resetRoadSuspension();request++;entity?.dispose();entity=null;missionMode=false;selected=null;clearLayouts();previous=null;currentFrame=null;}
 function dispose(){clear();loaded.clear();assetScope?.dispose();assetScope=null;initial=null;renderer=null;canvas=null;ctx=null;}
-function frame(angle,forced=false){if(!selected)return null;const v=select(angle,selected.model.rearNose,forced?null:previous);previous=v.index;currentFrame=v;return v;}
+function frame(angle,forced=false){if(!selected)return null;const v=select(angle,selected.model.rearNose,forced?null:previous,forced?angles.length-1:1);previous=v.index;currentFrame=v;return v;}
 function resetRoadSuspension(){roadVibration=0;vibrationPhase=0;liveSuspension?.reset();liveSuspension=null;suspensionBob=0;rollDifference=0;bodyRollEnabled=false;}
 function configureRoadSuspension(enabled,settings={}){if(!enabled){resetRoadSuspension();return null;}if(!selected||!root.CrimeRushSuspensionDynamics)throw Error('Road suspension unavailable');const next=root.CrimeRushSuspensionDynamics.create(standard);next.startDriven(root.CrimeRushSuspensionDynamics.settingsFor(standard,selected.model,settings));liveSuspension=next;suspensionBob=0;rollDifference=0;return liveSuspension.snapshot(selected.model);}
 function stepRoadSuspension(dt,acceleration,road,lateralAcceleration=0){if(!liveSuspension||!selected)return null;const s=liveSuspension.advance(dt,selected.model,acceleration,road,lateralAcceleration);suspensionBob=s.renderPx;rollDifference=s.rollDifferencePx;return s;}
