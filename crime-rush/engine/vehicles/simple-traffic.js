@@ -6,7 +6,7 @@ function step(dt,travel,player=null,options={}){if(!Number.isFinite(dt)||dt<=0||
 for(const car of cars){const previous=car.z,dir=car.direction,base=speeds[car.id],oldLane=car.lane;
 let target=car.targetLane??car.lane,limit=base;
 const threats=obstacles.filter(o=>o.type==='horse'||o.type==='roadwork').map(o=>({...o,gap:(o.z-car.z)*dir,clearance:Math.max(28,o.depth??0)+24}));
-if(protectedPlayer&&(player.z-car.z)*dir>=-18)threats.push({z:player.z,lane:player.lane,gap:(player.z-car.z)*dir,clearance:46,player:true});
+if(player&&(protectedPlayer||dir>0)&&(player.z-car.z)*dir>=-18)threats.push({z:player.z,lane:player.lane,gap:(player.z-car.z)*dir,clearance:46,player:true});
 for(const v of cars){if(v!==car&&v.direction===dir&&(v.z-car.z)*dir>=0)threats.push({z:v.z,lane:v.lane,gap:(v.z-car.z)*dir,clearance:48,vehicle:true,lead:v.speedKmh*worldPerKmh});}
 const overlaps=(o,lane)=>Math.abs(o.lane-lane)<(o.player?player.halfWidth+.17:.34);
 const danger=threats.filter(o=>o.gap>=-18&&o.gap<430&&overlaps(o,car.lane)).sort((a,b)=>a.gap-b.gap)[0];
