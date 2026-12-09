@@ -83,6 +83,22 @@ function manualArchPixels(body,width,height,polygons){
  }
  return out;
 }
+// Transfer the accepted side-view backing relative to the two wheel hubs.
+// Preserve source artwork and never extend the reference mask below its sill.
+function transferSideArchPixels(reference,body,width,height,referenceWheels,wheels){
+ const out=new Uint8ClampedArray(width*height*4);
+ for(const wheel of wheels){
+  const origin=referenceWheels.find(w=>w.id===wheel.id);if(!origin)continue;
+  const dx=Math.round(wheel.x-origin.x),dy=Math.round(wheel.ground-origin.ground);
+  for(let y=0;y<height;y++)for(let x=Math.max(0,Math.floor(origin.x-origin.referenceRadius*1.5));x<Math.min(width,Math.ceil(origin.x+origin.referenceRadius*1.5));x++){
+   const k=(y*width+x)*4;if(!reference[k+3])continue;
+   const tx=x+dx,ty=y+dy;if(tx<0||tx>=width||ty<0||ty>=height)continue;
+   const j=(ty*width+tx)*4;if(body[j+3])continue;
+   out.set(reference.subarray(k,k+4),j);
+  }
+ }
+ return out;
+}
 function contactGeometry(model,profile){const p=profile.contactProjection;if(!p||!['referenceTrackPx','referenceHalfTrackLane','referenceWheelbasePx','referenceWheelbaseWorld'].every(k=>Number.isFinite(p[k])&&p[k]>0))throw Error('Invalid contact projection');
  const track=id=>{const w=geometry(model.wheels,model.views[id],profile.wheelProjection);if(w.length!==2)throw Error('Invalid axle contact geometry');return Math.abs(w[0].x-w[1].x);};
  const side=geometry(model.wheels,model.views[profile.wheelProjection.sideView],profile.wheelProjection),f=side.find(w=>w.id.startsWith('F')),r=side.find(w=>w.id.startsWith('R'));if(!f||!r)throw Error('Missing wheelbase geometry');
@@ -105,5 +121,5 @@ function wheel(g,w,id,phase,speed){const side=id===profile.sideView,outer=w.x+w.
 
 return Object.freeze({draw:wheel,clear:renderer.clear,stats:renderer.stats});
 }
-const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
+const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,transferSideArchPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
 })(globalThis);
