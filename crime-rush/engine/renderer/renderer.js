@@ -28,7 +28,7 @@ function racing(dt=0){
  if(dustGeometry&&dustSurface&&Math.abs(renderPlayerLane)>.5&&window.CrimeRushDrivingLab?.shoulderPermission?.()?.active){
   for(const [axis,offset,half] of [['front',dustGeometry.wheelbaseWorld,dustGeometry.frontHalfTrackLane],['rear',0,dustGeometry.rearHalfTrackLane]])for(const side of [-1,1]){
    const lane=renderPlayerLane+side*half,z=pp.z+offset,world=distance+z,environment=window.CrimeRushMissionBridge?.worldRoute?.()?.at(world)??CrimeRushEnvironment.get();
-   const sample=dustSurface.sample(world,lane,environment,{shoulderAt:at=>CrimeRushEnvironmentModel.allowsShoulderExit(environment)&&sceneryControls.soil.checked&&CrimeRushEnvironment.layerAt('soil',at,true)!==false&&!DriveCrossroads.blocked(at)});
+   const sample=dustSurface.sample(world,lane,environment,{shoulderAt:(at,side)=>CrimeRushEnvironment.shoulderClear(at,side)&&CrimeRushEnvironmentModel.allowsShoulderExit(environment)&&sceneryControls.soil.checked&&CrimeRushEnvironment.layerAt('soil',at,true)!==false&&!DriveCrossroads.blocked(at)});
    if(['gravel','soil'].includes(sample.type)){const projection=project(z);dustContacts.push({id:axis+side,side,x:projection.center+projection.half*lane,y:projection.y});}
   }
  }
