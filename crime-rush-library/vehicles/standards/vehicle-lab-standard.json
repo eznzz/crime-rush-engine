@@ -15,10 +15,28 @@
       "legacyImportAlias": "T1-SG-1.8"
     },
     "t2": {
-      "enabled": false
+      "enabled": false,
+      "calibrationEnabled": true,
+      "version": 1,
+      "profile": "vehicles/standards/t2.json"
     },
     "t3": {
-      "enabled": false
+      "enabled": false,
+      "calibrationEnabled": true,
+      "version": 1,
+      "profile": "vehicles/standards/t3.json"
+    },
+    "t4": {
+      "enabled": false,
+      "calibrationEnabled": true,
+      "version": 1,
+      "profile": "vehicles/standards/t4.json"
+    },
+    "t5": {
+      "enabled": false,
+      "calibrationEnabled": true,
+      "version": 1,
+      "profile": "vehicles/standards/t5.json"
     }
   },
   "passportEnvelope": {

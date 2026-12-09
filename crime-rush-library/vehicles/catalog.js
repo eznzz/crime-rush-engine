@@ -35,11 +35,12 @@ const t1Emission=Object.freeze(Object.fromEntries(Object.entries({"frontPosition
 const t1RoadBeam=Object.freeze({atmosphere:Object.freeze({"ambientContrast":0.65,"rainLoss":0.18,"wetReflection":0.16,"reflectionWidth":0.24}),...{"frontOffset":38,"segments":12,"edgeBands":6,"low":{"range":580,"nearWidth":0.045,"farWidth":0.42,"alpha":0.36},"high":{"range":1100,"nearWidth":0.045,"farWidth":0.34,"alpha":0.56}},low:Object.freeze({"range":580,"nearWidth":0.045,"farWidth":0.42,"alpha":0.36}),high:Object.freeze({"range":1100,"nearWidth":0.045,"farWidth":0.34,"alpha":0.56})});
 const t1Lighting=Object.freeze({schemaVersion:1,blinkPeriodSeconds:1,blinkDuty:.5,positionAlpha:.3,emission:t1Emission,roadBeam:t1RoadBeam});
 const t1Profile=Object.freeze({lighting:t1Lighting,contactProjection:t1ContactProjection,wheelProjection:t1WheelProjection,suspensionProjection:t1SuspensionProjection,id:'t1',version:1,enabled:true,standard:vehicleLabStandard.id,renderer:'t1-r13',views:r13Views,rearYaw,referenceId:defaultId,canvas,referenceHeight:199});
-const typeProfiles=Object.freeze({t1:t1Profile,t2:Object.freeze({id:'t2',enabled:false}),t3:Object.freeze({id:'t3',enabled:false})});
+const draftType=id=>Object.freeze({id,version:1,enabled:false,calibrationEnabled:true,renderer:'t1-r13',views:r13Views,canvas,referenceHeight:199});
+const typeProfiles=Object.freeze({t1:t1Profile,t2:draftType('t2'),t3:draftType('t3'),t4:draftType('t4'),t5:draftType('t5')});
 function acceptsPassportEnvelope(p){
  if(!p||p.schemaVersion!==1)return false;
  if(p.standard==='T1-SG-1.8')return (p.type===undefined||p.type==='t1')&&(p.typeVersion===undefined||p.typeVersion===1)&&(p.standardVersion===undefined||p.standardVersion===1);
- return p.standard===vehicleLabStandard.id&&p.standardVersion===vehicleLabStandard.version&&p.type==='t1'&&p.typeVersion===t1Profile.version;
+ return p.standard===vehicleLabStandard.id&&p.standardVersion===vehicleLabStandard.version&&p.typeVersion===1&&(p.type==='t1'||typeProfiles[p.type]?.calibrationEnabled===true&&typeof p.id==='string'&&calibrationModels.some(d=>d.id===p.id&&d.type===p.type));
 }
 const standards=Object.freeze({
  'T1-SG-1.6':Object.freeze({id:'T1-SG-1.6',renderer:'t1-r11',views,referenceId:defaultId,canvas,referenceHeight:224}),
@@ -56,6 +57,9 @@ const r13Definitions=Object.freeze([
 });}));
 const r11Models=Object.freeze(registry.list().map(d=>Object.freeze({...d,renderer:'t1-r11',status:'published',reference:d.id===defaultId,alphaPolicy:'r11',physicsProfile:d.id,capabilities:Object.freeze({drivingLab:false,legacyPreview:true,physicsLab:true,artworkReview:true,vehicleLab:true,sceneLab:true,garage:true,mission:true,production:false})})));
 const nativeModels=r13Definitions;
+// Calibration-only entries do not enter the gameplay/native roster until owner acceptance.
+const calibrationModels=Object.freeze([{"id":"t1-surfer","title":"Surfer","type":"t1"},{"id":"t2-pobeditel","title":"Победитель","type":"t2"},{"id":"t3-vasilek","title":"Василёк","type":"t3"},{"id":"t4-sputnik","title":"Спутник","type":"t4"},{"id":"t5-kosmich","title":"Космич","type":"t5"}].map(m=>{const dir='vehicles/'+m.type+'/'+m.id+'/',bodyDirectory=dir+'sprites';return Object.freeze({...m,owner:null,family:'vehicle-lab',typeVersion:1,standard:vehicleLabStandard.id,standardVersion:1,renderer:'t1-r13',status:'calibration-draft',reference:false,alphaPolicy:'independent',rearNose:'right',passport:dir+'vehicle.json',artwork:dir+'artwork.json',bodyDirectory,bodyPrefix:'body-',bodyExtension:'webp',canvas,referenceHeight:199,views:r13Views,bodyPaths:Object.freeze(Object.fromEntries(r13Views.map(v=>[v,bodyDirectory+'/body-'+v+'.webp']))),capabilities:Object.freeze({vehicleLab:true,artworkReview:true,drivingLab:false,physicsLab:false,sceneLab:false,garage:false,mission:false,production:false})});}));
+function resolveCalibration(id){id=canonicalId(id);return nativeById.get(id)||calibrationModels.find(d=>d.id===id)||null;}
 const canonicalId=id=>({'t1-master-white-r13':'t1-master-white','t1-yaichnitsa-r5':'t1-yaichnitsa'})[id]??id;
 const nativeById=new Map(nativeModels.map(d=>[d.id,d]));
 function legacyModels(spriteCatalog=root.SPRITE_CATALOG,spriteRegistry=root.CrimeRushSpriteRegistry,pairs=root.CrimeRushRacePairs){
@@ -75,9 +79,9 @@ function resolveRenderable(id,context={}){
  if(!v?.front||!v?.rear)return null;
  return Object.freeze({id,title:id,owner:null,family:'legacy',type:'traffic',standard:'legacy',renderer:'legacy',status:'published',views:Object.freeze(Object.keys(v)),bodyPaths:Object.freeze({...v}),capabilities:Object.freeze({sceneLab:true,traffic:true,production:true})});
 }
-function listFor(capability,context={}){return all(context).filter(d=>d.capabilities[capability]===true);}
+function listFor(capability,context={}){return [...all(context),...calibrationModels].filter(d=>d.capabilities[capability]===true);}
 function listByFamily(family,context={}){return all(context).filter(d=>d.family===family);}
-const unified=Object.freeze({vehicleLabStandard,typeProfiles,acceptsPassportEnvelope,standards,nativeModels,all,resolve,resolveRenderable,listFor,listByFamily,legacyModels,canonicalId});
+const unified=Object.freeze({vehicleLabStandard,typeProfiles,acceptsPassportEnvelope,standards,nativeModels,calibrationModels,resolveCalibration,all,resolve,resolveRenderable,listFor,listByFamily,legacyModels,canonicalId});
 const api=Object.freeze({get:id=>nativeById.get(canonicalId(id))??null,list:()=>nativeModels.slice(),has:id=>nativeById.has(canonicalId(id)),bodyPath(id,view){const d=nativeById.get(canonicalId(id));if(!d?.bodyPaths[view])throw Error('Unknown T1 view');return d.bodyPaths[view];},createRegistry,definitionFor,types,defaultId,standard:vehicleLabStandard.id,views:r13Views,unified});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else {root.CrimeRushNativeVehicles=api;root.CrimeRushVehicleRegistry=unified;}
 })(globalThis);
