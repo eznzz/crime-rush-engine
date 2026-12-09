@@ -44,6 +44,6 @@ for model in ("t1-master-white", "t1-yaichnitsa"):
             sheet.paste(crop,(dx,dy))
             draw.rectangle((dx+4*(x-left),dy+4*(y-upper),dx+4*(x+w-left)-1,dy+4*(y+h-upper)-1),outline=color,width=2)
             draw.text((dx,dy+182), f"{key}: {x},{y},{w},{h}",fill=color)
-    assert count == (9 if model == "t1-master-white" else 6), (model,count)
+    assert count == (4 if model == "t1-master-white" else 2), (model,count)
     sheet.save(OUT / (model + ".png"))
     print("Side repeater review:",model,count)
