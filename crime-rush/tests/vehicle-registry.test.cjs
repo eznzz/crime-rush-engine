@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const lib=path.resolve(__dirname,'../../crime-rush-library'),V=require(path.join(lib,'vehicles/catalog.js')),U=V.unified;
 const s=vm.createContext({});s.window=s;for(const f of ['assets/sprites/registry.js','assets/sprites/catalog.js','assets/sprites/extended-roster.js','presets/race-pairs.js','manifest.js'])vm.runInContext(fs.readFileSync(path.join(lib,f),'utf8'),s);
 const context={catalog:s.SPRITE_CATALOG,registry:s.CrimeRushSpriteRegistry,pairs:s.CrimeRushRacePairs},before=JSON.stringify(s.SPRITE_CATALOG),all=U.all(context);
-assert.equal(all.length,7);assert.equal(new Set(all.map(d=>d.id)).size,7);assert.equal(V.list().length,2);assert.equal(V.views.length,10);assert.equal(U.standards['T1-SG-1.8'].views.length,10);
+assert.equal(all.length,7);assert.equal(new Set(all.map(d=>d.id)).size,7);assert.equal(V.list().length,2);assert.equal(V.views.length,5);assert.equal(U.standards['T1-SG-1.8'].views.length,5);
 for(const p of s.CrimeRushRacePairs){const d=U.resolve(p.car,context);assert.equal(d.owner,p.man);assert.equal(d.renderer,'legacy');assert.equal(d.physicsDonor,p.car);assert.ok(s.SPRITE_CATALOG.characters[p.man]);}
 assert.deepEqual(U.nativeModels.map(d=>d.id),['t1-master-white','t1-yaichnitsa']);
 for(const d of U.nativeModels){assert.ok(fs.existsSync(path.join(lib,d.passport)));for(const view of d.views){assert.ok(fs.existsSync(path.join(lib,d.bodyPaths[view])));assert.ok(s.CrimeRushResourceManifest.includes(d.bodyPaths[view]));}if(d.renderer==='t1-r13'){const model=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));assert.ok(model);assert.deepEqual(Object.keys(model.views),d.views);assert.equal(d.rearNose,model.rearNose);assert.equal(d.artwork,model.manifest);assert.ok(fs.existsSync(path.join(lib,d.artwork)));assert.equal(d.capabilities.production,false);assert.equal(d.capabilities.mission,true);assert.equal(d.capabilities.sceneLab,true);}}
@@ -23,4 +23,4 @@ assert.deepEqual(fs.readdirSync(standardsRoot).sort(),['t1.json','vehicle-lab-st
 for(const name of ['VEHICLE-STANDARD.md','VEHICLE-T1-STANDARD.md'])assert.ok(fs.existsSync(path.join(lib,'docs',name)),name);
 assert.ok(!s.CrimeRushResourceManifest.some(p=>p.startsWith('vehicles/t1-sg-')));
 for(const d of U.nativeModels){const dir=path.dirname(path.join(lib,d.passport));assert.deepEqual(fs.readdirSync(dir).sort(),['artwork.json','sprites','vehicle.json']);assert.deepEqual(fs.readdirSync(path.join(dir,'sprites')).sort(),t1.generationArchive.files.slice().sort());}
-console.log('Current VLS structure: only two canonical T1 models, ten original frames each; historical standards excluded');
+console.log('Current VLS structure: only two canonical T1 models, five original frames each; historical standards excluded');

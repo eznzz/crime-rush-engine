@@ -22,13 +22,13 @@ function wheelContacts({from,to,lane,fromLane=lane,geometry,environment,shoulder
 }
 // A conservative envelope for a road-aligned vehicle. Permission is supplied
 // by the environment catalog, not by the optional suspension subsystem.
-function shoulderBounds({allowed,world,halfWidth,wheelbaseWorld,available=()=>false,blocked=()=>true}){
+function shoulderBounds({allowed,world,halfWidth,wheelbaseWorld,available=()=>false,outerAt=()=>Infinity,blocked=()=>true}){
  if(!validWorld(world)||![halfWidth,wheelbaseWorld].every(Number.isFinite)||halfWidth<=0||halfWidth>=.97||wheelbaseWorld<=0||wheelbaseWorld>200)throw Error('Invalid shoulder driving geometry');
  const base=.97-halfWidth,normal={min:-base,max:base,active:false,reason:'terrain'};
  if(allowed!==true)return normal;
  const p=profile.shoulderDriving;if(blocked(world,world+wheelbaseWorld,p.junctionMarginWorld))return {...normal,reason:'junction'};
  const steps=Math.max(1,Math.ceil(wheelbaseWorld/p.sampleStepWorld));let left=p.maxOuterLane,right=p.maxOuterLane;
- for(let i=0;i<=steps;i++){const at=world+wheelbaseWorld*i/steps;const l=available(at,-1),r=available(at,1);if(!l&&!r)return {...normal,reason:'no-soil'};left=Math.min(left,l?1+shoulder(at,-1).soilEnd:.97);right=Math.min(right,r?1+shoulder(at,1).soilEnd:.97);}
+ for(let i=0;i<=steps;i++){const at=world+wheelbaseWorld*i/steps;const l=available(at,-1),r=available(at,1);if(!l&&!r)return {...normal,reason:'no-soil'};left=Math.min(left,l?Math.min(1+shoulder(at,-1).soilEnd,outerAt(at,-1)):.97);right=Math.min(right,r?Math.min(1+shoulder(at,1).soilEnd,outerAt(at,1)):.97);}
  const min=-Math.max(base,left-halfWidth),max=Math.max(base,right-halfWidth);return {min,max,active:min<normal.min||max>normal.max,reason:'soil'};
 }
 const api=Object.freeze({hash,noise,shoulder,stepFor,feature,sample,sweep,axles,wheelContacts,shoulderBounds});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushSurfaceState=api;

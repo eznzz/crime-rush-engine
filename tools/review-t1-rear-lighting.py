@@ -7,13 +7,13 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "crime-rush-library/vehicles/t1"
 OUT = ROOT / "artifacts/lighting-rear-review"
 OUT.mkdir(parents=True, exist_ok=True)
-VIEWS = ("rear-00",) + tuple(f"rear-turn-{i:02d}" for i in range(1, 6))
+VIEWS = ("rear-00", "rear-turn-01")
 COLORS = {"rearRed": "#ff5454", "turnLeft": "#ffd74d", "turnRight": "#ff9b46"}
 
 for model in ("t1-master-white", "t1-yaichnitsa"):
     folder = BASE / model
     config = json.loads((folder / "vehicle.json").read_text())
-    sheet = Image.new("RGB", (1200, 6 * 550 + 50), "#222830")
+    sheet = Image.new("RGB", (1200, len(VIEWS) * 550 + 50), "#222830")
     draw = ImageDraw.Draw(sheet)
     draw.text((16, 14), model + " | red: historical search envelope | L: yellow | R: orange", fill="white")
     for i, view in enumerate(VIEWS):

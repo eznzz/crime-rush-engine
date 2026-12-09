@@ -7,7 +7,7 @@ const cases=[['clear','off'],['clear','low'],['clear','high'],['storm','off'],['
    await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/scene-lab/driving/');await page.waitForFunction(()=>!document.getElementById('car').disabled,{},{timeout:120000});
    const frame=page.frames().find(f=>f.url().includes('vehicleLab=1'));assert.ok(frame);
    await page.uncheck('#moving');await page.selectOption('#car',model);await page.waitForFunction(()=>!document.getElementById('car').disabled);await frame.waitForFunction(id=>CrimeRushDrivingLab.snapshot().renderedVehicleId===id,model,{timeout:60000});await page.selectOption('#environment','rural');
-   await page.waitForFunction(()=>!document.getElementById('r13Panel').hidden&&document.getElementById('r13View').options.length===10);await page.locator('#r13Panel').evaluate(e=>e.open=true);await page.check('#r13RoadBeam');await page.uncheck('#r13LightSmooth');await page.selectOption('#r13LightTime','night');
+   await page.waitForFunction(()=>!document.getElementById('r13Panel').hidden&&document.getElementById('r13View').options.length===5);await page.locator('#r13Panel').evaluate(e=>e.open=true);await page.check('#r13RoadBeam');await page.uncheck('#r13LightSmooth');await page.selectOption('#r13LightTime','night');
    const revisions=await frame.evaluate(()=>Object.fromEntries(CrimeRushT1R13Drive.ids.map(id=>[id,CrimeRushT1R13Drive.lightingMaskSnapshot(id).revision])));
    for(const [weather,mode] of cases){
     await page.uncheck('#moving');await page.selectOption('#r13LightWeather',weather);await page.selectOption('#r13RoadMode',mode);

@@ -42,8 +42,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  });
  for(const s of result.sheets)fs.writeFileSync(path.join(out,s.model+'.png'),Buffer.from(s.png,'base64'));
  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({rows:result.rows,issues:result.issues},null,2));
- assert.equal(result.rows.length,20);
+ assert.equal(result.rows.length,10);
  // Every region must contain eligible source pixels; no synthetic fallback.
  assert.deepEqual(result.issues,[],'Every calibrated region must contain eligible pixels');
- console.log('Mask review: 20 views, cache and source parity; unresolved candidate rectangles:',result.issues);
+ console.log('Mask review: 10 views, cache and source parity; unresolved candidate rectangles:',result.issues);
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

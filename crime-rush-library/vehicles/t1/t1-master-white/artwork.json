@@ -22,18 +22,13 @@
     "mirror": "whole assembly; x pixel index = 599-x; bbox x = 600-x-width",
     "rearYaw": [
       0,
-      3,
-      6,
-      9,
-      11,
-      15
+      3
     ],
     "frontYaw": [
       0,
-      3,
-      6
+      3
     ],
-    "roadPositions": 11
+    "roadPositions": 3
   },
   "bodyDirectory": "sprites",
   "generationArchive": {
@@ -43,15 +38,10 @@
       "body-side-90.webp",
       "body-front-00.webp",
       "body-front-turn-01.webp",
-      "body-front-turn-02.webp",
       "body-rear-00.webp",
-      "body-rear-turn-01.webp",
-      "body-rear-turn-02.webp",
-      "body-rear-turn-03.webp",
-      "body-rear-turn-04.webp",
-      "body-rear-turn-05.webp"
+      "body-rear-turn-01.webp"
     ],
-    "count": 10
+    "count": 5
   },
   "artworkPolicy": {
     "alpha": "Exact decoded alpha equality for derivative recolors of the canonical model; no thresholding, resizing, or re-registration. Independent approved models retain their own artwork integrity metadata and calibration. Preserve arch openings and original alpha values, including partial alpha.",
@@ -95,17 +85,6 @@
       "boundingRectangleTargetWidthPx": 262.32
     },
     {
-      "id": "front-turn-02",
-      "file": "body-front-turn-02.webp",
-      "targetYaw": 6,
-      "format": "WebP Lossless",
-      "width": 600,
-      "height": 256,
-      "bytes": 79246,
-      "gitBlobSHA1": "1fe4f039fbf86710fe610ee6575203ff377575e1",
-      "boundingRectangleTargetWidthPx": 291.97
-    },
-    {
       "id": "rear-00",
       "file": "body-rear-00.webp",
       "targetYaw": 0,
@@ -126,50 +105,6 @@
       "bytes": 68450,
       "gitBlobSHA1": "e794d691ea9bc129d0465f2763007114a21b616e",
       "boundingRectangleTargetWidthPx": 262.32
-    },
-    {
-      "id": "rear-turn-02",
-      "file": "body-rear-turn-02.webp",
-      "targetYaw": 6,
-      "format": "WebP Lossless",
-      "width": 600,
-      "height": 256,
-      "bytes": 74914,
-      "gitBlobSHA1": "bfa13b028877c4e250529528a81b9aee158247c0",
-      "boundingRectangleTargetWidthPx": 291.97
-    },
-    {
-      "id": "rear-turn-03",
-      "file": "body-rear-turn-03.webp",
-      "targetYaw": 9,
-      "format": "WebP Lossless",
-      "width": 600,
-      "height": 256,
-      "bytes": 76014,
-      "gitBlobSHA1": "43615d274b2244c55e3b4fa7e5b6ddd28b8944c3",
-      "boundingRectangleTargetWidthPx": 320.83
-    },
-    {
-      "id": "rear-turn-04",
-      "file": "body-rear-turn-04.webp",
-      "targetYaw": 11,
-      "format": "WebP Lossless",
-      "width": 600,
-      "height": 256,
-      "bytes": 76826,
-      "gitBlobSHA1": "d2d3b32089f92454108ab87b614dde5234d2d4a8",
-      "boundingRectangleTargetWidthPx": 339.58
-    },
-    {
-      "id": "rear-turn-05",
-      "file": "body-rear-turn-05.webp",
-      "targetYaw": 15,
-      "format": "WebP Lossless",
-      "width": 600,
-      "height": 256,
-      "bytes": 79326,
-      "gitBlobSHA1": "85b678c7a987eeeae62bac8e90182f6b143ff48f",
-      "boundingRectangleTargetWidthPx": 375.82
     }
   ],
   "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",

@@ -2,7 +2,7 @@ let lastDriveError='';function reportDriveError(e){if(!CRIME_RUSH_GAME)window.Fa
 // Camera-only raster movement. No changes to projection or collision coordinates.
 function speedShakeIntensity(kmh,limit){return limit>0?Math.pow(clamp((kmh/limit-.95)/.05,0,1),1.5):0;}
 function racing(dt=0){
- const shake=paused||gameOver||dt<=0?0:2*speedShakeIntensity(CrimeRushSpeed.toDisplaySpeed(driveVelocity),window.CrimeRushDrivingLab?.effectiveSpeedLimit?.()??CrimeRushSpeed.limitKmh());
+ const shake=paused||gameOver||dt<=0?0:1*speedShakeIntensity(CrimeRushSpeed.toDisplaySpeed(driveVelocity),window.CrimeRushDrivingLab?.effectiveSpeedLimit?.()??CrimeRushSpeed.limitKmh());
  // Slight overscan avoids exposing unpainted canvas edges. HUD is separate DOM.
  c.save();try{if(shake>0){const dx=Math.round(shake*(.65*Math.sin(t*53)+.35*Math.sin(t*91))),dy=Math.round(shake*(.7*Math.sin(t*67)+.3*Math.sin(t*113)));c.translate(W/2+dx,H/2+dy);c.scale(1+4*shake/Math.min(W,H),1+4*shake/Math.min(W,H));c.translate(-W/2,-H/2);}
 
@@ -41,7 +41,7 @@ function racing(dt=0){
  if(!paused)DriveExhaust.updateDust(dt,dustSpeed,dustContacts,height,atmosphere?.wet??0,player.signedAngle??0);
  CrimeRushRainAmbience.updateShoulder(window.PreviewAudio,paused?0:dustSpeed,dustContacts.length);
  const audibleTraffic=window.CrimeRushRoadRuntime?.trafficEnabled()?window.CrimeRushRoadRuntime.trafficSnapshot().cars:traffic.map(v=>({z:v.z,lane:v.lane+(v.offset||0),direction:v.opposite?-1:1,speedKmh:v.motionSpeed??v.cruiseSpeed??65}));
- CrimeRushRainAmbience.updateScene(window.PreviewAudio,CrimeRushEnvironment.get(),dustSpeed,audibleTraffic,pp.lane,pp.z,!paused&&!gameOver&&!document.hidden,CrimeRushInstruments.getRpm(),drivePressed('ArrowUp')&&!braking?1:braking?.05:.25,CrimeRushInstruments.getGear());
+ CrimeRushRainAmbience.updateScene(window.PreviewAudio,CrimeRushEnvironment.get(),dustSpeed,audibleTraffic,pp.lane,pp.z,!paused&&!gameOver&&!document.hidden,CrimeRushInstruments.getRpm(),drivePressed('ArrowUp')&&!braking?1:braking?.05:.25,CrimeRushInstruments.getGear(),window.CrimeRushT1R13Drive?.drivingPassport?.()?.engineTone??'classic');
 
  if(!paused&&(t1Effects||asset?.naturalWidth))DriveSparks.update(dt,driveVelocity,t1Effects?.centerX??pos,groundY,t1Effects?.height??height,t1Effects?.width??(poseLayout?.visibleWidth??asset.width/asset.height*height),player.flip,player.nativeId?player.keyAngle:(Number(player.name.split('-')[1])||0));
  if(!paused)DriveWind.update(dt,CrimeRushSpeed.toDisplaySpeed(driveVelocity),t1Effects?.centerX??pos,groundY,t1Effects?.width??(asset?.naturalWidth?(poseLayout?.visibleWidth??asset.width/asset.height*height):0),t1Effects?.height??height,document.getElementById("windFx").checked,DriveRain.isStorm()?3:DriveRain.current()==='clear'?.5:1);

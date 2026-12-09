@@ -32,11 +32,11 @@ def verify():
     ap.add_argument("--variant",type=Path)
     args=ap.parse_args()
     files=REF["generationArchive"]["files"]
-    require(len(files)==10 and len(set(files))==10 and set(files)=={v["file"] for v in REF["views"]}, "Reference list mismatch")
+    require(len(files)==5 and len(set(files))==5 and set(files)=={v["file"] for v in REF["views"]}, "Reference list mismatch")
     z=zipfile.ZipFile(args.variant) if args.variant else None
     try:
         if z:
-            require(len(z.namelist())==10 and set(z.namelist())==set(files) and z.testzip() is None, "ZIP must contain exactly the ten root files")
+            require(len(z.namelist())==5 and set(z.namelist())==set(files) and z.testzip() is None, "ZIP must contain exactly the five root files")
         else:
             require({p.name for p in (ROOT/REF["bodyDirectory"]).glob("*.webp")}==set(files), "Missing or extra canonical assets")
         for v in REF["views"]:
