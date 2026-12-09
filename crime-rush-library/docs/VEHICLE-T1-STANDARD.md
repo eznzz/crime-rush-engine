@@ -35,3 +35,31 @@ All scenes consume the shared wheel module and T1 compositor; scene code must ne
 ## Individual vehicle passport
 
 `maxSpeedKmh`: 80–155 km/h (default 140); `personalPlate`: null or six uppercase Latin letters/digits, personal vehicle only; `engineTone`: `classic`, `bass`, `deep-bass` (default classic). NPC plates remain generated. Motor layers follow RPM and load; all engine layers use half the previous master gain. Existing body geometry, lighting, suspension and wheel calibration are preserved.
+
+## Production workflow — the only active T1 generation manifest
+
+The currently exposed Vehicle Lab registration is for derivative variants of Master White, with exact decoded alpha equality across all five files. It does **not** accept arbitrary independent silhouettes. Yaichnitsa is a separately integrated model with pinned original bytes; its artwork must not be overwritten. For a genuinely independent model, agree its geometry and integration first; perform individual wheel, arch, lighting and physics calibration. Never claim the generator alone has validated yaw or alpha.
+
+1. Select the five original Master White reference files from the canonical folder above. Specify model name, unique lowercase ID, color and trim; do not alter reference geometry for local variants.
+2. Generate exactly the five views listed above using the prompt below. Export individual static lossless WebP (one VP8L frame); do not substitute a different view by renaming it.
+3. Pack only the five named files at ZIP root, maximum 32 MiB. No PNG, folders, preview, JSON or duplicate files in the generation ZIP. Preserve approved source bytes; never re-encode the published master.
+4. In Vehicle Lab, register a local variant, check all five views and both mirrors, tune visible wheel contacts, arches, optics, suspension and passport. Export a body-only ZIP or a separate review ZIP (five bodies plus calibration.json). Local storage/export does not publish to GitHub. No supported automatic LIBRARY installer is assumed.
+5. For publication use reviewed repository changes: model folder, vehicle.json, artwork.json, original sprite files, catalog/manifest registration and physics profile as applicable. Validate exact filenames, decoded size/alpha, artwork hashes, all five passport/lighting entries, original master integrity, runtime registration, full CI and manual review. Preserve existing models and frozen STANCE RUSH.
+
+## Copy-ready generation prompt
+
+```text
+Create one consistent T1 vehicle body set for CRIME RUSH ENGINE 2.0 / Vehicle Lab Standard T1 v1.
+Subject: [model, year, color and approved trim]. For a new local variant use the five supplied original Master White images as the mandatory geometric and alpha reference; change paint and permitted surface detail only. Do not invent a new silhouette. An independent silhouette requires separate approval, calibration and integration outside the current local registration workflow.
+Output exactly five separate static lossless WebP images, each 600 × 256 RGBA, transparent exterior, common registration anchor (300,240), reference render height 199 px, orthographic target. Preserve scale, proportions, panel seams, wheel openings, transparent and partially transparent pixels and the position of lenses. For a recolor preserve decoded alpha at every pixel exactly; do not resize, crop, threshold, re-register or shift the reference.
+body-side-90.webp — exact side profile, nose left.
+body-front-00.webp — straight front.
+body-front-turn-01.webp — front, subtle target yaw 3°.
+body-rear-00.webp — straight rear.
+body-rear-turn-01.webp — rear, subtle target yaw 3°; follow the supplied reference orientation.
+Use restrained pixel-art detail, thin natural contours, natural highlights and restrained chrome. Side front headlamp is a narrow convex vertical silver/cool-gray lens, no red; separate amber indicators. Rear lens red, thin chrome surround, no glow. Do not add wheels, tires, license plate text, exhaust pipe, smoke, baked shadows, illuminated beams, external scenery, captions, watermarks or contact sheets. The runtime generates wheels, plate, light masks, shadows and effects separately. No additional angles or mirrored duplicates. Package the five files in the root of one ZIP, without folders, previews or JSON. Validate lossless encoding, canvas, alpha and consistency after generation; the prompt alone does not certify geometric yaw or pixel equality.
+```
+
+## Expected output and acceptance
+
+A ZIP whose file list exactly equals `generationArchive.files` in [t1.json](../vehicles/standards/t1.json). The body images alone contain no runtime effects. Use the actual [Master White originals](../vehicles/t1/t1-master-white/sprites/) and [Yaichnitsa originals](../vehicles/t1/t1-yaichnitsa/sprites/) as visual references, not generated substitutes. The published model has its own `vehicle.json` and `artwork.json`; the generation ZIP does not contain these files. Existing local review records are not production releases. Validate with `tools/verify-t1-r13.py`, catalog, unit and browser/release CI; owner visual approval remains mandatory.

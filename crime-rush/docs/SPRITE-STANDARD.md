@@ -1,14 +1,5 @@
-# Reference sprite standard
+# Sprite resources — current contracts
 
-All identifiers are lowercase ASCII; UI labels are in registry.js. The local catalog maps semantic roles to actual paths; registry is the single source for display names, pair associations and legacy aliases. Character files: front.webp, front-quarter.webp, side.webp (runtime role aliases man-front, man, man-side retained). Personal vehicles: front.webp, front-quarter.webp, side.webp, rear.webp, rear-05.webp, rear-10.webp, rear-15.webp, rear-20.webp, rear-30.webp, rear-40.webp when present. Traffic uses its existing actual angle roles. Missing optional angles are not synthesized. Images are byte-identical to the approved source WebP files. Original shared game catalog is unchanged.
+For all new procedural T1 vehicle artwork use the sole [T1 generation manifest and prompt](../../crime-rush-library/docs/VEHICLE-T1-STANDARD.md) and [machine profile](../../crime-rush-library/vehicles/standards/t1.json). Exactly five original body views, lossless WebP, 600 × 256 RGBA. No other generation standard applies.
 
-- governor (Губернатор) / pobeditel (Победитель)
-- tosha (Тоша) / sputnik (Спутник)
-- schoolboy (Школьник) / yaichnitsa (Яичница)
-- alex (Алекс) / vasilek (Василёк)
-
-The local asset library loads only this catalog. The game retains its separate original roster and identifiers. Brake-light compatibility accepts both old and new identifiers. Standalone pages use local fonts, icons and road assets; launch via HTTP for reliable browser behavior.
-
-Friend-traffic status also uses display names when the local asset library is active.
-
-Traffic identifiers are brand-neutral: `traffic-01`, `traffic-02`. New traffic models use sequential numeric IDs.
+Existing Legacy precomposed vehicle and traffic sprites are compatibility resources only, not templates for new T1 cars. Preserve their bytes, identifiers and lookup/mirroring behavior; consult the existing registry and catalog for actual paths. Existing character sprite roles front, front-quarter and side are unchanged. Identifiers are lowercase ASCII; the registry owns display labels and aliases. The frozen STANCE RUSH game is not a production target for T1.
