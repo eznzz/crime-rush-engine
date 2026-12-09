@@ -22,3 +22,6 @@ if(vlsInput){
  window.addEventListener('keyup',e=>driveInput.key(e.key,false));
 }
 window.CrimeRushDriveInput=Object.freeze({sample:()=>vlsInput?driveInput.sample():Object.freeze({gas:drivePressed('ArrowUp'),brake:drivePressed('ArrowDown'),steer:Number(drivePressed('ArrowRight')||keys.d)-Number(drivePressed('ArrowLeft')||keys.a)}),clear:clearDriveInput});
+
+// Shared discrete actions, independent of the continuous steering key state.
+window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||window.CrimeRushOrientation?.blocked()||document.getElementById('settingsDialog')?.open||['INPUT','SELECT','TEXTAREA','BUTTON','A'].includes(e.target?.tagName)||e.target?.isContentEditable)return;const key=e.key.toLowerCase();if(key==='h'){e.preventDefault();window.PreviewAudio?.play('horn');}else if(key==='l'){const r=window.CrimeRushT1R13Drive;if(!r?.selectedId())return;const current=r.lightingSnapshot();if(!current)return;e.preventDefault();const mode=current.mode??current.settings?.mode??current.state?.mode;r.configureLighting({mode:mode==='off'?'low':'off'});}});

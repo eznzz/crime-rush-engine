@@ -20,3 +20,6 @@ c.reset();assert.deepEqual(c.collisionSnapshot(),{count:0,last:null});assert.thr
 {const sim=T.create(S.WORLD_PER_KMH),player={z:650,lane:.25,halfWidth:.13,stopped:true};let horns=0;for(let i=0;i<600;i++)assert.deepEqual(sim.step(1/60,0,player,{obstacles:[{type:'roadwork',z:650,lane:.75,depth:30}],onHorn:()=>horns++}),[]);assert.ok(horns>=1&&horns<=4);assert.ok(sim.snapshot()[0].z<=604+1e-8);}
 
 {const sim=T.create(S.WORLD_PER_KMH),player={z:1000,lane:-.25,halfWidth:.13,stopped:true};for(let i=0;i<600;i++)assert.deepEqual(sim.step(1/60,0,player,{obstacles:[{type:'roadwork',z:1000,lane:-.75,depth:30}]}),[]);assert.ok(sim.snapshot()[2].z>=1046-1e-8);}
+
+// A moving slower player must be followed, even when the adjacent lane is blocked.
+{const sim=T.create(S.WORLD_PER_KMH),dt=1/60,travel=25*S.WORLD_PER_KMH*dt,player={z:650,lane:.25,halfWidth:.13,stopped:false};for(let i=0;i<600;i++){assert.deepEqual(sim.step(dt,travel,player,{obstacles:[{type:'roadwork',z:650,lane:.75,depth:30}]}),[]);const car=sim.snapshot()[0];assert.ok(car.z<=604+1e-8);}assert.ok(sim.snapshot()[0].speedKmh<=25.1);}
