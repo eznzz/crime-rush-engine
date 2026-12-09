@@ -2,3 +2,5 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 assert.match(read('crime-rush/mission-lab/index.html'),/compat\|\|CrimeRushMissionModel.nativeMission\(m\)/);assert.match(read('crime-rush/engine/scenes/host.js'),/mission-lab\/\?compat=legacy/);
 
 assert.ok(entries.some(e=>e.href==='../vehicle-lab/'));assert.ok(!entries.some(e=>e.href==='../scene-lab/road/'));assert.ok(read('crime-rush/sandbox/index.html').includes('../acceptance/'));
+
+assert.ok(!read('crime-rush/sandbox/index.html').includes('Vehicle Lab Standard ·'));assert.match(read('crime-rush/sandbox/index.html'),/Игровые модули/);
