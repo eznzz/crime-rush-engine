@@ -1,0 +1,32 @@
+{
+  "id": "classic-01",
+  "title": "Классика 1",
+  "type": "t2",
+  "typeVersion": 1,
+  "status": "experimental-geometry-draft",
+  "reference": {
+    "id": "t1-master-white",
+    "commit": "65a2c1296b7e111d57c4f99260a996997f93f4b2",
+    "reviewedViews": [
+      "side-90",
+      "front-00",
+      "rear-00",
+      "rear-turn-05"
+    ]
+  },
+  "source": {
+    "generator": "source/build-master.mjs",
+    "model": "source/vehicle.glb",
+    "generatedAtBuild": true
+  },
+  "textures": {
+    "guide": "textures/body-uv.png",
+    "base": "textures/body-base.png",
+    "mask": "textures/body-mask.png",
+    "width": 512,
+    "height": 512
+  },
+  "hardpoints": "rig/hardpoints.json",
+  "runtime2d": null,
+  "notes": "Provisional visual dimensions, not physics calibration. Blender source, refined body contours, seams, cabin details and visual acceptance pending."
+}
