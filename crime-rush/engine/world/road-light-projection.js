@@ -9,7 +9,7 @@ function geometry(project,{lane,z,angle=0,mode,anchors,profile,direction=1,roadB
  if(mode!=='low'&&mode!=='high')return [];
  validate(profile);if(typeof project!=='function'||![lane,z,angle].every(finite)||z<0||![-1,1].includes(direction)||!Array.isArray(anchors)||anchors.length>2||anchors.some(a=>!finite(a)))throw Error('Invalid beam pose');
  if(!anchors.length)return [];
- const s=profile[mode],front=Math.max(0,z+direction*profile.frontOffset),steer=Math.tan(clamp(angle,-20,20)*Math.PI/180)/600;
+ const s={...profile[mode],range:profile[mode].range*.5},front=Math.max(0,z+direction*profile.frontOffset),steer=Math.tan(clamp(angle,-20,20)*Math.PI/180)/600;
  // Both lamps share the same road slices. Only lateral lamp offsets differ.
  const slices=[];for(let i=0;i<=profile.segments;i++){
   const t=i/profile.segments,depth=Math.max(0,front+direction*t*s.range),p=project(depth),bounds=roadBounds(depth);
@@ -35,7 +35,7 @@ function draw(c,project,options){
  const paint=(rows,fraction)=>{c.beginPath();for(let i=0;i<rows.length;i++){const r=rows[i],x=clamp(r.center-r.halfWidth*fraction,r.min,r.max);if(i===0)c.moveTo(x,r.y);else c.lineTo(x,r.y);}for(let i=rows.length-1;i>=0;i--){const r=rows[i];c.lineTo(clamp(r.center+r.halfWidth*fraction,r.min,r.max),r.y);}c.closePath();c.fill();};
  const bandAlpha=band=>1-Math.pow(1-alpha,(2*(p.edgeBands-band)+1)/(p.edgeBands*p.edgeBands));
  c.save();try{c.globalCompositeOperation='screen';c.fillStyle=gradient;for(const rows of beams){for(let band=p.edgeBands;band>=1;band--){c.globalAlpha=bandAlpha(band);paint(rows,band/p.edgeBands);}if(env.reflection>0){c.globalAlpha=alpha*env.reflection;paint(rows,env.reflectionWidth);}}}finally{c.restore();}
- return {mode,beams:beams.length,range:s.range,environment:env};
+ return {mode,beams:beams.length,range:s.range*.5,environment:env};
 }
 const api=Object.freeze({validate,geometry,ribbon,atmosphereFactors,transmission,draw});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadLightProjection=api;
 })(globalThis);
