@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "t5-kosmich",
+  "title": "Космич",
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "type": "t5",
+  "typeVersion": 1,
+  "status": "staged-pixel-revalidation-required",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240,
+    "origin": "top-left",
+    "boundsConvention": "right/bottom exclusive",
+    "rgbaOrder": "row-major RGBA uint8",
+    "alphaOrder": "row-major uint8"
+  },
+  "geometry": {
+    "camera": "orthographic target",
+    "yawStatus": "target only; actual geometry not certified",
+    "widthComparison": "bounding rectangle of dimensional model, not silhouette acceptance",
+    "sideNose": "left",
+    "mirror": "whole assembly; x pixel index = 599-x; bbox x = 600-x-width",
+    "rearYaw": [
+      0,
+      3
+    ],
+    "frontYaw": [
+      0,
+      3
+    ],
+    "roadPositions": 3
+  },
+  "bodyDirectory": "sprites",
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp"
+    ],
+    "count": 5,
+    "maxBytes": 33554432,
+    "encoding": "static WebP Lossless VP8L"
+  },
+  "artworkPolicy": {
+    "alpha": "Exact decoded alpha equality for recolors of the selected approved model; no thresholding, resizing or re-registration. Independent models require separate approved geometry and calibration.",
+    "master": "Preserve exact approved reference bytes. Do not re-encode or overwrite the master.",
+    "optics": "Two round silver/cool-gray main headlights, one per side, in a black rectangular grille surround with horizontal chrome bars and fine vertical grille slats. Separate small amber lamps beneath outer headlights. Rear: narrow upright tapered red lenses above outboard ends of horizontal rectangular red lamp assemblies, with clear inboard reverse-lens sections. Preserve lens geometry and placement across views; no baked emission. A single auxiliary round lamp is optional only with explicit approval.",
+    "style": "Thin natural contours, restrained highlights, open transparent wheel arches; no wheels, exhaust, baked shadows, glow or background.",
+    "runtime": "Individual wheel, suspension, arch, lighting and physics calibration required; runtime effects separate; artwork acceptance does not certify yaw."
+  },
+  "views": [
+    {
+      "id": "side-90",
+      "file": "body-side-90.webp",
+      "targetYaw": 90,
+      "bytes": 89300,
+      "gitBlobSHA1": "910a0651715f01f11e2888bc17c8f0dd98d9291f"
+    },
+    {
+      "id": "front-00",
+      "file": "body-front-00.webp",
+      "targetYaw": 0,
+      "bytes": 72022,
+      "gitBlobSHA1": "97f40cdc0435209d32f35b6ee51d9e837fdbefd0"
+    },
+    {
+      "id": "front-turn-01",
+      "file": "body-front-turn-01.webp",
+      "targetYaw": 3,
+      "bytes": 75292,
+      "gitBlobSHA1": "569aac05a974d2291a8058ec30a13cccbe8d8504"
+    },
+    {
+      "id": "rear-00",
+      "file": "body-rear-00.webp",
+      "targetYaw": 0,
+      "bytes": 63274,
+      "gitBlobSHA1": "4930d0f76ece6b1ed6059c9799f01adadba55633"
+    },
+    {
+      "id": "rear-turn-01",
+      "file": "body-rear-turn-01.webp",
+      "targetYaw": 3,
+      "bytes": 69394,
+      "gitBlobSHA1": "597241221daf1ac91a4579d9f97d35579aa94de2"
+    }
+  ],
+  "integrityPolicy": "git-blob-sha1-pinned; decoded pixel validation pending",
+  "sourceCommit": "a48986cd0f0b8e469514a05ba75216ce2390cb12"
+}
