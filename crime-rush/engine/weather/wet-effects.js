@@ -36,6 +36,16 @@ window.DriveWetFX=(()=>{
   }}
  }
  function drawSpray(c){c.save();for(const p of spray){const fade=1-p.age/p.life;c.globalAlpha=.34*fade;c.fillStyle='#c6d3d5';c.fillRect(Math.round(p.x),Math.round(p.y),p.size,p.size);c.globalAlpha=.15*fade;c.fillStyle='#edf0e9';c.fillRect(Math.round(p.x),Math.round(p.y-1),1,1);}c.restore();}
+ // Small rear-facing spray, projected per vehicle in the depth queue (no extra
+ // persistent NPC particle pools). Phase is stable in world time.
+ function rearSprayStrength(weather,atmosphere){return atmosphere?.dynamic?Math.max(0,Math.min(1,atmosphere.precipitation||0)):weather==='storm'?1:weather==='rain'?.45:0;}
+ function drawRearSpray(c,{x,y,height,width,speed,weather,atmosphere,time=0,seed=0,angle=0}){
+  const power=rearSprayStrength(weather,atmosphere)*Math.max(0,Math.min(1,(speed-5)/60));if(power<=0||height<12)return;
+  c.save();try{const base=c.globalAlpha;for(const side of [-1,1])for(let i=0;i<5;i++){
+   const age=((time*3.2+i*.2+seed*.173+side*.07)%1+1)%1,spread=width*(.23+age*.16),back=height*(.01+age*.19),px=x+side*spread-back*Math.tan(angle*Math.PI/180),py=y+back-Math.sin(age*Math.PI)*height*.055;
+   const size=Math.max(1,Math.round(height*.013*(1+age)));c.globalAlpha=base*power*.38*(1-age);c.fillStyle='#d5e0df';c.fillRect(Math.round(px),Math.round(py),size,Math.max(1,Math.round(size*.65)));
+  }}finally{c.restore();}
+ }
  function drawGlass(c,W,H){c.save();for(const p of glass){const f=Math.min(1,p.age/.25,(p.life-p.age)/.65),x=Math.round(p.x*W),y=Math.round(p.y*H),r=p.r;c.globalAlpha=.25*f;c.fillStyle='#172d39';c.fillRect(x-r,y-1,r*2+1,3);c.fillRect(x-r+1,y-2,r*2-1,5);c.globalAlpha=.19*f;c.fillStyle='#c5dce4';c.fillRect(x-r+1,y-2,r,1);c.fillRect(x-r,y-1,1,2);c.globalAlpha=.35*f;c.fillStyle='#e5eef1';c.fillRect(x-1,y-2,1,1);c.globalAlpha=.12*f;c.fillRect(x+1,y+2,1,2);}c.restore();}
- return {update,drawSpray,drawGlass,reset};
+ return {update,drawSpray,drawRearSpray,rearSprayStrength,drawGlass,reset};
 })();
