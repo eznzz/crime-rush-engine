@@ -64,6 +64,25 @@ function silhouetteArchPixels(body,width,height,view,profile){
  }
  return out;
 }
+// Individually traced polygons in original sprite coordinates. Only transparent
+// pixels inside a bounded opening may receive backing; opaque artwork is immutable.
+function validateArchMask(polygons,width=600,height=256){
+ if(!Array.isArray(polygons)||polygons.length>4||polygons.some(p=>!Array.isArray(p)||p.length<3||p.length>32||p.some(q=>!Array.isArray(q)||q.length!==2||!q.every(Number.isInteger)||q[0]<0||q[0]>=width||q[1]<0||q[1]>=height)))throw Error('Invalid manual arch mask');
+ return polygons;
+}
+function manualArchPixels(body,width,height,polygons){
+ validateArchMask(polygons,width,height);
+ const out=new Uint8ClampedArray(width*height*4);
+ for(const polygon of polygons){
+  const left=Math.min(...polygon.map(p=>p[0])),right=Math.max(...polygon.map(p=>p[0])),top=Math.min(...polygon.map(p=>p[1])),bottom=Math.max(...polygon.map(p=>p[1]));
+  for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){
+   let inside=false;for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){const [ax,ay]=polygon[i],[bx,by]=polygon[j];if((ay>y+.5)!==(by>y+.5)&&x+.5<(bx-ax)*(y+.5-ay)/(by-ay)+ax)inside=!inside;}
+   const k=(y*width+x)*4;if(!inside||body[k+3])continue;
+   out[k]=35;out[k+1]=39;out[k+2]=43;out[k+3]=255;
+  }
+ }
+ return out;
+}
 function contactGeometry(model,profile){const p=profile.contactProjection;if(!p||!['referenceTrackPx','referenceHalfTrackLane','referenceWheelbasePx','referenceWheelbaseWorld'].every(k=>Number.isFinite(p[k])&&p[k]>0))throw Error('Invalid contact projection');
  const track=id=>{const w=geometry(model.wheels,model.views[id],profile.wheelProjection);if(w.length!==2)throw Error('Invalid axle contact geometry');return Math.abs(w[0].x-w[1].x);};
  const side=geometry(model.wheels,model.views[profile.wheelProjection.sideView],profile.wheelProjection),f=side.find(w=>w.id.startsWith('F')),r=side.find(w=>w.id.startsWith('R'));if(!f||!r)throw Error('Missing wheelbase geometry');
@@ -86,5 +105,5 @@ function wheel(g,w,id,phase,speed){const side=id===profile.sideView,outer=w.x+w.
 
 return Object.freeze({draw:wheel,clear:renderer.clear,stats:renderer.stats});
 }
-const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
+const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
 })(globalThis);
