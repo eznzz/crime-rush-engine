@@ -20,13 +20,16 @@
     "generatedAtBuild": true
   },
   "textures": {
-    "guide": "textures/body-uv.png",
-    "base": "textures/body-base.png",
-    "mask": "textures/body-mask.png",
+    "directory": "textures",
+    "guide": "body-uv",
+    "base": "body-base",
+    "mask": "body-mask",
+    "format": "png",
     "width": 512,
-    "height": 512
+    "height": 512,
+    "generatedAtBuild": true
   },
   "hardpoints": "rig/hardpoints.json",
   "runtime2d": null,
-  "notes": "Provisional visual dimensions, not physics calibration. Blender source, refined body contours, seams, cabin details and visual acceptance pending."
+  "notes": "Provisional visual dimensions, not physics calibration. Blender source, refined body contours, seams, cabin details and visual acceptance pending. Generated paths are build recipe outputs, not published catalog resources."
 }
