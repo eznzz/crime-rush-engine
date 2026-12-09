@@ -24,6 +24,16 @@ function racing(dt=0){
  const player=displayedPlayerFrame(pos,groundY),baseHeight=PLAYER_CAR_SCALE*((groundY-hy)/(H-hy))*ref,height=(t1Preview||player.calibrated)?CrimeRushVehiclePose.playerBase(baseHeight):SpriteLibrary.drivePlayerHeight(I,player.name,baseHeight,player.visualAngle),asset=I[player.name],poseLayout=player.calibrated?CrimeRushVehiclePose.layout(player,pos,groundY,height):null;
  if(t1Preview){const surface=window.CrimeRushSurfaceState,geometry=t1Preview.contactGeometry?.();let roughness=0;if(surface&&geometry&&window.CrimeRushDrivingLab?.shoulderPermission?.()?.active){const half=Math.max(geometry.frontHalfTrackLane,geometry.rearHalfTrackLane);roughness=clamp((Math.abs(renderPlayerLane)+half-1)/.08,0,1);}t1Preview.tick(paused?0:dt,CrimeRushSpeed.toDisplaySpeed(driveVelocity),roughness);}
  const t1Effects=t1Preview?.effects(player,pos,groundY,height);
+ const dustGeometry=t1Preview?.contactGeometry?.(),dustSurface=window.CrimeRushSurfaceState,dustSpeed=CrimeRushSpeed.toDisplaySpeed(driveVelocity),dustContacts=[];
+ if(dustGeometry&&dustSurface&&Math.abs(renderPlayerLane)>.5&&window.CrimeRushDrivingLab?.shoulderPermission?.()?.active){
+  for(const [axis,offset,half] of [['front',dustGeometry.wheelbaseWorld,dustGeometry.frontHalfTrackLane],['rear',0,dustGeometry.rearHalfTrackLane]])for(const side of [-1,1]){
+   const lane=renderPlayerLane+side*half,z=pp.z+offset,world=distance+z,environment=window.CrimeRushMissionBridge?.worldRoute?.()?.at(world)??CrimeRushEnvironment.get();
+   const sample=dustSurface.sample(world,lane,environment,{shoulderAt:at=>CrimeRushEnvironmentModel.allowsShoulderExit(environment)&&sceneryControls.soil.checked&&CrimeRushEnvironment.layerAt('soil',at,true)!==false&&!DriveCrossroads.blocked(at)});
+   if(['gravel','soil'].includes(sample.type)){const projection=project(z);dustContacts.push({id:axis+side,x:projection.center+projection.half*lane,y:projection.y});}
+  }
+ }
+ if(!paused)DriveExhaust.updateDust(dt,dustSpeed,dustContacts,height,atmosphere?.wet??0);
+
  if(!paused&&(t1Effects||asset?.naturalWidth))DriveSparks.update(dt,driveVelocity,t1Effects?.centerX??pos,groundY,t1Effects?.height??height,t1Effects?.width??(poseLayout?.visibleWidth??asset.width/asset.height*height),player.flip,player.nativeId?player.keyAngle:(Number(player.name.split('-')[1])||0));
  if(!paused)DriveWind.update(dt,CrimeRushSpeed.toDisplaySpeed(driveVelocity),t1Effects?.centerX??pos,groundY,t1Effects?.width??(asset?.naturalWidth?(poseLayout?.visibleWidth??asset.width/asset.height*height):0),t1Effects?.height??height,document.getElementById("windFx").checked,DriveRain.isStorm()?3:DriveRain.current()==='clear'?.5:1);
  DriveWetFX.update(lab&&atmosphere?.dynamic?dt:paused?0:dt,DriveRain.current(),CrimeRushSpeed.toDisplaySpeed(driveVelocity),W,H,t1Effects?{x:pos,y:groundY,h:height,contacts:t1Effects.contacts}:{asset,x:pos,y:groundY,h:height,flip:player.flip,offset:SpriteLibrary.driveGroundOffset(I,player.name,height),pose:poseLayout,frame:player});
@@ -37,7 +47,7 @@ function racing(dt=0){
   const w=asset.width*height/asset.height,bob=player.playerLoad?0:DriveMotion.bounce(distance,driveVelocity,height,0);
   DriveExhaust.update(dt,driveVelocity,drivePressed('ArrowUp')&&!braking&&!document.getElementById('settingsDialog').open,player,pos,Math.round(poseLayout?.x??(pos-w/2)),Math.round(poseLayout?poseLayout.y+bob:groundY-height+bob+SpriteLibrary.driveGroundOffset(I,player.name,height)),Math.round(poseLayout?.w??w),Math.round(poseLayout?.h??height),groundY,poseLayout?.calibration);
  }
- DriveExhaust.draw(c);
+ DriveExhaust.drawDust(c);DriveExhaust.draw(c);
  c.save();if(impactTime>0)c.translate(Math.round(Math.sin(impactTime*95)*impactDirection*8*impactTime/.36),0);
  if(t1Preview){const sh=t1Preview.shadow?.(player,pos,groundY,height);if(sh)softCarShadow(sh.x,sh.y,sh.rx,sh.ry,true);else softCarShadow(pos,groundY,t1Preview.footprint(player,height)*.52,height*.085,true);t1Preview.draw(c,player,pos,groundY,height,braking&&!paused);}else drawDriveCar(player,pos,groundY,height,0,braking&&!paused,0,SpriteLibrary.driveGroundOffset(I,player.name,height));c.restore();
  if(!t1Preview&&poseLayout&&window.CrimeRushDrivingLab?.overlay?.())CrimeRushVehiclePose.drawOverlay(c,player,poseLayout,pos,groundY);c.restore();},4);
