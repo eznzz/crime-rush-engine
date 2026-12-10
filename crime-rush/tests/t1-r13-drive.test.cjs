@@ -49,3 +49,6 @@ assert.match(R.registration('vehicle-1'),/^[A-Z0-9]{6}$/);assert.equal(R.registr
 {const samples=Array.from({length:120},(_,i)=>i*Math.PI/60),asphalt=samples.map(p=>R.roadVibrationOffset(65,0,p)),shoulder=samples.map(p=>R.roadVibrationOffset(65,1,p));assert.ok(asphalt.includes(1)&&asphalt.includes(0));assert.equal(Math.min(...asphalt),-1);assert.equal(Math.max(...asphalt),1);assert.ok(asphalt.filter(v=>v!==0).length>samples.length/3);for(let i=0;i<samples.length;i++)assert.equal(asphalt[i]+asphalt[(i+60)%120],0);assert.ok(Math.max(...shoulder)>=3&&Math.min(...shoulder)<=-3);assert.ok(samples.every(p=>R.roadVibrationOffset(0,1,p)===0));}
 
 for(const m of cfg.models)for(let a=-15;a<=15;a+=.25){const f=R.select(a,m.rearNose,5,1);assert.ok(['rear-00','rear-turn-01'].includes(f.nativeId));assert.ok(f.index<=1);}
+
+// Uniform 2:1 plate geometry, including narrow and wide calibration rectangles.
+for(const [w,h] of [[53,21],[48,20],[94,23],[30,40],[52,26],[18,26],[1,1]]){const p=R.fitPlate(w,h);assert.equal(p.w/p.h,2);assert.ok(p.w<=w&&p.h<=h);assert.ok(Math.abs(p.w-w)<1e-9||Math.abs(p.h-h)<1e-9);}
