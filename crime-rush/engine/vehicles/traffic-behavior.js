@@ -56,9 +56,9 @@ function observeTrafficNear(car,prev,pp,oldPP){
 }
 function passingContact(car,prev,pp,oldPP){
  const frame=DriveTraffic.sameDirectionFrame(car.model,car.lane+(car.offset||0),trafficAvailable),a=frame&&I[frame.name];
- if(!a?.naturalWidth)return false;
+ if(!a?.naturalWidth&&!window.CrimeRushRoadRuntime?.friendRenderer(car.model))return false;
  const lane=car.lane+car.offset;
- const p=passingProjection(car.z,lane),h=TRAFFIC_CAR_SCALE*p.q*SpriteLibrary.driveReferenceHeight(I),w=a.width/a.height*h;
+ const p=passingProjection(car.z,lane),h=TRAFFIC_CAR_SCALE*p.q*SpriteLibrary.driveReferenceHeight(I),w=a?.naturalWidth?a.width/a.height*h:h;
  const dx=p.x-pp.px,oldX=passingProjection(prev,lane).x-oldPP.px;
  const current=trafficCollisionBounds(car,car.z),previous=trafficCollisionBounds(car,prev);
  const touching=horizontalOverlap(pp,current)||horizontalOverlap(oldPP,previous)||(Math.min(pp.left- current.right,oldPP.left-previous.right)<0&&Math.min(current.left-pp.right,previous.left-oldPP.right)<0);
