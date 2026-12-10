@@ -11,19 +11,19 @@
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,
-    "design": "W07",
+    "design": "W03",
     "rimColor": "#969b9d",
-    "tireStyle": "T01",
+    "tireStyle": "T02",
     "front": {
-      "rimDiameterInch": 18,
-      "tireOuterDiameterMm": 577,
-      "tireWidthMm": 232,
+      "rimDiameterInch": 13,
+      "tireOuterDiameterMm": 515,
+      "tireWidthMm": 175,
       "outwardOffsetMm": 0
     },
     "rear": {
-      "rimDiameterInch": 18,
-      "tireOuterDiameterMm": 568,
-      "tireWidthMm": 260,
+      "rimDiameterInch": 14,
+      "tireOuterDiameterMm": 515,
+      "tireWidthMm": 185,
       "outwardOffsetMm": 0
     }
   },
@@ -135,7 +135,7 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 435,
+          "x": 423,
           "ground": 224,
           "face": 0.12,
           "dir": 1,
@@ -144,7 +144,7 @@
         },
         {
           "id": "FR",
-          "x": 174,
+          "x": 186,
           "ground": 240,
           "face": 0.15,
           "dir": 1,
@@ -153,7 +153,7 @@
         },
         {
           "id": "FL",
-          "x": 401,
+          "x": 386.173,
           "ground": 240,
           "face": 0.15,
           "dir": 1,
@@ -221,7 +221,7 @@
       "wheels": [
         {
           "id": "RR",
-          "x": 193,
+          "x": 199,
           "ground": 240,
           "face": 0,
           "dir": -1,
@@ -230,7 +230,7 @@
         },
         {
           "id": "RL",
-          "x": 407,
+          "x": 400.84,
           "ground": 240,
           "face": 0,
           "dir": 1,
@@ -265,7 +265,7 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 443,
+          "x": 435.065,
           "ground": 224,
           "face": 0.12,
           "dir": 1,
@@ -274,7 +274,7 @@
         },
         {
           "id": "RR",
-          "x": 167,
+          "x": 190.604,
           "ground": 240,
           "face": 0.15,
           "dir": 1,
@@ -283,7 +283,7 @@
         },
         {
           "id": "RL",
-          "x": 414,
+          "x": 397,
           "ground": 240,
           "face": 0.15,
           "dir": 1,
