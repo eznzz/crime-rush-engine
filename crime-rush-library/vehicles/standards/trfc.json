@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "trfc",
+  "typeVersion": 1,
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "calibrationEnabled": true,
+  "runtimeIntegration": {
+    "enabled": false
+  },
+  "role": "traffic-only",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240
+  },
+  "referenceHeight": 199,
+  "models": [
+    {
+      "id": "trfc-bus-pazik",
+      "scale": 2,
+      "beacon": null
+    },
+    {
+      "id": "trfc-kalinka",
+      "scale": 1,
+      "beacon": null
+    },
+    {
+      "id": "trfc-police1",
+      "scale": 1,
+      "beacon": {
+        "supported": true,
+        "defaultEnabled": false,
+        "mode": "alternating-red-blue",
+        "periodSeconds": 1
+      }
+    },
+    {
+      "id": "trfc-priora-blue",
+      "scale": 1,
+      "beacon": null
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "trfc-kalinka",
+  "title": "Калинка",
+  "type": "trfc",
+  "typeVersion": 1,
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "status": "calibration-draft-owner-uploaded",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240
+  },
+  "bodyDirectory": "sprites",
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp"
+    ],
+    "count": 5
+  },
+  "views": [
+    {
+      "id": "side-90",
+      "file": "body-side-90.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 94560,
+      "gitBlobSHA1": "013583b86e4670adae31ce18b55ba976607d6a1a",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "front-00",
+      "file": "body-front-00.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 53794,
+      "gitBlobSHA1": "0965d9e3750a5710082ad5b5ead952c088ac7f44",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "front-turn-01",
+      "file": "body-front-turn-01.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 66944,
+      "gitBlobSHA1": "d30854731153c0f9b703f99665cd239201f4ad78",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "rear-00",
+      "file": "body-rear-00.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 53850,
+      "gitBlobSHA1": "cbd5625944baae9f2d0964e911605dcd3623026b",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "rear-turn-01",
+      "file": "body-rear-turn-01.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 72400,
+      "gitBlobSHA1": "20aedbe9a94ead03549f5c67d46292d0f2115300",
+      "format": "WebP Lossless"
+    }
+  ],
+  "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
+  "sourceCommit": "a8719e9062c1a8430cf63afe16f3fb0da98d66c6"
+}
