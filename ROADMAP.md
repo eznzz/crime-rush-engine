@@ -36,3 +36,6 @@ Canvas 2D — единственный активный компоновщик; 
 
 ### TRFC road runtime candidate
 - Four TRFC in native road traffic; bus scales draw/shadow/contact envelope ×2. Police source-clipped red/blue beacon with on/off preview and encounter state. Personal roster excluded from ordinary native traffic. Preserve existing friend event mechanics; extend its roster separately. Legacy compatibility remains separate. CI and owner visual acceptance required.
+
+### Native friend event candidate
+- Reuse DriveTraffic.createPassing, existing rare probability and shuffled bag, contact/observe/avoid callbacks. Native pool is the seven personal passports minus current player; TRFC excluded. Friend-only adapter suppresses legacy ordinary spawn in native mode. Load via shared runtime and render new rear views. Legacy path unchanged.

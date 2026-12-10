@@ -56,16 +56,16 @@ window.DriveTraffic=(()=>{
   return {cars,reset,step};
  }
  // Passing cars enter from behind the camera and yield before the player's occupied lanes.
- function createPassing(lanes,random=Math.random,available=()=>true,rareModel=null,rareChance=()=>RARE_CHANCE){
+ function createPassing(lanes,random=Math.random,available=()=>true,rareModel=null,rareChance=()=>RARE_CHANCE,options={}){
   const START=-155,END=1460,GUARD=65;
   const cars=lanes.map(lane=>({lane,z:START,delay:0,model:null,active:false,hit:false,offset:0}));
   let friendBag=[],friendRoster='';
-  const ordinary=()=>chooseModel(available,false,random);
+  const ordinary=()=>options.friendOnly?null:chooseModel(available,false,random);
   const choose=()=>{
    const pool=rareModel?[...new Set(rareModel())]:[];
    const signature=pool.slice().sort().join('|');
    if(signature!==friendRoster){friendRoster=signature;friendBag=[];}
-   if(pool.length&&pool.every(id=>available('drive:'+id+':rear')&&rareAngle(id,available))&&random()<Math.max(0,Math.min(1,Number(rareChance())||0))){
+   if(pool.length&&pool.every(id=>options.ready?options.ready(id):available('drive:'+id+':rear')&&rareAngle(id,available))&&random()<Math.max(0,Math.min(1,Number(rareChance())||0))){
     if(!friendBag.length)friendBag=pool.slice();
     return friendBag.splice(Math.min(friendBag.length-1,Math.floor(random()*friendBag.length)),1)[0];
    }
@@ -82,7 +82,7 @@ window.DriveTraffic=(()=>{
     if(twoWay&&car.lane<=0)continue;
     if(car.delay>0){car.delay=Math.max(0,car.delay-dt);continue;}
     const blocked=Math.abs(car.lane+car.offset-playerLane)<=.25+halfWidth;
-    if(!car.active){if(blocked)continue;car.cruiseSpeed=cruise(random);car.slow=random()<.25;car.speedFactor=car.slow?.85+random()*.10:.98+random()*.10;const entryAdvance=(speedFor(car)-playerSpeed)*3*dt;if(Math.abs(entryAdvance)<1e-9)continue;car.model=choose();if(!car.model)continue;car.z=entryAdvance<0?END:START;car.active=true;}
+    if(!car.active){if(blocked)continue;car.cruiseSpeed=cruise(random);car.slow=random()<.25;car.speedFactor=car.slow?.85+random()*.10:.98+random()*.10;const entryAdvance=(speedFor(car)-playerSpeed)*3*dt;if(Math.abs(entryAdvance)<1e-9)continue;car.model=choose();if(!car.model){if(options.friendOnly)respawn(car);continue;}car.z=entryAdvance<0?END:START;car.active=true;}
     const advance=(speedFor(car)-playerSpeed)*3*dt;
     // A player-car change in the test drive must not leave its old NPC clone visible.
     if(rareModel&&!MODELS.includes(car.model)&&!rareModel().includes(car.model)){car.model=ordinary();if(!car.model){respawn(car);continue;}}
