@@ -8,3 +8,6 @@ const S=require('../engine/renderer/surface.js');function canvas(){const calls=[
 
 // Nested state scopes recover even when a drawing callback throws.
 {let nativeDepth=0,transform=0;const stack=[],ctx={save(){stack.push(transform);nativeDepth++;},restore(){transform=stack.pop();nativeDepth--;}};const guard=S.stateGuard(ctx);assert.throws(()=>guard.scope(()=>{transform=10;ctx.save();transform=20;throw Error('injected layer fault');}),/injected layer fault/);assert.equal(nativeDepth,0);assert.equal(transform,0);assert.deepEqual(guard.stats(),{depth:0,repairs:1});guard.scope(()=>{transform=5;guard.scope(()=>{ctx.save();transform=9;});assert.equal(transform,5);});assert.equal(transform,0);assert.equal(nativeDepth,0);assert.throws(()=>guard.scope(()=>ctx.restore()),/crossed render scope/);assert.equal(nativeDepth,0);}
+
+// Guard construction and completed scopes must not replace native methods outside drawing.
+{const ctx={save(){},restore(){}};const save=ctx.save,restore=ctx.restore,g=S.stateGuard(ctx);assert.equal(ctx.save,save);assert.equal(ctx.restore,restore);g.scope(()=>{assert.notEqual(ctx.save,save);ctx.save();ctx.restore();});assert.equal(ctx.save,save);assert.equal(ctx.restore,restore);assert.throws(()=>g.scope(()=>{ctx.save();throw Error('fault');}),/fault/);assert.equal(ctx.save,save);assert.equal(ctx.restore,restore);assert.equal(g.stats().depth,0);}

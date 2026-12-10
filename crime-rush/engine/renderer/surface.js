@@ -9,6 +9,19 @@ function create(canvas,images={}){
  return Object.freeze({context:ctx,poly,rect,img,sprite});
 }
 // Protect the owned context from unbalanced nested saves in failing layers.
-function stateGuard(ctx){const save=ctx.save.bind(ctx),restore=ctx.restore.bind(ctx);let depth=0,floor=0,repairs=0;ctx.save=()=>{save();depth++;};ctx.restore=()=>{if(depth<=floor){repairs++;throw Error('Canvas restore crossed render scope');}restore();depth--;};function scope(fn){const parent=floor,start=depth;ctx.save();floor=depth;try{return fn();}finally{if(depth!==start+1)repairs++;while(depth>start){restore();depth--;}floor=parent;}}return Object.freeze({scope,stats:()=>({depth,repairs})});}
+function stateGuard(ctx){
+ const nativeSave=ctx.save,nativeRestore=ctx.restore,save=nativeSave.bind(ctx),restore=nativeRestore.bind(ctx);
+ let depth=0,floor=0,repairs=0,active=false;
+ function trackedSave(){save();depth++;}
+ function trackedRestore(){if(depth<=floor){repairs++;throw Error('Canvas restore crossed render scope');}restore();depth--;}
+ function scope(fn){
+  const outer=!active;
+  if(outer){ctx.save=trackedSave;ctx.restore=trackedRestore;active=true;}
+  const parent=floor,start=depth;
+  try{trackedSave();floor=depth;return fn();}
+  finally{if(depth!==start+1)repairs++;while(depth>start){restore();depth--;}floor=parent;if(outer){active=false;ctx.save=nativeSave;ctx.restore=nativeRestore;}}
+ }
+ return Object.freeze({scope,stats:()=>({depth,repairs})});
+}
 const api=Object.freeze({create,stateGuard});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushSurface=api;
 })(globalThis);
