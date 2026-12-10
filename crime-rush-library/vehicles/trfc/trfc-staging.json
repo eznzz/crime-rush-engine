@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "type": "trfc",
+  "runtimeEnabled": false,
+  "models": [
+    {
+      "id": "trfc-bus-pazik",
+      "title": "Пазик",
+      "scale": 2,
+      "role": "traffic-only",
+      "status": "source-staged",
+      "beacon": null,
+      "views": [
+        {
+          "path": "vehicles/trfc/trfc-bus-pazik/body-front-00.webp",
+          "bytes": 44190,
+          "gitBlobSHA1": "911d6ad6bac7f7c3744c98bdec38b588356d7125"
+        },
+        {
+          "path": "vehicles/trfc/trfc-bus-pazik/body-front-turn-01.webp",
+          "bytes": 70070,
+          "gitBlobSHA1": "b41e57f85779f3b9841b2e7a2b888bd5d3626799"
+        },
+        {
+          "path": "vehicles/trfc/trfc-bus-pazik/body-rear-00.webp",
+          "bytes": 38876,
+          "gitBlobSHA1": "08928cd4ef4c5c2d3b7ff880d64d420fd4376f60"
+        },
+        {
+          "path": "vehicles/trfc/trfc-bus-pazik/body-rear-turn-01.webp",
+          "bytes": 68760,
+          "gitBlobSHA1": "c549c82dfd1bc3a3c87490f5ffd30c34d471289d"
+        },
+        {
+          "path": "vehicles/trfc/trfc-bus-pazik/body-side-90.webp",
+          "bytes": 92644,
+          "gitBlobSHA1": "7172886d287b8476fd51389b1e8b43fd51322007"
+        }
+      ]
+    },
+    {
+      "id": "trfc-kalinka",
+      "title": "Калинка",
+      "scale": 1,
+      "role": "traffic-only",
+      "status": "source-staged",
+      "beacon": null,
+      "views": [
+        {
+          "path": "vehicles/trfc/trfc-kalinka/body-front-00.webp",
+          "bytes": 53794,
+          "gitBlobSHA1": "0965d9e3750a5710082ad5b5ead952c088ac7f44"
+        },
+        {
+          "path": "vehicles/trfc/trfc-kalinka/body-front-turn-01.webp",
+          "bytes": 66944,
+          "gitBlobSHA1": "d30854731153c0f9b703f99665cd239201f4ad78"
+        },
+        {
+          "path": "vehicles/trfc/trfc-kalinka/body-rear-00.webp",
+          "bytes": 53850,
+          "gitBlobSHA1": "cbd5625944baae9f2d0964e911605dcd3623026b"
+        },
+        {
+          "path": "vehicles/trfc/trfc-kalinka/body-rear-turn-01.webp",
+          "bytes": 72400,
+          "gitBlobSHA1": "20aedbe9a94ead03549f5c67d46292d0f2115300"
+        },
+        {
+          "path": "vehicles/trfc/trfc-kalinka/body-side-90.webp",
+          "bytes": 94560,
+          "gitBlobSHA1": "013583b86e4670adae31ce18b55ba976607d6a1a"
+        }
+      ]
+    },
+    {
+      "id": "trfc-police1",
+      "title": "Полиция 1",
+      "scale": 1,
+      "role": "traffic-only",
+      "status": "source-staged",
+      "beacon": {
+        "supported": true,
+        "defaultEnabled": false,
+        "mode": "alternating-red-blue",
+        "periodSeconds": 1
+      },
+      "views": [
+        {
+          "path": "vehicles/trfc/trfc-police1/body-front-00.webp",
+          "bytes": 51054,
+          "gitBlobSHA1": "dd1977d0dc286ef0a7630c02fa73644ec1cfad7f"
+        },
+        {
+          "path": "vehicles/trfc/trfc-police1/body-front-turn-01.webp",
+          "bytes": 56414,
+          "gitBlobSHA1": "5a6b9fb23889bb60fa7ce8f2af79390cc4aa1d57"
+        },
+        {
+          "path": "vehicles/trfc/trfc-police1/body-rear-00.webp",
+          "bytes": 51152,
+          "gitBlobSHA1": "a264f6e26f09bef4f48bf39f3c6928cedc7548b6"
+        },
+        {
+          "path": "vehicles/trfc/trfc-police1/body-rear-turn-01.webp",
+          "bytes": 59704,
+          "gitBlobSHA1": "9e96f4b3f35bb37091a572e419688befe5750a8c"
+        },
+        {
+          "path": "vehicles/trfc/trfc-police1/body-side-90.webp",
+          "bytes": 96484,
+          "gitBlobSHA1": "8de52d6849ba85844e1fb747d95406d923e6d4e6"
+        }
+      ]
+    },
+    {
+      "id": "trfc-priora-blue",
+      "title": "Приора синяя",
+      "scale": 1,
+      "role": "traffic-only",
+      "status": "source-staged",
+      "beacon": null,
+      "views": [
+        {
+          "path": "vehicles/trfc/trfc-priora-blue/body-front-00.webp",
+          "bytes": 50198,
+          "gitBlobSHA1": "8c42a01f63831db92fea5077581b42774312820a"
+        },
+        {
+          "path": "vehicles/trfc/trfc-priora-blue/body-front-turn-01.webp",
+          "bytes": 63482,
+          "gitBlobSHA1": "dcaaed96552cfb2880a2cd21842a9f80418b67bc"
+        },
+        {
+          "path": "vehicles/trfc/trfc-priora-blue/body-rear-00.webp",
+          "bytes": 46930,
+          "gitBlobSHA1": "e90be0d2aac908bc2d9c9fe6e3cb16f3f41b8009"
+        },
+        {
+          "path": "vehicles/trfc/trfc-priora-blue/body-rear-turn-01.webp",
+          "bytes": 62692,
+          "gitBlobSHA1": "74466fe4a635bbf913dd15a1a5d3d5eef5853e28"
+        },
+        {
+          "path": "vehicles/trfc/trfc-priora-blue/body-side-90.webp",
+          "bytes": 80314,
+          "gitBlobSHA1": "f8ec35d34c1828365d4978a00610c8250fc38f97"
+        }
+      ]
+    }
+  ]
+}
