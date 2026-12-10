@@ -17,3 +17,6 @@ for(const side of [-1,1]){const one=S.shoulderBounds({...boundsInput,available:(
 for(const environment of ['forest','industrial']){const lane=1+S.shoulder(1000,1).gravelEnd*.7;assert.equal(S.sample(1000,lane,environment,{shoulderAt:()=>true}).type,'gravel');assert.equal(S.sample(1000,lane,environment,{shoulderAt:()=>false}).type,'unsupported');}
 
 {const limited=S.shoulderBounds({...boundsInput,outerAt:(_w,side)=>side===1?1.02:Infinity});assert.ok(limited.max<=1.02-boundsInput.halfWidth+1e-9);assert.equal(P.shoulderDriving.maxOuterLane,1.08);}
+
+// Crossroads remain paved at shoulder offset; divided road uses real boundaries.
+{const j={...boundsInput,junctionAt:()=>true,blocked:()=>true,available:()=>false};const v=S.shoulderBounds(j);assert.ok(v.active&&v.max>.84);assert.deepEqual(S.sample(1000,1.04,'rural',{junctionAt:()=>true}),{type:'asphalt',load:0});for(const lane of [.5,1.2,1.6])assert.deepEqual(S.sample(1000,lane,'motorway',{roadAt:()=>({level:2,inner:.23,outer:1.73,shoulder:1.95})}),{type:'asphalt',load:0});}
