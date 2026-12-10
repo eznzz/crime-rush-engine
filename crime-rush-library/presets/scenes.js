@@ -21,13 +21,14 @@ window.CrimeRushScenePresets={
         {
           "id": "car",
           "kind": "vehicles",
-          "sprite": "pobeditel",
-          "view": "side",
-          "x": 473,
+          "sprite": "t2-pobeditel",
+          "view": "side-90",
+          "x": 494,
           "y": 416,
-          "height": 112,
+          "height": 150,
           "z": 20,
-          "shadow": true
+          "shadow": true,
+          "mirror": false
         },
         {
           "id": "character",
@@ -36,7 +37,7 @@ window.CrimeRushScenePresets={
           "view": "man-side",
           "x": 218,
           "y": 418,
-          "height": 166,
+          "height": 183,
           "z": 21,
           "shadow": true,
           "animation": {

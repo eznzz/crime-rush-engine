@@ -25,6 +25,8 @@ window.CrimeRushGarageConfig=Object.freeze({
     "carNight": "0",
     "pose": "man-side"
   },
+  // Native garage geometry is shared with the published Scene Lab preset.
+  "nativeActors": Object.freeze(Object.fromEntries(window.CrimeRushScenePresets.presets.find(p=>p.id==="garage").actors.map(a=>[a.id,Object.freeze({...a})]))),
   "actors": {
     "car": {
       "x": 473,
