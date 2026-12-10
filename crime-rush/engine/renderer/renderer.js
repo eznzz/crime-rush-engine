@@ -13,6 +13,7 @@ function racing(dt=0){
  const ref=SpriteLibrary.driveReferenceHeight(I);
  const twoWay=trafficMode.value==='two';
  const pp=playerTrafficPosition();
+ if(window.__crimeRushHitboxOverlay&&lab){queue(-1000,()=>{const h=window.CrimeRushT1R13Drive?.getConfig()?.hitbox??CrimeRushHitbox.defaults(),z=pp.z,half=pp.halfWidth;CrimeRushHitbox.draw(c,h.points.map(([u,v])=>{const q=project(Math.max(0,z+v*18));return [q.center+q.half*(pp.lane+u*half*2),q.y];}));},99);}
  const motorwayLab=lab&&CrimeRushEnvironment.get()==='motorway';const traffic=window.CrimeRushRoadRuntime?.trafficEnabled()?window.CrimeRushRoadRuntime.friendCars():lab&&!window.CrimeRushRoadLab.trafficEnabled()?[]:motorwayLab?CrimeRushMotorwayTraffic.preview(distance,t,depth,!!window.CrimeRushDrivingLab?.active()).filter(v=>twoWay||!v.opposite):passing.visible(twoWay,pp.z,pp.lane,pp.halfWidth).concat(twoWay?oncoming.cars:[]);
  function drawTraffic(v){
  const {lane,z,opposite,model}=v;const renderLane=lane+(v.offset||0);
