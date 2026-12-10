@@ -1,15 +1,15 @@
-let lastDriveError='';function reportDriveError(e){if(!CRIME_RUSH_GAME)window.FailrunLoading?.fail('Ошибка отрисовки сцены: '+String(e));const msg=String(e);if(msg!==lastDriveError){lastDriveError=msg;console.error('Drive scene:',e);}}
+const driveCanvasGuard=CrimeRushSurface.stateGuard(c);let driveRenderErrors=0,lastDriveError='';window.CrimeRushRenderIntegrity={snapshot:()=>({errors:driveRenderErrors,lastError:lastDriveError,...driveCanvasGuard.stats(),width:W,rasterWidth:cv.width,world:distance})};function reportDriveError(e){driveRenderErrors++;if(!CRIME_RUSH_GAME)window.FailrunLoading?.fail('Ошибка отрисовки сцены: '+String(e));const msg=String(e);if(msg!==lastDriveError){lastDriveError=msg;console.error('Drive scene:',e);}}
 // Camera-only raster movement. No changes to projection or collision coordinates.
 function speedShakeIntensity(kmh,limit){return limit>0?Math.pow(clamp((kmh/limit-.95)/.05,0,1),1.5):0;}
 function racing(dt=0){
  const shake=paused||gameOver||dt<=0?0:1*speedShakeIntensity(CrimeRushSpeed.toDisplaySpeed(driveVelocity),window.CrimeRushDrivingLab?.effectiveSpeedLimit?.()??CrimeRushSpeed.limitKmh());
  // Slight overscan avoids exposing unpainted canvas edges. HUD is separate DOM.
- c.save();try{if(shake>0){const dx=Math.round(shake*(.65*Math.sin(t*53)+.35*Math.sin(t*91))),dy=Math.round(shake*(.7*Math.sin(t*67)+.3*Math.sin(t*113)));c.translate(W/2+dx,H/2+dy);c.scale(1+4*shake/Math.min(W,H),1+4*shake/Math.min(W,H));c.translate(-W/2,-H/2);}
+ driveCanvasGuard.scope(()=>{c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=false;if(shake>0){const dx=Math.round(shake*(.65*Math.sin(t*53)+.35*Math.sin(t*91))),dy=Math.round(shake*(.7*Math.sin(t*67)+.3*Math.sin(t*113)));c.translate(W/2+dx,H/2+dy);c.scale(1+4*shake/Math.min(W,H),1+4*shake/Math.min(W,H));c.translate(-W/2,-H/2);}
 
  const layers=[];const queue=(z,draw,priority=0)=>{if(Number.isFinite(z))layers.push({z,draw,priority});};
  const lab=!!window.CrimeRushRoadLab,session=!!window.CrimeRushAtmosphereSession?.enabled();if(lab||session){const p=CrimeRushAtmosphere.tick(lab||!paused?dt:0);if(p)CrimeRushRainAmbience.update(window.PreviewAudio,p.dynamic?p.precipitation:({clear:0,rain:.4,storm:1}[p.rain]||0));else CrimeRushRainAmbience.stop();}
- const landStart=performance.now();c.save();try{landscape(queue);}catch(e){reportDriveError(e);}finally{c.restore();window.CrimeRushPerformance?.landscape(performance.now()-landStart);}
- try{if(!window.CrimeRushRoadLab||window.CrimeRushRoadLab.eventsPreview()){RoadObstacles.draw(c,project,distance,I,queue,trafficMode.value==='two');DriveMedkits.draw(c,project,distance,queue);DriveRepairKits.draw(c,project,distance,queue);window.CrimeRushFuelPickups?.draw(c,project,distance,queue);}}catch(e){reportDriveError(e);}
+ const landStart=performance.now();try{driveCanvasGuard.scope(()=>landscape(queue));}catch(e){reportDriveError(e);}finally{window.CrimeRushPerformance?.landscape(performance.now()-landStart);}
+ try{driveCanvasGuard.scope(()=>{if(!window.CrimeRushRoadLab||window.CrimeRushRoadLab.eventsPreview()){RoadObstacles.draw(c,project,distance,I,queue,trafficMode.value==='two');DriveMedkits.draw(c,project,distance,queue);DriveRepairKits.draw(c,project,distance,queue);window.CrimeRushFuelPickups?.draw(c,project,distance,queue);}});}catch(e){reportDriveError(e);}
  const ref=SpriteLibrary.driveReferenceHeight(I);
  const twoWay=trafficMode.value==='two';
  const pp=playerTrafficPosition();
@@ -67,7 +67,7 @@ function racing(dt=0){
  // Painter's algorithm: every upright object shares one world-depth queue.
  const paintStart=performance.now();layers.sort((a,b)=>b.z-a.z||a.priority-b.priority);
  c.save();c.imageSmoothingEnabled=false;
- for(const layer of layers){c.save();try{c.globalAlpha=1;layer.draw();}catch(e){reportDriveError(e);}finally{c.restore();}}
+ for(const layer of layers){try{driveCanvasGuard.scope(()=>{c.globalAlpha=1;layer.draw();});}catch(e){reportDriveError(e);}}
  c.restore();c.globalAlpha=1;window.CrimeRushPerformance?.painter(performance.now()-paintStart,layers.length);
  
  const rainPerf=window.CrimeRushPerformance,rainMeasuring=rainPerf?.capturing?.(),rainStart=rainMeasuring?performance.now():0;DriveRain.draw(c,lab&&atmosphere?.dynamic?dt:paused?0:dt,W,H,CrimeRushSpeed.toDisplaySpeed(driveVelocity));
@@ -75,5 +75,5 @@ function racing(dt=0){
  DriveMedkits.drawNotice(c,pos,groundY-height-9);
  if(impactTime>0){const f=impactTime/.36;c.save();c.globalAlpha=.24*f;c.fillStyle='#ff402c';c.fillRect(0,0,W,H);c.globalAlpha=.9*f;for(let i=0;i<12;i++){const a=i*Math.PI/6,rad=18+(1-f)*95;rect(i%2?'#ffdd8b':'#fff3ca',pos+Math.cos(a)*rad,groundY-height*.65+Math.sin(a)*rad,3+Math.round(4*f),3);}c.restore();}
  if(gameOver){c.save();c.fillStyle='#171620bb';c.fillRect(0,H*.38,W,H*.24);c.textAlign='center';c.font='22px BeetlePixel, monospace';c.fillStyle='#f0bc79';c.fillText(({both:'АВАРИЯ',driver:'ВОДИТЕЛЬ НЕ МОЖЕТ ПРОДОЛЖАТЬ',vehicle:'КРИТИЧЕСКАЯ НЕИСПРАВНОСТЬ'}[CrimeRushDamage.reason()]||'ПОЕЗДКА ЗАВЕРШЕНА'),W/2,H*.47);c.font='12px BeetlePixel, monospace';c.fillText((CRIME_RUSH_GAME?'Поездка завершена':'Восстановите состояние в настройках'),W/2,H*.54);c.restore();}
-}finally{c.restore();}
+});
 }

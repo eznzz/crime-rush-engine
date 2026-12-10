@@ -3,15 +3,16 @@ const PLAYER_CAR_SCALE=CrimeRushWorld.playerScale,TRAFFIC_CAR_SCALE=CrimeRushWor
 const LANE_COUNT=CrimeRushWorld.lanes,LANE_CENTERS=Array.from({length:LANE_COUNT},(_,i)=>-1+(2*i+1)/LANE_COUNT),LANE_SEPARATORS=[-.5,.5],FOG_DEPTH=CrimeRushWorld.fogDepth;
 function motorwayLabActive(){return !!window.CrimeRushRoadLab&&window.CrimeRushEnvironment?.get()==='motorway';}
 const roadProjection=CrimeRushProjectionState.create();
-let frameCurve=null,frameRoute=null,frameSegments=null,frameMotorway=false,frameDistance=NaN,frameWidth=NaN;
-function prepareRoadFrame(){frameRoute=window.CrimeRushMissionBridge?.worldRoute?.()||null;frameSegments=frameRoute?.segments()||null;frameMotorway=motorwayLabActive();frameDistance=distance;frameWidth=W;frameCurve=window.CrimeRushDrivingLab?.cameraFrame?.(distance)??null;roadProjection.prepare({distance,width:W,height:H,horizon:hy,curve:frameCurve,segments:frameSegments,motorway:frameMotorway,layout:window.CrimeRushRoadLayout,curvature:CrimeRushRoadCurvature});}
-function ensureRoadFrame(){if(frameDistance!==distance||frameWidth!==W)prepareRoadFrame();}
+let frameCurve=null,frameRoute=null,frameSegments=null,frameMotorway=false,frameDistance=NaN,frameWidth=NaN,frameRouteRevision=-1;
+function prepareRoadFrame(){frameRoute=window.CrimeRushMissionBridge?.worldRoute?.()||null;frameSegments=frameRoute?.segments()||null;frameRouteRevision=frameRoute?.revision?.()??-1;frameMotorway=motorwayLabActive();frameDistance=distance;frameWidth=W;frameCurve=window.CrimeRushDrivingLab?.cameraFrame?.(distance)??null;roadProjection.prepare({distance,width:W,height:H,horizon:hy,curve:frameCurve,segments:frameSegments,motorway:frameMotorway,layout:window.CrimeRushRoadLayout,curvature:CrimeRushRoadCurvature});}
+function ensureRoadFrame(){const route=window.CrimeRushMissionBridge?.worldRoute?.()||null;if(frameDistance!==distance||frameWidth!==W||frameMotorway!==motorwayLabActive()||frameRoute!==route||frameRouteRevision!==(route?.revision?.()??-1))prepareRoadFrame();}
+function roadsideOuter(z){return routeGeometryActive()||motorwayLabActive()?routeRoadGeometry(distance+Math.max(0,z)).outer:1;}
 function routeRoadGeometry(world){ensureRoadFrame();return roadProjection.geometry(world);}
 function routeGeometryActive(){return !!window.CrimeRushMissionBridge?.worldRoute?.();}
 function physicalLane(z,lane){return routeGeometryActive()?lane+Math.sign(lane)*routeRoadGeometry(distance+Math.max(0,z)).inner:lane;}
 function logicalLane(z,lane){return routeGeometryActive()?Math.sign(lane)*Math.max(0,Math.abs(lane)-routeRoadGeometry(distance+Math.max(0,z)).inner):lane;}
 function project(z){ensureRoadFrame();return roadProjection.project(z);}
-function roadHorizonX(){return frameCurve?CrimeRushRoadCurvature.vanishing(frameCurve,W):W/2;}
+function roadHorizonX(){ensureRoadFrame();return frameCurve?CrimeRushRoadCurvature.vanishing(frameCurve,W):W/2;}
 function motorwayPreviewPlayerX(base,z,halfWidth){if(routeGeometryActive()){const p=project(z),g=routeRoadGeometry(distance+z);if(g.level<=0)return base;return clamp(base,p.center+p.half*(g.inner+halfWidth),p.center+p.half*(g.outer-halfWidth));}if(!motorwayLabActive())return base;const p=project(z),g=window.CrimeRushRoadLayout.at(distance+z);if(g.level===0)return base;const bounds=window.CrimeRushMotorwayTraffic.bounds(distance+z,halfWidth);return clamp(base,p.center+p.half*bounds.min,p.center+p.half*bounds.max);}
 function roadPoint(z,lane){const p=project(z);return [p.center+p.half*lane,p.y]}
 function strip(z1,z2,a,b,color){const p=project(z1),q=project(z2);poly(color,[p.center+p.half*a,p.y],[p.center+p.half*b,p.y],[q.center+q.half*b,q.y],[q.center+q.half*a,q.y])}

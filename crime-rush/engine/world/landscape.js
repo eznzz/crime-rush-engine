@@ -66,7 +66,7 @@ function drawDriveGrain(variable,atmosphere,optimized=false){
 }
 function landscape(queue){
  window.CrimeRushFuelPickups?.prepareAccess(distance-2000,distance+FOG_DEPTH+2000);
- c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';const currentSky=CrimeRushAtmosphere.get(),skyCached=nativeSkyCacheEnabled&&!!window.CrimeRushT1R13Drive?.active(),skyPerf=window.CrimeRushPerformance,skyMeasuring=skyPerf?.capturing?.(),skyStart=skyMeasuring?performance.now():0;if(currentSky?.dynamic)CrimeRushSky.draw(c,W,H,hy,currentSky,skyCached);else c.drawImage(driveBackdrop,0,0,W,H);
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';const currentSky=CrimeRushAtmosphere.get(),skyCached=nativeSkyCacheEnabled&&!!window.CrimeRushT1R13Drive?.active(),skyPerf=window.CrimeRushPerformance,skyMeasuring=skyPerf?.capturing?.(),skyStart=skyMeasuring?performance.now():0;if(currentSky?.dynamic)CrimeRushSky.draw(c,W,H,hy,currentSky,skyCached);else c.drawImage(driveBackdrop,0,0,W,H);
  const skyAtmosphere=CrimeRushAtmosphere.get();if(skyAtmosphere)CrimeRushSky.animate(c,W,H,hy,skyAtmosphere,t,skyCached);if(skyMeasuring)skyPerf.sky(performance.now()-skyStart);
  CrimeRushEnvironment.ground(c,W,H,hy,project,driveRoadDepths,skyAtmosphere,distance);
  if(routeGeometryActive()||sceneryControls.fields.checked)DriveScenery.ground(c,project,distance,depth,W,queue);
@@ -83,7 +83,7 @@ function landscape(queue){
  // Stable world-space grain: the road and grass move toward the camera.
  const first=Math.floor(distance/14),last=Math.ceil((distance+depth)/14);
  if(routeGeometryActive()||sceneryControls.grass.checked)for(let i=last;i>=first;i--){const z=i*14-distance;if(z<0||z>depth||CrimeRushEnvironment.layerAt('grass',distance+z,true)===false||DriveCrossroads.blocked(distance+z,25))continue;const p=project(z),q=p.q;if(q<.035)continue;
-  for(const side of [-1,1])for(let j=0;j<5;j++){if(window.CrimeRushFuelPickups?.accessAt(distance+z,side))continue;const n=i*71+j*13+side*37,offset=(1.25+hash(n)*5.4)*p.half,xx=p.center+side*offset;if(xx<0||xx>W)continue;rect(hash(n+3)>.5?'#768246':'#3f4725',xx,p.y,Math.max(1,Math.round((3+hash(n+2)*6)*q)),Math.max(1,Math.round(2*q)))}
+  for(const side of [-1,1])for(let j=0;j<5;j++){if(window.CrimeRushFuelPickups?.accessAt(distance+z,side))continue;const n=i*71+j*13+side*37,offset=(roadsideOuter(z)+.25+hash(n)*5.4)*p.half,xx=p.center+side*offset;if(xx<0||xx>W)continue;rect(hash(n+3)>.5?'#768246':'#3f4725',xx,p.y,Math.max(1,Math.round((3+hash(n+2)*6)*q)),Math.max(1,Math.round(2*q)))}
  }
  // Pixel aggregate: retain the same world-space samples and draw order.
  const atmosphere=CrimeRushAtmosphere.get(),perf=window.CrimeRushPerformance,measuring=perf?.capturing?.(),grainStart=measuring?performance.now():0;
