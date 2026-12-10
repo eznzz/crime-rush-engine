@@ -52,3 +52,7 @@ for(const m of cfg.models)for(let a=-15;a<=15;a+=.25){const f=R.select(a,m.rearN
 
 // Uniform 2:1 plate geometry, including narrow and wide calibration rectangles.
 for(const [w,h] of [[53,21],[48,20],[94,23],[30,40],[52,26],[18,26],[1,1]]){const p=R.fitPlate(w,h);assert.equal(p.w/p.h,2);assert.ok(p.w<=w&&p.h<=h);assert.ok(Math.abs(p.w-w)<1e-9||Math.abs(p.h-h)<1e-9);}
+
+// Ground anchoring is a whole-assembly translation, not a passport mutation.
+for(const grounds of [[240,240],[222,222],[230,213.5,230],[235,228.5,235.6],[205,205]]){const wheels=grounds.map((ground,i)=>({x:100+i*100,ground}));const before=JSON.stringify(wheels);for(const h of [99.5,199,398])for(const mirror of [false,true]){const contacts=R.projectContacts(wheels,mirror,300,500,h);assert.ok(Math.abs(Math.max(...contacts.map(p=>p.y))-500)<1e-9);for(let i=0;i<grounds.length;i++)assert.ok(Math.abs(contacts[i].y-500-(grounds[i]-Math.max(...grounds))*h/199)<1e-9);}assert.equal(JSON.stringify(wheels),before);}
+{const W=require('../engine/vehicles/wheel-runtime.js'),body=new Uint8ClampedArray(16*16*4);body[(5*16+5)*4+3]=96;body[(6*16+6)*4+3]=255;const mask=W.manualArchPixels(body,16,16,[[[3,3],[10,3],[10,10],[3,10]]]);assert.equal(mask[(5*16+5)*4+3],255);assert.equal(mask[(6*16+6)*4+3],0);assert.equal(mask[(2*16+2)*4+3],0);}
