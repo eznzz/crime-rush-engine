@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),H=require('../engine/vehicles/hitbox.js');assert.deepEqual(H.validate(H.defaults()),H.defaults());for(const points of [[[0,0],[1,1],[0,1],[1,0]],[[0,0],[1,0],[.5,.2],[0,1]],[[0,0],[1,0],[1,0],[0,1]]])assert.throws(()=>H.validate({schemaVersion:1,points}));console.log('hitbox validation PASS');
