@@ -29,7 +29,7 @@ async function open(library,id){
  const instance=root.CrimeRushT1R13Drive.createInstance(),directory=new URL('./',library);
  try{if(!await instance.prepare(d.id,directory.href,{libraryURL:directory}))throw Error('Vehicle loading cancelled: '+id);}catch(e){instance.dispose();throw e;}
  function load(view){try{check(view);return Promise.resolve();}catch(e){return Promise.reject(e);}}
- function frame(view,opts={}){check(view);return instance.renderView(view,{rotation:opts.phase??0,kmh:opts.speed??0,bob:opts.bodyBob??0,brake:!!opts.brake,debug:!!opts.debug,mirror:!!opts.mirror,atmosphere:opts.atmosphere??null});}
+ function frame(view,opts={}){check(view);return instance.renderView(view,{rotation:opts.phase??0,kmh:opts.speed??0,bob:opts.bodyBob??0,brake:!!opts.brake,debug:!!opts.debug,mirror:!!opts.mirror,atmosphere:opts.atmosphere??null,beaconEnabled:!!opts.beaconEnabled,beaconTime:opts.beaconTime??0});}
  function capture(view,opts={}){
   const source=frame(view,opts),{width,height,anchorX,anchorY}=d.canvas,image=document.createElement('canvas');image.width=width;image.height=height;
   const g=image.getContext('2d');g.drawImage(source,0,0);const pixels=g.getImageData(0,0,width,height).data;let left=width,right=-1;

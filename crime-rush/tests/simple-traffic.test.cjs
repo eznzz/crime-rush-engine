@@ -25,3 +25,5 @@ c.reset();assert.deepEqual(c.collisionSnapshot(),{count:0,last:null});assert.thr
 {const sim=T.create(S.WORLD_PER_KMH),dt=1/60,travel=25*S.WORLD_PER_KMH*dt,player={z:650,lane:.25,halfWidth:.13,stopped:false};for(let i=0;i<600;i++){assert.deepEqual(sim.step(dt,travel,player,{obstacles:[{type:'roadwork',z:650,lane:.75,depth:30}]}),[]);const car=sim.snapshot()[0];assert.ok(car.z<=604+1e-8);}assert.ok(sim.snapshot()[0].speedKmh<=25.1);}
 
 assert.deepEqual(before.map(c=>c.modelId),T.models);assert.equal(before.find(c=>c.modelId==='trfc-bus-pazik').scale,2);assert.equal(before.find(c=>c.modelId==='trfc-police1').beaconEnabled,true);
+
+const R=require('../engine/vehicles/t1-r13/drive-preview.js');assert.equal(R.beaconPhase(false,0),null);assert.equal(R.beaconPhase(true,.25),'red');assert.equal(R.beaconPhase(true,.75),'blue');
