@@ -1,10 +1,10 @@
 // Road obstacles: independent world-space slots and one impact per object.
 window.RoadObstacles=(()=>{
  const assetBase=new URL('../../../crime-rush-library/assets/',document.currentScript.src);
- const SLOT=480,LOOK=1800,SIZE=1.4,SIGN_LEAD=40,TYPES={
+ const SLOT=480,LOOK=1800,SIZE=1.4,TRACTOR_SCALE=1.4,WORK_BARRIER_SCALE=.6,SIGN_LEAD=40,TYPES={
   pothole:{width:54,height:15,loss:.18,damage:0,depth:12},
   potholes:{width:94,height:39,loss:.28,damage:0,depth:22},
-  roadwork:{width:325/SIZE,height:174.2/SIZE,loss:1,damage:5,depth:57.2/SIZE,lethal:true},
+  roadwork:{width:325*TRACTOR_SCALE/SIZE,height:174.2*TRACTOR_SCALE/SIZE,loss:1,damage:5,depth:57.2*TRACTOR_SCALE/SIZE,lethal:true},
   tire:{width:42,height:25,loss:.25,damage:.5,depth:14},
   cone:{width:62,height:35,loss:.10,damage:0,depth:9},
   horse:{width:205/SIZE,height:205*254/384/SIZE,loss:1,damage:5,depth:24,lethal:true}
@@ -65,7 +65,7 @@ window.RoadObstacles=(()=>{
     const art=images['obstacle:roadwork'],barrier=images['obstacle:work-barriers'];
     const p=project(Math.max(0,o.z)),x=p.center+p.half*(typeof physicalLane==='function'?physicalLane(o.z,o.lane):o.lane),w=Math.max(1,Math.round(o.width*p.q)),h=art?.naturalWidth?w*art.naturalHeight/art.naturalWidth:0;
     if(h&&o.z>=0&&o.z<=LOOK)queue(o.z,()=>{c.save();c.globalAlpha=.15*(1-RoadsideObjects.groundMist(o.z,project));c.fillStyle='#22251e';c.beginPath();c.ellipse(x,p.y,w*.46,Math.max(1,h*.055),0,0,Math.PI*2);c.fill();RoadsideObjects.groundMistSprite(c,art,x,p.y,w,h,Math.min(1,(LOOK-o.z)/240),o.z,project);c.restore();},3);
-    for(const side of (twoWay&&o.lane<0?[-1,1]:[-1])){const z=o.z+side*65;if(z<0||z>LOOK)continue;const p=project(z),cx=p.center+p.half*(typeof physicalLane==='function'?physicalLane(o.z,o.lane):o.lane),cw=Math.max(1,Math.round(p.half*.5)),ch=Math.max(1,Math.round(barrier?.naturalWidth?cw*barrier.naturalHeight/barrier.naturalWidth:cw*.36));if(!barrier?.naturalWidth)continue;queue(z,()=>{c.save();c.imageSmoothingEnabled=false;RoadsideObjects.groundMistSprite(c,barrier,cx,p.y,cw,ch,Math.min(1,(LOOK-z)/240),z,project);c.restore();},3);}
+    for(const side of (twoWay&&o.lane<0?[-1,1]:[-1])){const z=o.z+side*65;if(z<0||z>LOOK)continue;const p=project(z),cx=p.center+p.half*(typeof physicalLane==='function'?physicalLane(z,o.lane):o.lane),cw=Math.max(1,Math.round(p.half*.5*WORK_BARRIER_SCALE)),ch=Math.max(1,Math.round(barrier?.naturalWidth?cw*barrier.naturalHeight/barrier.naturalWidth:cw*.36));if(!barrier?.naturalWidth)continue;queue(z,()=>{c.save();c.imageSmoothingEnabled=false;RoadsideObjects.groundMistSprite(c,barrier,cx,p.y,cw,ch,Math.min(1,(LOOK-z)/240),z,project);c.restore();},3);}
     continue;
    }
    const p=project(o.z),x=p.center+p.half*(typeof physicalLane==='function'?physicalLane(o.z,o.lane):o.lane),w=Math.max(1,Math.round(o.width*p.q)),a=images['obstacle:'+o.type],h=Math.max(1,Math.round(o.type==='horse'&&a?.naturalWidth?w*a.naturalHeight/a.naturalWidth:o.height*p.q));
