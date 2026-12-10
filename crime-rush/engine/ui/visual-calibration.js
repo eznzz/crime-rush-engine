@@ -10,9 +10,17 @@ function viewport(width,height){
   scale(next,at=[width/2,height/2]){next=clamp(next,1,8);x=at[0]-(at[0]-x)*next/zoom;y=at[1]-(at[1]-y)*next/zoom;zoom=next;constrain();},
   apply(ctx){ctx.translate(x,y);ctx.scale(zoom,zoom);},
   canvasPoint(canvas,event){const r=canvas.getBoundingClientRect();return [(event.clientX-r.left)*width/r.width,(event.clientY-r.top)*height/r.height];},
-  source(p){return [clamp(Math.round((p[0]-x)/zoom),0,width-1),clamp(Math.round((p[1]-y)/zoom),0,height-1)];},
+  unproject(p){return [(p[0]-x)/zoom,(p[1]-y)/zoom];},
+  source(p){return this.unproject(p).map((v,i)=>clamp(Math.round(v),0,(i?height:width)-1));},
   nearest(points,p,radius=9){let best=-1,d=radius/zoom;points.forEach((q,i)=>{const n=Math.hypot(q[0]-p[0],q[1]-p[1]);if(n<d){best=i;d=n;}});return best;}
  };
 }
-root.CrimeRushVisualCalibration=Object.freeze({viewport});
+function transform(pose={},mirror=false,width=600){
+ const {ground=0,dy=0,angleDeg=0,pivotX=0,pivotY=0}=pose,a=angleDeg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+ const matrix=[c,s,-s,c,pivotX-c*pivotX+s*pivotY,pivotY-s*pivotX-c*pivotY+ground+dy];
+ if(mirror){matrix[0]*=-1;matrix[2]*=-1;matrix[4]=width-matrix[4];}
+ const [m,n,o,p,x,y]=matrix,det=m*p-n*o;
+ return {apply(ctx){ctx.transform(...matrix);},forward(q){return [m*q[0]+o*q[1]+x,n*q[0]+p*q[1]+y];},inverse(q){const a=q[0]-x,b=q[1]-y;return [(p*a-o*b)/det,(-n*a+m*b)/det];}};
+}
+root.CrimeRushVisualCalibration=Object.freeze({viewport,transform});
 })(globalThis);
