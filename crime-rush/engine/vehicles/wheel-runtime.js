@@ -70,14 +70,14 @@ function validateArchMask(polygons,width=600,height=256){
  if(!Array.isArray(polygons)||polygons.length>4||polygons.some(p=>!Array.isArray(p)||p.length<3||p.length>32||p.some(q=>!Array.isArray(q)||q.length!==2||!q.every(Number.isInteger)||q[0]<0||q[0]>=width||q[1]<0||q[1]>=height)))throw Error('Invalid manual arch mask');
  return polygons;
 }
-function manualArchPixels(body,width,height,polygons){
+function manualArchPixels(body,width,height,polygons,{sealEdges=false}={}){
  validateArchMask(polygons,width,height);
  const out=new Uint8ClampedArray(width*height*4);
  for(const polygon of polygons){
   const left=Math.min(...polygon.map(p=>p[0])),right=Math.max(...polygon.map(p=>p[0])),top=Math.min(...polygon.map(p=>p[1])),bottom=Math.max(...polygon.map(p=>p[1]));
   for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){
    let inside=false;for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){const [ax,ay]=polygon[i],[bx,by]=polygon[j];if((ay>y+.5)!==(by>y+.5)&&x+.5<(bx-ax)*(y+.5-ay)/(by-ay)+ax)inside=!inside;}
-   const k=(y*width+x)*4;if(!inside||body[k+3])continue;
+   const k=(y*width+x)*4;if(!inside||(sealEdges?body[k+3]===255:body[k+3]!==0))continue;
    out[k]=35;out[k+1]=39;out[k+2]=43;out[k+3]=255;
   }
  }
