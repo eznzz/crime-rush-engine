@@ -255,10 +255,10 @@
       "outwardOffsetMm": 0,
       "manualArchMask": [],
       "plateRect": [
-        275,
-        173,
+        281,
+        133,
         50,
-        19
+        25
       ]
     },
     "rear-turn-01": {
@@ -361,9 +361,9 @@
       ],
       "plateRect": [
         224,
-        173,
+        132,
         48,
-        19
+        25
       ]
     }
   },
