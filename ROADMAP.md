@@ -42,3 +42,6 @@ Canvas 2D — единственный активный компоновщик; 
 
 ### Fleet technical finish: ground contact
 - Normalize the complete native assembly to the lowest calibrated wheel contact, without modifying individual passports or source WebP. Apply the same correction to projected contacts, shadows and all overlays, including police beacons. Seal translucent manual arch edges behind the original body. Regression: 55 views, both mirror states, scaled ground contacts, centered plate aspect preserved. Owner visual/audio acceptance still required.
+
+### Fleet plate and optical regression
+- Extract one authoritative centered plate placement helper, honor explicit per-view plateRect regardless of calibration status, preserve historical fallback. Test all 22 rear views and source-alpha containment of light masks across 55 views. No passport coordinate edits; owner visual alignment acceptance remains pending.
