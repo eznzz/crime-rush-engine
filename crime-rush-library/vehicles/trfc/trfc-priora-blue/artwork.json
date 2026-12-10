@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "trfc-priora-blue",
+  "title": "Приора синяя",
+  "type": "trfc",
+  "typeVersion": 1,
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "status": "calibration-draft-owner-uploaded",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240
+  },
+  "bodyDirectory": "sprites",
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp"
+    ],
+    "count": 5
+  },
+  "views": [
+    {
+      "id": "side-90",
+      "file": "body-side-90.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 80314,
+      "gitBlobSHA1": "f8ec35d34c1828365d4978a00610c8250fc38f97",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "front-00",
+      "file": "body-front-00.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 50198,
+      "gitBlobSHA1": "8c42a01f63831db92fea5077581b42774312820a",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "front-turn-01",
+      "file": "body-front-turn-01.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 63482,
+      "gitBlobSHA1": "dcaaed96552cfb2880a2cd21842a9f80418b67bc",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "rear-00",
+      "file": "body-rear-00.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 46930,
+      "gitBlobSHA1": "e90be0d2aac908bc2d9c9fe6e3cb16f3f41b8009",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "rear-turn-01",
+      "file": "body-rear-turn-01.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 62692,
+      "gitBlobSHA1": "74466fe4a635bbf913dd15a1a5d3d5eef5853e28",
+      "format": "WebP Lossless"
+    }
+  ],
+  "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
+  "sourceCommit": "a8719e9062c1a8430cf63afe16f3fb0da98d66c6"
+}

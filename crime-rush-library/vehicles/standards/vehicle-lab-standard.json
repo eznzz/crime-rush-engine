@@ -37,6 +37,12 @@
       "calibrationEnabled": true,
       "version": 1,
       "profile": "vehicles/standards/t5.json"
+    },
+    "trfc": {
+      "enabled": false,
+      "calibrationEnabled": true,
+      "version": 1,
+      "profile": "vehicles/standards/trfc.json"
     }
   },
   "passportEnvelope": {
