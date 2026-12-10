@@ -31,6 +31,7 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+          node crime-rush/tests/render-startup-browser.cjs
           failed=0
           for suite in browser-smoke mobile-webkit mobile-selection mobile-platform lab-visual-browser driving-workspace-browser scene-lab-browser t1-r13-drive-browser vehicle-registry-browser vehicle-lab-r13-browser simple-traffic-browser world-atmosphere-browser animation-clip-browser native-mission-browser t1-acceptance-browser lighting-masks-browser lighting-emission-browser road-light-projection-browser lighting-performance-browser suspension-performance-browser; do
             echo "::group::$suite"

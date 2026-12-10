@@ -47,7 +47,7 @@ async function start(){
     const mark=performance.now(),interval=lastRender===null?0:f.now-lastRender;lastRender=f.now;root.CrimeRushPerformance?.begin();
     prepareRoadFrame();DriveCrossroads.prepareFrame(distance-3000,distance+FOG_DEPTH+4000);
     if(paused)CrimeRushSystems.clearWarnings();DriveHUD.update(driveVelocity);c.imageSmoothingEnabled=false;
-    racing(Math.min(.05,visualDelta));root.FailrunLoading?.ready();
+    if(racing(Math.min(.05,visualDelta)))root.FailrunLoading?.ready();
     root.CrimeRushPerformance?.record(interval,simulationMs,performance.now()-mark,suspensionMs);simulationMs=0;suspensionMs=0;visualDelta=0;
    },
    snapshot:()=>world.snapshot(),

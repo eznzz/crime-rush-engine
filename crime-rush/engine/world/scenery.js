@@ -102,15 +102,15 @@ window.DriveScenery=(()=>{
   for(const j of DriveCrossroads.visible(distance,depth)){if(hash(j.id*83+613)<.12&&j.center>=distance&&j.center<=distance+depth)objects.push({world:j.center,side:hash(j.id+614)>.5?1:-1,lane:2.05,index:hash(j.id*83+615)<.5?0:2,junction:true});}
   c.save();c.imageSmoothingEnabled=false;
   for(const item of objects){
-   if(window.CrimeRushEnvironment?.layerAt?.('farm',item.world,true)===false||window.CrimeRushFuelPickups?.accessAt(item.world,side,150))continue;const onJunction=DriveCrossroads.blocked(item.world,100);if(onJunction&&!item.junction)continue;
+   if(window.CrimeRushEnvironment?.layerAt?.('farm',item.world,true)===false||window.CrimeRushFuelPickups?.accessAt(item.world,item.side,150))continue;const onJunction=DriveCrossroads.blocked(item.world,100);if(onJunction&&!item.junction)continue;
    const a=farmImages[item.index];if(!a.complete||!a.naturalWidth)continue;
    const z=item.world-distance,p=project(z),w=[370,345,385][item.index]*p.q,h=w*a.naturalHeight/a.naturalWidth;
-   const x=p.center+item.side*Math.max(p.half*item.lane,p.half+w/2+3);
+   const outer=roadsideOuter(z),x=p.center+item.side*Math.max(p.half*(item.lane+outer-1),p.half*outer+w/2+3);
    if(x+w/2<0||x-w/2>W)continue;
    const edge=Math.max(0,Math.min(1,(depth-z)/240));
    queue(z,()=>{farmShadow(c,x,p.y,w,h,z,edge,project);
    RoadsideObjects.groundMistSprite(c,a,x,p.y,w,h,edge,z,project);},2);
-   if(item.junction&&item.index===2&&junctionCones.naturalWidth){const cz=z-35;if(cz>=0){const cp=project(cz),cw=87*cp.q,ch=49*cp.q,cx=cp.center+item.side*Math.max(cp.half*1.55,cp.half+cw/2+4);queue(cz,()=>{c.save();RoadsideObjects.groundMistSprite(c,junctionCones,cx,cp.y,cw,ch,Math.max(0,Math.min(1,(depth-cz)/240)),cz,project);c.restore();},3);}}
+   if(item.junction&&item.index===2&&junctionCones.naturalWidth){const cz=z-35;if(cz>=0){const cp=project(cz),cw=87*cp.q,ch=49*cp.q,cx=cp.center+item.side*Math.max(cp.half*(roadsideOuter(cz)+.55),cp.half*roadsideOuter(cz)+cw/2+4);queue(cz,()=>{c.save();RoadsideObjects.groundMistSprite(c,junctionCones,cx,cp.y,cw,ch,Math.max(0,Math.min(1,(depth-cz)/240)),cz,project);c.restore();},3);}}
   }
   c.restore();
  }
@@ -122,7 +122,7 @@ window.DriveScenery=(()=>{
    const p=project(z);if(p.q<.055)continue;
    const plot=fieldPlot(distance+z,side),{n,kind}=plot;
    if(!plot.active||window.CrimeRushEnvironment?.layerAt?.('fields',distance+z,true)===false)continue;
-   const inner=1.52+hash(n+1)*.18;
+   const inner=roadsideOuter(z)+.52+hash(n+1)*.18;
    for(let j=3;j>=0;j--){
     const tile=fields[kind][Math.floor(hash(i*41+side*23+j*13)*3)];
     const width=Math.max(2,Math.round(p.half*.91)),height=Math.max(2,Math.round((kind===0?82:kind===2?62:kind===3?55:68)*p.q));
@@ -140,11 +140,11 @@ window.DriveScenery=(()=>{
    const n=i*173+side*53+j*31,z=i*step+hash(n+1)*step-distance;
    const localForest=window.CrimeRushMissionBridge?.worldRoute?.()?window.CrimeRushEnvironment.routeAt(distance+z)==='forest':forest;if(window.CrimeRushFuelPickups?.accessAt(distance+z,side,15))continue;if(j>=(localForest?7:2)||window.CrimeRushEnvironment?.layerAt?.('grass',distance+z,true)===false)continue;if(z<0||z>depth||hash(n+6)<.22||DriveCrossroads.blocked(distance+z,35))continue;
    const p=project(z);if(p.q<.085)continue;
-   const lane=j<2?1.29+j*.19+hash(n+2)*.13:1.85+(j-2)*.86+hash(n+2)*.72;
+   const outer=roadsideOuter(z),lane=outer-1+(j<2?1.29+j*.19+hash(n+2)*.13:1.85+(j-2)*.86+hash(n+2)*.72);
    const x=p.center+side*p.half*lane;
    const a=grass[Math.floor(hash(n+3)*grass.length)],scale=(1.35+hash(n+4)*1.4)*(localForest&&j>=2?1.65:1)*p.q;
    const w=Math.max(1,Math.round(a.width*scale)),h=Math.max(1,Math.round(a.height*scale));
-   const dx=side<0?Math.min(Math.round(x-w/2),Math.floor(p.center-p.half*1.29-w)):Math.max(Math.round(x-w/2),Math.ceil(p.center+p.half*1.29));
+   const dx=side<0?Math.min(Math.round(x-w/2),Math.floor(p.center-p.half*(outer+.29)-w)):Math.max(Math.round(x-w/2),Math.ceil(p.center+p.half*(outer+.29)));
    if(dx+w<0||dx>W)continue;
    queue(z,()=>RoadsideObjects.groundMistSprite(c,a,dx+w/2,p.y,w,h,Math.min(.9,(p.q-.085)/.16),z,project),0);
   }
