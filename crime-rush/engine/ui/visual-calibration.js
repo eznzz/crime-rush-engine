@@ -9,7 +9,7 @@ function viewport(width,height){
   pan(dx,dy){x+=dx;y+=dy;constrain();},
   scale(next,at=[width/2,height/2]){next=clamp(next,1,8);x=at[0]-(at[0]-x)*next/zoom;y=at[1]-(at[1]-y)*next/zoom;zoom=next;constrain();},
   apply(ctx){ctx.translate(x,y);ctx.scale(zoom,zoom);},
-  canvasPoint(canvas,event){const r=canvas.getBoundingClientRect();return [(event.clientX-r.left)*width/r.width,(event.clientY-r.top)*height/r.height];},
+  canvasPoint(canvas,event){const r=canvas.getBoundingClientRect(),style=getComputedStyle(canvas),left=parseFloat(style.borderLeftWidth)||0,top=parseFloat(style.borderTopWidth)||0,cw=canvas.clientWidth||r.width,ch=canvas.clientHeight||r.height,contain=style.objectFit==='contain',sx=contain?Math.min(cw/width,ch/height):cw/width,sy=contain?sx:ch/height,ox=(cw-width*sx)/2,oy=(ch-height*sy)/2;return [(event.clientX-r.left-left-ox)/sx,(event.clientY-r.top-top-oy)/sy];},
   unproject(p){return [(p[0]-x)/zoom,(p[1]-y)/zoom];},
   source(p){return this.unproject(p).map((v,i)=>clamp(Math.round(v),0,(i?height:width)-1));},
   nearest(points,p,radius=9){let best=-1,d=radius/zoom;points.forEach((q,i)=>{const n=Math.hypot(q[0]-p[0],q[1]-p[1]);if(n<d){best=i;d=n;}});return best;}

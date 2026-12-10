@@ -27,3 +27,6 @@ c.reset();assert.deepEqual(c.collisionSnapshot(),{count:0,last:null});assert.thr
 assert.deepEqual(before.map(c=>c.modelId),T.models);assert.equal(before.find(c=>c.modelId==='trfc-bus-pazik').scale,2);assert.equal(before.find(c=>c.modelId==='trfc-police1').beaconEnabled,true);
 
 const R=require('../engine/vehicles/t1-r13/drive-preview.js');assert.equal(R.beaconPhase(false,0),null);assert.equal(R.beaconPhase(true,.25),'red');assert.equal(R.beaconPhase(true,.75),'blue');
+
+// Seeded production traffic: repeatable per seed, varied models/speeds after recycling.
+{const a=T.create(S.WORLD_PER_KMH,{seed:123}),b=T.create(S.WORLD_PER_KMH,{seed:123}),c=T.create(S.WORLD_PER_KMH,{seed:456});assert.deepEqual(a.snapshot(),b.snapshot());assert.notDeepEqual(a.snapshot(),c.snapshot());const seen=new Set();for(let i=0;i<18000;i++){a.step(1/60,120*S.WORLD_PER_KMH/60);if(i%60===0)for(const car of a.snapshot()){seen.add(car.id+':'+car.modelId);assert.equal(Math.sign(car.lane),car.direction);assert.equal(car.scale,car.modelId==='trfc-bus-pazik'?2:1);}}assert.ok(seen.size>4);}
