@@ -7,7 +7,7 @@ function nativeVehicle(m,search,registry){
  if(!nativeMission(m))return null;
  const q=new URLSearchParams(search),id=q.get('nativeVehicle')??m.settings.nativeVehicle;
  const d=registry?.get(id);
- if(!d||d.type!=='t1'||d.id!==id)throw Error('Неизвестный автомобиль T1: '+id);
+ if(!d||d.renderer!=='t1-r13'||!d.capabilities?.mission||d.id!==id)throw Error('Неизвестный личный автомобиль: '+id);
  return d.id;
 }
 function nativeStage(search,stage){const p=new URLSearchParams(search);return p.get('mission')==='t1-native-mission'&&p.get('stage')===stage&&!p.has('integration')&&!p.has('roadLab');}
