@@ -56,3 +56,5 @@ assert.equal(m.settings.nativeVehicle,white.id);console.log('T1 registered missi
 
 // Native garage lazy-loader must include the same lighting dependencies as the R13 renderer.
 {const source=fs.readFileSync(path.join(root,'engine/vehicles/t1-r11/garage-preview.js'),'utf8');const names=['lighting-passport.js','lighting-runtime.js','lighting-masks.js','t1-r13/drive-preview.js','runtime.js'];let previous=-1;for(const name of names){const index=source.indexOf("['"+name+"'");assert.ok(index>previous,'Missing or misordered native garage dependency '+name);previous=index;}console.log('Native garage lighting dependency order OK');}
+
+{const V=require('../../crime-rush-library/vehicles/catalog.js'),m=project.missions.find(x=>x.id==='t1-native-mission');for(const d of V.unified.nativeModels)assert.equal(model.nativeVehicle(m,'?nativeVehicle='+d.id,V),d.id);for(const d of V.unified.calibrationModels)assert.throws(()=>model.nativeVehicle(m,'?nativeVehicle='+d.id,V));}

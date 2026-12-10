@@ -2,7 +2,7 @@
  * No real-world mass, engine output or measured acceleration is asserted. */
 (function(root){'use strict';
 const freeze=v=>{for(const x of Object.values(v))if(x&&typeof x==='object')freeze(x);return Object.freeze(v);};
-const entries=freeze([
+const baseline=[
   {
     "schemaVersion": 1,
     "id": "pobeditel",
@@ -164,7 +164,8 @@ const entries=freeze([
       "warp": 0.65
     }
   }
-]);
+ ];
+const entries=freeze([...baseline,...[["t1-surfer","Сёрфер"],["t2-pobeditel","Победитель"],["t3-vasilek","Василёк"],["t4-sputnik","Спутник"],["t5-kosmich","Космич"]].map(([id,title])=>({...baseline[5],id,title,longitudinal:{...baseline[5].longitudinal},steering:{...baseline[5].steering}}))]);
 const byId=new Map(entries.map(p=>[p.id,p]));
 function get(id){return byId.get(id)||null;}
 function requireProfile(id){const p=get(id);if(!p)throw Error('Неизвестный профиль физики: '+id);return p;}
