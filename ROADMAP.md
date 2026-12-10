@@ -45,3 +45,9 @@ Canvas 2D — единственный активный компоновщик; 
 
 ### Fleet plate and optical regression
 - Extract one authoritative centered plate placement helper, honor explicit per-view plateRect regardless of calibration status, preserve historical fallback. Test all 22 rear views and source-alpha containment of light masks across 55 views. No passport coordinate edits; owner visual alignment acceptance remains pending.
+
+### RC feedback batch 1
+- Mission picker: all mission-capable native models, no TRFC. Friend avoidance includes ordinary traffic and close road hazards. Shoulder dust adds bounded dirt fragments. Vehicle Lab per-rear-view plate rectangle controls; fixed preview and independent settings scroll in Vehicle/Scene/Driving Labs; Scene JSON import; existing file actions moved beneath preview. Driving full-config import remains follow-up. CI and owner review pending.
+
+### RC feedback: visual calibration first implementation
+- Add wheel-bound manualArchMask entries {wheelId,points}, 3–5 integer vertices, unique visible wheel, reject invalid/degenerate/self-intersecting geometry. Legacy arrays remain unchanged. Bound backing is rendered immediately before its wheel with body transform. Vehicle Lab pointer editor uses untransformed source canvas for arch, contact, plate and optical rectangles; undo/redo and apply to local passport. Existing masks are not silently migrated. Scene and Driving Lab browser checks updated for relocated controls. Shared cross-lab editor, editable police beacon and full Driving JSON import remain follow-up.

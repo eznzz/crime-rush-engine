@@ -24,3 +24,5 @@ body>main{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:st
 #calibrationDock,#diagnostics{scroll-margin-top:12px}
 @media(max-width:900px),(any-pointer:coarse) and (max-height:600px){body>main{grid-template-columns:minmax(0,1fr)}#preview:not(.lab-expanded){position:static;max-height:none;overflow:visible;scrollbar-gutter:auto}.lab-tabs{grid-template-columns:repeat(4,minmax(0,1fr));position:static}.lab-tabs .cr-button{font-size:11px}#workspaceControls .lab-group{scroll-margin-top:8px}}
 @media(max-width:480px){.lab-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#preview:not(.lab-expanded){overflow:visible;max-height:none}#workspaceControls{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}@media(max-width:900px),(any-pointer:coarse) and (max-height:600px){#preview:not(.lab-expanded){position:sticky;top:0;z-index:4;background:var(--cr-ui-bg)}#preview:not(.lab-expanded) iframe{max-height:38dvh}#workspaceControls{max-height:54dvh}}
