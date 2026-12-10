@@ -3,9 +3,9 @@
 Репозиторий: https://github.com/eznzz/crime-rush-engine
 
 ## Контрольная точка
-- Последний кодовый merge: d46efe87ef64aeb123d061da8f2e0b4823220392 (PR #250, MERGED).
-- Проверенный PR HEAD: ac49197c8cf1da178cc442dc0885c9f83a0eed71; tree af6f194f515ffd7d4e40acba49a5cdb2e320e549.
-- [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/48528124077), [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/48528124032), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/48528124039).
+- Последний подтверждённый кодовый merge: aeaa90d7405114c5aab3ddd6cefe60e8693cbc4f (PR #255).
+- Проверенный PR HEAD: d7a0c903f84d950f67c9fded3bc7e4d4f0fd0e20.
+- [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/48574541645), [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/48574541798), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/48574541656).
 - Это результаты PR HEAD, не подтверждение отдельного CI merge SHA, Pages или ручной приёмки. Документационный SHA после этого среза проверяется отдельно.
 - Frozen stance-rush tree: 87a835361773bf00b16f2f23b288fff9c2f14c0c (проверен на кодовом merge). Не менять. Архив final-games/stance-rush отдельно от ENGINE/LIBRARY.
 
@@ -39,7 +39,13 @@ ENGINE: crime-rush/; LIBRARY: crime-rush-library/. Canvas 2D, единый T1-R1
 - #249: plateRect приоритетен независимо от статуса; fallback между фонарями только без явной области. Проверки 22 задних ракурсов, 2:1, alpha масок оптики по 55 видам. Merge 7b4e59e7eadcece77fbe22eec7b1f3ff2434fdac.
 - #250: исправлен T1-only фильтр меню миссии; в обходе другом учитываются обычный трафик и близкие препятствия; частицы грунта внутри пыли, общий лимит 120. Vehicle/Driving/Scene Lab: закреплённый предпросмотр, боковая прокрутка настроек, часть файловых действий под окном; Scene JSON import. Vehicle Lab: поля plateRect и первый pointer-редактор арок/контактов/номеров/оптики. Исправлены проверки расположения элементов UI и ошибка setupVisual вне scope. Полный PR CI PASS. Ручная приёмка ещё нужна.
 
-## Согласованный Visual Calibration Editor — следующий приоритет
+## Visual Calibration Editor — состояние после пакетов A/B
+- #251–252: общий viewport/transform, редактирование на главном canvas.
+- #253: undo/redo применения, явная работа с legacy-масками, маячки/выхлоп, ракурсы и закладки под preview, приоритет near HUD, плавное смешение палитр.
+- #254–255: экспериментальные выпуклые Hitbox, диагностические цвета транспорта, drag/scale Scene Lab, импорт Driving JSON v6 с попыткой отката, отдельный экспорт подвески с сохранением старого API. Все три CI последнего PR HEAD PASS. Индивидуальные контуры не утверждены и не включены в физику.
+- Пакет C: импорт Legacy overrides, тест JSON roundtrip, подключение hitbox.test к Unit CI и регрессия палитры на перекрёстке. Результаты нового PR ещё не подтверждены.
+
+### Историческое задание Visual Editor (не перечень текущих незавершённых работ)
 Реализовано в Vehicle Lab: отдельный исходный canvas 600×256 без зеркала и смещений, выбор видимого колеса FL/FR/RL/RR, 3–5 точек, перетаскивание, удаление последней точки, очистка, отмена/повтор черновика, применение к рабочей копии; прямоугольники номера и 7 каналов оптики, контакт колеса.
 Новый формат:
 ```json

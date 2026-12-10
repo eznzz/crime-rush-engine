@@ -2,7 +2,7 @@
 
 **Актуализация: 10.12.2026 · Visual Acceptance Build (не Stable).**
 
-Единый актуальный срез, результаты CI/Pages, ограничения и последовательность оставшихся работ: [current.md](current.md). PR #235 объединён в main (кодовый merge SHA `90f83e9488f5ab377ecf1e948698fd790c929a55`); CI HEAD PR `cca6552` — 3/3 PASS. Pages и повторная ручная приёмка ещё не подтверждены. [Ручная приёмка](https://eznzz.github.io/crime-rush-engine/crime-rush/acceptance/).
+Единый актуальный срез, результаты CI/Pages, ограничения и последовательность оставшихся работ: [current.md](current.md). Пакеты A/B объединены, последний подтверждённый merge PR #255: `aeaa90d7405114c5aab3ddd6cefe60e8693cbc4f`; HEAD `d7a0c90` — 3/3 PASS. Пакет C в разработке. Pages и повторная ручная приёмка ещё не подтверждены. [Ручная приёмка](https://eznzz.github.io/crime-rush-engine/crime-rush/acceptance/).
 
 Canvas 2D — единственный активный компоновщик; T1 v1 принят, T2–T5 в калибровке, TRFC в разработке. Эксперимент T2/3D прекращён; его результаты не входят в продукт. Сохранён только утверждённый стандарт номеров. Единственный манифест создания автомобилей: [T1 v1](crime-rush-library/docs/VEHICLE-T1-STANDARD.md).
 
