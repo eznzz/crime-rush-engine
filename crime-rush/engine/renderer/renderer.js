@@ -13,7 +13,8 @@ function racing(dt=0){
  const ref=SpriteLibrary.driveReferenceHeight(I);
  const twoWay=trafficMode.value==='two';
  const pp=playerTrafficPosition();
- if(window.__crimeRushHitboxOverlay&&lab){queue(-1000,()=>{const h=window.CrimeRushT1R13Drive?.getConfig()?.hitbox??CrimeRushHitbox.defaults(),z=pp.z,half=pp.halfWidth;CrimeRushHitbox.draw(c,h.points.map(([u,v])=>{const q=project(Math.max(0,z+v*18));return [q.center+q.half*(pp.lane+u*half*2),q.y];}));},99);}
+ const diagnostic=window.__crimeRushHitboxOverlay&&lab&&window.CrimeRushHitbox;const hitPolygons=[];const playerHit=diagnostic?diagnostic.footprint(window.CrimeRushT1R13Drive?.getConfig()?.hitbox,pp.lane,pp.z,pp.halfWidth,18):null;
+ if(diagnostic){hitPolygons.push(playerHit);queue(-1000,()=>{let playerState='clear';for(const p of hitPolygons.slice(1)){const state=diagnostic.state(playerHit,p);if(state==='contact'||state==='near'&&playerState==='clear')playerState=state;diagnostic.draw(c,p.map(([lane,z])=>{const q=project(Math.max(0,z));return [q.center+q.half*physicalLane(z,lane),q.y];}),diagnostic.colors[state]);}diagnostic.draw(c,playerHit.map(([lane,z])=>{const q=project(Math.max(0,z));return [q.center+q.half*physicalLane(z,lane),q.y];}),diagnostic.colors[playerState]);},99);}
  const motorwayLab=lab&&CrimeRushEnvironment.get()==='motorway';const traffic=window.CrimeRushRoadRuntime?.trafficEnabled()?window.CrimeRushRoadRuntime.friendCars():lab&&!window.CrimeRushRoadLab.trafficEnabled()?[]:motorwayLab?CrimeRushMotorwayTraffic.preview(distance,t,depth,!!window.CrimeRushDrivingLab?.active()).filter(v=>twoWay||!v.opposite):passing.visible(twoWay,pp.z,pp.lane,pp.halfWidth).concat(twoWay?oncoming.cars:[]);
  function drawTraffic(v){
  const {lane,z,opposite,model}=v;const renderLane=lane+(v.offset||0);
@@ -25,7 +26,8 @@ function racing(dt=0){
   const frame=pose||(opposite?DriveTraffic.frameFor(model,DriveTraffic.perspective(project,z,renderLane),trafficAvailable,true):DriveTraffic.sameDirectionFrame(model,motorwayLab?CrimeRushRoadLayout.relativeLane(distance+z,renderLane):renderLane,trafficAvailable));
   if(frame){const factor=Math.max(80,Math.min(150,Number(trafficSpeedControl.value)))/100,npcSpeed=experimental&&motorwayLab?Math.abs(v.worldSpeed)/(3*DRIVE_WORLD_SPEED):experimental&&Number.isFinite(v.motionSpeed)?v.motionSpeed:(experimental?(v.cruiseSpeed??85):85)*factor;const wheelTravel=experimental?CrimeRushVehiclePose.wheelPhase(v,npcSpeed,motorwayLab):t*npcSpeed*3+lane*31;if(!opposite){const a=I[frame.name],width=a?.naturalWidth?nh*a.naturalWidth/a.naturalHeight:nh;DriveWetFX.drawRearSpray(c,{x:xx,y:p.y,height:nh,width,speed:npcSpeed,weather:DriveRain.current(),atmosphere:CrimeRushAtmosphere.get(),time:t,seed:lane});}drawDriveCar(frame,xx,p.y,nh,3+lane*2,false,z,0,npcSpeed,wheelTravel);}c.restore();
  }
- for(const v of traffic)queue(v.z,()=>drawTraffic(v),3);
+ for(const v of traffic){queue(v.z,()=>drawTraffic(v),3);if(diagnostic&&v.z>=0&&v.z<1800){const friend=window.CrimeRushRoadRuntime?.friendRenderer(v.model);hitPolygons.push(diagnostic.footprint(friend?.getConfig?.()?.hitbox,v.lane+(v.offset||0),v.z,.13,18,v.opposite?-1:1));}}
+ if(diagnostic)for(const v of window.CrimeRushRoadRuntime?.trafficSnapshot()?.cars??[]){if(v.z>=0&&v.z<1800)hitPolygons.push(diagnostic.footprint(window.CrimeRushRoadRuntime.trafficHitbox(v.modelId),v.lane,v.z,.13*v.scale,18*v.scale,v.direction));}
  window.CrimeRushRoadRuntime?.queueVehicles?.(queue,CrimeRushAtmosphere.get());
  const groundY=PLAYER_GROUND_Y,pos=lab&&!window.CrimeRushDrivingLab?.active()?motorwayPreviewPlayerX(W/2+x*450,pp.z,pp.halfWidth):pp.px,playerProjection=project(pp.z),renderPlayerLane=(pos-playerProjection.center)/playerProjection.half;const atmosphere=CrimeRushAtmosphere.get();
  const t1Preview=window.CrimeRushT1R13Drive?.active()?window.CrimeRushT1R13Drive:window.CrimeRushT1DrivePreview?.active()?window.CrimeRushT1DrivePreview:null;
