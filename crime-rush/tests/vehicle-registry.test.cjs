@@ -18,7 +18,7 @@ assert.equal(U.resolve('traffic-01',context),null,'traffic must not enter person
 
 // Stable resource structure: human docs in docs/, current machine profiles only.
 const vehicleRoot=path.join(lib,'vehicles'),standardsRoot=path.join(vehicleRoot,'standards');
-assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),['README.md','catalog.js','physics','standards','t1','t2','t3','t4','t5']);
+assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),['README.md','catalog.js','physics','standards','t1','t2','t3','t4','t5','trfc']);
 assert.deepEqual(fs.readdirSync(standardsRoot).sort(),['t1.json','t2.json','t3.json','t4.json','t5.json','vehicle-lab-standard.json']);
 for(const name of ['VEHICLE-STANDARD.md','VEHICLE-T1-STANDARD.md'])assert.ok(fs.existsSync(path.join(lib,'docs',name)),name);
 assert.ok(!s.CrimeRushResourceManifest.some(p=>p.startsWith('vehicles/t1-sg-')));
