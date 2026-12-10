@@ -11,12 +11,14 @@ window.DriveTraffic=(()=>{
   const role=opposite?'front':'rear',pool=MODELS.filter(id=>available('traffic:'+id+':'+role));
   return pool.length?pool[Math.min(pool.length-1,Math.floor(random()*pool.length))]:null;
  }
- // Same-direction traffic: rightmost lane mirrors the source 6-degree sprite to expose the vehicle's left side.
- function sameDirectionFrame(model,lane,available){
-  if(!MODELS.includes(model)){const base='drive:'+model+':',angle=rareAngle(model,available),role=Math.abs(lane)>.5&&angle?angle:'rear';return available(base+role)?{name:base+role,flip:role!=='rear'&&lane>.5}:null;}
-  const base='traffic:'+model+':',roles=lane>.5?['rear-06','rear']:['rear','rear-06'];
+ // Rear turn is a close passing view, not a lane-dependent distant pose.
+ const rearTurnDepth=90,rearTurnLateral=.20;
+ function rearTurn(z,playerZ,lateral){return [z,playerZ,lateral].every(Number.isFinite)&&Math.abs(z-playerZ)<=rearTurnDepth&&Math.abs(lateral)>=rearTurnLateral;}
+ function sameDirectionFrame(model,lane,available,turn=false){
+  if(!MODELS.includes(model)){const base='drive:'+model+':',angle=rareAngle(model,available),role=turn&&angle?angle:'rear';return available(base+role)?{name:base+role,flip:role!=='rear'&&lane>0}:null;}
+  const base='traffic:'+model+':',roles=turn?['rear-06','rear']:['rear'];
   const role=roles.find(r=>available(base+r));
-  return role?{name:base+role,flip:role==='rear-06'}:null;
+  return role?{name:base+role,flip:role==='rear-06'&&lane>0}:null;
  }
  function frameFor(model,angle,available,opposite=true){
   if(!opposite)return sameDirectionFrame(model,0,available);
@@ -108,5 +110,5 @@ window.DriveTraffic=(()=>{
   function visible(twoWay){return cars.filter(car=>(!twoWay||car.lane>0)&&car.model&&car.active);}
   return {cars,reset,step,visible};
  }
- return {create,createPassing,frameFor,perspective,chooseModel,sameDirectionFrame};
+ return {create,createPassing,frameFor,perspective,chooseModel,sameDirectionFrame,rearTurn};
 })();

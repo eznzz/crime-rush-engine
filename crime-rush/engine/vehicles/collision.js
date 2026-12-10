@@ -25,7 +25,7 @@ function collisionBounds(frame,px,h){const a=frame&&I[frame.name];if(!a?.natural
 function horizontalOverlap(a,b){return a.left<b.right&&b.left<a.right;}
 function trafficCollisionBounds(car,z){
  const lane=car.lane+(car.offset||0),p=car.opposite?project(z):passingProjection(z,lane);
- const frame=car.opposite?DriveTraffic.frameFor(car.model,DriveTraffic.perspective(project,z,lane),trafficAvailable,true):DriveTraffic.sameDirectionFrame(car.model,car.lane+(car.offset||0),trafficAvailable);
+ const frame=car.opposite?DriveTraffic.frameFor(car.model,DriveTraffic.perspective(project,z,lane),trafficAvailable,true):DriveTraffic.sameDirectionFrame(car.model,lane,trafficAvailable,false);
  const px=car.opposite?p.center+p.half*(typeof physicalLane==='function'?physicalLane(z,lane):lane):p.x,h=TRAFFIC_CAR_SCALE*p.q*SpriteLibrary.driveReferenceHeight(I);
  const nativeFriend=window.CrimeRushRoadRuntime?.friendRenderer(car.model);if(nativeFriend){const shadow=nativeFriend.shadow({nativeId:'rear-00',mirror:false},px,p.y,h),half=shadow?.rx??h*.5;return {left:px-half,right:px+half};}
  const stable=window.CrimeRushDrivingLab?.mission?.()?CrimeRushVehiclePose.trafficFootprint(car,h):null;
