@@ -11,19 +11,19 @@
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,
-    "design": "W03",
+    "design": "W07",
     "rimColor": "#969b9d",
     "tireStyle": "T01",
     "front": {
-      "rimDiameterInch": 13,
-      "tireOuterDiameterMm": 600,
-      "tireWidthMm": 175,
+      "rimDiameterInch": 18,
+      "tireOuterDiameterMm": 577,
+      "tireWidthMm": 232,
       "outwardOffsetMm": 0
     },
     "rear": {
-      "rimDiameterInch": 13,
-      "tireOuterDiameterMm": 600,
-      "tireWidthMm": 175,
+      "rimDiameterInch": 18,
+      "tireOuterDiameterMm": 568,
+      "tireWidthMm": 260,
       "outwardOffsetMm": 0
     }
   },

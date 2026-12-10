@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),T=require('../engine/vehicles/simple-traffic.js'),S=require('../engine/vehicles/speed-experience.js');
-const t=T.create(S.WORLD_PER_KMH),before=t.snapshot();assert.equal(before.length,4);assert.deepEqual(before.map(c=>c.lane),[.25,.75,-.25,-.75]);assert.equal(new Set(before.map(c=>c.modelId)).size,2);
+const t=T.create(S.WORLD_PER_KMH),before=t.snapshot();assert.equal(before.length,4);assert.deepEqual(before.map(c=>c.lane),[.25,.75,-.25,-.75]);assert.equal(new Set(before.map(c=>c.modelId)).size,4);
 t.step(1/60,0);for(const [i,c] of t.snapshot().entries()){assert.equal(c.lane,before[i].lane);assert.ok(Math.abs(c.z-before[i].z-c.direction*c.speedKmh*S.WORLD_PER_KMH/60)<1e-8);assert.ok(Math.abs(c.phase-before[i].speedKmh/(3.6*.3*60))<1e-10);}
 t.reset();t.step(1/60,66*S.WORLD_PER_KMH/60);const d=t.snapshot();assert.ok(d[0].z<before[0].z&&d[1].z>before[1].z&&d[2].z<before[2].z&&d[3].z<before[3].z);
 for(let i=0;i<36000;i++)t.step(1/60,66*S.WORLD_PER_KMH/60);for(const c of t.snapshot()){assert.ok(c.z>=T.near&&c.z<=T.far&&c.cycles>0);assert.ok(c.phase>=0&&c.phase<2*Math.PI);assert.equal(c.lane,before[c.id].lane);}
@@ -23,3 +23,7 @@ c.reset();assert.deepEqual(c.collisionSnapshot(),{count:0,last:null});assert.thr
 
 // A moving slower player must be followed, even when the adjacent lane is blocked.
 {const sim=T.create(S.WORLD_PER_KMH),dt=1/60,travel=25*S.WORLD_PER_KMH*dt,player={z:650,lane:.25,halfWidth:.13,stopped:false};for(let i=0;i<600;i++){assert.deepEqual(sim.step(dt,travel,player,{obstacles:[{type:'roadwork',z:650,lane:.75,depth:30}]}),[]);const car=sim.snapshot()[0];assert.ok(car.z<=604+1e-8);}assert.ok(sim.snapshot()[0].speedKmh<=25.1);}
+
+assert.deepEqual(before.map(c=>c.modelId),T.models);assert.equal(before.find(c=>c.modelId==='trfc-bus-pazik').scale,2);assert.equal(before.find(c=>c.modelId==='trfc-police1').beaconEnabled,true);
+
+const R=require('../engine/vehicles/t1-r13/drive-preview.js');assert.equal(R.beaconPhase(false,0),null);assert.equal(R.beaconPhase(true,.25),'red');assert.equal(R.beaconPhase(true,.75),'blue');

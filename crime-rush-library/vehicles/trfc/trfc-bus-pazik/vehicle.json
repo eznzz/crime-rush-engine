@@ -15,15 +15,15 @@
     "rimColor": "#969b9d",
     "tireStyle": "T01",
     "front": {
-      "rimDiameterInch": 16,
-      "tireOuterDiameterMm": 660,
-      "tireWidthMm": 235,
+      "rimDiameterInch": 18,
+      "tireOuterDiameterMm": 577,
+      "tireWidthMm": 232,
       "outwardOffsetMm": 0
     },
     "rear": {
-      "rimDiameterInch": 16,
-      "tireOuterDiameterMm": 660,
-      "tireWidthMm": 235,
+      "rimDiameterInch": 18,
+      "tireOuterDiameterMm": 568,
+      "tireWidthMm": 260,
       "outwardOffsetMm": 0
     }
   },

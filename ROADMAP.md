@@ -33,3 +33,6 @@ Canvas 2D — единственный активный компоновщик; 
 
 ### Игровой кандидат T1–T5
 - Подключение пяти личных моделей к native registry, Driving/Physics Lab, гаражу, сценам и существующей шестиминутной миссии; индивидуальные baseline physics profiles. Статус калибровки draft сохраняется, production=false. TRFC остаётся только в Vehicle Lab до отдельной интеграции. CI и ручная приёмка обязательны.
+
+### TRFC road runtime candidate
+- Four TRFC in native road traffic; bus scales draw/shadow/contact envelope ×2. Police source-clipped red/blue beacon with on/off preview and encounter state. Personal roster excluded from ordinary native traffic. Preserve existing friend event mechanics; extend its roster separately. Legacy compatibility remains separate. CI and owner visual acceptance required.
