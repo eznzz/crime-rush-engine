@@ -11,19 +11,19 @@
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,
-    "design": "W07",
-    "rimColor": "#969b9d",
-    "tireStyle": "T01",
+    "design": "W02",
+    "rimColor": "#2f3132",
+    "tireStyle": "T02",
     "front": {
-      "rimDiameterInch": 18,
-      "tireOuterDiameterMm": 577,
-      "tireWidthMm": 232,
+      "rimDiameterInch": 13,
+      "tireOuterDiameterMm": 480,
+      "tireWidthMm": 175,
       "outwardOffsetMm": 0
     },
     "rear": {
-      "rimDiameterInch": 18,
-      "tireOuterDiameterMm": 568,
-      "tireWidthMm": 260,
+      "rimDiameterInch": 13,
+      "tireOuterDiameterMm": 480,
+      "tireWidthMm": 175,
       "outwardOffsetMm": 0
     }
   },
@@ -372,7 +372,7 @@
     "loweringMm": 70
   },
   "maxSpeedKmh": 140,
-  "personalPlate": "D1GRGE",
+  "personalPlate": "M0BA01",
   "engineTone": "classic",
   "lighting": {
     "schemaVersion": 1,

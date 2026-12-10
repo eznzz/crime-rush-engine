@@ -11,19 +11,19 @@
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,
-    "design": "W07",
+    "design": "W08",
     "rimColor": "#969b9d",
     "tireStyle": "T01",
     "front": {
-      "rimDiameterInch": 18,
+      "rimDiameterInch": 16,
       "tireOuterDiameterMm": 577,
-      "tireWidthMm": 232,
+      "tireWidthMm": 210,
       "outwardOffsetMm": 0
     },
     "rear": {
-      "rimDiameterInch": 18,
+      "rimDiameterInch": 16,
       "tireOuterDiameterMm": 568,
-      "tireWidthMm": 260,
+      "tireWidthMm": 210,
       "outwardOffsetMm": 0
     }
   },
@@ -33,7 +33,7 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 126,
+          "x": 124,
           "ground": 240,
           "face": 1,
           "dir": 0,
@@ -111,7 +111,7 @@
         {
           "id": "FR",
           "x": 198,
-          "ground": 240,
+          "ground": 236,
           "face": 0,
           "dir": -1,
           "depth": 0,
@@ -120,7 +120,7 @@
         {
           "id": "FL",
           "x": 404,
-          "ground": 240,
+          "ground": 236,
           "face": 0,
           "dir": 1,
           "depth": 0,
@@ -135,27 +135,27 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 458,
+          "x": 439.954,
           "ground": 230,
-          "face": 0.12,
+          "face": 0.28,
           "dir": 1,
           "depth": -1,
           "referenceRadius": 40
         },
         {
           "id": "FR",
-          "x": 140,
+          "x": 161.268,
           "ground": 240,
-          "face": 0.15,
+          "face": 0.34,
           "dir": 1,
           "depth": 0,
           "referenceRadius": 47.5
         },
         {
           "id": "FL",
-          "x": 363,
+          "x": 348,
           "ground": 240,
-          "face": 0.15,
+          "face": 0.34,
           "dir": 1,
           "depth": 0,
           "referenceRadius": 47.5
@@ -222,7 +222,7 @@
         {
           "id": "RR",
           "x": 195,
-          "ground": 240,
+          "ground": 236,
           "face": 0,
           "dir": -1,
           "depth": 0,
@@ -231,7 +231,7 @@
         {
           "id": "RL",
           "x": 407,
-          "ground": 240,
+          "ground": 236,
           "face": 0,
           "dir": 1,
           "depth": 0,
@@ -265,27 +265,27 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 462,
-          "ground": 231,
-          "face": 0.17,
+          "x": 449.733,
+          "ground": 221.2,
+          "face": 0.25,
           "dir": 1,
           "depth": -1,
           "referenceRadius": 40
         },
         {
           "id": "RR",
-          "x": 135,
+          "x": 175.936,
           "ground": 240,
-          "face": 0.15,
+          "face": 0.38,
           "dir": 1,
           "depth": 0,
           "referenceRadius": 47.5
         },
         {
           "id": "RL",
-          "x": 384,
+          "x": 367,
           "ground": 240,
-          "face": 0.26,
+          "face": 0.29,
           "dir": 1,
           "depth": 0,
           "referenceRadius": 47.5

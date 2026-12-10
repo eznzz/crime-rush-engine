@@ -11,19 +11,19 @@
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,
-    "design": "W07",
-    "rimColor": "#969b9d",
-    "tireStyle": "T01",
+    "design": "W02",
+    "rimColor": "#571919",
+    "tireStyle": "T02",
     "front": {
-      "rimDiameterInch": 18,
-      "tireOuterDiameterMm": 577,
-      "tireWidthMm": 232,
+      "rimDiameterInch": 15,
+      "tireOuterDiameterMm": 570,
+      "tireWidthMm": 200,
       "outwardOffsetMm": 0
     },
     "rear": {
-      "rimDiameterInch": 18,
-      "tireOuterDiameterMm": 568,
-      "tireWidthMm": 260,
+      "rimDiameterInch": 15,
+      "tireOuterDiameterMm": 570,
+      "tireWidthMm": 200,
       "outwardOffsetMm": 0
     }
   },
@@ -135,8 +135,8 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 443,
-          "ground": 224,
+          "x": 430.176,
+          "ground": 228,
           "face": 0.12,
           "dir": 1,
           "depth": -1,
@@ -144,8 +144,8 @@
         },
         {
           "id": "FR",
-          "x": 161,
-          "ground": 240,
+          "x": 171.047,
+          "ground": 235,
           "face": 0.15,
           "dir": 1,
           "depth": 0,
@@ -153,8 +153,8 @@
         },
         {
           "id": "FL",
-          "x": 388,
-          "ground": 240,
+          "x": 373,
+          "ground": 235,
           "face": 0.15,
           "dir": 1,
           "depth": 0,
@@ -265,8 +265,8 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 451,
-          "ground": 224,
+          "x": 437,
+          "ground": 232.3,
           "face": 0.12,
           "dir": 1,
           "depth": -1,
@@ -274,7 +274,7 @@
         },
         {
           "id": "RR",
-          "x": 157,
+          "x": 171.047,
           "ground": 240,
           "face": 0.15,
           "dir": 1,
@@ -283,7 +283,7 @@
         },
         {
           "id": "RL",
-          "x": 392,
+          "x": 376.394,
           "ground": 240,
           "face": 0.15,
           "dir": 1,
@@ -369,10 +369,10 @@
   },
   "suspension": {
     "referenceDiameterMm": 600,
-    "loweringMm": 0
+    "loweringMm": 29
   },
   "maxSpeedKmh": 140,
-  "personalPlate": null,
+  "personalPlate": "R0ZA20",
   "engineTone": "classic",
   "lighting": {
     "schemaVersion": 1,
