@@ -1,5 +1,10 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## Driving Experience 2.5 — initial implementation
+- Owner acceptance 2.4: tractor, service access, motorway boundaries, Hybrid and friend PASS; horse FAIL; Immersive untested. Fuel parking overlap remains.
+- Initial changes: reserve fuel sites/signs across regions, move fuel parked cars outward, advance motorway fuel sign, Hybrid adaptive zoom/default, beam offset +18%, horse lateral clearance adjustment.
+- Pending: approved pickup binary assets, new station art/layout, asphalt texture, tail masks, traffic weights, rail terminals, icon reference cleanup, updated tests and CI. Legacy camera import compatibility retained. No release acceptance.
+
 ## Driving Experience 2.4 — road boundaries and traffic
 - Base main `5bc5e08e7f07297b0d2bb8ec22aaa88b31ea4301`: all CI PASS, manual acceptance failed.
 - Native player projection now reads the authoritative lane instead of clamping to the normal motorway carriageway; logical/physical median conversion aligned. Service corridor widened conservatively, still needs site-specific visual/contact verification.

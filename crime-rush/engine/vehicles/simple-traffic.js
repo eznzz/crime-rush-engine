@@ -8,7 +8,7 @@ let target=car.targetLane??car.lane,limit=base;
 const threats=obstacles.filter(o=>o.type==='horse'||o.type==='roadwork').map(o=>({...o,gap:(o.z-car.z)*dir,clearance:Math.max(28,o.depth??0)+24}));
 if(player&&(protectedPlayer||dir>0)&&(player.z-car.z)*dir>=-18)threats.push({z:player.z,lane:player.lane,gap:(player.z-car.z)*dir,clearance:28+18*car.scale,player:true});
 for(const v of cars){if(v!==car&&v.direction===dir&&(v.z-car.z)*dir>=0)threats.push({z:v.z,lane:v.lane,gap:(v.z-car.z)*dir,clearance:24*(car.scale+v.scale),scale:v.scale,vehicle:true,lead:v.speedKmh*worldPerKmh});}
-const overlaps=(o,lane)=>Math.abs(o.lane-lane)<(o.player?player.halfWidth+.13*car.scale:o.vehicle?.13*(car.scale+o.scale)+.02:.13*car.scale+(Number.isFinite(o.width)?o.width/1200:.14)+.015);
+const overlaps=(o,lane)=>Math.abs(o.lane-lane)<(o.player?player.halfWidth+.13*car.scale:o.vehicle?.13*(car.scale+o.scale)+.02:.13*car.scale+Math.min(o.type==='horse'?.18:Infinity,Number.isFinite(o.width)?o.width/1200:.14)+.015);
 const danger=threats.filter(o=>o.gap>=-18&&o.gap<430&&overlaps(o,car.lane)).sort((a,b)=>a.gap-b.gap)[0];
 const other=dir>0?(target<.5?.75:.25):(target>-.5?-.75:-.25);
 const safe=lane=>!threats.some(o=>o.gap>-100&&o.gap<430&&overlaps(o,lane))&&!cars.some(v=>v!==car&&Math.abs(v.z-car.z)<180&&(Math.abs(v.lane-lane)<.34||Math.abs((v.targetLane??v.lane)-lane)<.34))&&(!player||Math.abs(player.z-car.z)>180||Math.abs(player.lane-lane)>player.halfWidth+.18);
