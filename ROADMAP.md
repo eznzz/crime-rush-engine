@@ -1,5 +1,9 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+### Approved pickup sprites integrated
+- `assets/sprites/pickups/fuel-canister.webp` (68×96, 2318 bytes) and `repair-kit.webp` (96×90, 3660 bytes), optimized runtime WebP from approved pixel-art originals. Git blob hashes verified against local conversions.
+- Both registered in resource manifest; gameplay draw uses aspect-preserving, bottom-aligned nearest-neighbor rendering with procedural fallback until loaded. Normal fuel retains green hue, turbo red; collection and refill/repair logic unchanged. Visual and CI acceptance pending.
+
 ## Driving Experience 2.5 — initial implementation
 - Owner acceptance 2.4: tractor, service access, motorway boundaries, Hybrid and friend PASS; horse FAIL; Immersive untested. Fuel parking overlap remains.
 - Initial changes: reserve fuel sites/signs across regions, move fuel parked cars outward, advance motorway fuel sign, Hybrid adaptive zoom/default, beam offset +18%, horse lateral clearance adjustment.
