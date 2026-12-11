@@ -37,3 +37,6 @@ const R=require('../engine/vehicles/t1-r13/drive-preview.js');assert.equal(R.bea
 {const sim=T.create(S.WORLD_PER_KMH),player={z:1000,lane:-.25,halfWidth:.13,stopped:true};let horns=0;for(let i=0;i<600;i++)sim.step(1/60,0,player,{obstacles:[{type:'roadwork',z:1000,lane:-.75,depth:30}],onHorn:car=>{assert.equal(car.direction,-1);horns++;}});assert.ok(horns>0);}
 
 {const p={z:100,lane:.25,halfWidth:.13},c={modelId:'trfc-kalinka',z:100,lane:.75,scale:1};assert.equal(T.passingTurn(c,p),true);assert.equal(T.passingTurn({...c,z:150},p),false);assert.equal(T.passingTurn({...c,lane:.3},p),false);assert.equal(T.passingTurn({...c,modelId:'trfc-bus-pazik'},p),false);}
+
+// A bus must not stop for a lethal obstacle wholly in the adjacent lane.
+for(const type of ['horse','roadwork']){const sim=T.create(S.WORLD_PER_KMH);const bus=sim.snapshot()[3];sim.step(1/60,0,null,{obstacles:[{type,z:bus.z-100,lane:-.25,depth:30,width:255}]});assert.equal(sim.snapshot()[3].speedKmh,bus.speedKmh);}

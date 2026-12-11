@@ -2,7 +2,7 @@ let driveCanvasGuard=null;function renderGuard(){return driveCanvasGuard??(drive
 // Camera-only raster movement. No changes to projection or collision coordinates.
 function speedShakeIntensity(kmh,limit){return limit>0?Math.pow(clamp((kmh/limit-.95)/.05,0,1),1.5):0;}
 function racing(dt=0){
- const errorsBefore=driveRenderErrors;const cameraView=window.CrimeRushDrivingLab?.cameraPresentation?.();const immersive=cameraView?.mode==='immersive';
+ const errorsBefore=driveRenderErrors;const cameraView=window.CrimeRushDrivingLab?.renderCameraPresentation?.();const immersive=cameraView&&cameraView.mode!=='classic';
  const shake=paused||gameOver||dt<=0?0:1*speedShakeIntensity(CrimeRushSpeed.toDisplaySpeed(driveVelocity),window.CrimeRushDrivingLab?.effectiveSpeedLimit?.()??CrimeRushSpeed.limitKmh());
  // Slight overscan avoids exposing unpainted canvas edges. HUD is separate DOM.
  renderGuard().scope(()=>{c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=false;if(immersive){const v=CrimeRushRoadCurvature.raster(cameraView,W,H,PLAYER_GROUND_Y,shake,t);c.translate(v.x,v.y);c.scale(v.scale,v.scale);}else if(shake>0){const dx=Math.round(shake*(.65*Math.sin(t*53)+.35*Math.sin(t*91))),dy=Math.round(shake*(.7*Math.sin(t*67)+.3*Math.sin(t*113)));c.translate(W/2+dx,H/2+dy);c.scale(1+4*shake/Math.min(W,H),1+4*shake/Math.min(W,H));c.translate(-W/2,-H/2);}

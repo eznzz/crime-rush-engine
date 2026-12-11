@@ -73,7 +73,7 @@ window.DriveTraffic=(()=>{
    }
    return ordinary();
   };
-  function respawn(car,delay=(1+random()*3)/(profile()?.density||1)){Object.assign(car,{z:START,delay,model:null,active:false,hit:false,offset:laneOffset(random),near:false,scored:false,medkitRolled:false,repairKitRolled:false,pickupRoll:undefined,cruiseSpeed:null,baseOffset:null,avoidLane:null,cruiseLane:car.lane,laneCheck:2+random()*3});}
+  function respawn(car,delay=(1+random()*3)/(profile()?.density||1)){Object.assign(car,{z:START,delay,model:null,active:false,hit:false,offset:laneOffset(random),near:false,scored:false,medkitRolled:false,repairKitRolled:false,pickupRoll:undefined,cruiseSpeed:null,followSpeed:null,baseOffset:null,avoidLane:null,cruiseLane:car.lane,laneCheck:2+random()*3});}
   function reset(){friendBag=[];friendRoster='';cars.forEach((car,i)=>respawn(car,i*.85+random()*.5));}
   function step(dt,velocity,ratio,playerZ,playerLane,twoWay,halfWidth=.13,contact=()=>false,observe=()=>{},avoid=()=>1){
    const playerSpeed=Math.max(0,velocity),factor=Math.max(80,Math.min(150,ratio))/100;
@@ -91,12 +91,12 @@ window.DriveTraffic=(()=>{
     // Active cars are never deleted when the player changes lanes.
     // Only a new approach is held back in an occupied lane.
     const prev=car.z;
-    const avoidance=avoid(car),relative=window.CrimeRushDrivingLab?.mission?.()?(speedFor(car)*avoidance-playerSpeed)*3*dt:advance;const delta=(relative>0&&car.z<playerZ+25?Math.min(relative,95*dt):relative)*(window.CrimeRushDrivingLab?.mission?.()?1:avoidance);
+    const avoidance=avoid(car),nativeMotion=options.friendOnly||window.CrimeRushDrivingLab?.mission?.(),desired=speedFor(car)*Math.max(0,Math.min(1,avoidance));if(options.friendOnly)car.followSpeed=desired+(Math.min(speedFor(car),car.followSpeed??speedFor(car))-desired)*Math.exp(-dt/(desired<(car.followSpeed??speedFor(car))?.18:.65));const relative=nativeMotion?((options.friendOnly?Math.min(car.followSpeed,desired+12):desired)-playerSpeed)*3*dt:advance;const delta=(relative>0&&car.z<playerZ+25?Math.min(relative,95*dt):relative)*(nativeMotion?1:avoidance);
     // Hold a rear car short of the player until the player clears its lane.
     if(options.friendOnly&&blocked&&!car.hit&&((car.z<playerZ-65&&car.z+delta>playerZ-65)||(car.z>playerZ+65&&car.z+delta<playerZ+65)))car.z=car.z<playerZ?playerZ-65:playerZ+65;
     else if(delta>0&&blocked&&!car.hit&&car.z<playerZ-45)car.z=Math.min(car.z+delta,playerZ-45);
     else car.z+=delta;
-    if(window.CrimeRushDrivingLab?.mission?.())car.motionSpeed=dt>0?Math.max(0,playerSpeed+(car.z-prev)/(3*dt)):speedFor(car);
+    if(nativeMotion)car.motionSpeed=dt>0?Math.max(0,playerSpeed+(car.z-prev)/(3*dt)):speedFor(car);
     if(!car.hit&&contact(car,prev)){
      car.hit=true;
      const direction=car.lane+car.offset>=playerLane?-1:1;
