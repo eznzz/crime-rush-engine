@@ -17,10 +17,12 @@
  function offset(frame,z){return (center(frame.world+z,frame.config)-frame.origin-frame.heading*z)/roadUnit-frame.lateral;}
  function project(frame,z,width,horizon,height,anchor=0){const q=1/(1+z/155),half=600*q;return {q,half,y:horizon+(height-horizon)*q,center:width/2+half*(offset(frame,z)+anchor)};}
  function vanishing(frame,width){return width/2-600*155/roadUnit*frame.heading;}
- const immersiveDefaults=Object.freeze({mode:'immersive',zoom:120,lock:100,anticipation:15,shake:8});
- function presentation(v={}){return {mode:v.mode==='immersive'?'immersive':'classic',zoom:clamp(finite(v.zoom,120),100,125),lock:clamp(finite(v.lock,100),0,100),anticipation:clamp(finite(v.anticipation,15),0,50),shake:clamp(finite(v.shake,8),0,100)};}
+ const immersiveDefaults=Object.freeze({mode:'immersive',zoom:120,lock:98,anticipation:15,shake:8});
+ function presentation(v={}){return {mode:v.mode==='immersive'?'immersive':'classic',zoom:clamp(finite(v.zoom,120),100,125),lock:clamp(finite(v.lock,98),0,100),anticipation:clamp(finite(v.anticipation,15),0,50),shake:clamp(finite(v.shake,8),0,100)};}
  // Exact positional coupling, never a time-integrated follower. Keep curve lookahead separate.
  function immersiveFrame(world,c,lane,anchor,z,view){const p=presentation(view),cfg={...c,lookAhead:c.lookAhead*p.anticipation/100},f=camera(world,cfg,0),target=(offset(f,z)+anchor+lane)*p.lock/100;return {...f,lateral:target};}
+ // Bounded exponential follow: at rest no residual lateral drift.
+ function softFollow(previous,target,dt,moving=true,maxLag=.012){if(!moving||!Number.isFinite(previous))return target;const next=target+(previous-target)*Math.exp(-Math.max(0,dt)/.1);return target+clamp(next-target,-maxLag,maxLag);}
  function raster(view,width,height,ground,shake=0,time=0){const p=presentation(view),scale=p.mode==='immersive'?p.zoom/100:1,amp=shake*(p.mode==='immersive'?p.shake/100:1),overscan=1+4*amp/Math.min(width,height),s=scale*overscan,dx=amp*(.65*Math.sin(time*53)+.35*Math.sin(time*91)),dy=amp*(.7*Math.sin(time*67)+.3*Math.sin(time*113));return {scale:s,x:width/2*(1-s)+dx,y:ground*(1-s)+dy};}
- const api={defaults,config,sample,follow,followCentered,camera,offset,project,vanishing,roadUnit,period,immersiveDefaults,presentation,immersiveFrame,raster};if(typeof module!=='undefined')module.exports=api;else root.CrimeRushRoadCurvature=api;
+ const api={defaults,config,sample,follow,followCentered,camera,offset,project,vanishing,roadUnit,period,immersiveDefaults,presentation,immersiveFrame,softFollow,raster};if(typeof module!=='undefined')module.exports=api;else root.CrimeRushRoadCurvature=api;
 })(typeof window!=='undefined'?window:globalThis);
