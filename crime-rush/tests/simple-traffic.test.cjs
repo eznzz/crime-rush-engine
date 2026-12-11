@@ -40,3 +40,5 @@ const R=require('../engine/vehicles/t1-r13/drive-preview.js');assert.equal(R.bea
 
 // A bus must not stop for a lethal obstacle wholly in the adjacent lane.
 for(const type of ['horse','roadwork']){const sim=T.create(S.WORLD_PER_KMH);const bus=sim.snapshot()[3];sim.step(1/60,0,null,{obstacles:[{type,z:bus.z-100,lane:-.25,depth:30,width:255}]});assert.equal(sim.snapshot()[3].speedKmh,bus.speedKmh);}
+
+{assert.equal(Object.values(T.spawnWeights).reduce((a,b)=>a+b,0),100);const counts={};for(let i=0;i<1000;i++){const id=T.chooseModel((i+.5)/1000);counts[id]=(counts[id]||0)+1;}for(const id of T.models)assert.equal(counts[id],T.spawnWeights[id]*10);}

@@ -1,5 +1,8 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+### 2.5 follow-up
+- Updated beam and Hybrid browser expectations; weighted seeded traffic (Kalinka 40%, police 5%, Priora 45%, bus 10%), rear position intensity doubled capped at .85, asphalt aggregate across fuel and service aprons, rail terminal placement and barrel alignment. Legacy camera import still supported. New station artwork, icon cleanup and dedicated pickup visual regression remain outstanding. CI pending.
+
 ### Approved pickup sprites integrated
 - `assets/sprites/pickups/fuel-canister.webp` (68×96, 2318 bytes) and `repair-kit.webp` (96×90, 3660 bytes), optimized runtime WebP from approved pixel-art originals. Git blob hashes verified against local conversions.
 - Both registered in resource manifest; gameplay draw uses aspect-preserving, bottom-aligned nearest-neighbor rendering with procedural fallback until loaded. Normal fuel retains green hue, turbo red; collection and refill/repair logic unchanged. Visual and CI acceptance pending.
