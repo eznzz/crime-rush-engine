@@ -1,5 +1,7 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+- 2.5.1 owner screenshot: remove striped guardrail terminal placement (transverse sprite across roadside); retain crash barrels at starts and ordinary longitudinal guardrails. Source artwork retained in library, no active terminal generation. Regression requires barrel-only rail starts.
+
 ### Driving Experience 2.5.1 — final refinement, initial commit
 - Remove three obsolete unscoped icon files from the active shared library and resource manifest; scoped engine/stance icons and frozen snapshots untouched. No Git history rewrite.
 - Hybrid is the only camera selection; runtime normalizes legacy presentation mode to Hybrid, editor imports old JSON mode as Hybrid; add browser regression. Low-level compatibility math retained.
