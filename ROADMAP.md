@@ -1,5 +1,9 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+### 2.5.1 service and signage follow-up
+- Advance fuel panel at 24000 world units, motorway-only, two generated support legs and whole panel outside guardrail. Omit if route cannot provide the requested lead distance on motorway. Nearby scenery/signs reserved while preserving longitudinal guardrails.
+- Existing station building pushed outside the player corridor; service apron scenery and village wires filtered. New station/service artwork and visual verification still pending. CI pending.
+
 - 2.5.1 owner screenshot: remove striped guardrail terminal placement (transverse sprite across roadside); retain crash barrels at starts and ordinary longitudinal guardrails. Source artwork retained in library, no active terminal generation. Regression requires barrel-only rail starts.
 
 ### Driving Experience 2.5.1 — final refinement, initial commit
