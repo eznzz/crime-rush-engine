@@ -53,7 +53,7 @@ function create(profile){
    lateralAcceleration=driven?lateralMps2:turn?(scenario==='turn-right'?1:-1)*lateralProfile.referenceAccelerationMps2*envelope:0;
    lateralLoad=clamp(lateralAcceleration/lateralProfile.referenceAccelerationMps2,-1,1)*(model.suspension?.dynamics?.lateralStrength??lateralProfile.strength);
    contactMode=(driven&&(road.wheels!==undefined||lateralLoad!==0))||scenario==='bump-left'||scenario==='bump-right'||turn?'wheels':'axles';
-   wheels=wheelMap(id=>{const axis=axisFor(id),roadLoad=driven?(road.wheels?.[id]??road[axis]):0,selected=scenario==='bump-left'?id.endsWith('Left'):scenario==='bump-right'?id.endsWith('Right'):true,tuning=config.wheels[id],target=(selected?raw[axis]+roadLoad*amplitude+(id.endsWith('Left')?1:-1)*lateralLoad*amplitude:0)*tuning.strength;return advanceWheel(wheels[id],target,roadLoad,bounds,tuning);});
+   wheels=wheelMap(id=>{const axis=axisFor(id),roadLoad=driven?(road.wheels?.[id]??road[axis]):0,selected=scenario==='bump-left'?id.endsWith('Left'):scenario==='bump-right'?id.endsWith('Right'):true,tuning=config.wheels[id],target=(selected?raw[axis]+Math.min(1,roadLoad*1.5)*amplitude+(id.endsWith('Left')?1:-1)*lateralLoad*amplitude:0)*tuning.strength;return advanceWheel(wheels[id],target,roadLoad,bounds,tuning);});
    if(!driven&&t>=b.durationSeconds){scenario=null;wheels=rest();accumulator=0;contactMode='axles';lateralAcceleration=0;lateralLoad=0;}
   }
   return snapshot(model);

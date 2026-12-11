@@ -1,4 +1,10 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
+
+## 11.12.2026 — Driving Experience 2.2 / PR #270
+- Confirmed main `c57314ae9a32b953b688150655237b5486320ce8`: Catalog 48792090412, Unit 48792090438, Browser/Release 48792090344 all PASS. Camera 2.1 owner functional check passed.
+- PR #270 first HEAD `8bef4a131ee100d5eef32e67c72ee68cc8ec6788`: Catalog 48799419170, Unit 48799418964, Browser/Release 48799419062 all PASS. Immersive dynamic lateral target 5–12, cap 12, 80ms phase; Classic unchanged.
+- Second package: local paved service access and wheel classification, live native friend chance, road-load amplification x1.5 with existing suspension travel limits, warning sign offset, relative NPC turn decision. New HEAD CI and manual visual/contact validation pending; NPC longitudinal window remains approximate. No Stable declaration.
+
 Срез: 10.12.2026. RC в разработке / TEST CANDIDATE. НЕ Stable.
 Репозиторий: https://github.com/eznzz/crime-rush-engine
 

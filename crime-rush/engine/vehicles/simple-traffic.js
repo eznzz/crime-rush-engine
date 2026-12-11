@@ -25,5 +25,6 @@ const lateral=player&&Math.abs(car.lane-player.lane)<player.halfWidth+.13*car.sc
 options.onMove?.(car,previous);if(car.z<near){car.z=far;car.cycles++;recycle(car);if(!varied&&car.modelId==='trfc-police1')car.beaconEnabled=car.cycles%2===0;touching.delete(car.id);}else if(car.z>far){car.z=near;car.cycles++;recycle(car);if(!varied&&car.modelId==='trfc-police1')car.beaconEnabled=car.cycles%2===0;touching.delete(car.id);}}return hits;}
 return Object.freeze({reset,step,snapshot:()=>cars.map(c=>({...c})),collisionSnapshot:()=>({count,last:last?{...last}:null})});}
 function physicalLane(lane,inner=0){if(!Number.isFinite(lane)||Math.abs(lane)<.24||Math.abs(lane)>.76||!Number.isFinite(inner)||inner<0)throw Error('Invalid traffic lane');return lane+Math.sign(lane)*inner;}
-const api=Object.freeze({create,physicalLane,lanes,models,near,far});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushSimpleTraffic=api;
+function passingTurn(car,player,lane=car.lane){if(car.modelId==='trfc-bus-pazik')return false;return Math.abs(car.z-player.z)<=18*(1+car.scale)/2&&Math.abs(lane-player.lane)>=player.halfWidth+.10*car.scale;}
+const api=Object.freeze({create,physicalLane,passingTurn,lanes,models,near,far});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushSimpleTraffic=api;
 })(globalThis);
