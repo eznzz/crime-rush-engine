@@ -1,7 +1,4 @@
 window.CrimeRushResourceManifest=Object.freeze([
-  "assets/icons/android-chrome-192x192.png",
-  "assets/icons/android-chrome-512x512.png",
-  "assets/icons/apple-touch-icon.png",
   "assets/icons/engine/android-chrome-192x192.png",
   "assets/icons/engine/android-chrome-512x512.png",
   "assets/icons/engine/apple-touch-icon.png",

@@ -1,5 +1,10 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+### Driving Experience 2.5.1 — final refinement, initial commit
+- Remove three obsolete unscoped icon files from the active shared library and resource manifest; scoped engine/stance icons and frozen snapshots untouched. No Git history rewrite.
+- Hybrid is the only camera selection; runtime normalizes legacy presentation mode to Hybrid, editor imports old JSON mode as Hybrid; add browser regression. Low-level compatibility math retained.
+- Pending: new fuel station artwork/layout, dedicated pickup rendering and manual acceptance, CI. No Stable claim.
+
 ### 2.5 follow-up
 - Updated beam and Hybrid browser expectations; weighted seeded traffic (Kalinka 40%, police 5%, Priora 45%, bus 10%), rear position intensity doubled capped at .85, asphalt aggregate across fuel and service aprons, rail terminal placement and barrel alignment. Legacy camera import still supported. New station artwork, icon cleanup and dedicated pickup visual regression remain outstanding. CI pending.
 
