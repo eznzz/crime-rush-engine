@@ -1,5 +1,9 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## Driving Experience 2.3 — manual acceptance corrections
+- Base main `5ba5cba77c65d06a1c3745bf3046c1cb750f1ef3` all CI PASS; manual acceptance failed.
+- Initial implementation: tractor scale -7%, Hybrid camera preset, authoritative motion lane, conservative apron boundary, low-speed lateral cap, previous traffic view logic. Remaining: verify apron projection/contact, town parking lamps, continuous suspension, friend collision avoidance and shadow, full CI and owner acceptance. Labs redesign deferred.
+
 ## 11.12.2026 — Driving Experience 2.2 / PR #270
 - Confirmed main `c57314ae9a32b953b688150655237b5486320ce8`: Catalog 48792090412, Unit 48792090438, Browser/Release 48792090344 all PASS. Camera 2.1 owner functional check passed.
 - PR #270 first HEAD `8bef4a131ee100d5eef32e67c72ee68cc8ec6788`: Catalog 48799419170, Unit 48799418964, Browser/Release 48799419062 all PASS. Immersive dynamic lateral target 5–12, cap 12, 80ms phase; Classic unchanged.
