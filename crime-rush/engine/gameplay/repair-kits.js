@@ -1,5 +1,6 @@
 // Share the medkit roll, so one passing vehicle cannot drop both items.
 window.DriveRepairKits=(()=>{
+const pickupSprite=typeof Image==='function'&&typeof document!=='undefined'&&document.currentScript?new Image():null;if(pickupSprite){pickupSprite.decoding='async';pickupSprite.src=new URL('../../../crime-rush-library/assets/sprites/pickups/repair-kit.webp',document.currentScript.src).href;}
  const CHANCE=CrimeRushDamageConfig.repairChance,HEAL=CrimeRushDamageConfig.repairHeal,items=[],collected=new Set();let notice=0;
  function reset(){items.length=0;collected.clear();notice=0;}
  function observe(car,prev,distance,playerZ,random=Math.random){
@@ -28,6 +29,7 @@ window.DriveRepairKits=(()=>{
  function draw(c,project,distance,queue){
   for(const k of [...items,...serviceItems(distance,distance+1800)]){const z=k.world-distance;if(z<0||z>1800)continue;const p=project(z),x=p.center+p.half*laneAt(k,z),w=Math.max(2,Math.round(64*p.q)),h=Math.max(2,Math.round(46*p.q)),lift=Math.max(0,1-k.age/.4)*18*p.q;
    queue(z,()=>{c.save();c.globalAlpha=Math.min(1,(1800-z)/240);c.fillStyle='#25262b88';c.beginPath();c.ellipse(x,p.y,w*.5,Math.max(1,h*.12),0,0,Math.PI*2);c.fill();
+    if(pickupSprite?.naturalWidth){const sh=Math.max(2,Math.round(w*pickupSprite.naturalHeight/pickupSprite.naturalWidth));c.imageSmoothingEnabled=false;c.globalAlpha*=1-RoadsideObjects.groundMist(z,project);c.drawImage(pickupSprite,Math.round(x-w/2),Math.round(p.y-sh-lift),w,sh);c.restore();return;}
     c.translate(Math.round(x-w/2),Math.round(p.y-h-lift));c.scale(w/32,h/23);
     c.fillStyle='#35402c';c.fillRect(0,5,32,18);c.fillStyle='#66744e';c.fillRect(2,6,28,15);c.fillStyle='#89916e';c.fillRect(2,6,28,3);c.fillStyle='#434c36';c.fillRect(10,0,12,6);c.fillStyle='#8b9870';c.fillRect(12,2,8,3);c.fillStyle='#d1c9ac';c.beginPath();c.moveTo(10,18);c.lineTo(18,10);c.lineTo(18,7);c.lineTo(21,10);c.lineTo(24,7);c.lineTo(24,12);c.lineTo(21,15);c.lineTo(18,15);c.lineTo(13,21);c.closePath();c.fill();const mist=RoadsideObjects.groundMist(z,project);if(mist>0){c.globalAlpha*=mist;c.fillStyle='#fafbfb';c.fillRect(0,5,32,18);c.fillRect(10,0,12,5);}c.restore();},3);
   }
