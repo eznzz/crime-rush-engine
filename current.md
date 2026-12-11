@@ -1,5 +1,7 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+- 2.5.1 follow-up: preserve 24,000-unit two-post motorway advance fuel sign implementation; expand fuel apron width from 1.90 to 3.20 so the building at offset 2.55 fits the existing conservative geometry assertion. Preserve player-only safe corridor; suppress generic scenery over motorway service footprint. Existing artwork retained pending replacement; visual acceptance and CI pending.
+
 ### 2.5.1 service and signage follow-up
 - Advance fuel panel at 24000 world units, motorway-only, two generated support legs and whole panel outside guardrail. Omit if route cannot provide the requested lead distance on motorway. Nearby scenery/signs reserved while preserving longitudinal guardrails.
 - Existing station building pushed outside the player corridor; service apron scenery and village wires filtered. New station/service artwork and visual verification still pending. CI pending.
