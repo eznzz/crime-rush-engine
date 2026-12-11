@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## Driving Experience 2.4 — road boundaries and traffic
+- Base main `5bc5e08e7f07297b0d2bb8ec22aaa88b31ea4301`: all CI PASS, manual acceptance failed.
+- Native player projection now reads the authoritative lane instead of clamping to the normal motorway carriageway; logical/physical median conversion aligned. Service corridor widened conservatively, still needs site-specific visual/contact verification.
+- Classic camera follower shared by all modes; Hybrid lateral screen travel 85%, zoom 120%; Immersive speed zoom 120–100 with 0.8 s response. Raster-only transform.
+- Bus obstacle lateral clearance uses physical width; friend follows lead speed with a distance-dependent cap and smoothing. Unit and browser regression additions. CI and owner acceptance pending. No Stable declaration.
+
 ## Driving Experience 2.3.1 — follow-up
 - Base main `96abcd0b3db65d4993b1141ddd493ca3c0251c5c` all CI PASS (48844720078, 48844719988, 48844719979).
 - Exclude town streetlights in actual parking spans; automatic native mission/ride suspension activation with four contacts and roll; friend longitudinal guard and stronger/fallback contact shadow. Driving Lab explicit suspension switches retained. Manual visual and collision validation remains required; no Stable declaration.

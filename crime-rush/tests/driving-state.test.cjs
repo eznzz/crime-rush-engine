@@ -14,4 +14,6 @@ const ea=E.create({state:a,update:advance}),eb=E.create({state:b,update:advance}
 
 {for(const v of [.01,.1,1,3,5]){assert.ok(M.lateralSpeed(v,140,1.35)<=v);const q=M.step({lane:0,lateral:.6},1,v,.05,M.defaults,[-2,2],1.35,140);assert.ok(Math.abs(q.lateral)*96.875<=v*6+1e-9);}}
 
-{const p=C.presentation({mode:'hybrid'});assert.deepEqual(p,{mode:'hybrid',zoom:110,lock:50,anticipation:10,shake:5});assert.equal(C.raster(p,864,432,400).scale,1.1);}
+{const p=C.presentation({mode:'hybrid'});assert.deepEqual(p,{mode:'hybrid',zoom:120,lock:50,anticipation:10,shake:5});assert.equal(C.raster(p,864,432,400).scale,1.2);}
+
+{assert.equal(C.speedZoom(0,140),120);assert.equal(C.speedZoom(21,140),120);assert.equal(C.speedZoom(140,140),100);assert.ok(C.speedZoom(70,140)>100&&C.speedZoom(70,140)<120);assert.ok(C.smoothZoom(120,100,.1)>100&&C.smoothZoom(120,100,.1)<120);}
