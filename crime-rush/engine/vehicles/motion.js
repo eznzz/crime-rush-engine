@@ -8,7 +8,7 @@ function bind({state,speed,steering}={}){
   if(Math.abs(kmh-state.longitudinal.kmh)>1e-6)state.longitudinal={...speed.reset(kmh),travel:state.longitudinal.travel,wheelTravel:state.longitudinal.wheelTravel,elapsed:state.longitudinal.elapsed};
   state.longitudinal=speed.step(state.longitudinal,input,dt,state.speedSettings,limit,condition);longitudinalSteps++;return state.longitudinal;
  }
- function steer(dt,input,kmh,bounds){state.motion=steering.step(state.motion,input,kmh,dt,state.settings,bounds);steeringSteps++;return state.motion;}
+ function steer(dt,input,kmh,bounds,boost=1){state.motion=steering.step(state.motion,input,kmh,dt,state.settings,bounds,boost);steeringSteps++;return state.motion;}
  function orient(dt,roadAngle){state.pose=steering.yaw(state.pose.angle,state.motion.lateral,roadAngle,dt,state.settings);return state.pose;}
  return Object.freeze({advance,steer,orient,stats:()=>({longitudinalSteps,steeringSteps})});
 }
