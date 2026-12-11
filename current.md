@@ -1,5 +1,7 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+- Approved building-art layout: fuel apron 4.20 and service apron 3.20; regression checks full projected sprite width (480×139 fuel, 480×183 service). Separate price pylon planned at world−400, offset 1.05, height 210; renderer activates only when registered asset is present. Removed duplicate service exclusion that bypassed guardrail handling. Binary WebP replacement and pylon catalog registration still pending; CI and visual acceptance pending. No Stable claim.
+
 - 2.5.1 follow-up: preserve 24,000-unit two-post motorway advance fuel sign implementation; expand fuel apron width from 1.90 to 3.20 so the building at offset 2.55 fits the existing conservative geometry assertion. Preserve player-only safe corridor; suppress generic scenery over motorway service footprint. Existing artwork retained pending replacement; visual acceptance and CI pending.
 
 ### 2.5.1 service and signage follow-up
