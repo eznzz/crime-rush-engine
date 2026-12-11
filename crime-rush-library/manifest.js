@@ -272,6 +272,7 @@ window.CrimeRushResourceManifest=Object.freeze([
   "assets/webp/roadside/signs/motorway-sign-start.webp",
   "assets/webp/roadside/signs/wildlife-01.webp",
   "assets/webp/roadside/structures/motorway-fuel-station.webp",
+  "assets/webp/roadside/structures/motorway-fuel-price-pylon.webp",
   "assets/webp/roadside/structures/motorway-overpass.webp",
   "assets/webp/roadside/structures/motorway-service-area.webp",
   "assets/webp/roadside/utilities/town-utility-pole-01.webp",
