@@ -44,7 +44,7 @@ window.RoadObstacles=(()=>{
   for(const o of items(distance,-85,LOOK+85)){
    if(isPothole(o.type)&&(!twoWay||o.lane>0)){
     const z=o.z-SIGN_LEAD;
-    if(z>=0&&z<=LOOK)for(const side of (twoWay?[1]:[-1,1])){const p=project(z),w=Math.max(1,Math.round(62*p.q)),h=Math.max(1,Math.round(138*p.q)),x=p.center+side*(p.half+w/2+2*p.q);
+    if(z>=0&&z<=LOOK)for(const side of (twoWay?[1]:[-1,1])){const p=project(z),w=Math.max(1,Math.round(62*p.q)),h=Math.max(1,Math.round(138*p.q)),x=p.center+side*p.half*((typeof routeRoadGeometry==='function'?routeRoadGeometry(distance+z).outer:1)+.12);
      // Draw directly, independently of SVG loading and other roadside assets.
      queue(z,()=>{c.save();c.globalAlpha=Math.min(1,(LOOK-z)/180);c.translate(Math.round(x),Math.round(p.y-h));c.scale(w/34,h/76);
       c.fillStyle='#858986';c.fillRect(-2,28,4,48);
