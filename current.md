@@ -1,5 +1,9 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## Driving Experience 2.3.1 — follow-up
+- Base main `96abcd0b3db65d4993b1141ddd493ca3c0251c5c` all CI PASS (48844720078, 48844719988, 48844719979).
+- Exclude town streetlights in actual parking spans; automatic native mission/ride suspension activation with four contacts and roll; friend longitudinal guard and stronger/fallback contact shadow. Driving Lab explicit suspension switches retained. Manual visual and collision validation remains required; no Stable declaration.
+
 ## Driving Experience 2.3 — manual acceptance corrections
 - Base main `5ba5cba77c65d06a1c3745bf3046c1cb750f1ef3` all CI PASS; manual acceptance failed.
 - Initial implementation: tractor scale -7%, Hybrid camera preset, authoritative motion lane, conservative apron boundary, low-speed lateral cap, previous traffic view logic. Remaining: verify apron projection/contact, town parking lamps, continuous suspension, friend collision avoidance and shadow, full CI and owner acceptance. Labs redesign deferred.

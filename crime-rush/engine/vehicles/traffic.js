@@ -93,7 +93,8 @@ window.DriveTraffic=(()=>{
     const prev=car.z;
     const avoidance=avoid(car),relative=window.CrimeRushDrivingLab?.mission?.()?(speedFor(car)*avoidance-playerSpeed)*3*dt:advance;const delta=(relative>0&&car.z<playerZ+25?Math.min(relative,95*dt):relative)*(window.CrimeRushDrivingLab?.mission?.()?1:avoidance);
     // Hold a rear car short of the player until the player clears its lane.
-    if(delta>0&&blocked&&!car.hit&&car.z<playerZ-45)car.z=Math.min(car.z+delta,playerZ-45);
+    if(options.friendOnly&&blocked&&!car.hit&&((car.z<playerZ-65&&car.z+delta>playerZ-65)||(car.z>playerZ+65&&car.z+delta<playerZ+65)))car.z=car.z<playerZ?playerZ-65:playerZ+65;
+    else if(delta>0&&blocked&&!car.hit&&car.z<playerZ-45)car.z=Math.min(car.z+delta,playerZ-45);
     else car.z+=delta;
     if(window.CrimeRushDrivingLab?.mission?.())car.motionSpeed=dt>0?Math.max(0,playerSpeed+(car.z-prev)/(3*dt)):speedFor(car);
     if(!car.hit&&contact(car,prev)){
