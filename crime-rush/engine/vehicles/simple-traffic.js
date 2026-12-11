@@ -13,7 +13,7 @@ const danger=threats.filter(o=>o.gap>=-18&&o.gap<430&&overlaps(o,car.lane)).sort
 const other=dir>0?(target<.5?.75:.25):(target>-.5?-.75:-.25);
 const safe=lane=>!threats.some(o=>o.gap>-100&&o.gap<430&&overlaps(o,lane))&&!cars.some(v=>v!==car&&Math.abs(v.z-car.z)<180&&(Math.abs(v.lane-lane)<.34||Math.abs((v.targetLane??v.lane)-lane)<.34))&&(!player||Math.abs(player.z-car.z)>180||Math.abs(player.lane-lane)>player.halfWidth+.18);
 if(danger&&target===car.lane&&safe(other))target=other;
-if(car.hornCooldown)car.hornCooldown=Math.max(0,car.hornCooldown-dt);if(danger?.player){if(danger.gap<170&&!car.hornCooldown){options.onHorn?.(car);car.hornCooldown=3;}}
+if(car.hornCooldown)car.hornCooldown=Math.max(0,car.hornCooldown-dt);if(car.direction<0&&danger?.player){if(danger.gap<170&&!car.hornCooldown){options.onHorn?.(car);car.hornCooldown=3;}}
 if(target!==car.lane&&safe(target)&&!cars.some(v=>v!==car&&Math.abs(v.z-car.z)<48&&Math.abs(v.lane-(car.lane+Math.sign(target-car.lane)*Math.min(Math.abs(target-car.lane),dt*.85)))<.27)){car.targetLane=target;car.lane+=Math.sign(target-car.lane)*Math.min(Math.abs(target-car.lane),dt*.85);if(Math.abs(target-car.lane)<1e-8){car.lane=target;delete car.targetLane;}}
 for(const o of threats){if(o.gap>=-18&&overlaps(o,car.lane)){const gap=Math.max(0,o.gap-o.clearance),lead=o.vehicle?o.lead:o.player&&dir>0?travel/dt:0;limit=Math.min(limit,(lead+gap/dt)/worldPerKmh, (lead+Math.sqrt(2*180*gap))/worldPerKmh);}}
 car.speedKmh=limit;car.z+=dir*limit*worldPerKmh*dt-travel;

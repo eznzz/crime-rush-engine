@@ -17,7 +17,7 @@ c.reset();assert.deepEqual(c.collisionSnapshot(),{count:0,last:null});assert.thr
 // Fixed obstacle in the driving lane: block both lanes and never cross the horse.
 {const sim=T.create(S.WORLD_PER_KMH),obstacles=[{type:'horse',z:650,lane:.25,depth:30},{type:'roadwork',z:650,lane:.75,depth:30}];for(let i=0;i<600;i++)sim.step(1/60,0,null,{obstacles});const car=sim.snapshot()[0];assert.ok(car.z<=596+1e-8);assert.ok(car.speedKmh<.01);}
 // Stationary player ahead: protected approach, horn, and no contact.
-{const sim=T.create(S.WORLD_PER_KMH),player={z:650,lane:.25,halfWidth:.13,stopped:true};let horns=0;for(let i=0;i<600;i++)assert.deepEqual(sim.step(1/60,0,player,{obstacles:[{type:'roadwork',z:650,lane:.75,depth:30}],onHorn:()=>horns++}),[]);assert.ok(horns>=1&&horns<=4);assert.ok(sim.snapshot()[0].z<=604+1e-8);}
+{const sim=T.create(S.WORLD_PER_KMH),player={z:650,lane:.25,halfWidth:.13,stopped:true};let horns=0;for(let i=0;i<600;i++)assert.deepEqual(sim.step(1/60,0,player,{obstacles:[{type:'roadwork',z:650,lane:.75,depth:30}],onHorn:()=>horns++}),[]);assert.equal(horns,0);assert.ok(sim.snapshot()[0].z<=604+1e-8);}
 
 {const sim=T.create(S.WORLD_PER_KMH),player={z:1000,lane:-.25,halfWidth:.13,stopped:true};for(let i=0;i<600;i++)assert.deepEqual(sim.step(1/60,0,player,{obstacles:[{type:'roadwork',z:1000,lane:-.75,depth:30}]}),[]);assert.ok(sim.snapshot()[2].z>=1046-1e-8);}
 
@@ -33,3 +33,5 @@ const R=require('../engine/vehicles/t1-r13/drive-preview.js');assert.equal(R.bea
 
 // Same-direction rear view changes only in the close passing zone, on either side.
 {const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),scope={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../engine/vehicles/traffic.js'),'utf8'),scope);const D=scope.window.DriveTraffic,available=()=>true;for(const lateral of [-1.4,-.5,.5,1.4]){for(const z of [200,450,900,1799])assert.equal(D.rearTurn(z,25,lateral),false);assert.equal(D.rearTurn(65,25,lateral),true);assert.equal(D.rearTurn(25,25,lateral),true);assert.equal(D.rearTurn(25,25,.05),false);assert.equal(D.sameDirectionFrame('traffic-01',lateral,available,false).name,'traffic:traffic-01:rear');assert.equal(D.sameDirectionFrame('traffic-01',lateral,available,true).name,'traffic:traffic-01:rear-06');assert.equal(D.sameDirectionFrame('traffic-01',lateral,available,true).flip,lateral>0);assert.equal(D.sameDirectionFrame('pobeditel',lateral,available,false).name,'drive:pobeditel:rear');}assert.equal(D.rearTurn(NaN,25,.5),false);}
+
+{const sim=T.create(S.WORLD_PER_KMH),player={z:1000,lane:-.25,halfWidth:.13,stopped:true};let horns=0;for(let i=0;i<600;i++)sim.step(1/60,0,player,{obstacles:[{type:'roadwork',z:1000,lane:-.75,depth:30}],onHorn:car=>{assert.equal(car.direction,-1);horns++;}});assert.ok(horns>0);}
