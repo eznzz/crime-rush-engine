@@ -3,11 +3,14 @@ on:
   push:
     branches: [reconstruction/stance-rush, reconstruction/t1-library-paths, main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
   workflow_dispatch:
 jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    if: >-
+      ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft || !contains(github.event.pull_request.labels.*.name, 'ci: targeted-road') }}
     steps:
       - uses: actions/checkout@v5
       - name: Verify independent frozen game snapshot

@@ -38,7 +38,7 @@
           "face": 1,
           "dir": 0,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 44.1
         },
         {
           "id": "RL",
@@ -47,7 +47,7 @@
           "face": 1,
           "dir": 0,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 44
         }
       ],
       "brakes": [],
@@ -111,7 +111,7 @@
         {
           "id": "FR",
           "x": 225,
-          "ground": 230,
+          "ground": 226,
           "face": 0,
           "dir": -1,
           "depth": 0,
@@ -120,7 +120,7 @@
         {
           "id": "FL",
           "x": 375,
-          "ground": 230,
+          "ground": 226,
           "face": 0,
           "dir": 1,
           "depth": 0,
@@ -135,30 +135,30 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 391.062,
-          "ground": 225.7,
+          "x": 394.331,
+          "ground": 222.6,
           "face": 0.29,
           "dir": 1,
           "depth": -1,
-          "referenceRadius": 40
+          "referenceRadius": 34.6
         },
         {
           "id": "FR",
           "x": 205.271,
-          "ground": 232,
+          "ground": 228.3,
           "face": 0.3,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 39.7
         },
         {
           "id": "FL",
           "x": 335,
-          "ground": 232,
+          "ground": 228.2,
           "face": 0.32,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 40
         }
       ],
       "brakes": [],
@@ -222,7 +222,7 @@
         {
           "id": "RR",
           "x": 234.607,
-          "ground": 230,
+          "ground": 220,
           "face": 0,
           "dir": -1,
           "depth": 0,
@@ -231,7 +231,7 @@
         {
           "id": "RL",
           "x": 361.727,
-          "ground": 230,
+          "ground": 220.9,
           "face": 0,
           "dir": 1,
           "depth": 0,
@@ -258,7 +258,7 @@
         278,
         163,
         40,
-        22
+        13
       ]
     },
     "rear-turn-01": {
@@ -266,29 +266,29 @@
         {
           "id": "FL",
           "x": 413,
-          "ground": 224.9,
+          "ground": 215,
           "face": 0.29,
           "dir": 1,
           "depth": -1,
-          "referenceRadius": 40
+          "referenceRadius": 31.3
         },
         {
           "id": "RR",
-          "x": 200.382,
-          "ground": 232,
+          "x": 207.631,
+          "ground": 219.1,
           "face": 0.37,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 36.7
         },
         {
           "id": "RL",
-          "x": 325,
-          "ground": 232,
+          "x": 327.942,
+          "ground": 224,
           "face": 0.34,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 37.4
         }
       ],
       "brakes": [
@@ -363,7 +363,7 @@
         207,
         163,
         34,
-        18
+        13
       ]
     }
   },
@@ -373,7 +373,7 @@
   },
   "maxSpeedKmh": 90,
   "personalPlate": null,
-  "engineTone": "classic",
+  "engineTone": "deep-bass",
   "lighting": {
     "schemaVersion": 1,
     "rearRedSource": "views.brakes",
