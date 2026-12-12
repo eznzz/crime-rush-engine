@@ -40,7 +40,7 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - run: npm install --no-save --no-package-lock playwright
+      - run: npm install --no-save --no-package-lock playwright@1.66.0
       - id: playwright
         run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
@@ -98,7 +98,7 @@ jobs:
       - run: python3 tools/review-t1-rear-lighting.py
       - run: python3 tools/review-t1-side-lighting.py
       - run: node crime-rush/tests/t1-r13-drive.test.cjs
-      - run: npm install --no-save --no-package-lock playwright
+      - run: npm install --no-save --no-package-lock playwright@1.66.0
       - id: playwright
         run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
@@ -135,11 +135,13 @@ jobs:
       SHARDS: ${{ needs.shards.result }}
       RELEASE: ${{ needs.release.result }}
       MODE: ${{ needs.plan.outputs.mode }}
+      FULL_REQUIRED: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     steps:
       - name: Enforce quality gate
         run: |
           test "$PLAN" = success
           test "$SHARDS" = success
+          if [ "$FULL_REQUIRED" = true ]; then test "$MODE" = full; fi
           case "$MODE" in
             full) test "$RELEASE" = success ;;
             core|targeted) test "$RELEASE" = skipped ;;

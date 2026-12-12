@@ -2,21 +2,7 @@ name: CRIME RUSH tests
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
-    paths:
-      - 'index.html'
-      - 'manifest.webmanifest'
-      - 'crime-rush/**'
-      - 'crime-rush-library/**'
-      - '.github/workflows/**'
-      - 'tools/**'
   push:
-    paths:
-      - 'index.html'
-      - 'manifest.webmanifest'
-      - 'crime-rush/**'
-      - 'crime-rush-library/**'
-      - '.github/workflows/**'
-      - 'tools/**'
 jobs:
   models:
     runs-on: ubuntu-latest

@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('node:fs'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const fs=require('node:fs'),cp=require('node:child_process');
 const groups=Object.freeze({
   "core": [
     "render-startup-browser",
@@ -56,7 +56,7 @@ function matrix(p){return {include:p.groups.flatMap(group=>group==='mission' ? [
 if(require.main===module){
  const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')),pr=event.pull_request;
  let files=[],forceFull=!pr||!pr.draft||process.env.GITHUB_EVENT_NAME!=='pull_request';
- if(!forceFull){try{files=cp.execFileSync('git',['diff','--name-only','-z',pr.base.sha+'...'+pr.head.sha],{encoding:'utf8'}).split('\0').filter(Boolean);}catch(e){forceFull=true;}}
+ if(!forceFull){try{files=cp.execFileSync('git',['diff','--no-renames','--name-only','-z',pr.base.sha+'...'+pr.head.sha],{encoding:'utf8'}).split('\0').filter(Boolean);}catch(e){forceFull=true;}}
  const p=plan({draft:!!pr?.draft,files,forceFull});console.log(JSON.stringify({files,...p},null,2));
  fs.appendFileSync(process.env.GITHUB_OUTPUT,'mode='+p.mode+'\nmatrix='+JSON.stringify(matrix(p))+'\n');
 }

@@ -11,3 +11,9 @@ assert.equal(plan({draft:true,files:[]}).mode,'full');assert.ok(matrix(plan({dra
 console.log('CI plan: 21 unique browser suites, draft targeting, unknown paths fail closed, full quality gate selection OK');
 
 const fullMatrix=matrix(plan({draft:false})).include;assert.equal(fullMatrix.length,7);assert.deepEqual(fullMatrix.filter(x=>x.group.startsWith('mission-')).map(x=>x.model),['t1-master-white','t1-yaichnitsa']);assert.equal(fullMatrix.filter(x=>x.suites.includes('native-mission-browser')).length,2);
+
+assert.equal(plan({draft:true,files:['README.md','crime-rush-library/manifest.js']}).mode,'full');
+assert.equal(plan({draft:true,files:['README.md','crime-rush-library/vehicles/t3/t3-solyanka/vehicle.json']}).mode,'targeted');
+assert.deepEqual(matrix(plan({draft:true,files:['README.md']})).include.map(x=>x.group),['core']);
+assert.ok(matrix(plan({draft:true,files:[known[1]]})).include.filter(x=>x.group.startsWith('mission-')).every(x=>x.functional));
+assert.ok(matrix(plan({draft:false,files:[known[1]]})).include.filter(x=>x.group.startsWith('mission-')).every(x=>!x.functional));
