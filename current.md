@@ -1,5 +1,7 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+- Owner calibration export `trfc-bus-pazik-calibration(1).json` supersedes earlier height 12 override: rear plate heights 13/18, revised wheel coordinates, ground and radii across five views, engine tone deep-bass. Preserve body artwork and other vehicle configs. Full CI pending.
+
 - 2.5.2 controlled apron decor: existing utility box and power cabinet only, fixed slots, runtime bounds check outside player corridor and within paved area, no random scenery. Mandatory motorway signs prioritized over optional signs. Targeted road CI opt-in on draft PR via `ci: targeted-road` label; scope allowlist, catalog remains unconditional, full Unit and Browser/Release automatically restored when ready for review or label removed; main always full. No label applied to this final candidate; full CI pending. Visual acceptance required.
 
 - Approved tire artwork integrated as transparent 84×50 WebP (1334 bytes); original SVG retained as source, runtime uses WebP. Existing collision dimensions, bounce and damage unchanged. CI pending.
