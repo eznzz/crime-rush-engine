@@ -33,3 +33,5 @@ require('./roadside-projection.test.cjs');
 require('./roadside-texture-projection.test.cjs');
 
 require('./roadside-core-renderer.test.cjs');
+
+require('./roadside-hd-v2.test.cjs');

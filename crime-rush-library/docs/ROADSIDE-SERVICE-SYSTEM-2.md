@@ -36,3 +36,6 @@ Owner prioritizes architectural review before decoration. Opt-in `roadsideV2=1&r
 
 ## Core visual candidate — unified upload pack
 The local package `roadside-core-hd-v2.zip` contains 16 WebP and core-manifest.json. It replaces the numbered pump with the approved unnumbered version. Core renderer now draws the independent pump at the projected ground point if its WebP loads, otherwise the existing box remains. Anchor .44/.998 is provisional; silhouette width is aspect-derived, not the physical footprint. Binary upload, catalog registration, actual visual run, shadows and occlusion remain pending. No new decoration or default activation.
+
+## Core HD binary upload
+All sixteen candidate WebP files and core-manifest.json are present in the branch and registered in the shared manifest. Added byte-level SHA-256 verification to unit CI. MAIN calibration merge #289 synchronized. Visual acceptance and actual runtime texture decoding remain pending; no decoration.
