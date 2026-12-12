@@ -10,3 +10,6 @@ Current commit is phase 1 contract, not live gameplay or final artwork.
 
 ## Phase 2 — isolated maneuver preview
 `crime-rush/roadside-preview/` uses the real apron profile and world speed conversion, with keyboard/touch, fixed destination and bypass demonstrations, first context action and bounded reverse. Geometry debug view only; no artwork acceptance, actual drive adapter, shop inventory or live fuel changes. The test fuel/condition values are local to the preview. Limits and footprints remain provisional. No new permanent LAB is added to the main menu.
+
+## Phase 3 — opt-in projected art candidate
+`service-art.js` contains seven transparent raster modules drawn once and cached, with world-space placement metadata. `roadsideV2=1` on a drive URL enables the visual candidate in the existing perspective queue; default art remains untouched. These are deliberately provisional procedural placeholders, not the approved concept converted to HD production art. Existing parking/decor and safe driving bounds still apply, no real reverse or context menu in drive yet; canopy occlusion, footprint projection, emissions and final raster assets need acceptance. No claim of live gameplay completion.
