@@ -1,5 +1,23 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+### Approved 2.5.1 artwork integrated
+- Replaced motorway-fuel-station and motorway-service-area WebP with owner-approved red fuel station and blue/white garage. Added independent motorway-fuel-price-pylon to catalog and manifest. Runtime sprites: 320×93, 320×122 and 48×137, transparent; total 17,092 bytes. All three Git blob hashes checked against the local converted files. The larger source-resolution WebP variants are not stored in Git. Building footprint test uses actual runtime aspect ratios. New CI and visual acceptance pending; no merge or Stable declaration.
+
+- Approved building-art layout: fuel apron 4.20 and service apron 3.20; regression checks full projected sprite width (480×139 fuel, 480×183 service). Separate price pylon planned at world−400, offset 1.05, height 210; renderer activates only when registered asset is present. Removed duplicate service exclusion that bypassed guardrail handling. Binary WebP replacement and pylon catalog registration still pending; CI and visual acceptance pending. No Stable claim.
+
+- 2.5.1 follow-up: preserve 24,000-unit two-post motorway advance fuel sign implementation; expand fuel apron width from 1.90 to 3.20 so the building at offset 2.55 fits the existing conservative geometry assertion. Preserve player-only safe corridor; suppress generic scenery over motorway service footprint. Existing artwork retained pending replacement; visual acceptance and CI pending.
+
+### 2.5.1 service and signage follow-up
+- Advance fuel panel at 24000 world units, motorway-only, two generated support legs and whole panel outside guardrail. Omit if route cannot provide the requested lead distance on motorway. Nearby scenery/signs reserved while preserving longitudinal guardrails.
+- Existing station building pushed outside the player corridor; service apron scenery and village wires filtered. New station/service artwork and visual verification still pending. CI pending.
+
+- 2.5.1 owner screenshot: remove striped guardrail terminal placement (transverse sprite across roadside); retain crash barrels at starts and ordinary longitudinal guardrails. Source artwork retained in library, no active terminal generation. Regression requires barrel-only rail starts.
+
+### Driving Experience 2.5.1 — final refinement, initial commit
+- Remove three obsolete unscoped icon files from the active shared library and resource manifest; scoped engine/stance icons and frozen snapshots untouched. No Git history rewrite.
+- Hybrid is the only camera selection; runtime normalizes legacy presentation mode to Hybrid, editor imports old JSON mode as Hybrid; add browser regression. Low-level compatibility math retained.
+- Pending: new fuel station artwork/layout, dedicated pickup rendering and manual acceptance, CI. No Stable claim.
+
 ### 2.5 follow-up
 - Updated beam and Hybrid browser expectations; weighted seeded traffic (Kalinka 40%, police 5%, Priora 45%, bus 10%), rear position intensity doubled capped at .85, asphalt aggregate across fuel and service aprons, rail terminal placement and barrel alignment. Legacy camera import still supported. New station artwork, icon cleanup and dedicated pickup visual regression remain outstanding. CI pending.
 
