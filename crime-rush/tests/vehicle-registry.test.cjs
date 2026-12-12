@@ -18,11 +18,11 @@ assert.equal(U.resolve('traffic-01',context),null,'traffic must not enter person
 
 // Stable resource structure: human docs in docs/, current machine profiles only.
 const vehicleRoot=path.join(lib,'vehicles'),standardsRoot=path.join(vehicleRoot,'standards');
-assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),['README.md','catalog.js','physics','standards','t1','t2','t3','t4','t5','trfc']);
+assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),['README.md','catalog.js','physics','standards','t1','t2','t3','t4','t5','t6','trfc']);
 assert.deepEqual(fs.readdirSync(standardsRoot).sort(),['t1.json','t2.json','t3.json','t4.json','t5.json','trfc.json','vehicle-lab-standard.json']);
 for(const name of ['VEHICLE-STANDARD.md','VEHICLE-T1-STANDARD.md'])assert.ok(fs.existsSync(path.join(lib,'docs',name)),name);
 assert.ok(!s.CrimeRushResourceManifest.some(p=>p.startsWith('vehicles/t1-sg-')));
-for(const d of U.nativeModels){const dir=path.dirname(path.join(lib,d.passport));assert.deepEqual(fs.readdirSync(dir).sort(),['artwork.json','sprites','vehicle.json']);assert.deepEqual(fs.readdirSync(path.join(dir,'sprites')).sort(),t1.generationArchive.files.slice().sort());}
+for(const d of U.nativeModels){const dir=path.dirname(path.join(lib,d.passport));assert.deepEqual(fs.readdirSync(dir).sort(),d.id==='t3-vasilek'?['artwork.json','sprites','t3-shestroyka','vehicle.json']:['artwork.json','sprites','vehicle.json']);assert.deepEqual(fs.readdirSync(path.join(dir,'sprites')).sort(),t1.generationArchive.files.slice().sort());}
 console.log('Current VLS structure: only two canonical T1 models, five original frames each; historical standards excluded');
 
 // Calibration-only models are never exposed to gameplay until approval.
@@ -43,3 +43,6 @@ assert.equal(JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t2/t2-pobeditel/
 
 // Owner-approved wheel-specific arch polygons for Surfer.
 {const car=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t1/t1-surfer/vehicle.json')));assert.deepEqual(car.views['front-turn-01'].manualArchMask.slice(2),[{wheelId:'FL',points:[[343,205],[382,207],[382,157],[361,155]]},{wheelId:'RL',points:[[417,202],[441,199],[439,168],[426,166]]}]);assert.deepEqual(car.views['rear-turn-01'].manualArchMask.slice(2),[{wheelId:'FL',points:[[425,203],[454,195],[452,157],[437,158]]}]);}
+
+// Raw owner uploads remain unpublished in the roadside-only branch.
+for(const id of ['t1-niva','t3-shestroyka','t5-muniversal','t6-zazik','trfc-bychok'])assert.equal(U.resolveCalibration(id),null);
