@@ -1,0 +1,106 @@
+{
+  "version": "2.0-core-candidate",
+  "files": [
+    {
+      "file": "canopy-ceiling.webp",
+      "width": 768,
+      "height": 360,
+      "sha256": "1cca5862c60e67136c369d0fa811901538e594fa6485557c4db78fa585efde13"
+    },
+    {
+      "file": "canopy-emblem.webp",
+      "width": 100,
+      "height": 105,
+      "sha256": "4ca60a6a369912cdd4e62674cde36bbfaa2617886dd9573fe46eec967103f94f"
+    },
+    {
+      "file": "canopy-fascia-long.webp",
+      "width": 768,
+      "height": 96,
+      "sha256": "5932851d4f1aeea94b20e5a6457123a05d3866c11dbee9028bf566d258c737ae"
+    },
+    {
+      "file": "canopy-fascia-short.webp",
+      "width": 360,
+      "height": 96,
+      "sha256": "4c1ab93571f2534aa6f33eb3db2793fcb84806d6d000be727c24100a9b5aaca5"
+    },
+    {
+      "file": "canopy-lamp-emission.webp",
+      "width": 96,
+      "height": 32,
+      "sha256": "69273cdddf693a1e73d4f5f144a288dd5e07370efa9b7cec27f8668aad348bb0"
+    },
+    {
+      "file": "canopy-lamp.webp",
+      "width": 96,
+      "height": 32,
+      "sha256": "128c81e9348c387c3ff7192372a0ec3809738c1fc7d4b7b237f024e788b2371a"
+    },
+    {
+      "file": "canopy-roof.webp",
+      "width": 768,
+      "height": 360,
+      "sha256": "3ca17f1ef3e71bec51b3102a373126749a836e0b5ffcd4660bc5556996e2d636"
+    },
+    {
+      "file": "canopy-sign.webp",
+      "width": 336,
+      "height": 120,
+      "sha256": "c8767cdaf309c95108a02e30c0aee0c29a8a334236cf2ee099a1405b20408f46"
+    },
+    {
+      "file": "fuel-pump-hd.webp",
+      "width": 602,
+      "height": 1133,
+      "sha256": "ce84d7815e523548c723a47ce6aad1b4f82bf59ffd7b794e390590768ee469c4"
+    },
+    {
+      "file": "fuel-support-hd.webp",
+      "width": 74,
+      "height": 269,
+      "sha256": "2a156e74cc4d8ebc2447d13da1085b0c9d5c41bece4bf4b136aac83a35b5e97d"
+    },
+    {
+      "file": "garage-front.webp",
+      "width": 800,
+      "height": 320,
+      "sha256": "d7b35cb1e24eb3fac93a2e6dccdd0688248d79ebebf08507592cb75a8d44bee7"
+    },
+    {
+      "file": "garage-right.webp",
+      "width": 280,
+      "height": 320,
+      "sha256": "400202115dd01e97172a669cad240b9ed6c5075b26cdc63f91dab2eaa50aab42"
+    },
+    {
+      "file": "shop-big-front.webp",
+      "width": 800,
+      "height": 320,
+      "sha256": "b63a84474dbb807e09e6a2b4a91625008c815722ec623ed2a7cff884782a54ac"
+    },
+    {
+      "file": "shop-big-right.webp",
+      "width": 300,
+      "height": 320,
+      "sha256": "4ea819a0da2832fd8a47fb0c8a4ef781a17dfd8e3ce3cc3858c4aa8f59287ab0"
+    },
+    {
+      "file": "shop-small-front.webp",
+      "width": 700,
+      "height": 360,
+      "sha256": "5c270b913f186a370295e78879f48092f1f044eee7276e63a24a53d8c9a8b4c9"
+    },
+    {
+      "file": "shop-small-right.webp",
+      "width": 300,
+      "height": 360,
+      "sha256": "b5e5899d1a99127f494caba50272bf2aff20ea248e69d78f545c1225c5f79967"
+    }
+  ],
+  "limitations": [
+    "facades retain baked details",
+    "missing walls use neutral fallback",
+    "pump and signage need renderer integration"
+  ]
+}
