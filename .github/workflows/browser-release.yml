@@ -41,10 +41,17 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - run: npm install --no-save --no-package-lock playwright
-      - run: npx playwright install --with-deps chromium webkit
+      - id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-${{ matrix.browsers }}
+      - run: npx playwright install --with-deps ${{ matrix.browsers }}
       - name: Browser suites (report every failure)
         env:
           SUITES: ${{ matrix.suites }}
+          CRIME_RUSH_MISSION_MODEL: ${{ matrix.model }}
           CRIME_RUSH_MISSION_FUNCTIONAL_ONLY: ${{ matrix.functional && '1' || '0' }}
         run: |
           python3 -m http.server 8000 > /tmp/crime-http.log 2>&1 &
@@ -67,11 +74,14 @@ jobs:
           name: browser-${{ matrix.group }}
           path: artifacts/
           if-no-files-found: ignore
+      - name: Require mission benchmark report
+        if: startsWith(matrix.group, 'mission-') && !matrix.functional
+        run: node -e "const r=require('./artifacts/native-mission-performance.json');if(r.measurements.length!==10||r.matchedRender.blocks.length!==12)process.exit(1)"
       - name: Require performance reports in full runs
         if: matrix.group == 'performance'
         run: test -s artifacts/lighting-performance.json && test -s artifacts/suspension-performance.json
   release:
-    needs: [plan, shards]
+    needs: plan
     if: needs.plan.outputs.mode == 'full'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -89,7 +99,13 @@ jobs:
       - run: python3 tools/review-t1-side-lighting.py
       - run: node crime-rush/tests/t1-r13-drive.test.cjs
       - run: npm install --no-save --no-package-lock playwright
-      - run: npx playwright install --with-deps chromium webkit
+      - id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-chromium
+      - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8000 > /tmp/crime-http-engine.log 2>&1 &
           server=$!

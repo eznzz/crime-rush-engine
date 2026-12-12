@@ -52,7 +52,7 @@ function plan({draft=false,files=[],forceFull=false}={}){
  }
  return {mode:selected.size===1?'core':'targeted',groups:all.filter(g=>selected.has(g))};
 }
-function matrix(p){return {include:p.groups.map(group=>({group,suites:groups[group].join(' '),functional:p.mode!=='full'&&group==='mission'}))};}
+function matrix(p){return {include:p.groups.flatMap(group=>group==='mission' ? ['t1-master-white','t1-yaichnitsa'].map(model=>({group:'mission-'+model,suites:groups[group].join(' '),functional:p.mode!=='full',model,browsers:'chromium'})) : [{group,suites:groups[group].join(' '),functional:false,model:'all',browsers:['core','mobile'].includes(group)?'chromium webkit':'chromium'}])};}
 if(require.main===module){
  const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')),pr=event.pull_request;
  let files=[],forceFull=!pr||!pr.draft||process.env.GITHUB_EVENT_NAME!=='pull_request';
