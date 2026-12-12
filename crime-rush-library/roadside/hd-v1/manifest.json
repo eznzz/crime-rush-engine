@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "source": "source-atlas.png",
+  "note": "Candidate extractions. Pump island includes supports; not yet separate pump. Lighting baked into source; masks not approved. Anchors provisional.",
+  "sprites": [
+    {
+      "id": "fuel-canopy-hd",
+      "file": "fuel-canopy-hd.webp",
+      "width": 815,
+      "height": 205,
+      "sourceRect": [
+        0,
+        0,
+        848,
+        234
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "2121bf8e4bc155585e588d2ecb2146742e88c4420f36ae258adcd48fc794e1cb"
+    },
+    {
+      "id": "fuel-shop-hd",
+      "file": "fuel-shop-hd.webp",
+      "width": 617,
+      "height": 251,
+      "sourceRect": [
+        843,
+        16,
+        1487,
+        309
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "c088b3b1f7c84be9b560e93921ce7fcc470cff6ff9e7ef99ee5cbe73d8b9c855"
+    },
+    {
+      "id": "auto-service-hd",
+      "file": "auto-service-hd.webp",
+      "width": 650,
+      "height": 259,
+      "sourceRect": [
+        1487,
+        0,
+        2172,
+        310
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "378271645c3c6666a5095a0d8a04c9f87f341774de84095b124389004b23b720"
+    },
+    {
+      "id": "fuel-pylon-hd",
+      "file": "fuel-pylon-hd.webp",
+      "width": 270,
+      "height": 434,
+      "sourceRect": [
+        0,
+        234,
+        296,
+        704
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "68926df2c8c6bf67e5b622e8ad8a99b145e610361c483cf5be73b1fbc95078f4"
+    },
+    {
+      "id": "fuel-pump-island-hd",
+      "file": "fuel-pump-island-hd.webp",
+      "width": 330,
+      "height": 272,
+      "sourceRect": [
+        257,
+        259,
+        616,
+        562
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "4cd4a482e21dcb3b597dc1c879528af1a740bf780cb63180c43f447f331fcce3"
+    },
+    {
+      "id": "fuel-support-hd",
+      "file": "fuel-support-hd.webp",
+      "width": 74,
+      "height": 269,
+      "sourceRect": [
+        616,
+        260,
+        718,
+        558
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "2a156e74cc4d8ebc2447d13da1085b0c9d5c41bece4bf4b136aac83a35b5e97d"
+    },
+    {
+      "id": "cafe-table-hd",
+      "file": "cafe-table-hd.webp",
+      "width": 194,
+      "height": 182,
+      "sourceRect": [
+        765,
+        334,
+        983,
+        538
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "c3a81ee8170478c3c0f477119b6265cfacc12fda35616934d180de7d091b7140"
+    },
+    {
+      "id": "cafe-table-02-hd",
+      "file": "cafe-table-02-hd.webp",
+      "width": 193,
+      "height": 182,
+      "sourceRect": [
+        987,
+        334,
+        1193,
+        538
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "fd86be4fb857380609f9c8c9a9679caaca1a25eb14ebf12d911e7d261a7a44b9"
+    },
+    {
+      "id": "service-flowerbed-hd",
+      "file": "service-flowerbed-hd.webp",
+      "width": 444,
+      "height": 119,
+      "sourceRect": [
+        1296,
+        386,
+        1759,
+        533
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "e6a90de273c1750e425b9ea296ea02a8fb858f2145317f002e59d2d456b9bdac"
+    },
+    {
+      "id": "service-shrub-hd",
+      "file": "service-shrub-hd.webp",
+      "width": 125,
+      "height": 120,
+      "sourceRect": [
+        1759,
+        386,
+        1903,
+        533
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "ef216e081ef0ccb5701c0efec277ce3db9012cb30c3898ba6f41a93cf05142b4"
+    },
+    {
+      "id": "service-fence-hd",
+      "file": "service-fence-hd.webp",
+      "width": 177,
+      "height": 94,
+      "sourceRect": [
+        1039,
+        556,
+        1235,
+        673
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "633ddcc861504f41810e935680106d4f4e9524818a3bca924e91d852e4063907"
+    },
+    {
+      "id": "service-fence-02-hd",
+      "file": "service-fence-02-hd.webp",
+      "width": 216,
+      "height": 93,
+      "sourceRect": [
+        794,
+        556,
+        1035,
+        673
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "b64f0760defc396ac3a4754f86d762ad98418c536203d3b8e8d55c1fd0e54e03"
+    },
+    {
+      "id": "service-flower-island-hd",
+      "file": "service-flower-island-hd.webp",
+      "width": 292,
+      "height": 79,
+      "sourceRect": [
+        303,
+        576,
+        612,
+        693
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "694a8b929af317e44a02251b6feed9f7c362f0e1ab09eacee3defa751f82d098"
+    },
+    {
+      "id": "service-curb-hd",
+      "file": "service-curb-hd.webp",
+      "width": 164,
+      "height": 56,
+      "sourceRect": [
+        1460,
+        580,
+        1645,
+        674
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "b57005ce28c9af2a5a32e7ee10ceceb5e3e58836dc4dfa324bceb6ae37dabc7a"
+    },
+    {
+      "id": "service-light-island-hd",
+      "file": "service-light-island-hd.webp",
+      "width": 216,
+      "height": 370,
+      "sourceRect": [
+        1897,
+        311,
+        2172,
+        724
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate",
+      "sha256": "3f25152bb8c8d41e98f81fa92dc4436bcfd5e242995c1cd1193aaa0463411829"
+    }
+  ]
+}
