@@ -81,8 +81,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 67054,
-      "gitBlobSHA1": "075d628f17fa992a14034f4e3c9fbfc69600d161"
+      "bytes": 66948,
+      "gitBlobSHA1": "1f226494fd58f8426967a32f11a5e13727e7e532"
     },
     {
       "id": "rear-00",
@@ -101,10 +101,10 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 73666,
-      "gitBlobSHA1": "e217c13002954c42c6c24e38a96f78a1cc63c279"
+      "bytes": 73496,
+      "gitBlobSHA1": "39ded27b659c14f6508fc092d6ef10f4e7d4e717"
     }
   ],
   "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
-  "sourceCommit": "b5caeb262bcc7ce5c0f17022e5137d24856bc039"
+  "sourceCommit": "7251e5ebd7f25e3639999669a2f0b9fcfd0934ac"
 }

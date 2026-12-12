@@ -373,7 +373,7 @@
   },
   "maxSpeedKmh": 140,
   "personalPlate": "R0ZA20",
-  "engineTone": "classic",
+  "engineTone": "deep-bass",
   "lighting": {
     "schemaVersion": 1,
     "rearRedSource": "views.brakes",
