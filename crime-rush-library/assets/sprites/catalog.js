@@ -37,10 +37,10 @@ window.SPRITE_CATALOG={
     "man-front": "assets/sprites/characters/oldie/front.webp",
     "man-side": "assets/sprites/characters/oldie/side.webp"
   },
-  "oldie-2": {
-    "man": "assets/sprites/characters/oldie-2/front-quarter.webp",
-    "man-front": "assets/sprites/characters/oldie-2/front.webp",
-    "man-side": "assets/sprites/characters/oldie-2/side.webp"
+  "juls": {
+    "man": "assets/sprites/characters/juls/front-quarter.webp",
+    "man-front": "assets/sprites/characters/juls/front.webp",
+    "man-side": "assets/sprites/characters/juls/side.webp"
   },
   "traffic-police": {
     "man": "assets/sprites/characters/traffic-police/front-quarter.webp",

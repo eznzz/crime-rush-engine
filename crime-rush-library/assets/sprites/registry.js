@@ -61,9 +61,9 @@ window.CrimeRushSpriteRegistry={
     "label": "Олди",
     "legacyId": "oldie"
   },
-  "oldie-2": {
-    "label": "Олди 2",
-    "legacyId": "oldie-2"
+  "juls": {
+    "label": "Джулс",
+    "legacyId": "juls"
   },
   "traffic-police": {
     "label": "ДПС",

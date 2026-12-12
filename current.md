@@ -1,3 +1,7 @@
+
+### 2.13 — Visual Acceptance & Calibration
+Owner correction: character `juls` (Джулс), formerly incorrectly named `oldie-2`; rename only, preserve all three original Git blobs. Roster remains 15. Acceptance pending: new personal and TRFC vehicles, 11 new characters including Джулс, fuel station and service territory (scale, parking, fences, flowers, access, road contact and lighting). Complete visual acceptance and individual calibration before redesigning LAB interfaces around garage and drive. No Stable claim.
+
 ## Актуальный срез 12.12.2026 — RC / 2.11 MAIN, 2.12 candidate
 
 MAIN `1da9c9fbcab574c8c3b729e06c548cbcacdcae1f` включает #279–282; pre-merge CI #713 PASS, post-merge exact MAIN CI не подтверждён. 12 личных моделей, 9 TRFC, 15 персонажей; TRFC только Scene Lab и дорожный трафик, не личный выбор. CI/CD 3.0 зафиксирован; FULL 2:53 против 10:29. Защита MAIN требует администратора.
