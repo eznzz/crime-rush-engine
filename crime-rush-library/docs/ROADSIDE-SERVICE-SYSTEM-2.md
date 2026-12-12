@@ -57,3 +57,6 @@ Supersedes previous candidate: canopyWidth 1.06, canopyOffset 1.55, pumpOffset 1
 
 ## Multi-pump architecture candidate
 Small 1x2, big 2x3; longitudinal pitch 150, cross pitch 8/7.5; canopy 310 x 1.06 or 460 x 1.736. Main pump remains at fuel-stop. Six/four supports generated with canopy. Big facade moved to 3.00 to clear expanded roof; candidate parking slots omitted for big to avoid buildings. Legacy billboard art retains its single-pump compatibility layout; core is the multi-pump reference. No new HD assets, no live NPC parking or full physical collision acceptance.
+
+## Owner clarification — fixed station archetypes (supersedes multi-pump counts)
+Small: one row of two pumps, two supports at the longitudinal midpoint. Big: two rows of two pumps, two supports at the midpoint (one per row). Both use pitch 150 and roof length 310. Existing lateral widths 1.06/1.736 retained, primary pump at world-70. Optional garage does not modify station geometry or shop. Geometry-only candidate; canopy structural engineering and native scene acceptance are not implied.
