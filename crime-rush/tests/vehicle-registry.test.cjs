@@ -37,3 +37,6 @@ assert.equal(JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t2/t2-pobeditel/
 
 // Priora color variants retain identical mechanical and visual calibration, not identity or artwork paths.
 {const read=id=>JSON.parse(fs.readFileSync(path.join(lib,'vehicles/trfc',id,'vehicle.json')));const settings=id=>{const {id:identity,title,manifest,directory,...config}=read(id);return config;};assert.deepEqual(settings('trfc-priora-blue'),settings('trfc-prio'));}
+
+// Both civilian Priora variants inherit police wheel geometry, without changing plates or lights.
+{const read=id=>JSON.parse(fs.readFileSync(path.join(lib,'vehicles/trfc',id,'vehicle.json'))),donor=read('trfc-police1');for(const id of ['trfc-prio','trfc-priora-blue']){const car=read(id);assert.deepEqual(car.wheels,donor.wheels);for(const view of Object.keys(donor.views))for(const k of ['wheels','brakes','manualArchMask','outwardOffsetMm'])assert.deepEqual(car.views[view][k],donor.views[view][k],id+' '+view+' '+k);}}
