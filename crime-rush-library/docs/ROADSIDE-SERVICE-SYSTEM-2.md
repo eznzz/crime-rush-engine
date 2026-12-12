@@ -33,3 +33,6 @@ Owner approved canopy texture reconstruction and Small Shop design. Independent 
 
 ## Core architecture first — Phase 5E diagnostic
 Owner prioritizes architectural review before decoration. Opt-in `roadsideV2=1&roadsideCore=1` queues subdivided core surfaces into the live environment, with neutral color fallback for missing textures. Parking, tables and pylon are omitted in this mode. Existing v1 and ordinary gameplay remain default. This is a first live geometry diagnostic, not a finished renderer: no face culling, full occlusion, shadows, approved HD binary upload or browser visual acceptance yet. Do not promote until these are verified.
+
+## Core visual candidate — unified upload pack
+The local package `roadside-core-hd-v2.zip` contains 16 WebP and core-manifest.json. It replaces the numbered pump with the approved unnumbered version. Core renderer now draws the independent pump at the projected ground point if its WebP loads, otherwise the existing box remains. Anchor .44/.998 is provisional; silhouette width is aspect-derived, not the physical footprint. Binary upload, catalog registration, actual visual run, shadows and occlusion remain pending. No new decoration or default activation.
