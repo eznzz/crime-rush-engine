@@ -1,3 +1,20 @@
+# CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
+
+## Актуальный срез — 13.12.2026
+
+**ENGINE 2.0 RC, не Stable.** MAIN (код) `f8b1c6d0f934d03a0d4aba2e1b1473366a3d850b`: #279–282, #285, #286, #288 и #289 объединены. CI точного MAIN: Отдельный успешный прогон не найден. Открытый draft [#287](https://github.com/eznzz/crime-rush-engine/pull/287), последний проверенный код `0cb8ef14daa98e5053bef0f2de59282399b85db8`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49029791150), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49029791209), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49029791155); Targeted Road штатно skipped. Документационный коммит проверять отдельно.
+
+- 12 личных машин, 9 TRFC, 15 персонажей. TRFC доступны для калибровки в Vehicle Lab, трафика и Scene Lab, но не как личный транспорт. Джулс (juls) вместо oldie-2; Redjacket только frozen Legacy. #285: 180 пар car/character, выбор в Mission Lab и native garage, повтор миссии; ручная приёмка и 360 секунд ещё нужны.
+- #288: пять паспортов владельца, очистка manualArchMask на десяти личных моделях (50 видов); #289: обновлённые паспорта Бычка и Шестёрки. Исходные растры 600×256 и утверждённые паспорта сохранять. Оптика Шестёрки/Солянки требует визуальной проверки; причина прежней ошибки загрузки трёх моделей не доказана на устройстве.
+- CI/CD 3.0 зафиксирован; frozen stance-rush/ и final-games/stance-rush/ не изменять. Защита MAIN — административная задача.
+
+### 2.13 C — Roadside HD 2.0, текущий приоритет
+PR #287 синхронизирован с merge #289. 16 WebP + core-manifest.json загружены и зарегистрированы в LIBRARY; SHA-256 тест прошёл на проверенном HEAD. Пять типов: fuel-small, fuel-big, fuel-service-small, fuel-service-big, service-only. Каждая АЗС имеет магазин; фиксированная колонка без номера, сквозной маршрут, контекстное обслуживание при полной остановке; задний ход пока диагностический, не завершён в live drive. Проекция граней, UV mesh, отсечение обратных граней и загрузчик фасадов/колонки подключены экспериментально (`roadsideV2=1&roadsideCore=1`). Обычный режим не меняется. Недостающие стены и кровли зданий нейтральные, некоторые детали запечены в фасады; опоры геометрические; тени, перекрытие автомобиля и производительность не приняты. Декорации отключены.
+
+**Следующий gate — Phase 5E.1, визуальная приёмка основных зданий до благоустройства.** [Исходник теста](https://github.com/eznzz/crime-rush-engine/blob/roadside-service-system-2-13/crime-rush/roadside-preview/core.html), пять типов × четыре кривые × три позиции камеры, расстояние −250…1400, экспорт PNG и статус загрузки. Использует общий рендерер и проекцию, но диагностическое небо/землю, без настоящего автомобиля. CI не доказывает визуальную корректность. Фактических кадров и приёмки владельца ещё нет. Pages новой страницы не подтверждён; PR не объединять ради публикации. Локально из ветки roadside-service-system-2-13: `python3 -m http.server 8000`, затем http://localhost:8000/crime-rush/roadside-preview/core.html .
+
+## История (старые статусы не актуальны)
+
 
 ### 2.13 — Visual Acceptance & Calibration
 Owner correction: character `juls` (Джулс), formerly incorrectly named `oldie-2`; rename only, preserve all three original Git blobs. Roster remains 15. Acceptance pending: new personal and TRFC vehicles, 11 new characters including Джулс, fuel station and service territory (scale, parking, fences, flowers, access, road contact and lighting). Complete visual acceptance and individual calibration before redesigning LAB interfaces around garage and drive. No Stable claim.
