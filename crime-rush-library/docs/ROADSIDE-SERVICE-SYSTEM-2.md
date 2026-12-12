@@ -69,3 +69,6 @@ Shop centered behind canopy, pedestrian gap .40, same road-facing facade for opt
 
 ## 5E.5D.1 — native scene candidate
 New scene-lab/roadside/ mounts the native Drive, chooses an existing motorway site by seed, selects its fixed architecture, uses R13 and actual camera, supports UV/HD, static seek, manual drive, PNG and JSON diagnostics. No new renderer. Local candidate paved width uses service model. Interactive geometry overrides, dedicated browser acceptance, full reverse/service interaction, and final HD remain pending.
+
+## 5E.5D.3A — native calibration controls
+Opt-in per-size calibration: longitudinal/lateral pump center pitch, pump/support dimensions, shared support height and roof underside, roof thickness, manual footprint or auto footprint with end/side margins, building heights. Fixed row counts and support ordering. Invalid footprint rejected before committing scene override. Road pose now opposite fuel zone rather than duplicating approach. JSON includes applied calibration. Independent camera, import, dedicated browser acceptance remain separate.

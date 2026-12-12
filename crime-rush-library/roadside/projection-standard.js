@@ -6,9 +6,9 @@ const box=(id,world,offset,length,width,height,bottom=0,solid=true)=>Object.free
 function plan(L){
  const w=L.site.world,a=S.architecture,c=L.configuration,objects=[],station=L.station;
  if(c.hasFuel){
-  const roof=box('canopy',station.world,station.offset,station.length,station.width,20,180,false);objects.push(roof);
-  for(const b of station.supports)objects.push(box(b.id,b.world,b.offset,b.length,b.width,180));
-  for(const b of station.pumps)objects.push(box(b.id,b.world,b.offset,b.length,b.width,72));
+  const roof=box('canopy',station.world,station.offset,station.length,station.width,station.canopyThickness,station.canopyHeight,false);objects.push(roof);
+  for(const b of station.supports)objects.push(box(b.id,b.world,b.offset,b.length,b.width,station.canopyHeight));
+  for(const b of station.pumps)objects.push(box(b.id,b.world,b.offset,b.length,b.width,station.pumpHeight));
   const b=L.buildings.shop;objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height));
   objects.push(box('pylon',L.site.start-65,.75,12,.20,250));
  }
