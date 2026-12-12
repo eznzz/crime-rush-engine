@@ -1,10 +1,14 @@
+
+### 2.13 — Visual Acceptance & Calibration
+Owner correction: character `juls` (Джулс), formerly incorrectly named `oldie-2`; rename only, preserve all three original Git blobs. Roster remains 15. Acceptance pending: new personal and TRFC vehicles, 11 new characters including Джулс, fuel station and service territory (scale, parking, fences, flowers, access, road contact and lighting). Complete visual acceptance and individual calibration before redesigning LAB interfaces around garage and drive. No Stable claim.
+
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
 ## Актуальный план — 12.12.2026
 **RC, не Stable.** Базовый MAIN `1da9c9fbcab574c8c3b729e06c548cbcacdcae1f`. PR #279–282 объединены; заключительный CI #713 PASS до merge. Контрольный CI точного MAIN ещё не подтверждён. CI/CD 3.0 фиксируем без дальнейшей оптимизации; защита MAIN отдельная административная задача. Автопарк: 12 личных, 9 TRFC (Scene Lab и дорожный трафик), 15 персонажей. Redjacket только в frozen Legacy.
 
 - **2.12 / P0 Mission & Gameplay Integration:** независимый выбор автомобиля и персонажа в Mission Lab и native garage, передача выбора через departure в drive, повтор миссии, регрессия 12×15; дорожная визуальная приёмка и физические заезды отдельно.
-- **2.13 / P1 Vehicle Lab Visual Calibration 2.0:** завершить индивидуальную калибровку, общие инструменты арок/колёс/оптики/маячков/выхлопа, отделить bodyHitbox от физики. Сохранить исходные растры и принятые маски.
+- **2.13 / P0 Visual Acceptance & Calibration:** завершить индивидуальную калибровку, общие инструменты арок/колёс/оптики/маячков/выхлопа, отделить bodyHitbox от физики. Сохранить исходные растры и принятые маски.
 - **2.14 / P1 LAB Workspace Unification:** по решению владельца интерфейсы LAB строить на основе существующих гаража и поездки, а не создавать отдельную визуальную систему. Переиспользовать scene/drive UI, settings dialog, preview tools, mobile orientation и управление; калибровочные инструменты как расширения, не дублировать runtime. Утвердить точное распределение инструментов перед изменением интерфейсов. Сохранить JSON/ZIP и существующую функциональность.
 - **2.15 / P1 Driving Experience & Physics:** контакты, трафик, обгоны, подвеска, звук и освещение, фактическая визуальная проверка.
 - **ENGINE 2.0 Stable / P2:** явная приёмка владельца, реальные iOS/Android, полные 360-секундные заезды, независимые релизы Engine/Library, Pages.
