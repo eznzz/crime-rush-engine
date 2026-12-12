@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),R=require('../../crime-rush-library/roadside/projection-standard.js'),T=require('../../crime-rush-library/roadside/texture-projection.js'),Core=require('../../crime-rush-library/roadside/core-renderer.js'),S=require('../../crime-rush-library/roadside/service-model.js');
+const L=S.layout({id:'cull',asset:'motorway-fuel-station',world:8000,side:1}),P=R.plan(L),distance=7700,frame={distance,geometry:()=>({outer:1}),project:z=>{const q=155/(155+z);return {q,half:600*q,center:432,y:268+164*q};}};
+const faces=b=>R.faces(b).filter(f=>T.mesh(f,frame,2).some(t=>Core.visible(f.id,t))).map(f=>f.id).sort();
+assert.deepEqual(faces(P.objects.find(b=>b.id==='pump')),['near','road','roof']);
+assert.deepEqual(faces(P.objects.find(b=>b.id==='canopy')),['near','road','underside']);
+const jobs=[],calls=[],ctx=Object.fromEntries(['save','restore','beginPath','moveTo','lineTo','closePath','fill'].map(k=>[k,()=>calls.push(k)]));
+Core.queueCore(ctx,(z,fn,layer)=>jobs.push({z,fn,layer}),L,frame,8640);
+assert.ok(jobs.length>0);for(const j of jobs){assert.ok(Number.isFinite(j.z)&&j.z>=1);j.fn();}assert.equal(calls.filter(x=>x==='save').length,calls.filter(x=>x==='restore').length);
+console.log('Roadside core: visible walls, roof/ceiling and balanced Canvas state OK');
