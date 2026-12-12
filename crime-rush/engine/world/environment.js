@@ -31,9 +31,11 @@ function queueCandidateParking(c,project,distance,limit,W,queue,site){const L=Cr
 const roadsideCandidate=typeof URLSearchParams==='function'&&typeof location!=='undefined'&&new URLSearchParams(location.search).get('roadsideV2')==='1';
 function queueServiceCandidate(c,project,distance,W,queue,site){
  if(!roadsideCandidate||!window.CrimeRushRoadsideArt||!window.CrimeRushRoadsideService||site.side!==1)return false;
- const L=CrimeRushRoadsideService.layout(site),Art=CrimeRushRoadsideArt;
+ const S=CrimeRushRoadsideService,L=S.layout({...site,complexType:S.chooseType(site,worldRoute?.at(site.world)??current?.preset,seed)}),Art=CrimeRushRoadsideArt;
+ for(const zone of L.zones){const near=zone.world-zone.halfLength-distance,far=zone.world+zone.halfLength-distance;if(near<0||far>2600)continue;const corners=[[near,-1],[far,-1],[far,1],[near,1]].map(([z,side])=>{const q=project(z),g=routeRoadGeometry(distance+z);return [q.center+q.half*(g.outer+zone.offset+side*zone.halfWidth),q.y];});queue(far,()=>{c.save();c.strokeStyle=zone.id==='fuel-stop'?'#d9b95b':'#e0e0ce';c.lineWidth=2;c.beginPath();corners.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.stroke();c.restore();},0);}
+
  for(const o of Art.placements(L)){
-  const z=o.world-distance;if(z<0||z>=2600)continue;const q=project(z),g=routeRoadGeometry(o.world),a=Art.image(o.id),profile=Art.assets[o.id],h=profile.height*q.q,w=h*(a.naturalWidth||a.width)/(a.naturalHeight||a.height),x=q.center+q.half*(g.outer+o.offset),y=q.y-(o.lift||0)*q.q;
+  const z=o.world-distance;if(z<0||z>=2600)continue;const q=project(z),g=routeRoadGeometry(o.world),a=Art.image(o.id),profile=Art.assets[o.id],h=profile.height*q.q*(o.scale??1),w=h*(a.naturalWidth||a.width)/(a.naturalHeight||a.height),x=q.center+q.half*(g.outer+o.offset),y=q.y-(o.lift||0)*q.q;
   if(x+w/2<0||x-w/2>W)continue;const fade=Math.min(1,(2600-z)/300);
   queue(z,()=>RoadsideObjects.groundMistSprite(c,a,x,y,w,h,fade,z,project),o.layer==='overhead'?5:2);
  }

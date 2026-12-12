@@ -5,9 +5,14 @@ const A=typeof module==='object'&&module.exports?require('../presets/motorway-as
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u);};
 const rules=Object.freeze({speedLimit:20,reverseLimit:8,stopSpeed:.5,serviceHalfLength:24,serviceHalfWidth:.16,vehicleHalfWidth:.20,vehicleHalfLength:26});
+const configurations=Object.freeze(Object.fromEntries([['fuel-small',true,false,'small'],['fuel-big',true,false,'big'],['fuel-service-small',true,true,'small'],['fuel-service-big',true,true,'big'],['service-only',false,true,'none']].map(([id,hasFuel,hasService,shopType])=>[id,Object.freeze({id,hasFuel,hasService,shopType})])));
+const fuelTypes=Object.freeze(Object.keys(configurations).filter(id=>configurations[id].hasFuel));
+const weights=Object.freeze(Object.fromEntries(Object.entries({motorway:[15,30,20,35],town:[20,35,15,30],industrial:[20,10,40,30],village:[70,10,15,5],rural:[55,15,20,10],forest:[80,5,15,0]}).map(([k,v])=>[k,Object.freeze(v)])));
+function chooseType(site,environment='rural',seed=1){if(site.asset==='motorway-service-area')return 'service-only';if(site.asset!=='motorway-fuel-station')throw Error('Invalid complex asset');let hash=2166136261;for(const c of String(seed)+':'+site.id+':'+site.world){hash=Math.imul(hash^c.charCodeAt(0),16777619);}let roll=(hash>>>0)/4294967296*100;const row=weights[environment]??weights.rural;for(let i=0;i<row.length;i++){if(roll<row[i])return fuelTypes[i];roll-=row[i];}return fuelTypes[3];}
 function layout(site){
  if(!site||!Number.isFinite(site.world)||site.side!==1||!['motorway-fuel-station','motorway-service-area'].includes(site.asset))throw Error('Invalid service site');
- const fuel=site.asset==='motorway-fuel-station',p=A.serviceSiteProfile(site),start=site.world-p.before,end=site.world+p.after;
+ const configuration=configurations[site.complexType??(site.asset==='motorway-fuel-station'?'fuel-service-big':'service-only')];if(!configuration||configuration.hasFuel!==(site.asset==='motorway-fuel-station'))throw Error('Invalid complex configuration');
+ const fuel=configuration.hasFuel,p=A.serviceSiteProfile(site),start=site.world-p.before,end=site.world+p.after;
  const main=.48,target=fuel?1.48:1.35,split=start+p.taper,join=end-p.taper,merge=76;
  const area={...site,start,end};
  function offset(world,route='through'){
@@ -17,9 +22,11 @@ function layout(site){
   return taper*(main+(target-main)*branch);
  }
  const stop=Object.freeze({world:site.world,offset:target,action:fuel?'refuel':'repair'});
+ const commonActions=[...(configuration.hasService?['repair']:[]),...(configuration.shopType!=='none'?['shop']:[])];
+ const zones=Object.freeze((fuel?[{id:'fuel-stop',world:site.world,offset:target,actions:['refuel',...commonActions]},{id:'pass-through-stop',world:site.world,offset:main,actions:commonActions}]:[{id:'service-stop',world:site.world,offset:target,actions:commonActions},{id:'pass-through-stop',world:site.world,offset:main,actions:commonActions}]).map(z=>Object.freeze({...z,halfLength:rules.vehicleHalfLength+rules.serviceHalfLength,halfWidth:rules.vehicleHalfWidth+rules.serviceHalfWidth,actions:Object.freeze(z.actions)})));
  const parking=Object.freeze([-105,105].map(delta=>Object.freeze({world:site.world+delta,offset:p.width-.32})));
  const obstacles=Object.freeze([{id:'fixed-equipment',world:site.world,offset:target+.48,halfLength:20,halfWidth:.16},...parking.map((s,i)=>({id:'parking-'+i,...s,halfLength:26,halfWidth:.20}))].map(Object.freeze));
- return Object.freeze({site:Object.freeze(area),fuel,split,join,stop,parking,obstacles,offset,width:world=>A.accessWidth(world,area),actions:Object.freeze(fuel?['refuel','shop']:['repair'])});
+ return Object.freeze({site:Object.freeze(area),configuration,zones,fuel,split,join,stop,parking,obstacles,offset,width:world=>A.accessWidth(world,area),actions:Object.freeze([...new Set(zones.flatMap(z=>z.actions))])});
 }
 function inside(L,world,offset){return Number.isFinite(world)&&Number.isFinite(offset)&&world>L.site.start&&world<L.site.end&&offset>0&&offset<=L.width(world)+.22;}
 function clear(L,world,offset,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth){
@@ -38,10 +45,10 @@ function step(L,state,input,dt){
  if((v<0&&!clear(L,next,lateral))||!valid(next,lateral))return {...state,speed:0,advance:0,blocked:true};
  return {...state,world:next,offset:lateral,speed:v,advance:next-world,blocked:false};
 }
-function context(L,{world,offset,speed}){
- const active=inside(L,world,offset),stopped=Number.isFinite(speed)&&Math.abs(speed)<=rules.stopSpeed;
- const atTarget=active&&stopped&&Math.abs(world-L.stop.world)<=rules.serviceHalfLength&&Math.abs(offset-L.stop.offset)<=rules.serviceHalfWidth;
- return Object.freeze({active,firstButton:active?'service-menu':null,canReverse:active&&stopped&&clear(L,world,offset),actions:active?Object.freeze(L.actions.map(id=>({id,enabled:atTarget}))):Object.freeze([])});
+function context(L,{world,offset,speed,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth}){
+ const active=inside(L,world,offset),stopped=Number.isFinite(speed)&&Math.abs(speed)<=1e-6;
+ const zone=active&&stopped&&clear(L,world,offset,halfLength,halfWidth)?L.zones.find(z=>Math.abs(world-z.world)+halfLength<=z.halfLength&&Math.abs(offset-z.offset)+halfWidth<=z.halfWidth):null;
+ return Object.freeze({active,zone:zone?.id??null,firstButton:zone?'service-menu':null,canReverse:active&&stopped&&clear(L,world,offset,halfLength,halfWidth),actions:Object.freeze((zone?.actions??[]).map(id=>Object.freeze({id,enabled:true})))});
 }
 function reverseStep(L,state,dt,held){
  const {world,offset,speed}=state;if(![world,offset,speed,dt].every(Number.isFinite)||dt<0)throw Error('Invalid reverse state');
@@ -52,5 +59,5 @@ function reverseStep(L,state,dt,held){
  if(!clear(L,next,offset))return Object.freeze({world,offset,speed:0,advance:0});
  return Object.freeze({world:next,offset,speed:nextSpeed,advance});
 }
-const api=Object.freeze({rules,layout,inside,clear,context,reverseStep,step});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
+const api=Object.freeze({rules,configurations,weights,chooseType,layout,inside,clear,context,reverseStep,step});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
 })(globalThis);
