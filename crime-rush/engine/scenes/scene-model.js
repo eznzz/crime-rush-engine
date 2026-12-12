@@ -3,7 +3,7 @@
 const clone=x=>JSON.parse(JSON.stringify(x)), number=(x,min,max)=>Number.isFinite(x)&&x>=min&&x<=max;
 const times=['day','dawn','sunset','night'],weather=['clear','fog','rain'];
 const old=typeof module!=='undefined'&&module.exports?require('../../../crime-rush-library/vehicles/catalog.js'):root.CrimeRushNativeVehicles;
-const unified=old.unified,models=unified.nativeModels.filter(d=>d.capabilities.sceneLab),get=id=>models.find(d=>d.id===id)||null;
+const unified=old.unified,models=[...unified.nativeModels,...unified.calibrationModels].filter(d=>d.capabilities.sceneLab),get=id=>models.find(d=>d.id===id)||null;
 const registry=Object.freeze({get,has:id=>!!get(id),list:()=>[...models],bodyPath(id,v){const d=get(id);if(!d||!d.views.includes(v))throw Error('Unknown native view: '+id+'/'+v);return d.bodyPaths[v];}});
 const nativeId=old.defaultId,nativeViews=old.views;
 const isNative=a=>a?.kind==='vehicles'&&registry.has(a.sprite);
