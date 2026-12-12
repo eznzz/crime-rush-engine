@@ -16,3 +16,5 @@ Current commit is phase 1 contract, not live gameplay or final artwork.
 
 ## Phase 4 — HD loader and regression repair
 The approved lossless sprite pack must be extracted into `crime-rush-library/roadside/hd-v1/` (15 WebP, source-atlas.png, manifest.json, README.txt). The opt-in perspective renderer now loads seven mapped modules from this folder, retaining a procedural fallback until the files exist and decode. The pump island contains supports and remains a provisional composite; separate pump, emission masks and actual collision footprints still need preparation. The binary files are not included in this commit. Fix VM regression: URLSearchParams/location are optional when environment.js is evaluated in unit tests. No activation of live service gameplay or default artwork.
+
+HD pack now exists in branch: original atlas, 15 WebP and manifest registered in LIBRARY. No raster edits. Live gameplay integration and visual acceptance still pending.
