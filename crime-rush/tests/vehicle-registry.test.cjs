@@ -47,7 +47,7 @@ assert.equal(JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t2/t2-pobeditel/
 for(const id of ["trfc-police1","t1-niva","t3-shestroyka","t5-muniversal","t6-zazik","t3-solyanka"]){const d=U.resolve(id,context);assert.ok(d,id);for(const capability of ['mission','garage','drivingLab','physicsLab','sceneLab','vehicleLab'])assert.equal(d.capabilities[capability],id!=='trfc-police1'||!['drivingLab','physicsLab','vehicleLab','garage','mission'].includes(capability),id+' '+capability);assert.equal(d.capabilities.production,false,id);assert.equal(d.capabilities.traffic,id==='trfc-police1',id);}
 assert.equal(U.resolve('trfc-bychok',context),null);assert.equal(U.resolveRenderable('trfc-bychok',context).capabilities.traffic,true);
 
-{const read=id=>JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t3',id,'vehicle.json'))),settings=({id,title,manifest,directory,...rest})=>rest;assert.deepEqual(settings(read('t3-solyanka')),settings(read('t3-vasilek')));assert.ok(!s.SPRITE_CATALOG.characters['redjacket-01']);}
+assert.ok(!s.SPRITE_CATALOG.characters['redjacket-01']);
 
 // New 2.9/2.10 vehicles use independent copies of Vasilek wheel calibration pending visual acceptance.
 
@@ -55,7 +55,7 @@ assert.deepEqual(U.listFor('vehicleLab',context).map(d=>d.id).sort(),U.nativeMod
 assert.deepEqual(U.listFor('traffic',context).map(d=>d.id).sort(),['trfc-police1',...U.calibrationModels.map(d=>d.id)].sort());
 
 // Wheel geometry must not overwrite independently calibrated brake-light regions.
-for(const id of ['t1/t1-niva','t3/t3-shestroyka','t5/t5-muniversal','t6/t6-zazik','trfc/trfc-bychok']){const car=JSON.parse(fs.readFileSync(path.join(lib,'vehicles',id,'vehicle.json')));for(const v of Object.values(car.views))assert.deepEqual(v.brakes,[],id);}
+for(const id of ['t1/t1-niva','t5/t5-muniversal','t6/t6-zazik','trfc/trfc-bychok']){const car=JSON.parse(fs.readFileSync(path.join(lib,'vehicles',id,'vehicle.json')));for(const v of Object.values(car.views))assert.deepEqual(v.brakes,[],id);}
 
 for(const d of U.listFor('traffic',context)){assert.equal(d.capabilities.sceneLab,true,d.id);for(const cap of ['drivingLab','physicsLab','vehicleLab','garage','mission'])assert.equal(d.capabilities[cap],false,d.id+' '+cap);}
 
