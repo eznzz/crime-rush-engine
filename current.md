@@ -1,3 +1,11 @@
+## Актуальный срез 12.12.2026 — RC / 2.11 MAIN, 2.12 candidate
+
+MAIN `1da9c9fbcab574c8c3b729e06c548cbcacdcae1f` включает #279–282; pre-merge CI #713 PASS, post-merge exact MAIN CI не подтверждён. 12 личных моделей, 9 TRFC, 15 персонажей; TRFC только Scene Lab и дорожный трафик, не личный выбор. CI/CD 3.0 зафиксирован; FULL 2:53 против 10:29. Защита MAIN требует администратора.
+
+Пакет 2.12: независимый выбор native car/character в Mission Lab и гараже, подтверждение capability mission на хосте, выбранная пара передаётся в выезд и поездку. Новые тесты 180 допустимых комбинаций и browser garage roster. CI и визуальная приёмка этого кандидата ещё не подтверждены. Интерфейсы LAB в следующем пакете строить на базе гаража и поездки; текущая работа не является редизайном лабораторий.
+
+Ниже исторический срез, не актуальные статусы.
+
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
 - Owner calibration export `trfc-bus-pazik-calibration(1).json` supersedes earlier height 12 override: rear plate heights 13/13 (owner override of rear-turn-01), revised wheel coordinates, ground and radii across five views, engine tone deep-bass. Preserve body artwork and other vehicle configs. Full CI pending.
