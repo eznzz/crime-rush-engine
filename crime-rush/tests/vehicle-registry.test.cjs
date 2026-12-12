@@ -61,4 +61,4 @@ for(const d of U.listFor('traffic',context)){assert.equal(d.capabilities.sceneLa
 
 {const policy=require('./vehicle-policy.cjs');for(const cap of ['vehicleLab','drivingLab','physicsLab','garage','mission','sceneLab','traffic']){const expected=cap==='sceneLab'?[...policy.personal,...policy.traffic]:cap==='traffic'?policy.traffic:policy.personal;assert.deepEqual(U.listFor(cap,context).filter(d=>d.family==='vehicle-lab').map(d=>d.id).sort(),[...expected].sort(),cap);}}
 
-{const ids=["t1-niva","t6-zazik","t5-muniversal","t3-solyanka","t3-shestroyka","t1-surfer","t2-pobeditel","t4-sputnik","t3-vasilek","t5-kosmich"];for(const id of ids){const d=U.resolveCalibration(id),p=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));for(const v of d.views)assert.deepEqual(p.views[v].manualArchMask,[],id+' '+v);}}
+{const ids=["t1-niva","t6-zazik","t5-muniversal","t3-solyanka","t3-shestroyka","t1-surfer","t2-pobeditel","t4-sputnik","t3-vasilek","t5-kosmich","trfc-bychok"];for(const id of ids){const d=U.resolveCalibration(id),p=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));for(const v of d.views)assert.deepEqual(p.views[v].manualArchMask,[],id+' '+v);}}
