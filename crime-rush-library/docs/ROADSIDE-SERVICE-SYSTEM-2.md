@@ -60,3 +60,6 @@ Small 1x2, big 2x3; longitudinal pitch 150, cross pitch 8/7.5; canopy 310 x 1.06
 
 ## Owner clarification — fixed station archetypes (supersedes multi-pump counts)
 Small: one row of two pumps, two supports at the longitudinal midpoint. Big: two rows of two pumps, two supports at the midpoint (one per row). Both use pitch 150 and roof length 310. Existing lateral widths 1.06/1.736 retained, primary pump at world-70. Optional garage does not modify station geometry or shop. Geometry-only candidate; canopy structural engineering and native scene acceptance are not implied.
+
+## Owner-approved longitudinal support layout (supersedes midpoint support arrangement)
+Each row has exactly pump → support → support → pump on one lateral axis. Pump pitch 150, three equal center intervals of 50 world units (candidate 2.5 m). Small has 2 pumps and 2 supports; Big has 4 pumps and 4 supports. Primary pump unchanged; optional garage must not modify the station or shop. Core geometry only; legacy billboard compatibility, native scene visual review and physical collision integration remain pending.
