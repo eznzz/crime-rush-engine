@@ -5,6 +5,8 @@ const A=typeof module==='object'&&module.exports?require('../presets/motorway-as
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u);};
 const rules=Object.freeze({speedLimit:20,reverseLimit:8,stopSpeed:.5,serviceHalfLength:24,serviceHalfWidth:.16,vehicleHalfWidth:.20,vehicleHalfLength:26});
+const serviceZone=Object.freeze({maneuverWidth:1,throughOffset:.25,serviceOffset:.75,serviceZoneWidth:.45,serviceZoneLength:105});
+const ownerCalibration=Object.freeze({autoCanopy:true,canopyWidth:1.35,canopyLength:310,canopyHeight:280,canopyThickness:60,pumpWidth:.1,pumpLength:18,pumpHeight:110,pumpGapLongitudinal:150,pumpGapLateral:.82,supportWidth:.12,supportLength:6,edgeClearanceLongitudinal:40,edgeClearanceLateral:.18,smallShopHeight:240,bigShopHeight:240,garageHeight:240});
 const architecture=Object.freeze({canopyOffset:1.55,canopyWidth:1.06,canopyLength:120,supportWidth:.12,supportLength:6,pumpOffset:1.21,pumpWidth:.22,pumpLength:24,facadeOffset:2.22,shopDelta:-220,garageDelta:200});
 const calibrationFields=Object.freeze({canopyWidth:[.3,3,.01],canopyLength:[80,500,5],canopyHeight:[100,280,5],canopyThickness:[10,60,2],pumpWidth:[.05,.25,.01],pumpLength:[10,40,1],pumpHeight:[40,120,1],pumpGapLongitudinal:[60,240,5],pumpGapLateral:[.35,1.5,.01],supportWidth:[.02,.15,.01],supportLength:[3,16,1],edgeClearanceLongitudinal:[10,100,5],edgeClearanceLateral:[.03,.8,.01],smallShopHeight:[80,240,5],bigShopHeight:[80,240,5],garageHeight:[80,240,5]});
 function calibrationDefaults(type){return {autoCanopy:false,canopyWidth:type==='big'?1.736:1.06,canopyLength:310,canopyHeight:180,canopyThickness:30,pumpWidth:.10,pumpLength:18,pumpHeight:72,pumpGapLongitudinal:150,pumpGapLateral:8/7.5,supportWidth:.05,supportLength:6,edgeClearanceLongitudinal:40,edgeClearanceLateral:.18,smallShopHeight:145,bigShopHeight:165,garageHeight:175};}
@@ -23,8 +25,8 @@ function layout(site,overrides=null){
  if(!site||!Number.isFinite(site.world)||site.side!==1||!['motorway-fuel-station','motorway-service-area'].includes(site.asset))throw Error('Invalid service site');
  const configuration=configurations[site.complexType??(site.asset==='motorway-fuel-station'?'fuel-service-big':'service-only')];if(!configuration||configuration.hasFuel!==(site.asset==='motorway-fuel-station'))throw Error('Invalid complex configuration');
  const calibration=overrides===null?null:validateCalibration(overrides,configuration.shopType),fuel=configuration.hasFuel,station=fuelGeometry(configuration,site.world,calibration),buildings=buildingGeometry(configuration,site.world,station,calibration),p=A.serviceSiteProfile(site),start=site.world-p.before,end=site.world+p.after;
- const main=.60,target=main,split=start+p.taper,join=end-p.taper;
- const maneuverWidth=1.00; // Two .50 road lanes, measured from the road edge.
+ const main=serviceZone.throughOffset,target=serviceZone.serviceOffset,split=start+p.taper,join=end-p.taper;
+ const maneuverWidth=serviceZone.maneuverWidth; // Two .50 road lanes, measured from the road edge.
  const area={...site,start,end};
  const baseWidth=configuration.shopType==='big'?4.60:!fuel?3.60:p.width;
  const fullWidth=calibration?Math.max(baseWidth,...[buildings.shop,buildings.garage].filter(Boolean).map(b=>b.offset+b.width/2+.24)):baseWidth;
@@ -32,10 +34,10 @@ function layout(site,overrides=null){
  function offset(world,route='through'){
   if(!['through','service'].includes(route))throw Error('Unknown service route');
   const taper=smooth(Math.min((world-start)/p.taper,(end-world)/p.taper));
-  return taper*main; // One shared approach; stopping is optional.
+  return taper*(route==='service'?target:main);
  }
  const commonActions=[...(configuration.hasService?['repair']:[]),...(configuration.shopType!=='none'?['shop']:[])];
- const zones=Object.freeze((fuel?[{id:'fuel-stop',world:site.world-70,offset:target,actions:['refuel',...(configuration.shopType!=='none'?['shop']:[])]},{id:'service-stop',world:buildings.garage?.world??site.world+70,offset:target,actions:commonActions}]:[{id:'service-stop',world:site.world,offset:target,actions:commonActions}]).map(z=>Object.freeze({...z,halfLength:rules.vehicleHalfLength+rules.serviceHalfLength,halfWidth:rules.vehicleHalfWidth+rules.serviceHalfWidth,actions:Object.freeze(z.actions)})));
+ const zones=Object.freeze((fuel?[{id:'fuel-stop',world:site.world-70,offset:target,actions:['refuel',...(configuration.shopType!=='none'?['shop']:[])]},{id:'service-stop',world:buildings.garage?.world??site.world+70,offset:target,actions:commonActions}]:[{id:'service-stop',world:site.world,offset:target,actions:commonActions}]).map(z=>Object.freeze({...z,halfLength:serviceZone.serviceZoneLength/2,halfWidth:serviceZone.serviceZoneWidth/2,actions:Object.freeze(z.actions)})));
  const stop=Object.freeze({world:zones[0].world,offset:target,action:fuel?'refuel':'repair'});
  const parking=Object.freeze((configuration.shopType==='big'?[]:fuel?[-200,310]:[-160,160]).map(delta=>Object.freeze({world:site.world+delta,offset:fullWidth-.32})));
  const obstacles=Object.freeze([...(station?[...station.pumps,...station.supports].map(b=>({id:b.primary?'fixed-equipment':b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})):[]),...[buildings.shop,buildings.garage].filter(Boolean).map(b=>({id:b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})),...parking.map((s,i)=>({id:'parking-'+i,...s,halfLength:26,halfWidth:.20}))].map(Object.freeze));
@@ -55,9 +57,11 @@ function step(L,state,input,dt){
  const next=world+v*worldPerKmh*d,side=clamp(Number(input.steer)||0,-1,1)*.65*d*(v<0?-1:1),lateral=offset+(Math.abs(v)>.05?side:0);
  const valid=(w,o)=>[w-rules.vehicleHalfLength,w,w+rules.vehicleHalfLength].every(z=>z>=L.site.start&&z<=L.site.end&&o+rules.vehicleHalfWidth<=L.maneuverEdge(z))&&o>=-0.8&&!L.obstacles.some(b=>Math.abs(w-b.world)<rules.vehicleHalfLength+b.halfLength&&Math.abs(o-b.offset)<rules.vehicleHalfWidth+b.halfWidth);
  // Reverse may not cross the apron boundary or move back onto the main road.
- if((v<0&&!clear(L,next,lateral))||!valid(next,lateral))return {...state,speed:0,advance:0,blocked:true};
+ if((v<0&&!clear(L,next,lateral))||!valid(next,lateral)||collision(L,{world,offset},{world:next,offset:lateral}))return {...state,speed:0,advance:0,blocked:true};
  return {...state,world:next,offset:lateral,speed:v,advance:next-world,blocked:false};
 }
+// Swept axis-aligned vehicle envelope against solid footprints, including reverse travel.
+function collision(L,from,to,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth){if(![from.world,from.offset,to.world,to.offset,halfLength,halfWidth].every(Number.isFinite)||halfLength<0||halfWidth<0)throw Error('Invalid collision envelope');for(const b of L.obstacles){let lo=0,hi=1;for(const [k,h] of [['world',halfLength+b.halfLength],['offset',halfWidth+b.halfWidth]]){const a=from[k]-b[k],d=to[k]-from[k];if(Math.abs(d)<1e-10){if(Math.abs(a)>=h){lo=2;break;}continue;}const x=(-h-a)/d,y=(h-a)/d;lo=Math.max(lo,Math.min(x,y));hi=Math.min(hi,Math.max(x,y));}if(lo<=hi&&hi>=0&&lo<=1)return b.id;}return null;}
 function context(L,{world,offset,speed,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth}){
  const active=inside(L,world,offset),stopped=Number.isFinite(speed)&&Math.abs(speed)<=1e-6;
  const zone=active&&stopped&&clear(L,world,offset,halfLength,halfWidth)?L.zones.find(z=>Math.abs(world-z.world)+halfLength<=z.halfLength&&Math.abs(offset-z.offset)+halfWidth<=z.halfWidth):null;
@@ -72,5 +76,5 @@ function reverseStep(L,state,dt,held){
  if(!clear(L,next,offset))return Object.freeze({world,offset,speed:0,advance:0});
  return Object.freeze({world:next,offset,speed:nextSpeed,advance});
 }
-const api=Object.freeze({rules,architecture,calibrationFields,calibrationDefaults,validateCalibration,configurations,weights,chooseType,layout,inside,clear,context,reverseStep,step});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
+const api=Object.freeze({rules,serviceZone,ownerCalibration,architecture,calibrationFields,calibrationDefaults,validateCalibration,configurations,weights,chooseType,layout,inside,clear,collision,context,reverseStep,step});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
 })(globalThis);
