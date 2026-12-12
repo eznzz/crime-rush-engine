@@ -51,3 +51,6 @@ Core preview uses isolated existing R13 compositor and native catalog, independe
 
 ## Phase 5E.5C — compact architecture candidate
 Canopy width 1.52 -> 1.00, center 2.00 -> 1.90, length 148 -> 120; supports .08 -> .05, pump center 2.30 -> 1.60. Road-facing facade at 2.15; shop moved to -220 to avoid canopy overlap (garage remains +200). Shared 1.00 maneuver corridor unchanged. Validate solid overlaps, pump/support containment and canopy/building separation. Original art and renderer unchanged; visual calibration and physical collision integration pending.
+
+## Owner V3 calibration
+Supersedes previous candidate: canopyWidth 1.06, canopyOffset 1.55, pumpOffset 1.21, facadeOffset 2.22, supportWidth .12. Roof interval [1.02,2.08]; pump interval [1.10,1.32]. Support interval nearest road [1.08,1.20], longitudinally separated from pump. Native Scene integration remains separate; no visual acceptance implied.
