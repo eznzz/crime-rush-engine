@@ -373,7 +373,7 @@
   },
   "maxSpeedKmh": 155,
   "personalPlate": "SP4TNK",
-  "engineTone": "classic",
+  "engineTone": "bass",
   "lighting": {
     "schemaVersion": 1,
     "rearRedSource": "views.brakes",
