@@ -48,3 +48,6 @@ Owner approved a single 1.5–2 lane maneuver area. Candidate uses 1.00 normaliz
 
 ## Phase 5E.5B — Architecture Lab candidate
 Core preview uses isolated existing R13 compositor and native catalog, independent car position, road/apron/architecture camera, top plan, contact-anchor guides and PNG. Scale uses reference axle track relative to projected road width, not a certified physical size or verified live player height. Top plan uses conservative service-model envelope, not a new physics contour. No changes to live drive or original assets. Browser loading and visual acceptance pending.
+
+## Phase 5E.5C — compact architecture candidate
+Canopy width 1.52 -> 1.00, center 2.00 -> 1.90, length 148 -> 120; supports .08 -> .05, pump center 2.30 -> 1.60. Road-facing facade at 2.15; shop moved to -220 to avoid canopy overlap (garage remains +200). Shared 1.00 maneuver corridor unchanged. Validate solid overlaps, pump/support containment and canopy/building separation. Original art and renderer unchanged; visual calibration and physical collision integration pending.

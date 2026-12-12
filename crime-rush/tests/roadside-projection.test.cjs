@@ -6,7 +6,7 @@ for(const config of Object.values(S.configurations)){
  assert.deepEqual(R.validatePlan(site,plan),[],config.id);
  assert.equal(plan.objects.filter(b=>b.id.startsWith('shop-')).length,config.hasFuel?1:0);
  assert.equal(plan.objects.filter(b=>b.id==='garage').length,config.hasService?1:0);
- if(config.hasFuel){const roof=plan.objects.find(b=>b.id==='canopy');for(const b of plan.objects.filter(b=>b.id.startsWith('support-')))assert.equal(b.height,roof.bottom);}
+ if(config.hasFuel){const roof=plan.objects.find(b=>b.id==='canopy'),pump=plan.objects.find(b=>b.id==='pump');assert.equal(roof.width,1);assert.equal(pump.offset,1.6);assert.ok(Math.abs(roof.offset-roof.width/2-1.4)<1e-9);assert.equal(site.obstacles.find(b=>b.id==='fixed-equipment').offset,pump.offset);for(const b of plan.objects.filter(b=>b.id.startsWith('support-')))assert.equal(b.height,roof.bottom);}
  for(const profile of ['straight','left','right','s'])for(const depth of [1200,600,300,60,0,-60])for(const lateral of [0,1.48])for(const motorway of [false,true]){
   const distance=site.site.world-depth,p=P.create(),curve=C.camera(distance,C.config({profile,strength:.24}),lateral);
   p.prepare({distance,width:864,height:432,horizon:432*.62,layout:L,curvature:C,motorway,curve});
