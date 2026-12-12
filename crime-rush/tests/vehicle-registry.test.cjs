@@ -34,3 +34,6 @@ console.log('Five independent calibration drafts: exact blob pins, passports, ma
 for(const d of U.calibrationModels){assert.equal(U.resolveRenderable(d.id),d);assert.equal(d.capabilities.traffic,true);assert.equal(U.resolve(d.id),null);}
 
 assert.equal(JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t2/t2-pobeditel/vehicle.json'))).engineTone,'deep-bass');assert.equal(JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t4/t4-sputnik/vehicle.json'))).engineTone,'bass');
+
+// Priora color variants retain identical mechanical and visual calibration, not identity or artwork paths.
+{const read=id=>JSON.parse(fs.readFileSync(path.join(lib,'vehicles/trfc',id,'vehicle.json')));const settings=id=>{const {id:identity,title,manifest,directory,...config}=read(id);return config;};assert.deepEqual(settings('trfc-priora-blue'),settings('trfc-prio'));}
