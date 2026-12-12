@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),S=require('../../crime-rush-library/roadside/service-model.js'),R=require('../../crime-rush-library/roadside/projection-standard.js'),P=require('../engine/world/projection-state.js'),C=require('../engine/world/road-curvature.js'),L=require('../../crime-rush-library/presets/road-layout.js');
+let count=0;
+for(const config of Object.values(S.configurations)){
+ const site=S.layout({id:'projection-fixture',world:8000,side:1,asset:config.hasFuel?'motorway-fuel-station':'motorway-service-area',complexType:config.id}),plan=R.plan(site);
+ assert.deepEqual(R.validatePlan(site,plan),[],config.id);
+ assert.equal(plan.objects.filter(b=>b.id.startsWith('shop-')).length,config.hasFuel?1:0);
+ assert.equal(plan.objects.filter(b=>b.id==='garage').length,config.hasService?1:0);
+ if(config.hasFuel){const roof=plan.objects.find(b=>b.id==='canopy');for(const b of plan.objects.filter(b=>b.id.startsWith('support-')))assert.equal(b.height,roof.bottom);}
+ for(const profile of ['straight','left','right','s'])for(const depth of [1200,600,300,60,0,-60])for(const lateral of [0,1.48])for(const motorway of [false,true]){
+  const distance=site.site.world-depth,p=P.create(),curve=C.camera(distance,C.config({profile,strength:.24}),lateral);
+  p.prepare({distance,width:864,height:432,horizon:432*.62,layout:L,curvature:C,motorway,curve});
+  const frame={distance,project:p.project,geometry:p.geometry},faces=R.projectPlan(plan,frame);
+  for(const face of faces)for(const v of face.points){assert.ok([v.x,v.y,v.z,v.q].every(Number.isFinite));assert.ok(v.z>=R.units.nearDepth-1e-8);assert.ok(v.q>0&&v.q<=1);}
+  for(const z of site.zones){if(z.world-distance<1)continue;const a=R.point([z.world,z.offset,0],frame),b=p.project(z.world-distance);assert.equal(a.y,b.y);assert.equal(a.x,b.center+b.half*(p.geometry(z.world).outer+z.offset));}
+  count++;
+ }
+}
+assert.deepEqual(R.clipNear([[0,0,0],[0,1,0],[0,1,1]],10),[]);
+console.log('Roadside architectural projection: '+count+' frame configurations, zones, footprints, near clipping OK');
