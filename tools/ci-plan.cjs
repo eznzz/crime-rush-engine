@@ -1,0 +1,63 @@
+'use strict';
+const fs=require('node:fs'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const groups=Object.freeze({
+  "core": [
+    "render-startup-browser",
+    "browser-smoke",
+    "mobile-selection"
+  ],
+  "mobile": [
+    "mobile-webkit",
+    "mobile-platform"
+  ],
+  "labs": [
+    "lab-visual-browser",
+    "driving-workspace-browser",
+    "scene-lab-browser",
+    "t1-r13-drive-browser",
+    "vehicle-registry-browser",
+    "vehicle-lab-r13-browser"
+  ],
+  "world": [
+    "simple-traffic-browser",
+    "world-atmosphere-browser",
+    "animation-clip-browser",
+    "t1-acceptance-browser",
+    "lighting-masks-browser",
+    "lighting-emission-browser",
+    "road-light-projection-browser"
+  ],
+  "mission": [
+    "native-mission-browser"
+  ],
+  "performance": [
+    "lighting-performance-browser",
+    "suspension-performance-browser"
+  ]
+});
+const all=Object.keys(groups);
+function plan({draft=false,files=[],forceFull=false}={}){
+ if(!draft||forceFull||!files.length)return {mode:'full',groups:all};
+ const selected=new Set(['core']);
+ for(const file of files){
+  if(/^(?:README|ROADMAP|current)\.md$/.test(file)||/^crime-rush-library\/docs\/[^/]+\.md$/.test(file))continue;
+  if(/^crime-rush-library\/vehicles\/t[1-6]\/[^/]+\/(?:vehicle\.json|artwork\.json|sprites\/body-[^/]+\.webp)$/.test(file)){for(const g of ['labs','mission','world','performance'])selected.add(g);continue;}
+  if(/^crime-rush-library\/vehicles\/trfc\/[^/]+\/(?:vehicle\.json|artwork\.json|sprites\/body-[^/]+\.webp)$/.test(file)){for(const g of ['labs','world','mission','performance'])selected.add(g);continue;}
+  if(/^crime-rush-library\/assets\/sprites\/characters\/[^/]+\/(?:front|front-quarter|side)\.webp$/.test(file)){for(const g of ['labs','mission','mobile'])selected.add(g);continue;}
+  if(/^crime-rush\/engine\/world\/|^crime-rush-library\/presets\/motorway-assets\.js$/.test(file)){for(const g of ['labs','world','mission','performance'])selected.add(g);continue;}
+  if(/^crime-rush\/engine\/vehicles\/(?:lighting-[^/]+|wheel-runtime|suspension-runtime)\.js$/.test(file)){for(const g of ['labs','world','mission','performance'])selected.add(g);continue;}
+  if(/^crime-rush\/(?:scene-lab|vehicle-lab|mission-lab)\//.test(file)){for(const g of ['labs','mobile','mission','world'])selected.add(g);continue;}
+  // Unknown paths, manifests, shared code, CI and tests always fail closed to full coverage.
+  return {mode:'full',groups:all};
+ }
+ return {mode:selected.size===1?'core':'targeted',groups:all.filter(g=>selected.has(g))};
+}
+function matrix(p){return {include:p.groups.map(group=>({group,suites:groups[group].join(' '),functional:p.mode!=='full'&&group==='mission'}))};}
+if(require.main===module){
+ const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')),pr=event.pull_request;
+ let files=[],forceFull=!pr||!pr.draft||process.env.GITHUB_EVENT_NAME!=='pull_request';
+ if(!forceFull){try{files=cp.execFileSync('git',['diff','--name-only','-z',pr.base.sha+'...'+pr.head.sha],{encoding:'utf8'}).split('\0').filter(Boolean);}catch(e){forceFull=true;}}
+ const p=plan({draft:!!pr?.draft,files,forceFull});console.log(JSON.stringify({files,...p},null,2));
+ fs.appendFileSync(process.env.GITHUB_OUTPUT,'mode='+p.mode+'\nmatrix='+JSON.stringify(matrix(p))+'\n');
+}
+module.exports={groups,plan,matrix};
