@@ -42,3 +42,6 @@ All sixteen candidate WebP files and core-manifest.json are present in the branc
 
 ## Core visual acceptance tool
 `crime-rush/roadside-preview/core.html` uses the real shared core renderer, projection state, curvature and layout. Five configurations, four curves, fixed camera distance and three lateral presets, shareable query, PNG and texture status. Ground and sky are diagnostic only; not a native driving or car occlusion test. No decoration. Browser visual acceptance still required.
+
+## 2.13 C — Phase 5E.2–5E.5 candidate
+Owner approved a single 1.5–2 lane maneuver area. Candidate uses 1.00 normalized width (two .50 lanes); common center .60 and existing 220/180-unit eased approaches, no 76-unit branch to pump. Two sequential stop zones on fuel sites at −70/+70, each 100 world units long, gap 40; second zone shop/repair as available; service-only one zone. Buildings outside corridor; pump and canopy relocated, shop upstream and garage downstream. Core pump projected as faces, UV winding corrected, Surface Test with labeled asymmetric grid default in core preview; HD v2 original binaries retained. Ordinary gameplay unchanged; opt-in runtime corridor adjusted, collisions/reverse and final art still pending. Full CI and owner visual acceptance required. HD v3 generation only after surface approval. No Stable claim.

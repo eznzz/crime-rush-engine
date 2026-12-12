@@ -4,6 +4,7 @@ const L=S.layout({id:'cull',asset:'motorway-fuel-station',world:8000,side:1}),P=
 const faces=b=>R.faces(b).filter(f=>T.mesh(f,frame,2).some(t=>Core.visible(f.id,t))).map(f=>f.id).sort();
 assert.deepEqual(faces(P.objects.find(b=>b.id==='pump')),['near','road','roof']);
 assert.deepEqual(faces(P.objects.find(b=>b.id==='canopy')),['near','road','underside']);
+for(const b of P.objects)for(const f of R.faces(b))for(const tri of T.mesh(f,frame,4).filter(t=>Core.visible(f.id,t))){const m=T.affine(tri,512,256);if(m)assert.ok(m[0]*m[3]-m[1]*m[2]>0,'mirrored '+b.id+'/'+f.id);}
 const jobs=[],calls=[],ctx=Object.fromEntries(['save','restore','beginPath','moveTo','lineTo','closePath','fill'].map(k=>[k,()=>calls.push(k)]));
 Core.queueCore(ctx,(z,fn,layer)=>jobs.push({z,fn,layer}),L,frame,8640);
 assert.ok(jobs.length>0);for(const j of jobs){assert.ok(Number.isFinite(j.z)&&j.z>=1);j.fn();}assert.equal(calls.filter(x=>x==='save').length,calls.filter(x=>x==='restore').length);
