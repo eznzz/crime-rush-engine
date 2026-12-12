@@ -48,3 +48,21 @@ Owner approved a single 1.5–2 lane maneuver area. Candidate uses 1.00 normaliz
 
 ## Phase 5E.5B — Architecture Lab candidate
 Core preview uses isolated existing R13 compositor and native catalog, independent car position, road/apron/architecture camera, top plan, contact-anchor guides and PNG. Scale uses reference axle track relative to projected road width, not a certified physical size or verified live player height. Top plan uses conservative service-model envelope, not a new physics contour. No changes to live drive or original assets. Browser loading and visual acceptance pending.
+
+## Phase 5E.5C — compact architecture candidate
+Canopy width 1.52 -> 1.00, center 2.00 -> 1.90, length 148 -> 120; supports .08 -> .05, pump center 2.30 -> 1.60. Road-facing facade at 2.15; shop moved to -220 to avoid canopy overlap (garage remains +200). Shared 1.00 maneuver corridor unchanged. Validate solid overlaps, pump/support containment and canopy/building separation. Original art and renderer unchanged; visual calibration and physical collision integration pending.
+
+## Owner V3 calibration
+Supersedes previous candidate: canopyWidth 1.06, canopyOffset 1.55, pumpOffset 1.21, facadeOffset 2.22, supportWidth .12. Roof interval [1.02,2.08]; pump interval [1.10,1.32]. Support interval nearest road [1.08,1.20], longitudinally separated from pump. Native Scene integration remains separate; no visual acceptance implied.
+
+## Multi-pump architecture candidate
+Small 1x2, big 2x3; longitudinal pitch 150, cross pitch 8/7.5; canopy 310 x 1.06 or 460 x 1.736. Main pump remains at fuel-stop. Six/four supports generated with canopy. Big facade moved to 3.00 to clear expanded roof; candidate parking slots omitted for big to avoid buildings. Legacy billboard art retains its single-pump compatibility layout; core is the multi-pump reference. No new HD assets, no live NPC parking or full physical collision acceptance.
+
+## Owner clarification — fixed station archetypes (supersedes multi-pump counts)
+Small: one row of two pumps, two supports at the longitudinal midpoint. Big: two rows of two pumps, two supports at the midpoint (one per row). Both use pitch 150 and roof length 310. Existing lateral widths 1.06/1.736 retained, primary pump at world-70. Optional garage does not modify station geometry or shop. Geometry-only candidate; canopy structural engineering and native scene acceptance are not implied.
+
+## Owner-approved longitudinal support layout (supersedes midpoint support arrangement)
+Each row has exactly pump → support → support → pump on one lateral axis. Pump pitch 150, three equal center intervals of 50 world units (candidate 2.5 m). Small has 2 pumps and 2 supports; Big has 4 pumps and 4 supports. Primary pump unchanged; optional garage must not modify the station or shop. Core geometry only; legacy billboard compatibility, native scene visual review and physical collision integration remain pending.
+
+## Owner-approved building layout
+Shop centered behind canopy, pedestrian gap .40, same road-facing facade for optional garage, longitudinal building gap 60. Small facade 2.48, garage delta 201; big facade 3.156, garage delta 235. Repair zone aligns with garage center. Candidate full apron width 4.60 for big and 3.60 for service-only, unchanged 1.00 maneuver corridor. These widths are local to service model; native environment paving integration remains pending. Candidate parking relocated for small and service-only; big parking remains deferred. Billboard fallback retains single pump and is not the visual reference.
