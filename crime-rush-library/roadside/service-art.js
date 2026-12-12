@@ -4,6 +4,10 @@
 const assets=Object.freeze({
  roof:{w:560,h:118,height:108,anchor:0},support:{w:36,h:172,height:172,anchor:0},pump:{w:72,h:112,height:110,anchor:0},shop:{w:420,h:210,height:205,anchor:0},garage:{w:460,h:235,height:228,anchor:0},pylon:{w:86,h:254,height:250,anchor:0},table:{w:126,h:124,height:120,anchor:0}
 });
+const hdFiles=Object.freeze({roof:'fuel-canopy-hd.webp',support:'fuel-support-hd.webp',pump:'fuel-pump-island-hd.webp',shop:'fuel-shop-hd.webp',garage:'auto-service-hd.webp',pylon:'fuel-pylon-hd.webp',table:'cafe-table-hd.webp'});
+const hdBase=typeof document!=='undefined'&&document.currentScript?new URL('hd-v1/',document.currentScript.src):null,hdImages=new Map();
+function image(id){if(!hdBase||typeof Image!=='function')return raster(id);if(!hdImages.has(id)){const a=new Image();a.decoding='async';a.src=new URL(hdFiles[id],hdBase).href;hdImages.set(id,a);}const a=hdImages.get(id);return a.complete&&a.naturalWidth>0?a:raster(id);}
+function status(){return Object.fromEntries(Object.keys(hdFiles).map(id=>{const a=hdImages.get(id);return [id,!a?'idle':!a.complete?'loading':a.naturalWidth?'hd':'fallback'];}));}
 const cache=new Map(),pal={red:'#ad3d35',redLight:'#cd5548',blue:'#355775',blueLight:'#577894',cream:'#d4c9b3',light:'#e6ddc9',dark:'#393b40',glass:'#516777',shadow:'#84817b'};
 function raster(id,create=()=>document.createElement('canvas')){
  if(cache.has(id))return cache.get(id);const a=assets[id];if(!a)throw Error('Unknown roadside module '+id);const cv=create();cv.width=a.w;cv.height=a.h;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
@@ -21,5 +25,5 @@ function raster(id,create=()=>document.createElement('canvas')){
  cache.set(id,cv);return cv;
 }
 function placements(L){const w=L.site.world,o=L.stop.offset,outer=L.width(w);const p=L.fuel?[{id:'shop',world:w+115,offset:outer-.7},{id:'support',world:w-55,offset:o+.65},{id:'support',world:w+55,offset:o+.65},{id:'pump',world:w,offset:o+.48},{id:'roof',world:w,offset:o+.35,lift:160,layer:'overhead'},{id:'pylon',world:L.site.start-65,offset:.75},{id:'table',world:w+180,offset:outer-.65}]:[{id:'garage',world:w,offset:outer-.65}];return p.map((a,i)=>Object.freeze({...a,key:L.site.id+':'+i}));}
-const api=Object.freeze({assets,raster,placements});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideArt=api;
+const api=Object.freeze({assets,raster,placements,image,status,hdFiles});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideArt=api;
 })(globalThis);
