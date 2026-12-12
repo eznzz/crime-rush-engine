@@ -49,3 +49,6 @@ for(const id of ["trfc-police1","t1-niva","t3-shestroyka","t5-muniversal","t6-za
 assert.equal(U.resolve('trfc-bychok',context),null);assert.equal(U.resolveRenderable('trfc-bychok',context).capabilities.traffic,true);
 
 {const read=id=>JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t3',id,'vehicle.json'))),settings=({id,title,manifest,directory,...rest})=>rest;assert.deepEqual(settings(read('t3-solyanka')),settings(read('t3-vasilek')));assert.ok(!s.SPRITE_CATALOG.characters['redjacket-01']);}
+
+// New 2.9/2.10 vehicles use independent copies of Vasilek wheel calibration pending visual acceptance.
+{const read=id=>JSON.parse(fs.readFileSync(path.join(lib,'vehicles',id,'vehicle.json'))),donor=read('t3/t3-vasilek');for(const id of ["t1/t1-niva","t3/t3-shestroyka","t3/t3-solyanka","t5/t5-muniversal","t6/t6-zazik","trfc/trfc-bychok"]){const car=read(id);assert.deepEqual(car.wheels,donor.wheels,id);for(const view of Object.keys(donor.views))for(const key of ['wheels','brakes','manualArchMask','outwardOffsetMm'])assert.deepEqual(car.views[view][key],donor.views[view][key],id+' '+view+' '+key);}}
