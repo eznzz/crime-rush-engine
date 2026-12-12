@@ -1,6 +1,62 @@
 // Local reference sprites. Paths are relative to the CRIME RUSH root.
 window.SPRITE_CATALOG={
   "characters": {
+
+  "alex-vo": {
+    "man": "assets/sprites/characters/alex-vo/front-quarter.webp",
+    "man-front": "assets/sprites/characters/alex-vo/front.webp",
+    "man-side": "assets/sprites/characters/alex-vo/side.webp"
+  },
+  "danzel": {
+    "man": "assets/sprites/characters/danzel/front-quarter.webp",
+    "man-front": "assets/sprites/characters/danzel/front.webp",
+    "man-side": "assets/sprites/characters/danzel/side.webp"
+  },
+  "gorry": {
+    "man": "assets/sprites/characters/gorry/front-quarter.webp",
+    "man-front": "assets/sprites/characters/gorry/front.webp",
+    "man-side": "assets/sprites/characters/gorry/side.webp"
+  },
+  "jaffrey": {
+    "man": "assets/sprites/characters/jaffrey/front-quarter.webp",
+    "man-front": "assets/sprites/characters/jaffrey/front.webp",
+    "man-side": "assets/sprites/characters/jaffrey/side.webp"
+  },
+  "medjick": {
+    "man": "assets/sprites/characters/medjick/front-quarter.webp",
+    "man-front": "assets/sprites/characters/medjick/front.webp",
+    "man-side": "assets/sprites/characters/medjick/side.webp"
+  },
+  "muscle-bob": {
+    "man": "assets/sprites/characters/muscle-bob/front-quarter.webp",
+    "man-front": "assets/sprites/characters/muscle-bob/front.webp",
+    "man-side": "assets/sprites/characters/muscle-bob/side.webp"
+  },
+  "oldie": {
+    "man": "assets/sprites/characters/oldie/front-quarter.webp",
+    "man-front": "assets/sprites/characters/oldie/front.webp",
+    "man-side": "assets/sprites/characters/oldie/side.webp"
+  },
+  "oldie-2": {
+    "man": "assets/sprites/characters/oldie-2/front-quarter.webp",
+    "man-front": "assets/sprites/characters/oldie-2/front.webp",
+    "man-side": "assets/sprites/characters/oldie-2/side.webp"
+  },
+  "traffic-police": {
+    "man": "assets/sprites/characters/traffic-police/front-quarter.webp",
+    "man-front": "assets/sprites/characters/traffic-police/front.webp",
+    "man-side": "assets/sprites/characters/traffic-police/side.webp"
+  },
+  "traffic-police-2": {
+    "man": "assets/sprites/characters/traffic-police-2/front-quarter.webp",
+    "man-front": "assets/sprites/characters/traffic-police-2/front.webp",
+    "man-side": "assets/sprites/characters/traffic-police-2/side.webp"
+  },
+  "volodya": {
+    "man": "assets/sprites/characters/volodya/front-quarter.webp",
+    "man-front": "assets/sprites/characters/volodya/front.webp",
+    "man-side": "assets/sprites/characters/volodya/side.webp"
+  },
     "governor": {
       "man": "assets/sprites/characters/governor/front-quarter.webp",
       "man-front": "assets/sprites/characters/governor/front.webp",
