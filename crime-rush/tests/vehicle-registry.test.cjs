@@ -43,3 +43,6 @@ assert.equal(JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t2/t2-pobeditel/
 
 // Owner-approved wheel-specific arch polygons for Surfer.
 {const car=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t1/t1-surfer/vehicle.json')));assert.deepEqual(car.views['front-turn-01'].manualArchMask.slice(2),[{wheelId:'FL',points:[[343,205],[382,207],[382,157],[361,155]]},{wheelId:'RL',points:[[417,202],[441,199],[439,168],[426,166]]}]);assert.deepEqual(car.views['rear-turn-01'].manualArchMask.slice(2),[{wheelId:'FL',points:[[425,203],[454,195],[452,157],[437,158]]}]);}
+
+// Owner uploads are registered only for isolated calibration, never gameplay or traffic.
+for(const id of ['t1-niva','t3-shestroyka','t5-muniversal','t6-zazik','trfc-bychok']){const d=U.resolveCalibration(id);assert.ok(d,id);assert.equal(d.labOnly,true,id);assert.equal(U.resolve(id,context),null,id);assert.equal(U.resolveRenderable(id,context),null,id);for(const capability of ['mission','garage','drivingLab','physicsLab','production','traffic'])assert.ok(!d.capabilities[capability],id+' '+capability);assert.equal(d.capabilities.vehicleLab,true,id);}
