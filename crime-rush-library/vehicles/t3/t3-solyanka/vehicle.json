@@ -11,9 +11,9 @@
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,
-    "design": "W03",
-    "rimColor": "#969b9d",
-    "tireStyle": "T02",
+    "design": "W10",
+    "rimColor": "#292929",
+    "tireStyle": "T01",
     "front": {
       "rimDiameterInch": 13,
       "tireOuterDiameterMm": 515,
@@ -22,7 +22,7 @@
     },
     "rear": {
       "rimDiameterInch": 14,
-      "tireOuterDiameterMm": 515,
+      "tireOuterDiameterMm": 535,
       "tireWidthMm": 185,
       "outwardOffsetMm": 0
     }
@@ -33,7 +33,7 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 110,
+          "x": 101.424,
           "ground": 240,
           "face": 1,
           "dir": 0,
@@ -42,7 +42,7 @@
         },
         {
           "id": "RL",
-          "x": 434,
+          "x": 450.705,
           "ground": 240,
           "face": 1,
           "dir": 0,
@@ -51,67 +51,14 @@
         }
       ],
       "brakes": [],
-      "manualArchMask": [
-        [
-          [
-            65,
-            217
-          ],
-          [
-            68,
-            177
-          ],
-          [
-            90,
-            163
-          ],
-          [
-            130,
-            163
-          ],
-          [
-            152,
-            177
-          ],
-          [
-            155,
-            217
-          ]
-        ],
-        [
-          [
-            385,
-            215
-          ],
-          [
-            388,
-            179
-          ],
-          [
-            413,
-            165
-          ],
-          [
-            456,
-            165
-          ],
-          [
-            481,
-            179
-          ],
-          [
-            484,
-            215
-          ]
-        ]
-      ]
+      "manualArchMask": []
     },
     "front-00": {
       "wheels": [
         {
           "id": "FR",
           "x": 198,
-          "ground": 240,
+          "ground": 233,
           "face": 0,
           "dir": -1,
           "depth": 0,
@@ -120,7 +67,7 @@
         {
           "id": "FL",
           "x": 403,
-          "ground": 240,
+          "ground": 233,
           "face": 0,
           "dir": 1,
           "depth": 0,
@@ -135,94 +82,41 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 423,
-          "ground": 224,
-          "face": 0.12,
+          "x": 436.847,
+          "ground": 222.6,
+          "face": 0.43,
           "dir": 1,
           "depth": -1,
-          "referenceRadius": 40
+          "referenceRadius": 39.2
         },
         {
           "id": "FR",
-          "x": 186,
+          "x": 170.43,
           "ground": 240,
-          "face": 0.15,
+          "face": 0.43,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 44.3
         },
         {
           "id": "FL",
-          "x": 386.173,
+          "x": 334.891,
           "ground": 240,
-          "face": 0.15,
+          "face": 0.43,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 44.4
         }
       ],
       "brakes": [],
-      "manualArchMask": [
-        [
-          [
-            389,
-            216
-          ],
-          [
-            392,
-            173
-          ],
-          [
-            395,
-            159
-          ],
-          [
-            405,
-            159
-          ],
-          [
-            408,
-            173
-          ],
-          [
-            411,
-            216
-          ]
-        ],
-        [
-          [
-            428,
-            211
-          ],
-          [
-            431,
-            182
-          ],
-          [
-            432,
-            168
-          ],
-          [
-            438,
-            168
-          ],
-          [
-            439,
-            182
-          ],
-          [
-            442,
-            211
-          ]
-        ]
-      ]
+      "manualArchMask": []
     },
     "rear-00": {
       "wheels": [
         {
           "id": "RR",
           "x": 199,
-          "ground": 240,
+          "ground": 230.3,
           "face": 0,
           "dir": -1,
           "depth": 0,
@@ -231,7 +125,7 @@
         {
           "id": "RL",
           "x": 400.84,
-          "ground": 240,
+          "ground": 230.3,
           "face": 0,
           "dir": 1,
           "depth": 0,
@@ -255,40 +149,40 @@
       "outwardOffsetMm": 0,
       "manualArchMask": [],
       "plateRect": [
-        274,
-        151,
+        275,
+        138,
         52,
-        25
+        24
       ]
     },
     "rear-turn-01": {
       "wheels": [
         {
           "id": "FL",
-          "x": 435.065,
-          "ground": 224,
-          "face": 0.12,
+          "x": 462.642,
+          "ground": 218,
+          "face": 0.35,
           "dir": 1,
           "depth": -1,
           "referenceRadius": 40
         },
         {
           "id": "RR",
-          "x": 190.604,
+          "x": 174.273,
           "ground": 240,
-          "face": 0.15,
+          "face": 0.42,
           "dir": 1,
           "depth": 0,
           "referenceRadius": 47.5
         },
         {
           "id": "RL",
-          "x": 397,
+          "x": 356.64,
           "ground": 240,
-          "face": 0.15,
+          "face": 0.42,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 44.7
         }
       ],
       "brakes": [
@@ -305,74 +199,21 @@
           11
         ]
       ],
-      "manualArchMask": [
-        [
-          [
-            401,
-            218
-          ],
-          [
-            404,
-            180
-          ],
-          [
-            407,
-            166
-          ],
-          [
-            418,
-            166
-          ],
-          [
-            421,
-            180
-          ],
-          [
-            424,
-            218
-          ]
-        ],
-        [
-          [
-            437,
-            215
-          ],
-          [
-            440,
-            184
-          ],
-          [
-            441,
-            170
-          ],
-          [
-            447,
-            170
-          ],
-          [
-            448,
-            184
-          ],
-          [
-            451,
-            215
-          ]
-        ]
-      ],
+      "manualArchMask": [],
       "plateRect": [
-        246,
-        151,
+        189,
+        148,
         51,
-        25
+        23
       ]
     }
   },
   "suspension": {
     "referenceDiameterMm": 600,
-    "loweringMm": 0
+    "loweringMm": 39
   },
   "maxSpeedKmh": 140,
-  "personalPlate": null,
+  "personalPlate": "S0LNK4",
   "engineTone": "classic",
   "lighting": {
     "schemaVersion": 1,
