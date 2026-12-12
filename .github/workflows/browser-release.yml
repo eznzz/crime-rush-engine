@@ -5,16 +5,88 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
   workflow_dispatch:
+concurrency:
+  group: browser-release-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
-  browser:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    if: >-
-      ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft || !contains(github.event.pull_request.labels.*.name, 'ci: targeted-road') }}
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - name: Verify independent frozen game snapshot
         run: test "$(git rev-parse HEAD:final-games/stance-rush/stance-rush)" = 87a835361773bf00b16f2f23b288fff9c2f14c0c
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: node crime-rush/tests/ci-plan.test.cjs
+      - id: plan
+        run: node tools/ci-plan.cjs
+  shards:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm install --no-save --no-package-lock playwright@1.66.0
+      - id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-${{ matrix.browsers }}
+      - run: npx playwright install --with-deps ${{ matrix.browsers }}
+      - name: Browser suites (report every failure)
+        env:
+          SUITES: ${{ matrix.suites }}
+          CRIME_RUSH_MISSION_MODEL: ${{ matrix.model }}
+          CRIME_RUSH_MISSION_FUNCTIONAL_ONLY: ${{ matrix.functional && '1' || '0' }}
+        run: |
+          python3 -m http.server 8000 > /tmp/crime-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8000/ > /dev/null
+          failed=0
+          for suite in $SUITES; do
+            echo "::group::$suite"
+            start=$SECONDS
+            if node "crime-rush/tests/$suite.cjs"; then echo "PASS $suite"; else echo "::error::$suite failed"; failed=1; fi
+            echo "TIMING $suite $((SECONDS-start)) seconds"
+            echo "::endgroup::"
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: browser-${{ matrix.group }}
+          path: artifacts/
+          if-no-files-found: ignore
+      - name: Require mission benchmark report
+        if: startsWith(matrix.group, 'mission-') && !matrix.functional
+        run: node -e "const r=require('./artifacts/native-mission-performance.json');if(r.measurements.length!==10||r.matchedRender.blocks.length!==12)process.exit(1)"
+      - name: Require performance reports in full runs
+        if: matrix.group == 'performance'
+        run: test -s artifacts/lighting-performance.json && test -s artifacts/suspension-performance.json
+  release:
+    needs: plan
+    if: needs.plan.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
@@ -26,22 +98,14 @@ jobs:
       - run: python3 tools/review-t1-rear-lighting.py
       - run: python3 tools/review-t1-side-lighting.py
       - run: node crime-rush/tests/t1-r13-drive.test.cjs
-      - run: npm install --no-save --no-package-lock playwright
-      - run: npx playwright install --with-deps chromium webkit
-      - name: Browser suites (report every failure)
-        run: |
-          python3 -m http.server 8000 > /tmp/crime-http.log 2>&1 &
-          server=$!
-          trap 'kill "$server" || true' EXIT
-          for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
-          node crime-rush/tests/render-startup-browser.cjs
-          failed=0
-          for suite in browser-smoke mobile-webkit mobile-selection mobile-platform lab-visual-browser driving-workspace-browser scene-lab-browser t1-r13-drive-browser vehicle-registry-browser vehicle-lab-r13-browser simple-traffic-browser world-atmosphere-browser animation-clip-browser native-mission-browser t1-acceptance-browser lighting-masks-browser lighting-emission-browser road-light-projection-browser lighting-performance-browser suspension-performance-browser; do
-            echo "::group::$suite"
-            if node "crime-rush/tests/$suite.cjs"; then echo "PASS $suite"; else echo "::error::$suite failed"; failed=1; fi
-            echo "::endgroup::"
-          done
-          exit "$failed"
+      - run: npm install --no-save --no-package-lock playwright@1.66.0
+      - id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-chromium
+      - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8000 > /tmp/crime-http-engine.log 2>&1 &
           server=$!
@@ -53,89 +117,33 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: suspension-performance
-          path: artifacts/suspension-performance.json
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: suspension-visual-review
-          path: artifacts/suspension-visual/*.png
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: lighting-front-review
-          path: artifacts/lighting-front-review/*.png
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: lighting-rear-review
-          path: artifacts/lighting-rear-review/*.png
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: lighting-side-review
-          path: artifacts/lighting-side-review/*.png
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: lighting-mask-review
-          path: artifacts/lighting-mask-review/
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: lighting-emission-review
-          path: artifacts/lighting-emission-review/
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: road-light-projection-review
-          path: artifacts/road-light-projection-review/
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: lighting-performance
-          path: artifacts/lighting-performance.json
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: simple-traffic-review
-          path: artifacts/simple-traffic-review/
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: native-mission-performance
-          path: artifacts/native-mission-performance.json
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: native-mission-review
-          path: artifacts/native-mission-review/
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: t1-acceptance-review
-          path: artifacts/t1-acceptance-review/
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: lab-visual-review
-          path: artifacts/lab-visual/
+          name: release-review
+          path: artifacts/
           if-no-files-found: warn
       - run: python3 tools/build-release.py all
       - uses: actions/upload-artifact@v6
         with:
           name: crime-rush-releases
           path: dist/*.zip
+  browser:
+    name: browser
+    needs: [plan, shards, release]
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      PLAN: ${{ needs.plan.result }}
+      SHARDS: ${{ needs.shards.result }}
+      RELEASE: ${{ needs.release.result }}
+      MODE: ${{ needs.plan.outputs.mode }}
+      FULL_REQUIRED: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    steps:
+      - name: Enforce quality gate
+        run: |
+          test "$PLAN" = success
+          test "$SHARDS" = success
+          if [ "$FULL_REQUIRED" = true ]; then test "$MODE" = full; fi
+          case "$MODE" in
+            full) test "$RELEASE" = success ;;
+            core|targeted) test "$RELEASE" = skipped ;;
+            *) exit 1 ;;
+          esac

@@ -60,3 +60,5 @@ assert.deepEqual(U.listFor('traffic',context).map(d=>d.id).sort(),['trfc-police1
 for(const id of ['t1/t1-niva','t3/t3-shestroyka','t5/t5-muniversal','t6/t6-zazik','trfc/trfc-bychok']){const car=JSON.parse(fs.readFileSync(path.join(lib,'vehicles',id,'vehicle.json')));for(const v of Object.values(car.views))assert.deepEqual(v.brakes,[],id);}
 
 for(const d of U.listFor('traffic',context)){assert.equal(d.capabilities.sceneLab,true,d.id);for(const cap of ['drivingLab','physicsLab','vehicleLab','garage','mission'])assert.equal(d.capabilities[cap],false,d.id+' '+cap);}
+
+{const policy=require('./vehicle-policy.cjs');for(const cap of ['vehicleLab','drivingLab','physicsLab','garage','mission','sceneLab','traffic']){const expected=cap==='sceneLab'?[...policy.personal,...policy.traffic]:cap==='traffic'?policy.traffic:policy.personal;assert.deepEqual(U.listFor(cap,context).filter(d=>d.family==='vehicle-lab').map(d=>d.id).sort(),[...expected].sort(),cap);}}
