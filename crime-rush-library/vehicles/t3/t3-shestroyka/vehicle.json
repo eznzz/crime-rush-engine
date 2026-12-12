@@ -22,7 +22,7 @@
     },
     "rear": {
       "rimDiameterInch": 15,
-      "tireOuterDiameterMm": 535,
+      "tireOuterDiameterMm": 526,
       "tireWidthMm": 225,
       "outwardOffsetMm": 0
     }
@@ -42,7 +42,7 @@
         },
         {
           "id": "RL",
-          "x": 450.705,
+          "x": 465.749,
           "ground": 240,
           "face": 1,
           "dir": 0,
