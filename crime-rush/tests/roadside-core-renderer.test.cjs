@@ -9,3 +9,6 @@ const jobs=[],calls=[],ctx=Object.fromEntries(['save','restore','beginPath','mov
 Core.queueCore(ctx,(z,fn,layer)=>jobs.push({z,fn,layer}),L,frame,8640);
 assert.ok(jobs.length>0);for(const j of jobs){assert.ok(Number.isFinite(j.z)&&j.z>=1);j.fn();}assert.equal(calls.filter(x=>x==='save').length,calls.filter(x=>x==='restore').length);
 console.log('Roadside core: visible walls, roof/ceiling and balanced Canvas state OK');
+
+// Native near-plane extension preserves original perspective and UV coordinates.
+{const b=P.objects.find(b=>b.id==='canopy'),d=b.world+b.length/2+20,frame2={distance:d,nearDepth:-120,nativeViewport:true,geometry:()=>({outer:1}),project:z=>{const q=155/(155+z);return {q,half:600*q,center:-1300,y:268+164*q};}};const face=R.faces(b).find(f=>f.id==='road');assert.equal(T.mesh(face,{...frame2,nearDepth:1},4).length,0);const mesh=T.mesh(face,frame2,4);assert.ok(mesh.length>0);assert.ok(mesh.flat().every(v=>v.z>=-120-1e-8&&Number.isFinite(v.x)&&Number.isFinite(v.y)&&v.u>=-1e-8&&v.u<=1+1e-8));const jobs=[];Core.queueCore(ctx,(z,fn)=>jobs.push({z,fn}),L,frame2,864);assert.ok(jobs.some(j=>j.z<0));}

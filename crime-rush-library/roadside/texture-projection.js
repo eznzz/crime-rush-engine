@@ -11,7 +11,7 @@ function mesh(face,frame,segments=12){
  const at=(u,v)=>interpolate(interpolate(p[0],p[1],u),interpolate(p[3],p[2],u),v);
  for(let i=0;i<segments;i++)for(let j=0;j<segments;j++){
   const a=i/segments,b=(i+1)/segments,c=j/segments,d=(j+1)/segments;
-  const polygon=R.clipNear([at(a,c),at(b,c),at(b,d),at(a,d)],frame.distance);
+  const polygon=R.clipNear([at(a,c),at(b,c),at(b,d),at(a,d)],frame.distance,frame.nearDepth??R.units.nearDepth);
   const pts=polygon.map(v=>({...R.point(v,frame),u:v[3],v:v[4]}));
   for(let k=1;k+1<pts.length;k++)out.push([pts[0],pts[k],pts[k+1]]);
  }
