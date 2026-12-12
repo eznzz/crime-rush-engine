@@ -39,3 +39,6 @@ The local package `roadside-core-hd-v2.zip` contains 16 WebP and core-manifest.j
 
 ## Core HD binary upload
 All sixteen candidate WebP files and core-manifest.json are present in the branch and registered in the shared manifest. Added byte-level SHA-256 verification to unit CI. MAIN calibration merge #289 synchronized. Visual acceptance and actual runtime texture decoding remain pending; no decoration.
+
+## Core visual acceptance tool
+`crime-rush/roadside-preview/core.html` uses the real shared core renderer, projection state, curvature and layout. Five configurations, four curves, fixed camera distance and three lateral presets, shareable query, PNG and texture status. Ground and sky are diagnostic only; not a native driving or car occlusion test. No decoration. Browser visual acceptance still required.
