@@ -63,3 +63,6 @@ Small: one row of two pumps, two supports at the longitudinal midpoint. Big: two
 
 ## Owner-approved longitudinal support layout (supersedes midpoint support arrangement)
 Each row has exactly pump → support → support → pump on one lateral axis. Pump pitch 150, three equal center intervals of 50 world units (candidate 2.5 m). Small has 2 pumps and 2 supports; Big has 4 pumps and 4 supports. Primary pump unchanged; optional garage must not modify the station or shop. Core geometry only; legacy billboard compatibility, native scene visual review and physical collision integration remain pending.
+
+## Owner-approved building layout
+Shop centered behind canopy, pedestrian gap .40, same road-facing facade for optional garage, longitudinal building gap 60. Small facade 2.48, garage delta 201; big facade 3.156, garage delta 235. Repair zone aligns with garage center. Candidate full apron width 4.60 for big and 3.60 for service-only, unchanged 1.00 maneuver corridor. These widths are local to service model; native environment paving integration remains pending. Candidate parking relocated for small and service-only; big parking remains deferred. Billboard fallback retains single pump and is not the visual reference.
