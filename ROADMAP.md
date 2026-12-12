@@ -1,5 +1,7 @@
 
 ### 2.13 — Visual Acceptance & Calibration
+
+2.13 C Roadside Service System 2.0: fixed pump, independent bypass, first contextual service button, local reverse. No pump choice. Phase 1 contract and tests; live integration and modular HD art pending. See [design contract](crime-rush-library/docs/ROADSIDE-SERVICE-SYSTEM-2.md).
 Owner correction: character `juls` (Джулс), formerly incorrectly named `oldie-2`; rename only, preserve all three original Git blobs. Roster remains 15. Acceptance pending: new personal and TRFC vehicles, 11 new characters including Джулс, fuel station and service territory (scale, parking, fences, flowers, access, road contact and lighting). Complete visual acceptance and individual calibration before redesigning LAB interfaces around garage and drive. No Stable claim.
 
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP

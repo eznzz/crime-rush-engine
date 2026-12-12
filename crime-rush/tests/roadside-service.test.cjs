@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),S=require('../../crime-rush-library/roadside/service-model.js');
+for(const asset of ['motorway-fuel-station','motorway-service-area']){
+ const L=S.layout({id:'fixture',asset,world:8000,side:1}),{start,end}=L.site;
+ assert.equal(L.offset(start),0);assert.equal(L.offset(end,'service'),0);
+ assert.equal(L.offset(8000,'service'),L.stop.offset);assert.ok(L.offset(8000)<L.stop.offset);
+ for(let world=L.split+30;world<=L.join-30;world+=2)for(const route of ['through','service'])assert.ok(S.clear(L,world,L.offset(world,route)),asset+' '+route+' '+world);
+ for(let world=start;world<=end;world+=2)for(const route of ['through','service'])assert.ok(L.offset(world,route)<=L.width(world)+.22);
+ const ready=S.context(L,{...L.stop,speed:0});assert.equal(ready.firstButton,'service-menu');assert.ok(ready.actions.every(x=>x.enabled));assert.ok(ready.canReverse);
+ assert.ok(S.context(L,{world:8000,offset:L.offset(8000),speed:0}).actions.every(x=>!x.enabled));
+ assert.equal(S.context(L,{world:8000,offset:0,speed:0}).firstButton,null);
+ assert.ok(S.context(L,{...L.stop,speed:10}).actions.every(x=>!x.enabled));
+ let state={...L.stop,speed:0,worldPerKmh:5};for(let i=0;i<60;i++){const next=S.reverseStep(L,state,.05,true);assert.ok(next.advance<=0&&next.speed>=-S.rules.reverseLimit);state={...state,...next};}
+ assert.ok(state.world<8000);assert.equal(S.reverseStep(L,state,.05,false).speed,0);
+ assert.equal(S.reverseStep(L,{...L.stop,speed:5,worldPerKmh:5},.05,true).advance,0);
+ assert.equal(S.reverseStep(L,{world:start+1,offset:.48,speed:0,worldPerKmh:5},.05,true).advance,0);
+ assert.throws(()=>L.offset(8000,'choose-pump'));
+ assert.equal(L.actions.includes('choose-pump'),false);
+}
+console.log('Roadside service contract: fixed target, independent bypass, context and bounded reverse OK');

@@ -1,0 +1,9 @@
+# Roadside Service System 2.0 — 2.13 C
+
+Owner-approved design: one fixed player pump, optional through route without refuelling, common tapered access/exit, no free pump selection. Context service button first in existing preview-tools row only on site. Shop/repair interactions through that menu, not a separate driving destination. Reverse only inside service territory, with low-speed hold control and blocked outside, stop on release/blur/orientation. Provisional limits 20 km/h forward and 8 km/h reverse, subject to acceptance.
+
+Existing geometry: fuel 1120 world units (220 tapers), service 900 (180 tapers), width 4.20/3.20 in road-half units. New independent contract in roadside/service-model.js describes routes, fixed target, reserved equipment and parking footprints, context availability and bounded reverse step. It does not change current live road access, fuel pickup, collision, renderer or mission mechanics. Numbers for target, footprints and speed are candidate parameters, not calibrated art.
+
+Next integration: verify projected full vehicle envelope at entry/exit, render modular transparent HD neutral-day sprites (canopy roof/supports, fixed pump, shop, service building, pylon, fences, flowers, tables), separate emission masks, actual footprint metadata; no baked road, cars, sky or lighting. Use road projection for apron and markings and depth sort independent objects. Align real obstacles and parking to model, no blocking bypass/stop. Enable service territory only for native runtime; adapt signed motion, traffic/world deltas, reverse wheel phase, score/fuel and route boundaries; first context button, stop/hold and mobile safety. Preserve old pickups until replacement explicitly accepted. Real browser and owner visual acceptance in town/rural/village/forest/industrial/motorway and day/night/rain. Frozen legacy unchanged.
+
+Current commit is phase 1 contract, not live gameplay or final artwork.
