@@ -1,7 +1,8 @@
 /* Canvas2D textured surface prototype. UVs survive near clipping. No live activation. */
 (function(root){'use strict';
 const R=typeof module==='object'&&module.exports?require('./projection-standard.js'):root.CrimeRushRoadsideProjection;
-const uv=Object.freeze([[0,1],[1,1],[1,0],[0,0]].map(Object.freeze));
+// Outward visible winding has positive screen area; UV winding must match to avoid mirrored text.
+const uv=Object.freeze([[1,1],[0,1],[0,0],[1,0]].map(Object.freeze));
 function interpolate(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t);}
 function mesh(face,frame,segments=12){
  if(!Number.isInteger(segments)||segments<1||segments>64)throw Error('Invalid subdivisions');

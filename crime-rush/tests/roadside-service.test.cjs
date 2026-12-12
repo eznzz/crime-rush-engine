@@ -3,15 +3,15 @@ const assert=require('node:assert/strict'),S=require('../../crime-rush-library/r
 for(const asset of ['motorway-fuel-station','motorway-service-area']){
  const L=S.layout({id:'fixture',asset,world:8000,side:1}),{start,end}=L.site;
  assert.equal(L.offset(start),0);assert.equal(L.offset(end,'service'),0);
- assert.equal(L.offset(8000,'service'),L.stop.offset);assert.ok(L.offset(8000)<L.stop.offset);
+ assert.equal(L.offset(L.stop.world,'service'),L.stop.offset);assert.equal(L.offset(8000),L.offset(8000,'service'));assert.equal(L.maneuverWidth,1);
  for(let world=L.split+30;world<=L.join-30;world+=2)for(const route of ['through','service'])assert.ok(S.clear(L,world,L.offset(world,route)),asset+' '+route+' '+world);
  for(let world=start;world<=end;world+=2)for(const route of ['through','service'])assert.ok(L.offset(world,route)<=L.width(world)+.22);
  const ready=S.context(L,{...L.stop,speed:0});assert.equal(ready.firstButton,'service-menu');assert.ok(ready.actions.every(x=>x.enabled));assert.ok(ready.canReverse);
- const through=S.context(L,{world:8000,offset:L.offset(8000),speed:0});assert.equal(through.firstButton,'service-menu');assert.ok(through.actions.every(x=>x.enabled&&x.id!=='refuel'));
+ const through=S.context(L,{...L.zones.at(-1),speed:0});assert.equal(through.firstButton,'service-menu');assert.ok(through.actions.every(x=>x.enabled&&x.id!=='refuel'));
  assert.equal(S.context(L,{world:8000,offset:0,speed:0}).firstButton,null);
  assert.equal(S.context(L,{...L.stop,speed:10}).firstButton,null);
  let state={...L.stop,speed:0,worldPerKmh:5};for(let i=0;i<60;i++){const next=S.reverseStep(L,state,.05,true);assert.ok(next.advance<=0&&next.speed>=-S.rules.reverseLimit);state={...state,...next};}
- assert.ok(state.world<8000);assert.equal(S.reverseStep(L,state,.05,false).speed,0);
+ assert.ok(state.world<L.stop.world);assert.equal(S.reverseStep(L,state,.05,false).speed,0);
  assert.equal(S.reverseStep(L,{...L.stop,speed:5,worldPerKmh:5},.05,true).advance,0);
  assert.equal(S.reverseStep(L,{world:start+1,offset:.48,speed:0,worldPerKmh:5},.05,true).advance,0);
  assert.throws(()=>L.offset(8000,'choose-pump'));
@@ -19,15 +19,23 @@ for(const asset of ['motorway-fuel-station','motorway-service-area']){
 }
 console.log('Roadside service contract: fixed target, independent bypass, context and bounded reverse OK');
 
-{const L=S.layout({asset:'motorway-fuel-station',world:8000,side:1});let st={...L.stop,speed:0,worldPerKmh:180/140*3*1.55};for(let i=0;i<80;i++)st=S.step(L,st,{reverse:true},.05);assert.ok(st.world<8000&&st.speed<0&&st.speed>=-8);const halted=S.step(L,st,{},.05);assert.equal(halted.speed,0);assert.equal(halted.advance,0);assert.equal(S.step(L,{...L.stop,offset:0,speed:0,worldPerKmh:5},{reverse:true},.05).advance,0);}
+{const L=S.layout({asset:'motorway-fuel-station',world:8000,side:1});let st={...L.stop,speed:0,worldPerKmh:180/140*3*1.55};for(let i=0;i<80;i++)st=S.step(L,st,{reverse:true},.05);assert.ok(st.world<L.stop.world&&st.speed<0&&st.speed>=-8);const halted=S.step(L,st,{},.05);assert.equal(halted.speed,0);assert.equal(halted.advance,0);assert.equal(S.step(L,{...L.stop,offset:0,speed:0,worldPerKmh:5},{reverse:true},.05).advance,0);}
 
-{const Art=require('../../crime-rush-library/roadside/service-art.js');for(const asset of ['motorway-fuel-station','motorway-service-area']){const L=S.layout({id:'art-test',asset,world:8000,side:1}),p=Art.placements(L);assert.equal(new Set(p.map(x=>x.key)).size,p.length);assert.ok(p.every(x=>Art.assets[x.id]&&Number.isFinite(x.world)&&Number.isFinite(x.offset)));if(L.fuel){assert.equal(p.filter(x=>x.id==='pump').length,1);assert.equal(p.find(x=>x.id==='pump').offset,L.stop.offset+.48);assert.ok(p.find(x=>x.id==='roof').lift>0);assert.ok(p.find(x=>x.id==='pylon').world<L.site.start);}}}
+{const Art=require('../../crime-rush-library/roadside/service-art.js');for(const asset of ['motorway-fuel-station','motorway-service-area']){const L=S.layout({id:'art-test',asset,world:8000,side:1}),p=Art.placements(L);assert.equal(new Set(p.map(x=>x.key)).size,p.length);assert.ok(p.every(x=>Art.assets[x.id]&&Number.isFinite(x.world)&&Number.isFinite(x.offset)));if(L.fuel){assert.equal(p.filter(x=>x.id==='pump').length,1);assert.equal(p.find(x=>x.id==='pump').offset,2.30);assert.ok(p.find(x=>x.id==='roof').lift>0);assert.ok(p.find(x=>x.id==='pylon').world<L.site.start);}}}
 
 {const Art=require('../../crime-rush-library/roadside/service-art.js');assert.deepEqual(Object.keys(Art.hdFiles).sort(),Object.keys(Art.assets).sort());assert.equal(Art.hdFiles.pump,'fuel-pump-island-hd.webp');assert.ok(Object.values(Art.status()).every(v=>v==='idle'));}
 
-for(const config of Object.values(S.configurations)){const site={id:'zones',world:8000,side:1,asset:config.hasFuel?'motorway-fuel-station':'motorway-service-area',complexType:config.id},L=S.layout(site);assert.ok(!config.hasFuel||config.shopType!=='none');for(const z of L.zones){const c=S.context(L,{world:z.world,offset:z.offset,speed:0});assert.equal(c.zone,z.id);assert.equal(c.firstButton,'service-menu');assert.equal(c.actions.some(a=>a.id==='refuel'),z.id==='fuel-stop');assert.equal(c.actions.some(a=>a.id==='repair'),config.hasService);assert.equal(c.actions.some(a=>a.id==='shop'),config.shopType!=='none');assert.equal(S.context(L,{...z,speed:.1}).firstButton,null);assert.equal(S.context(L,{...z,speed:-.1}).firstButton,null);assert.equal(S.context(L,{...z,world:z.world+z.halfLength,speed:0}).firstButton,null);}assert.equal(S.context(L,{world:8000,offset:0,speed:0}).firstButton,null);}
+for(const config of Object.values(S.configurations)){const site={id:'zones',world:8000,side:1,asset:config.hasFuel?'motorway-fuel-station':'motorway-service-area',complexType:config.id},L=S.layout(site);assert.ok(!config.hasFuel||config.shopType!=='none');for(const z of L.zones){const c=S.context(L,{world:z.world,offset:z.offset,speed:0});assert.equal(c.zone,z.id);assert.equal(c.firstButton,'service-menu');assert.equal(c.actions.some(a=>a.id==='refuel'),z.id==='fuel-stop');assert.equal(c.actions.some(a=>a.id==='repair'),config.hasService&&z.id==='service-stop');assert.equal(c.actions.some(a=>a.id==='shop'),config.shopType!=='none');assert.equal(S.context(L,{...z,speed:.1}).firstButton,null);assert.equal(S.context(L,{...z,speed:-.1}).firstButton,null);assert.equal(S.context(L,{...z,world:z.world+z.halfLength,speed:0}).firstButton,null);}assert.equal(S.context(L,{world:8000,offset:0,speed:0}).firstButton,null);}
 for(const [env,row] of Object.entries(S.weights)){assert.equal(row.reduce((a,b)=>a+b,0),100);const site={id:'deterministic',world:8000,asset:'motorway-fuel-station'};assert.equal(S.chooseType(site,env,123),S.chooseType(site,env,123));assert.ok(S.configurations[S.chooseType(site,env,123)].hasFuel);}
 
+// Check every configuration against the two-lane corridor and all zone envelopes.
+for(const config of Object.values(S.configurations)){
+ const L=S.layout({id:'layout-v3',world:8000,side:1,asset:config.hasFuel?'motorway-fuel-station':'motorway-service-area',complexType:config.id});
+ for(const z of L.zones){assert.ok(z.offset-z.halfWidth>=0);assert.ok(z.offset+z.halfWidth<=L.maneuverWidth);assert.ok(S.clear(L,z.world,z.offset));}
+ if(L.zones.length===2){const [a,b]=L.zones;assert.ok(b.world-a.world>a.halfLength+b.halfLength);assert.equal(a.offset,b.offset);}
+ for(let w=L.split+30;w<=L.join-30;w+=2){assert.equal(L.offset(w),L.offset(w,'service'));assert.ok(S.clear(L,w,L.offset(w)));}
+ for(let w=L.site.start;w<L.site.end;w++){assert.ok(Math.abs(L.offset(w+1)-L.offset(w))<=.006);}
+}
 require('./roadside-projection.test.cjs');
 
 require('./roadside-texture-projection.test.cjs');
