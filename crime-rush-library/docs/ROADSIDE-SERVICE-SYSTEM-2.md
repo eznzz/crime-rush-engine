@@ -54,3 +54,6 @@ Canopy width 1.52 -> 1.00, center 2.00 -> 1.90, length 148 -> 120; supports .08 
 
 ## Owner V3 calibration
 Supersedes previous candidate: canopyWidth 1.06, canopyOffset 1.55, pumpOffset 1.21, facadeOffset 2.22, supportWidth .12. Roof interval [1.02,2.08]; pump interval [1.10,1.32]. Support interval nearest road [1.08,1.20], longitudinally separated from pump. Native Scene integration remains separate; no visual acceptance implied.
+
+## Multi-pump architecture candidate
+Small 1x2, big 2x3; longitudinal pitch 150, cross pitch 8/7.5; canopy 310 x 1.06 or 460 x 1.736. Main pump remains at fuel-stop. Six/four supports generated with canopy. Big facade moved to 3.00 to clear expanded roof; candidate parking slots omitted for big to avoid buildings. Legacy billboard art retains its single-pump compatibility layout; core is the multi-pump reference. No new HD assets, no live NPC parking or full physical collision acceptance.

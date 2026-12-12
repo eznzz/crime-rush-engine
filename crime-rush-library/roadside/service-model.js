@@ -6,6 +6,11 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u);};
 const rules=Object.freeze({speedLimit:20,reverseLimit:8,stopSpeed:.5,serviceHalfLength:24,serviceHalfWidth:.16,vehicleHalfWidth:.20,vehicleHalfLength:26});
 const architecture=Object.freeze({canopyOffset:1.55,canopyWidth:1.06,canopyLength:120,supportWidth:.12,supportLength:6,pumpOffset:1.21,pumpWidth:.22,pumpLength:24,facadeOffset:2.22,shopDelta:-220,garageDelta:200});
+function fuelGeometry(configuration,w){if(!configuration.hasFuel)return null;const big=configuration.shopType==='big',rows=big?2:1,cols=big?3:2,step=150,cross=8/7.5,length=(cols-1)*step+160,width=big?1.736:1.06,offset=1.02+width/2,center=w-70+(big?0:75),pumps=[],supports=[];
+for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){const primary=row===0&&col===(big?1:0);pumps.push(Object.freeze({id:primary?'pump':'pump-'+row+'-'+col,world:center+(col-(cols-1)/2)*step,offset:architecture.pumpOffset+row*cross,length:architecture.pumpLength,width:architecture.pumpWidth,primary}));}
+for(const end of [-1,1])for(const side of [-1,1])supports.push(Object.freeze({id:'support-'+end+'-'+side,world:center+end*(length/2-architecture.supportLength),offset:offset+side*(width/2-architecture.supportWidth),length:architecture.supportLength,width:architecture.supportWidth}));
+if(big)for(const side of [-1,1])supports.push(Object.freeze({id:'support-mid-'+side,world:center+75,offset:offset+side*(width/2-architecture.supportWidth),length:architecture.supportLength,width:architecture.supportWidth}));
+return Object.freeze({world:center,offset,length,width,pumps:Object.freeze(pumps),supports:Object.freeze(supports)});}
 const configurations=Object.freeze(Object.fromEntries([['fuel-small',true,false,'small'],['fuel-big',true,false,'big'],['fuel-service-small',true,true,'small'],['fuel-service-big',true,true,'big'],['service-only',false,true,'none']].map(([id,hasFuel,hasService,shopType])=>[id,Object.freeze({id,hasFuel,hasService,shopType})])));
 const fuelTypes=Object.freeze(Object.keys(configurations).filter(id=>configurations[id].hasFuel));
 const weights=Object.freeze(Object.fromEntries(Object.entries({motorway:[15,30,20,35],town:[20,35,15,30],industrial:[20,10,40,30],village:[70,10,15,5],rural:[55,15,20,10],forest:[80,5,15,0]}).map(([k,v])=>[k,Object.freeze(v)])));
@@ -13,7 +18,7 @@ function chooseType(site,environment='rural',seed=1){if(site.asset==='motorway-s
 function layout(site){
  if(!site||!Number.isFinite(site.world)||site.side!==1||!['motorway-fuel-station','motorway-service-area'].includes(site.asset))throw Error('Invalid service site');
  const configuration=configurations[site.complexType??(site.asset==='motorway-fuel-station'?'fuel-service-big':'service-only')];if(!configuration||configuration.hasFuel!==(site.asset==='motorway-fuel-station'))throw Error('Invalid complex configuration');
- const fuel=configuration.hasFuel,p=A.serviceSiteProfile(site),start=site.world-p.before,end=site.world+p.after;
+ const fuel=configuration.hasFuel,station=fuelGeometry(configuration,site.world),p=A.serviceSiteProfile(site),start=site.world-p.before,end=site.world+p.after;
  const main=.60,target=main,split=start+p.taper,join=end-p.taper;
  const maneuverWidth=1.00; // Two .50 road lanes, measured from the road edge.
  const area={...site,start,end};
@@ -25,9 +30,9 @@ function layout(site){
  const commonActions=[...(configuration.hasService?['repair']:[]),...(configuration.shopType!=='none'?['shop']:[])];
  const zones=Object.freeze((fuel?[{id:'fuel-stop',world:site.world-70,offset:target,actions:['refuel',...(configuration.shopType!=='none'?['shop']:[])]},{id:'service-stop',world:site.world+70,offset:target,actions:commonActions}]:[{id:'service-stop',world:site.world,offset:target,actions:commonActions}]).map(z=>Object.freeze({...z,halfLength:rules.vehicleHalfLength+rules.serviceHalfLength,halfWidth:rules.vehicleHalfWidth+rules.serviceHalfWidth,actions:Object.freeze(z.actions)})));
  const stop=Object.freeze({world:zones[0].world,offset:target,action:fuel?'refuel':'repair'});
- const parking=Object.freeze([-105,105].map(delta=>Object.freeze({world:site.world+delta,offset:p.width-.32})));
- const obstacles=Object.freeze([...(fuel?[{id:'fixed-equipment',world:site.world-70,offset:architecture.pumpOffset,halfLength:architecture.pumpLength/2,halfWidth:architecture.pumpWidth/2}]:[]),...parking.map((s,i)=>({id:'parking-'+i,...s,halfLength:26,halfWidth:.20}))].map(Object.freeze));
- return Object.freeze({site:Object.freeze(area),configuration,zones,fuel,split,join,stop,parking,obstacles,offset,maneuverWidth,maneuverEdge:world=>Math.min(maneuverWidth,A.accessWidth(world,area)+.22),width:world=>A.accessWidth(world,area),actions:Object.freeze([...new Set(zones.flatMap(z=>z.actions))])});
+ const parking=Object.freeze((configuration.shopType==='big'?[]:[-105,105]).map(delta=>Object.freeze({world:site.world+delta,offset:p.width-.32})));
+ const obstacles=Object.freeze([...(station?[...station.pumps,...station.supports].map(b=>({id:b.primary?'fixed-equipment':b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})):[]),...parking.map((s,i)=>({id:'parking-'+i,...s,halfLength:26,halfWidth:.20}))].map(Object.freeze));
+ return Object.freeze({site:Object.freeze(area),configuration,zones,fuel,station,split,join,stop,parking,obstacles,offset,maneuverWidth,maneuverEdge:world=>Math.min(maneuverWidth,A.accessWidth(world,area)+.22),width:world=>A.accessWidth(world,area),actions:Object.freeze([...new Set(zones.flatMap(z=>z.actions))])});
 }
 function inside(L,world,offset){return Number.isFinite(world)&&Number.isFinite(offset)&&world>L.site.start&&world<L.site.end&&offset>0&&offset<=L.maneuverEdge(world);}
 function clear(L,world,offset,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth){
