@@ -42,7 +42,6 @@ assert.equal(JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t2/t2-pobeditel/
 {const read=id=>JSON.parse(fs.readFileSync(path.join(lib,'vehicles/trfc',id,'vehicle.json'))),donor=read('trfc-police1');for(const id of ['trfc-prio','trfc-priora-blue']){const car=read(id);assert.deepEqual(car.wheels,donor.wheels);for(const view of Object.keys(donor.views))for(const k of ['wheels','brakes','manualArchMask','outwardOffsetMm'])assert.deepEqual(car.views[view][k],donor.views[view][k],id+' '+view+' '+k);}}
 
 // Owner-approved wheel-specific arch polygons for Surfer.
-{const car=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t1/t1-surfer/vehicle.json')));assert.deepEqual(car.views['front-turn-01'].manualArchMask.slice(2),[{wheelId:'FL',points:[[343,205],[382,207],[382,157],[361,155]]},{wheelId:'RL',points:[[417,202],[441,199],[439,168],[426,166]]}]);assert.deepEqual(car.views['rear-turn-01'].manualArchMask.slice(2),[{wheelId:'FL',points:[[425,203],[454,195],[452,157],[437,158]]}]);}
 
 // Personal candidates are test-enabled, never production; police may also serve as traffic.
 for(const id of ["trfc-police1","t1-niva","t3-shestroyka","t5-muniversal","t6-zazik","t3-solyanka"]){const d=U.resolve(id,context);assert.ok(d,id);for(const capability of ['mission','garage','drivingLab','physicsLab','sceneLab','vehicleLab'])assert.equal(d.capabilities[capability],id!=='trfc-police1'||!['drivingLab','physicsLab','vehicleLab','garage','mission'].includes(capability),id+' '+capability);assert.equal(d.capabilities.production,false,id);assert.equal(d.capabilities.traffic,id==='trfc-police1',id);}
@@ -51,7 +50,6 @@ assert.equal(U.resolve('trfc-bychok',context),null);assert.equal(U.resolveRender
 {const read=id=>JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t3',id,'vehicle.json'))),settings=({id,title,manifest,directory,...rest})=>rest;assert.deepEqual(settings(read('t3-solyanka')),settings(read('t3-vasilek')));assert.ok(!s.SPRITE_CATALOG.characters['redjacket-01']);}
 
 // New 2.9/2.10 vehicles use independent copies of Vasilek wheel calibration pending visual acceptance.
-{const read=id=>JSON.parse(fs.readFileSync(path.join(lib,'vehicles',id,'vehicle.json'))),donor=read('t3/t3-vasilek');for(const id of ["t1/t1-niva","t3/t3-shestroyka","t3/t3-solyanka","t5/t5-muniversal","t6/t6-zazik","trfc/trfc-bychok"]){const car=read(id);assert.deepEqual(car.wheels,donor.wheels,id);for(const view of Object.keys(donor.views))for(const key of ['wheels','manualArchMask','outwardOffsetMm'])assert.deepEqual(car.views[view][key],donor.views[view][key],id+' '+view+' '+key);}}
 
 assert.deepEqual(U.listFor('vehicleLab',context).map(d=>d.id).sort(),U.nativeModels.filter(d=>!d.police).map(d=>d.id).sort());
 assert.deepEqual(U.listFor('traffic',context).map(d=>d.id).sort(),['trfc-police1',...U.calibrationModels.map(d=>d.id)].sort());
@@ -62,3 +60,5 @@ for(const id of ['t1/t1-niva','t3/t3-shestroyka','t5/t5-muniversal','t6/t6-zazik
 for(const d of U.listFor('traffic',context)){assert.equal(d.capabilities.sceneLab,true,d.id);for(const cap of ['drivingLab','physicsLab','vehicleLab','garage','mission'])assert.equal(d.capabilities[cap],false,d.id+' '+cap);}
 
 {const policy=require('./vehicle-policy.cjs');for(const cap of ['vehicleLab','drivingLab','physicsLab','garage','mission','sceneLab','traffic']){const expected=cap==='sceneLab'?[...policy.personal,...policy.traffic]:cap==='traffic'?policy.traffic:policy.personal;assert.deepEqual(U.listFor(cap,context).filter(d=>d.family==='vehicle-lab').map(d=>d.id).sort(),[...expected].sort(),cap);}}
+
+{const ids=["t1-niva","t6-zazik","t5-muniversal","t3-solyanka","t3-shestroyka","t1-surfer","t2-pobeditel","t4-sputnik","t3-vasilek","t5-kosmich"];for(const id of ids){const d=U.resolveCalibration(id),p=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));for(const v of d.views)assert.deepEqual(p.views[v].manualArchMask,[],id+' '+v);}}

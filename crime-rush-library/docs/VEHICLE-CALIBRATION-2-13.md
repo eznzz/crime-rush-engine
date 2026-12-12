@@ -1,0 +1,2 @@
+# 2.13 — intermediate vehicle calibration
+Five owner-provided JSON configs imported; all manualArchMask arrays cleared on those and Surfer, Pobeditel, Sputnik, Vasilek, Kosmich. No source artwork changes. TRFC available in Vehicle Lab editor solely for calibration, gameplay capabilities unchanged. Cache revalidation and invalid local record fallback added without deleting local records. Root cause of reported device-specific loading errors not proven; verify with browser CI and owner device. Roadside PR #287 remains separate.
