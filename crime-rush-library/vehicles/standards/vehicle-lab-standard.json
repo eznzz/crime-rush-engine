@@ -43,6 +43,12 @@
       "calibrationEnabled": true,
       "version": 1,
       "profile": "vehicles/standards/trfc.json"
+    },
+    "t6": {
+      "enabled": false,
+      "calibrationEnabled": true,
+      "version": 1,
+      "profile": "vehicles/standards/t6.json"
     }
   },
   "passportEnvelope": {

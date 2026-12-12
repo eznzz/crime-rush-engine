@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "t6",
+  "title": "Зазик",
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "typeVersion": 1,
+  "status": "draft-generation-profile-not-runtime-registered",
+  "referenceHeight": 199,
+  "referenceVehicle": "t6-zazik",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240,
+    "origin": "top-left",
+    "boundsConvention": "right/bottom exclusive",
+    "rgbaOrder": "row-major RGBA uint8",
+    "alphaOrder": "row-major uint8"
+  },
+  "geometry": {
+    "camera": "orthographic target",
+    "yawStatus": "target only; actual geometry not certified",
+    "rearYaw": [
+      0,
+      3
+    ],
+    "frontYaw": [
+      0,
+      3
+    ]
+  },
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp"
+    ],
+    "count": 5,
+    "maxBytes": 33554432,
+    "encoding": "static WebP Lossless VP8L"
+  }
+}
