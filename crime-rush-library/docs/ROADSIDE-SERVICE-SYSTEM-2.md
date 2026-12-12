@@ -75,3 +75,6 @@ Opt-in per-size calibration: longitudinal/lateral pump center pitch, pump/suppor
 
 ## 5E.5D.3B.1 — right-hand service zones and native collision guard
 Owner-approved corridor 1.00, transit center .25, service center .75, zone .45 x 105. Both lanes retain smooth taper. Owner Calibration V1 Big uses supplied dimensions with Auto selected per owner preference (manual export was false). Native selected-site forward travel and lateral steering check swept solid footprints; no collision against overhead roof. Conservative fixed longitudinal envelope and native lateral half-width. Reverse sweep tested at model level, not yet native reverse controls. Independent camera, top view, JSON import, live gameplay collision and visual acceptance pending.
+
+## 5E.5D.3B.2 — native camera diagnostic
+Opt-in Drive / Architecture / Free lateral camera, 100–125% native raster zoom, no change to physical lane or world position. Architecture aims at apron midpoint; not guaranteed full-frame fit at near plane. Top-down plan derived from actual layout; JSON imports geometry only (not seed, vehicle or camera pose). No independent longitudinal camera or horizon control yet. Browser acceptance pending.
