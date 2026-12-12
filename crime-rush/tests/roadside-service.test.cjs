@@ -31,3 +31,5 @@ for(const [env,row] of Object.entries(S.weights)){assert.equal(row.reduce((a,b)=
 require('./roadside-projection.test.cjs');
 
 require('./roadside-texture-projection.test.cjs');
+
+require('./roadside-core-renderer.test.cjs');
