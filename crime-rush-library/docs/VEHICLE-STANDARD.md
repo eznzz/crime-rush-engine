@@ -18,3 +18,7 @@ Machine-readable contract: [vehicle-lab-standard.json](../vehicles/standards/veh
 ## Directory policy
 
 All human-readable resource standards are in `docs/`. Machine-readable profiles stay in `vehicles/standards/`; physical parameters in `vehicles/physics/`; current models in `vehicles/<type>/<id>/`. Historical specifications, discarded implementations and revisions belong in Git history, not in the current library or release archives.
+
+## Staged fleet expansion
+
+T1 Niva, T3 Shestroyka, T5 M-universal, T6 Zazik and TRFC Bychok are calibration-only candidates. Each uses its canonical type/id directory, five original WebP frames, a model passport and Git blob artwork pins. T6 has a draft machine profile. Donor wheel/plate values are provisional, not approved geometry. Missing arch and optical masks must be calibrated independently before enabling gameplay or traffic. Lab loading is permitted independently of gameplay capability flags. Do not copy donor mask polygons as certified geometry.

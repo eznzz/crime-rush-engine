@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "trfc-bychok",
+  "title": "Бычок",
+  "type": "trfc",
+  "typeVersion": 1,
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "status": "calibration-draft-owner-uploaded",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240
+  },
+  "bodyDirectory": "sprites",
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp"
+    ],
+    "count": 5
+  },
+  "views": [
+    {
+      "id": "side-90",
+      "file": "body-side-90.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 99850,
+      "gitBlobSHA1": "2b3f2e4c42b146b80a5c34a5f1b5e4ae615c6513",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "front-00",
+      "file": "body-front-00.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 42310,
+      "gitBlobSHA1": "11ca321d51354aca39f6ed52768bbf26de1120f3",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "front-turn-01",
+      "file": "body-front-turn-01.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 51892,
+      "gitBlobSHA1": "2c253536e5abe17d043a219497fc45a892bd9b57",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "rear-00",
+      "file": "body-rear-00.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 37644,
+      "gitBlobSHA1": "e31a9ff9b3c9cab1c551ca6dafd254c899fdd4d1",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "rear-turn-01",
+      "file": "body-rear-turn-01.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 43666,
+      "gitBlobSHA1": "d9ebd557cac176e6514d86c0111d6d79e25c5eda",
+      "format": "WebP Lossless"
+    }
+  ],
+  "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
+  "sourceCommit": "83bf040eb3e16d2a5e09149c9b5f6ef32b03563d"
+}
