@@ -66,3 +66,6 @@ Each row has exactly pump → support → support → pump on one lateral axis. 
 
 ## Owner-approved building layout
 Shop centered behind canopy, pedestrian gap .40, same road-facing facade for optional garage, longitudinal building gap 60. Small facade 2.48, garage delta 201; big facade 3.156, garage delta 235. Repair zone aligns with garage center. Candidate full apron width 4.60 for big and 3.60 for service-only, unchanged 1.00 maneuver corridor. These widths are local to service model; native environment paving integration remains pending. Candidate parking relocated for small and service-only; big parking remains deferred. Billboard fallback retains single pump and is not the visual reference.
+
+## 5E.5D.1 — native scene candidate
+New scene-lab/roadside/ mounts the native Drive, chooses an existing motorway site by seed, selects its fixed architecture, uses R13 and actual camera, supports UV/HD, static seek, manual drive, PNG and JSON diagnostics. No new renderer. Local candidate paved width uses service model. Interactive geometry overrides, dedicated browser acceptance, full reverse/service interaction, and final HD remain pending.
