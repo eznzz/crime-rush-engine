@@ -32,6 +32,51 @@ window.CrimeRushSpriteRegistry={
     }
   ],
   "characters": {
+
+  "alex-vo": {
+    "label": "Алекс VO",
+    "legacyId": "alex-vo"
+  },
+  "danzel": {
+    "label": "Данзел",
+    "legacyId": "danzel"
+  },
+  "gorry": {
+    "label": "Горри",
+    "legacyId": "gorry"
+  },
+  "jaffrey": {
+    "label": "Джаффри",
+    "legacyId": "jaffrey"
+  },
+  "medjick": {
+    "label": "Меджик",
+    "legacyId": "medjick"
+  },
+  "muscle-bob": {
+    "label": "Масл Боб",
+    "legacyId": "muscle-bob"
+  },
+  "oldie": {
+    "label": "Олди",
+    "legacyId": "oldie"
+  },
+  "oldie-2": {
+    "label": "Олди 2",
+    "legacyId": "oldie-2"
+  },
+  "traffic-police": {
+    "label": "ДПС",
+    "legacyId": "traffic-police"
+  },
+  "traffic-police-2": {
+    "label": "ДПС 2",
+    "legacyId": "traffic-police-2"
+  },
+  "volodya": {
+    "label": "Володя",
+    "legacyId": "volodya"
+  },
     "governor": {
       "label": "Губернатор",
       "legacyId": "gubernator"

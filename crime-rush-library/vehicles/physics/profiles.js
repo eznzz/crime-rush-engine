@@ -165,7 +165,7 @@ const baseline=[
     }
   }
  ];
-const entries=freeze([...baseline,...[["t1-surfer","Сёрфер"],["t2-pobeditel","Победитель"],["t3-vasilek","Василёк"],["t4-sputnik","Спутник"],["t5-kosmich","Космич"]].map(([id,title])=>({...baseline[5],id,title,longitudinal:{...baseline[5].longitudinal},steering:{...baseline[5].steering}}))]);
+const entries=freeze([...baseline,...[["t1-surfer","Сёрфер"],["t2-pobeditel","Победитель"],["t3-vasilek","Василёк"],["t4-sputnik","Спутник"],["t5-kosmich","Космич"],["t1-niva","Нива"],["t3-shestroyka","Шестёрка"],["t5-muniversal","М-универсал"],["t6-zazik","Зазик"],["trfc-police1","Полиция 1"],["t3-solyanka","Солянка"]].map(([id,title])=>({...baseline[5],id,title,longitudinal:{...baseline[5].longitudinal},steering:{...baseline[5].steering}}))]);
 const byId=new Map(entries.map(p=>[p.id,p]));
 function get(id){return byId.get(id)||null;}
 function requireProfile(id){const p=get(id);if(!p)throw Error('Неизвестный профиль физики: '+id);return p;}
