@@ -30,3 +30,6 @@ New pure projection-standard.js describes five variants, road-aligned boxes, ind
 
 ## Phase 5D/5E preparation — canopy texture projection
 Owner approved canopy texture reconstruction and Small Shop design. Independent Canvas2D prototype now maps UV coordinates through world near clipping and subdivided affine triangles. Tests verify UV range and exact triangle vertex mapping over 24 camera configurations. The eight canopy files remain local until binary upload; role mapping only, no live activation. Face orientation, occlusion, lighting, texture seams and performance require visual/browser acceptance. Preserve all v1 assets. Bychok calibration is independent PR #289.
+
+## Core architecture first — Phase 5E diagnostic
+Owner prioritizes architectural review before decoration. Opt-in `roadsideV2=1&roadsideCore=1` queues subdivided core surfaces into the live environment, with neutral color fallback for missing textures. Parking, tables and pylon are omitted in this mode. Existing v1 and ordinary gameplay remain default. This is a first live geometry diagnostic, not a finished renderer: no face culling, full occlusion, shadows, approved HD binary upload or browser visual acceptance yet. Do not promote until these are verified.

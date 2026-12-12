@@ -1,0 +1,2 @@
+# Core architecture candidate textures
+Place the approved canopy pack and Phase 5D facade WebP files here, preserving names. The core renderer reads canopy-roof, canopy-ceiling, canopy-fascia-long, canopy-fascia-short, shop-small-front/right, shop-big-front/right, garage-front/right. Missing faces use neutral geometry. No binary upload in this commit. Do not copy the older numbered pump. Remaining faces, correct winding/visibility, independent pump, shadows and lighting are pending. This is a geometry diagnostic, not visual acceptance.
