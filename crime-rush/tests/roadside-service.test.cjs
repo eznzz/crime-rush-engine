@@ -18,3 +18,5 @@ for(const asset of ['motorway-fuel-station','motorway-service-area']){
  assert.equal(L.actions.includes('choose-pump'),false);
 }
 console.log('Roadside service contract: fixed target, independent bypass, context and bounded reverse OK');
+
+{const L=S.layout({asset:'motorway-fuel-station',world:8000,side:1});let st={...L.stop,speed:0,worldPerKmh:180/140*3*1.55};for(let i=0;i<80;i++)st=S.step(L,st,{reverse:true},.05);assert.ok(st.world<8000&&st.speed<0&&st.speed>=-8);const halted=S.step(L,st,{},.05);assert.equal(halted.speed,0);assert.equal(halted.advance,0);assert.equal(S.step(L,{...L.stop,offset:0,speed:0,worldPerKmh:5},{reverse:true},.05).advance,0);}

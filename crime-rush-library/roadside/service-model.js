@@ -26,6 +26,18 @@ function clear(L,world,offset,halfLength=rules.vehicleHalfLength,halfWidth=rules
  if(![world,offset,halfLength,halfWidth].every(Number.isFinite)||halfLength<0||halfWidth<0)return false;
  return [world-halfLength,world,world+halfLength].every(w=>inside(L,w,offset+halfWidth))&&offset>=halfWidth&&!L.obstacles.some(o=>Math.abs(world-o.world)<halfLength+o.halfLength&&Math.abs(offset-o.offset)<halfWidth+o.halfWidth);
 }
+// A complete forward/reverse maneuver is sampled in world space, including the vehicle envelope.
+function step(L,state,input,dt){
+ const {world,offset,speed,worldPerKmh}=state;if(![world,offset,speed,worldPerKmh,dt].every(Number.isFinite)||dt<0||worldPerKmh<=0)throw Error('Invalid maneuver state');
+ const d=Math.min(dt,.05);if(!d)return {...state,advance:0};
+ const reverse=!!input.reverse,gas=!!input.gas&&!reverse&&!input.brake;
+ let v=reverse?(speed>rules.stopSpeed?Math.max(0,speed-30*d):-Math.min(rules.reverseLimit,Math.max(0,-speed)+4*d)):speed<0?0:input.brake?Math.max(0,speed-30*d):gas?Math.min(rules.speedLimit,speed+8*d):Math.max(0,speed-4*d);
+ const next=world+v*worldPerKmh*d,side=clamp(Number(input.steer)||0,-1,1)*.65*d*(v<0?-1:1),lateral=offset+(Math.abs(v)>.05?side:0);
+ const valid=(w,o)=>[w-rules.vehicleHalfLength,w,w+rules.vehicleHalfLength].every(z=>z>=L.site.start&&z<=L.site.end&&o+rules.vehicleHalfWidth<=L.width(z)+.22)&&o>=-0.8&&!L.obstacles.some(b=>Math.abs(w-b.world)<rules.vehicleHalfLength+b.halfLength&&Math.abs(o-b.offset)<rules.vehicleHalfWidth+b.halfWidth);
+ // Reverse may not cross the apron boundary or move back onto the main road.
+ if((v<0&&!clear(L,next,lateral))||!valid(next,lateral))return {...state,speed:0,advance:0,blocked:true};
+ return {...state,world:next,offset:lateral,speed:v,advance:next-world,blocked:false};
+}
 function context(L,{world,offset,speed}){
  const active=inside(L,world,offset),stopped=Number.isFinite(speed)&&Math.abs(speed)<=rules.stopSpeed;
  const atTarget=active&&stopped&&Math.abs(world-L.stop.world)<=rules.serviceHalfLength&&Math.abs(offset-L.stop.offset)<=rules.serviceHalfWidth;
@@ -40,5 +52,5 @@ function reverseStep(L,state,dt,held){
  if(!clear(L,next,offset))return Object.freeze({world,offset,speed:0,advance:0});
  return Object.freeze({world:next,offset,speed:nextSpeed,advance});
 }
-const api=Object.freeze({rules,layout,inside,clear,context,reverseStep});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
+const api=Object.freeze({rules,layout,inside,clear,context,reverseStep,step});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
 })(globalThis);
