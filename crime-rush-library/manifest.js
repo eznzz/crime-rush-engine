@@ -29,6 +29,7 @@ window.CrimeRushResourceManifest=Object.freeze([
   "assets/sources/drive/obstacles/pothole.svg",
   "assets/sources/drive/obstacles/potholes.svg",
   "assets/sources/drive/obstacles/tire.svg",
+  "assets/webp/drive/road-event-tire.webp",
   "assets/sources/drive/obstacles/warning.svg",
   "assets/sources/drive/reference-mountains.svg",
   "assets/sources/drive/sunset-horizon-hd.png",

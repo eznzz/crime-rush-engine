@@ -1,5 +1,7 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+- Approved tire artwork integrated as transparent 84×50 WebP (1334 bytes); original SVG retained as source, runtime uses WebP. Existing collision dimensions, bounce and damage unchanged. CI pending.
+
 ### Driving Experience 2.5.2 — acceptance corrections
 - Fuel building offset 2.55→1.25, cars 1.75→1.02 with approach-side slots; service building 1.24→.95. Price pylon height 210→315, distance 400→470, offset 1.05→.87. Roadside sign spacing 600 (3× former closest transition spacing 200), parking sign clearance 45→135, site exclusion in independent motorway and regional render paths. PAZ rear plateRect heights both 12. Decoration slots defined, not yet enabled pending owner approval. Approved tire binary integration pending. Full CI unchanged; visual acceptance pending.
 
