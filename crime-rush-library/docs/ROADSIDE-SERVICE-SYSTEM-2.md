@@ -75,3 +75,6 @@ Opt-in per-size calibration: longitudinal/lateral pump center pitch, pump/suppor
 
 ## 5E.5D.3B.1 — right-hand service zones and native collision guard
 Owner-approved corridor 1.00, transit center .25, service center .75, zone .45 x 105. Both lanes retain smooth taper. Owner Calibration V1 Big uses supplied dimensions with Auto selected per owner preference (manual export was false). Native selected-site forward travel and lateral steering check swept solid footprints; no collision against overhead roof. Conservative fixed longitudinal envelope and native lateral half-width. Reverse sweep tested at model level, not yet native reverse controls. Independent camera, top view, JSON import, live gameplay collision and visual acceptance pending.
+
+## 5E.5D.3B.2 — native near clipping experiment
+Native Scene Lab only: extend near plane from +1 to -120 (perspective singularity at -155 remains excluded), preserve UV interpolation and original world geometry. Native core no longer depends on billboard sprite readiness or center projection before dispatch; Canvas viewport handles lateral clipping. Optional service zoom +60/+80% over existing raster, smooth distance/lateral weight near fuel stop, off by default. No independent camera/top view or physics changes. Browser visual acceptance required.
