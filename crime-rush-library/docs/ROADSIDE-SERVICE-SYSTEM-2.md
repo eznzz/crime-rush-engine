@@ -72,3 +72,6 @@ New scene-lab/roadside/ mounts the native Drive, chooses an existing motorway si
 
 ## 5E.5D.3A — native calibration controls
 Opt-in per-size calibration: longitudinal/lateral pump center pitch, pump/support dimensions, shared support height and roof underside, roof thickness, manual footprint or auto footprint with end/side margins, building heights. Fixed row counts and support ordering. Invalid footprint rejected before committing scene override. Road pose now opposite fuel zone rather than duplicating approach. JSON includes applied calibration. Independent camera, import, dedicated browser acceptance remain separate.
+
+## 5E.5D.3B.1 — right-hand service zones and native collision guard
+Owner-approved corridor 1.00, transit center .25, service center .75, zone .45 x 105. Both lanes retain smooth taper. Owner Calibration V1 Big uses supplied dimensions with Auto selected per owner preference (manual export was false). Native selected-site forward travel and lateral steering check swept solid footprints; no collision against overhead roof. Conservative fixed longitudinal envelope and native lateral half-width. Reverse sweep tested at model level, not yet native reverse controls. Independent camera, top view, JSON import, live gameplay collision and visual acceptance pending.
