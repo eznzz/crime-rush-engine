@@ -29,3 +29,5 @@ for(const config of Object.values(S.configurations)){const site={id:'zones',worl
 for(const [env,row] of Object.entries(S.weights)){assert.equal(row.reduce((a,b)=>a+b,0),100);const site={id:'deterministic',world:8000,asset:'motorway-fuel-station'};assert.equal(S.chooseType(site,env,123),S.chooseType(site,env,123));assert.ok(S.configurations[S.chooseType(site,env,123)].hasFuel);}
 
 require('./roadside-projection.test.cjs');
+
+require('./roadside-texture-projection.test.cjs');
