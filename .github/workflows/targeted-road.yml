@@ -1,0 +1,39 @@
+name: Targeted road iteration
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+jobs:
+  road:
+    if: github.event.pull_request.draft && contains(github.event.pull_request.labels.*.name, 'ci: targeted-road')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Reject changes outside targeted road scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git diff --name-only "$BASE" "$HEAD_SHA" | while IFS= read -r file; do
+            case "$file" in
+              crime-rush-library/presets/motorway-assets.js|crime-rush/engine/world/environment.js|crime-rush/engine/gameplay/road-obstacles.js|crime-rush-library/assets/webp/drive/road-event-tire.webp|crime-rush-library/manifest.js|crime-rush-library/vehicles/trfc/trfc-bus-pazik/vehicle.json|crime-rush/modules/drive/index.html|crime-rush/tests/road-model.test.cjs|current.md|ROADMAP.md|.github/workflows/browser-release.yml|.github/workflows/crime-rush-tests.yml|.github/workflows/targeted-road.yml) ;;
+              *) echo "::error::Outside targeted scope: $file. Remove the targeted label for full CI."; exit 1 ;;
+            esac
+          done
+      - run: |
+          for suite in architecture road-model crime-rush-gameplay hitbox road-surface vehicle-registry simple-traffic; do node "crime-rush/tests/$suite.test.cjs" || exit 1; done
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Targeted browser suites
+        run: |
+          python3 -m http.server 8000 > /tmp/crime-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+          for suite in render-startup-browser driving-workspace-browser simple-traffic-browser world-atmosphere-browser vehicle-registry-browser native-mission-browser; do node "crime-rush/tests/$suite.cjs" || exit 1; done

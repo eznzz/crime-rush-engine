@@ -1,5 +1,7 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+- 2.5.2 controlled apron decor: existing utility box and power cabinet only, fixed slots, runtime bounds check outside player corridor and within paved area, no random scenery. Mandatory motorway signs prioritized over optional signs. Targeted road CI opt-in on draft PR via `ci: targeted-road` label; scope allowlist, catalog remains unconditional, full Unit and Browser/Release automatically restored when ready for review or label removed; main always full. No label applied to this final candidate; full CI pending. Visual acceptance required.
+
 - Approved tire artwork integrated as transparent 84×50 WebP (1334 bytes); original SVG retained as source, runtime uses WebP. Existing collision dimensions, bounce and damage unchanged. CI pending.
 
 ### Driving Experience 2.5.2 — acceptance corrections
