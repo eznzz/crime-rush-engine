@@ -17,7 +17,8 @@ on:
       - '.github/workflows/crime-rush-tests.yml'
 jobs:
   models:
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft || !contains(github.event.pull_request.labels.*.name, 'ci: targeted-road')
+    if: >-
+      ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft || !contains(github.event.pull_request.labels.*.name, 'ci: targeted-road') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
