@@ -75,13 +75,47 @@ def main():
             return subprocess.check_output(["git", "rev-parse", "--verify", f"{ref}:{name}"], cwd=ROOT, text=True).strip()
         report["frozen_trees"] = {name: {"baseline": tree(args.baseline, name), "head": tree("HEAD", name)} for name in frozen}
         report["frozen_changed"] = [name for name, pair in report["frozen_trees"].items() if pair["baseline"] != pair["head"]]
+        # Protect original visual bytes even when canonical storage paths change.
+        # Git blob hashes include the original byte content, not the filename.
+        raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", args.baseline, "--", "crime-rush-library"], cwd=ROOT)
+        baseline_visuals = {}
+        for record in raw.split(b"\0"):
+            if not record:
+                continue
+            meta, name = record.split(b"\t", 1)
+            mode, kind, oid = meta.decode().split()
+            name = name.decode("utf-8")
+            if kind == "blob" and Path(name).suffix.lower() in VISUAL:
+                baseline_visuals[name] = oid
+        current = subprocess.check_output(["git", "ls-tree", "-r", "-z", "HEAD", "--", "crime-rush-library"], cwd=ROOT)
+        current_visuals = {}
+        for record in current.split(b"\0"):
+            if not record:
+                continue
+            meta, name = record.split(b"\t", 1)
+            mode, kind, oid = meta.decode().split()
+            name = name.decode("utf-8")
+            if kind == "blob" and Path(name).suffix.lower() in VISUAL:
+                current_visuals[name] = oid
+        by_blob = collections.defaultdict(list)
+        for name, oid in current_visuals.items():
+            by_blob[oid].append(name)
+        report["baseline_visual_integrity"] = {
+            "unchanged": sum(current_visuals.get(name) == oid for name, oid in baseline_visuals.items()),
+            "relocated_or_duplicate": [{"baseline": name, "matches": by_blob[oid]} for name, oid in baseline_visuals.items() if current_visuals.get(name) != oid and oid in by_blob],
+            "missing_original_bytes": [name for name, oid in baseline_visuals.items() if oid not in by_blob],
+            "protected_path_changes": [row["path"] for row in report["assets"] if row["status"] in {"protected-shared", "protected-waterfront"} and row["path"] in baseline_visuals and current_visuals.get(row["path"]) != baseline_visuals[row["path"]]]
+        }
+        # Waterfront path identities remain protected, including baseline names
+        # absent from the current inventory.
+        report["baseline_visual_integrity"]["protected_path_changes"] = sorted(set(report["baseline_visual_integrity"]["protected_path_changes"]) | {name for name, oid in baseline_visuals.items() if re.search(r"promenade|waterfront|embankment|quay|naberezh", name, re.I) and current_visuals.get(name) != oid})
         if report["frozen_changed"]:
             print("Frozen tree changed:", report["frozen_changed"])
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k not in {"assets", "dynamic_sites_review"}},ensure_ascii=False,indent=2))
-    if args.check and (report.get("frozen_changed") or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
+    if args.check and (report.get("frozen_changed") or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
         raise SystemExit(1)
 if __name__=="__main__":
     main()
