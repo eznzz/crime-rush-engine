@@ -4,8 +4,8 @@ The active T1 type profile of [Vehicle Lab Standard v1](VEHICLE-STANDARD.md). Th
 
 ## Canonical model resources
 
-- [Классика 1 / Master White](../vehicles/t1/t1-master-white/) — canonical artwork reference.
-- [Яичница](../vehicles/t1/t1-yaichnitsa/) — independent model with its own approved working geometry and alpha policy; no forced recolor geometry.
+- [Классика 1 / Master White](../vehicles/models/master-white/) — canonical artwork reference.
+- [Яичница](../vehicles/models/yaichnitsa/) — independent model with its own approved working geometry and alpha policy; no forced recolor geometry.
 
 Each permanent model directory contains `vehicle.json`, `artwork.json`, and exactly five lossless WebP bodies in `sprites/`. Update the existing model; retain revisions in Git and external review archives.
 
@@ -62,4 +62,4 @@ Use restrained pixel-art detail, thin natural contours, natural highlights and r
 
 ## Expected output and acceptance
 
-A ZIP whose file list exactly equals `generationArchive.files` in [t1.json](../vehicles/standards/t1.json). The body images alone contain no runtime effects. Use the actual [Master White originals](../vehicles/t1/t1-master-white/sprites/) and [Yaichnitsa originals](../vehicles/t1/t1-yaichnitsa/sprites/) as visual references, not generated substitutes. The published model has its own `vehicle.json` and `artwork.json`; the generation ZIP does not contain these files. Existing local review records are not production releases. Validate with `tools/verify-t1-r13.py`, catalog, unit and browser/release CI; owner visual approval remains mandatory.
+A ZIP whose file list exactly equals `generationArchive.files` in [t1.json](../vehicles/standards/t1.json). The body images alone contain no runtime effects. Use the actual [Master White originals](../vehicles/models/master-white/sprites/) and [Yaichnitsa originals](../vehicles/models/yaichnitsa/sprites/) as visual references, not generated substitutes. The published model has its own `vehicle.json` and `artwork.json`; the generation ZIP does not contain these files. Existing local review records are not production releases. Validate with `tools/verify-t1-r13.py`, catalog, unit and browser/release CI; owner visual approval remains mandatory.

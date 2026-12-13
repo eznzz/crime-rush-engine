@@ -8,6 +8,12 @@ E.13C `f3f29c9c`: full [Unit](https://github.com/eznzz/crime-rush-engine/actions
 
 E.14 internal Runtime, Vehicle Workspace, Vehicle Editor and Driving LAB now consume canonical Renderer/Workspace/VehicleZip exports. Public aliases remain identical at their owners; existing IDs, IndexedDB and import formats remain unchanged. No production approval is inferred from test capabilities. HD v1/v2, remaining pickups and shared/frozen resources require independent consumer proof. New candidate requires full CI; local/physical acceptance and exact MAIN/Pages remain open. Earlier checkpoints below are historical.
 
+## G/H — remaining resource disposition and archive evidence
+
+At `7250c0de`, [Schema 10](https://github.com/eznzz/crime-rush-engine/actions/runs/49158599023) passed: 712 library files, 562 visuals, 617 manifest entries; 318 shared-protected, 54 runtime references, 187 dynamic-review, two tool/test references and one waterfront asset. Zero active-copy candidates, missing manifest/canonical assets, archive or retirement errors. Frozen hashes match baseline. The single duplicate-byte group is HD v1/v2 fuel-support-hd.webp; identical bytes alone do not prove interchangeable URLs. The unlisted failrun-garage-720p.webp remains pending consumer proof. Retain HD v1/v2 and residual pickup art for compatibility; no new resource deletion is approved. Source archives remain independent of runtime packaging.
+
+[Browser/Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49158598929) at the same SHA: PASS; ENGINE 894 and LIBRARY 683 entries pass CRC, source SHA256, manifest and isolation; 32 original source ZIPs preserved byte-for-byte; both extracted standalone smoke checks PASS. Unit failed at the Scene Model fixture using the historical global; the candidate updates that fixture to the canonical API without changing assertions. Full exact-candidate CI is required; see [Final Acceptance](FINAL-ACCEPTANCE.md).
+
 ## A — Resource inventory
 
 Baseline tree: 708 library files, 562 visual files, 98,140,045 bytes of library content (Git tree size), 21 native vehicle passports, 32 ZIP source archives. Roadside historical packs: HD v1 10 files / 2,644,182 bytes; HD v2 18 / 2,089,204; HD v3 104 / 13,426,723. The prior manifest check found 616 resource paths, zero missing and one unlisted visual (failrun-garage-720p.webp). These are inventory counts, not proven unused assets. Exact duplicate example: HD v1/v2 fuel-support-hd.webp.

@@ -2,7 +2,16 @@
 
 ## Active contract — 13.12.2026
 
-13.12.2026 — ENGINE 2.0 RC, not Stable. Stacked [PR #309](https://github.com/eznzz/crime-rush-engine/pull/309), base #308 open/unmerged; documentation PR #307 also open. MAIN observed `2505993d022cf2aaf4894ccc857f44511bf7884f`. Runtime checkpoint `4c3b319479bdba03dd0388d7472d2987b791da6b`: [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065844), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065788), [Browser & Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065789) PASS; targeted road iteration skipped. Documentation commit requires its own CI.
+13.12.2026 — ENGINE 2.0 RC, not Stable. Draft [PR #319](https://github.com/eznzz/crime-rush-engine/pull/319), base MAIN `310c4106f363d7503d5140594b2f611fe3b2f417`. E.13C `f3f29c9c` full CI PASS. E.14/F `7250c0de`: [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49158599023), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49158598929); [Unit FAIL](https://github.com/eznzz/crime-rush-engine/actions/runs/49158598914) at Scene Model fixture which provided only the historical renderer global. Fixture migrated to canonical API in the next candidate; full CI required. No manual gate is closed by automation.
+
+## G/H — candidate evidence and acceptance record
+
+- ENGINE 894 entries and LIBRARY 683 entries at 7250c0de: CRC, source SHA256, manifest and isolation checks PASS; both extracted browser smoke checks PASS. SOURCES: 32 original ZIPs preserved byte-for-byte. These counts refer to that checkpoint, not a future archive.
+- Schema 10: no missing manifest/canonical resources, no archive or retired-module errors, no active-copy candidates, no frozen tree changes. Keep HD v1/v2, residual pickup art and the unlisted failrun garage image until compatibility evidence permits removal.
+- Record exact candidate SHA and links to all three successful CI workflows; preserve resource-audit, archive verification and extracted dependency evidence.
+- Record owner review of 21 models / 105 source views and mirrors, 42 rear plates, 12 personal and nine traffic roles, both 2x trucks, police beacon, per-model wheel/lighting/physics and 180 mission pair combinations.
+- Record physical iOS and Android device/browser/version, touch/orientation/fullscreen, screenshots/video and result; complete manual 360-second missions and all five Roadside approaches/services/exits plus reverse. No teleport or automated seek substitutes manual acceptance.
+- Merge, Stable version/tag/publication require separate owner authorization and exact post-merge MAIN/Pages checks. VERSION unchanged.
 
 Manual gates: capture all five types on approach, frontage and exit, check compact depth, planting, parking occupancy, terraces, connected fences, visibility, clear ingress/egress; drive from 2000-unit spawn, stop at each service zone, verify partial refuel/half-step repair and modal input guard, exit without teleport, test reverse separately (native reverse not yet confirmed), verify no road pickups and medkits unaffected. Shop economy remains placeholder. Physical iOS/Android and 360-second mission runs, owner approval and exact post-merge MAIN CI/Pages required before Stable.
 

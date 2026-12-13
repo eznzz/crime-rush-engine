@@ -4,7 +4,7 @@
 
 **ENGINE 2.0 RC — не Stable.** Последний наблюдавшийся MAIN: `310c4106f363d7503d5140594b2f611fe3b2f417` (PR [#318](https://github.com/eznzz/crime-rush-engine/pull/318), Roadside 5E.28). Все три обязательные pre-merge проверки #318 прошли: [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606280), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606340), [Browser & Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606295). Отдельная проверка точного post-merge MAIN и публикация Pages не подтверждены этим срезом. VERSION: ENGINE alpha.32, LIBRARY alpha.29; релизный тег не создан.
 
-Владелец утвердил этап **2.16 — Release Architecture & Cleanup**. ENGINE 2.0 RC (not Stable). Draft [PR #319](https://github.com/eznzz/crime-rush-engine/pull/319), base MAIN `310c4106f363d7503d5140594b2f611fe3b2f417`. Полная контрольная точка `f3f29c9c` (E.13C): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790860), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790931), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790852). E.14/F требует собственного полного CI. VERSION unchanged: ENGINE alpha.32, LIBRARY alpha.29. Stable, публикация и ручная приёмка отдельно.
+Владелец утвердил этап **2.16 — Release Architecture & Cleanup**. ENGINE 2.0 RC (not Stable). Draft [PR #319](https://github.com/eznzz/crime-rush-engine/pull/319), base MAIN `310c4106f363d7503d5140594b2f611fe3b2f417`. Полная контрольная точка `f3f29c9c` (E.13C): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790860), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790931), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790852). E.14/F `7250c0de`: Catalog и Browser/Release PASS, Unit FAIL в Scene Model fixture (старое имя Renderer); fixture исправлен в кандидате G/H, требуется полный CI. VERSION unchanged: ENGINE alpha.32, LIBRARY alpha.29. Stable, публикация и ручная приёмка отдельно.
 
 ### Активная архитектура Roadside — 2.13 C / 5E.28
 
@@ -33,10 +33,10 @@
 | B | Cleanup | 179 ресурсных и 14 программных файлов удалены; оригиналы и frozen защищены |
 | C | Единый транспорт | 21/21 canonical storage, VLS, 12 personal / 9 traffic; TRFC 9/9 и T6 согласованы; индивидуальная визуальная приёмка отдельно |
 | D | Постоянные имена | Canonical models, Roadside assets, renderer.js; E.12 нейтральные имена активных LAB редакторов внедрены; старые ID, локальные ключи и API совместимости сохраняются |
-| E | Legacy | E.13C PASS; E.14 канонические внутренние API реализованы, новый CI открыт |
-| F | Документация | CURRENT/ROADMAP, README, Release Architecture, Vehicle Standard и LAB Standard обновлены; остальные стандарты требуют итоговой сверки |
+| E | Legacy | E.13C PASS; E.14 канонические внутренние API реализованы; тестовый fixture исправлен, новый CI открыт |
+| F | Документация | CURRENT/ROADMAP, README, Release Architecture, Vehicle Standard и LAB Standard обновлены; уточнены T1/T5, калибровочные документы и Final Acceptance |
 | G | Автономные сборки | ENGINE/LIBRARY/SOURCES CRC, SHA256, состав и manifest PASS; extracted ENGINE и LIBRARY browser smoke PASS на предыдущих проверках; frozen builder неизменен |
-| H | Финальная приёмка | Полный CI f3f29c9c PASS; E.14/F требует fresh CI; физические устройства, 360 секунд, owner visual, exact MAIN/Pages открыты |
+| H | Финальная приёмка | Полный CI f3f29c9c PASS; 7250c0de Catalog/Browser PASS, Unit FAIL; G/H требует fresh CI; физические устройства, 360 секунд, owner visual, exact MAIN/Pages открыты |
 
 ### Пять оставшихся пакетов до завершения 2.16
 
@@ -55,6 +55,11 @@
 2.12 — 180 сочетаний car/character реализованы; реальная приёмка отдельно. 2.13 A/B — индивидуальная визуальная калибровка транспорта и персонажей, не считать завершёнными по CI. 2.13 C — Roadside реализован до 5E.28; ручная проверка пяти типов, подход/остановка/обслуживание/выезд без teleport, отдельный reverse, medkits, touch. 2.14 — LAB Workspace Unification на базе Garage/Drive; 2.15 — Driving Experience & Physics, контакты, трафик, подвеска, звук и освещение; задачи не отменены утверждением 2.16, статус отдельно. Приоритет сейчас безопасная релизная реорганизация, без расширения игрового контента.
 
 Stable только после явной финальной приёмки владельца, полных 360-секундных миссий, физических iOS/Android, полного CI точного релизного коммита, проверки самостоятельных ENGINE/LIBRARY архивов и Pages. Одобрение плана не означает публикацию или завершение этих gates.
+
+
+### G/H — доказательства и остаточные ресурсы
+
+На `7250c0de`: Schema 10 PASS, 712 файлов LIBRARY, 562 visual, 617 manifest entries; отсутствуют missing manifest/canonical, archive и retirement errors, active-copy candidates и frozen changes. HD v1/v2 (одна пара одинаковых байтов), остаточные pickups и unlisted failrun-garage-720p.webp сохраняются до отдельного доказательства заменяемости; удаления не требуются ради счётчика. Release job: ENGINE 894 entries, LIBRARY 683 entries, CRC/SHA256/manifest/isolation PASS, standalone smoke обеих распаковок PASS, SOURCES 32 оригинальных ZIP byte-for-byte. Это результаты предыдущего кандидата, не подтверждение нового HEAD. Ручные gates: [Final Acceptance](crime-rush/docs/FINAL-ACCEPTANCE.md).
 
 ---
 
