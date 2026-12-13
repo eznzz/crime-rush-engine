@@ -13,7 +13,7 @@ if(lab){
 }
 function sample(){if(!window.CrimeRushDrivingLab?.active()||(!lab&&!window.CrimeRushMissionBridge?.nativeVehicle()))return null;const pp=playerTrafficPosition(),z=pp.z,p=project(z),world=distance+z,g=routeRoadGeometry(world),lane=window.CrimeRushDrivingLab.physicalPlayerLane?.(z)??(W/2+x*450-p.center)/p.half,E=CrimeRushEnvironment,A=CrimeRushMotorwayAssets;
 const L=lab?E.roadsideSelectedLayout():E.roadsideLayoutAt(world);if(!L)return null;
-const pose=lab?window.CrimeRushDrivingLab.roadsidePose?.():null;const state=pose??{world,offset:lane-g.outer,speed:CrimeRushSpeed.toDisplaySpeed(driveVelocity),halfLength:S.rules.vehicleHalfLength,halfWidth:S.rules.vehicleHalfWidth};const context=S.context(L,state);return {L,...state,context};}
+const pose=window.CrimeRushDrivingLab.roadsidePose?.()??null;const state=pose??{world,offset:lane-g.outer,speed:CrimeRushSpeed.toDisplaySpeed(driveVelocity),halfLength:S.rules.vehicleHalfLength,halfWidth:S.rules.vehicleHalfWidth};const context=S.context(L,state);return {L,...state,context};}
 const valid=v=>!!v?.context.firstButton&&(lab||(!gameOver&&!paused))&&!window.CrimeRushOrientation?.blocked()&&!document.getElementById('settingsDialog')?.open;
 function limit(){const v=sample();return v?.context.active?S.rules.speedLimit:Infinity;}
 function update(){if(lastDistance!==null&&distance<lastDistance-1000)reset();lastDistance=distance;const v=sample(),ok=valid(v);if(dialog.open&&!ok)dialog.close();button.hidden=!ok||dialog.open;button.disabled=button.hidden;}

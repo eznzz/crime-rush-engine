@@ -171,3 +171,6 @@ All five types receive paired planting islands. Remove food zones and tables, hi
 
 ## 5E.13 — owner visual corrections
 Move edge island to .26 (inner edge .23, beyond .22 motorway shoulder). Native through path center .50, fixed service center .795 unchanged; island participates in swept collision even below .75. Visible marking offset +.065 instead of +.025; activation unchanged. Suppress procedural body vibration and rendered suspension bounce/roll while vehicle center is on the paved native apron, preserve wheels and normal road behavior. Manual clearance and lighting review and CI pending.
+
+### 5E.13 follow-up — full painted stop and solid curb
+Native service context accepts a stopped vehicle center throughout the visible marking provided the physical footprint fits paving and intersects no solid object; expanded invisible envelope still uses the overlap rule beyond paint. Safe steering range extends by .10 only alongside stop zones. Both native mission and LAB use the same physical pose. Edge island is checked by swept collision from either direction, including when center is still on carriageway; LAB uses selected layout. Added edge-to-edge paint and four-direction curb tests. CI and actual manual confirmation pending.
