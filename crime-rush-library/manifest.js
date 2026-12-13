@@ -614,4 +614,14 @@ window.CrimeRushResourceManifest=Object.freeze([
 "roadside/hd-v3/webp/support-front.webp",
 "roadside/hd-v3/webp/support-side.webp",
 "roadside/hd-v3/webp/vent.webp",
-"roadside/hd-v3/webp/wall-lamp.webp"]);
+"roadside/hd-v3/webp/wall-lamp.webp",
+"roadside/decor/cafe-table-02-hd.webp",
+"roadside/decor/cafe-table-hd.webp",
+"roadside/decor/service-curb-hd.webp",
+"roadside/decor/service-fence-02-hd.webp",
+"roadside/decor/service-fence-hd.webp",
+"roadside/decor/service-flower-island-hd.webp",
+"roadside/decor/service-flowerbed-hd.webp",
+"roadside/decor/service-light-island-hd.webp",
+"roadside/decor/service-shrub-hd.webp",
+"roadside/decor/reuse-manifest.json"]);

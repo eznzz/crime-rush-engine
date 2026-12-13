@@ -17,18 +17,36 @@ function shade(b,f){const top=f==='roof',side=f==='near'||f==='outer';if(b.id===
 // Screen y increases downward.
 function visible(face,tri){const [a,b,c]=tri,area=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);return area>1e-7;}
 function groundPolygon(c,frame,points,color){const pts=R.clipNear(points,frame.distance,frame.nearDepth??R.units.nearDepth);if(pts.length<3)return;const projected=pts.map(p=>R.point(p,frame));c.fillStyle=color;c.beginPath();projected.forEach((v,i)=>i?c.lineTo(v.x,v.y):c.moveTo(v.x,v.y));c.closePath();c.fill();}
-function footprint(w,o,l,r){return [[w-l,o-r,0],[w+l,o-r,0],[w+l,o+r,0],[w-l,o+r,0]];}
-// All ground overlays execute before the depth-sorted objects and car.
-function drawGroundDetails(c,L,frame){c.save();try{const roof=L.station;if(roof){for(let i=0;i<5;i++){const t=1-i/4;groundPolygon(c,frame,footprint(roof.world,roof.offset,roof.length/2+18*t,roof.width/2+.06*t),'rgba(22,27,32,.031)');}}for(const b of [...(roof?[...roof.pumps,...roof.supports]:[]),...[L.buildings.shop,L.buildings.garage].filter(Boolean)]){for(let i=0;i<3;i++){const t=1-i/2;groundPolygon(c,frame,footprint(b.world,b.offset,b.length/2+9*t,b.width/2+.035*t),'rgba(20,25,30,.065)');}}
-// Ground paint in world coordinates: no screen-space width or baked markings.
-const stripe=(a,b,l,r,color='#b9bbae')=>groundPolygon(c,frame,[[a,l,0],[b,l,0],[b,r,0],[a,r,0]],color);for(const p of roof?.pumps??[]){const a=p.world-p.length/2-5,b=p.world+p.length/2+5,l=p.offset-p.width/2-.025,r=p.offset+p.width/2+.025,color='#d9b95b';stripe(a,b,l,l+.009,color);stripe(a,b,r-.009,r,color);stripe(a,a+1.5,l,r,color);stripe(b-1.5,b,l,r,color);}for(const z of L.zones){const a=z.world-z.halfLength,b=z.world+z.halfLength,l=z.offset-z.halfWidth,r=z.offset+z.halfWidth,color=z.id==='fuel-stop'?'#d9b95b':'#e0e0ce';stripe(a,b,l,l+.012,color);stripe(a,b,r-.012,r,color);stripe(a,a+2,l,r,color);stripe(b-2,b,l,r,color);}for(const p of L.parking){const a=p.world-29,b=p.world+29,l=p.offset-.22,r=p.offset+.22;if([a,b].every(w=>L.width(w)>=r)){stripe(a,b,l,l+.012);stripe(a,b,r-.012,r);stripe(a,a+2,l,r);stripe(b-2,b,l,r);}}
+function footprint(w,o,l,r,h=0){return [[w-l,o-r,h],[w+l,o-r,h],[w+l,o+r,h],[w-l,o+r,h]];}
+// Broad world-space paint: four open corners, centered stencil; no lane markings.
+const paint='#deded6';
+function zoneMarkings(z){const out=[],a=z.world-z.halfLength,b=z.world+z.halfLength,l=z.offset-z.halfWidth,r=z.offset+z.halfWidth,t=.023,d=4,armL=20,armW=.09;
+ const rect=(role,a,b,l,r)=>out.push({role,points:[[a,l,0],[b,l,0],[b,r,0],[a,r,0]]});
+ for(const w of [a,b-armL])for(const x of [l,r-t])rect('corner',w,w+armL,x,x+t);
+ for(const w of [a,b-d])for(const x of [l,r-armW])rect('corner',w,w+d,x,x+armW);
+ // Stencils have centered bounding boxes; positive world is forward.
+ const glyph=pts=>out.push({role:'icon',points:pts.map(([x,y])=>[z.world-y*z.halfLength*.62,z.offset+x*z.halfWidth*.65,0])});
+ const gr=(l,t,r,b)=>glyph([[l,t],[r,t],[r,b],[l,b]]);
+ if(z.actions.includes('refuel')){gr(-1,-1,.38,-.82);gr(-1,-.82,-.77,.82);gr(.16,-.82,.38,.82);gr(-.77,.82,.16,1);gr(-.66,-.62,.05,-.27);gr(.38,-.42,.61,-.23);gr(.49,-.23,.69,.58);gr(.49,.58,1,.76);gr(.80,-.57,1,.58);glyph([[.58,-.8],[.72,-1],[1,-.62],[.80,-.44]]);}
+ else if(z.actions.includes('repair')){glyph([[-1,.72],[-.8,1],[-.57,.96],[.32,.08],[.63,.19],[.94,-.02],[1,-.62],[.64,-.33],[.4,-.54],[.66,-1],[.08,-.83],[-.13,-.52],[-.01,-.21]]);}
+ else{gr(-.8,-.4,.8,-.2);glyph([[-.8,-.4],[-.63,-1],[-.42,-.9],[-.30,-.4]]);glyph([[.8,-.4],[.63,-1],[.42,-.9],[.30,-.4]]);gr(-.75,-.2,-.55,.8);gr(.55,-.2,.75,.8);gr(-.55,.6,.55,.8);gr(-.34,.0,-.17,.54);gr(.17,.0,.34,.54);}
+ return out;}
+function drawFlat(c,tri,color){c.fillStyle=color;c.beginPath();tri.forEach((v,i)=>i?c.lineTo(v.x,v.y):c.moveTo(v.x,v.y));c.closePath();c.fill();}
+function drawIsland(c,b,frame){const ts=R.faces(b).flatMap(face=>T.mesh(face,frame,3).filter(t=>visible(face.id,t)).map(tri=>({tri,color:face.color,depth:tri.reduce((s,v)=>s+v.z,0)/3})));ts.sort((a,b)=>b.depth-a.depth);for(const t of ts)drawFlat(c,t.tri,t.color);}
+function drawGroundDetails(c,L,frame){c.save();try{const roof=L.station;if(roof){for(let i=0;i<5;i++){const t=1-i/4;groundPolygon(c,frame,footprint(roof.world,roof.offset,roof.length/2+18*t,roof.width/2+.06*t),'rgba(22,27,32,.031)');}}
+ const contact=(b,h=0)=>{for(let i=0;i<3;i++){const t=1-i/2;groundPolygon(c,frame,footprint(b.world,b.offset,b.length/2+5*t,b.width/2+.018*t,h),'rgba(20,25,30,.065)');}};
+ for(const b of [...(roof?(roof.islands.length?roof.islands:[...roof.pumps,...roof.supports]):[]),...[L.buildings.shop,L.buildings.garage].filter(Boolean)])contact(b);
+ if(roof?.islands.length){for(const b of R.plan(L).objects.filter(b=>b.id.startsWith('island-')))drawIsland(c,b,frame);for(const b of [...roof.pumps,...roof.supports,...roof.bollards])contact(b,roof.foundationHeight+.01);}
+ for(const z of L.zones){for(const m of zoneMarkings(z))groundPolygon(c,frame,m.points,paint); // small worn chips, confined to corner paint
+ for(const s of [-1,1]){const w=z.world+s*(z.halfLength-12),o=z.offset+s*(z.halfWidth-.012);groundPolygon(c,frame,footprint(w,o,.8,.006),'rgba(74,79,82,.24)');}}
+ for(const p of L.parking){const a=p.world-29,b=p.world+29,l=p.offset-.22,r=p.offset+.22;if([a,b].every(w=>L.width(w)>=r)){for(const [x,y,u,v] of [[a,b,l,l+.023],[a,b,r-.023,r],[a,a+4,l,r],[b-4,b,l,r]])groundPolygon(c,frame,[[x,u,0],[y,u,0],[y,v,0],[x,v,0]],paint);}}
 }finally{c.restore();}}
-function queueCore(c,queue,L,frame,W){const plan=R.plan(L),near=frame.nearDepth??R.units.nearDepth;for(const b of plan.objects){if(b.id==='pylon')continue;if(b.world+b.length/2<frame.distance+near||b.world-b.length/2>2600+frame.distance)continue;
+function queueCore(c,queue,L,frame,W){const plan=R.plan(L),near=frame.nearDepth??R.units.nearDepth;for(const b of plan.objects){if(b.id==='pylon'||frame.groundDetails&&b.id.startsWith('island-'))continue;if(b.world+b.length/2<frame.distance+near||b.world-b.length/2>2600+frame.distance)continue;
  // Pump uses the same face projection as every other core object.
  // Geometry-only fallback stays visible if candidate WebP is not uploaded.
- for(const face of R.faces(b)){if(face.id==='underside'&&b.bottom===0)continue;const ts=T.mesh(face,frame,4).filter(t=>visible(face.id,t)&&(frame.nativeViewport||!(t.every(v=>v.x<0)||t.every(v=>v.x>W))));if(!ts.length)continue;const file=frame.assetPack==='hd-v3-candidate'?candidateFileFor(b,face.id,L):fileFor(b,face.id),raw=frame.surfaceTest?surfaceTexture(face.id):texture(file),im=frame.assetPack==='hd-v3-candidate'&&!frame.surfaceTest&&b.id.startsWith('pump')?numberedTexture(raw,face.id,pumpNumber(b,L)):raw,color=frame.surfaceTest?surfaceColors[face.id]:shade(b,face.id);
+ for(const face of R.faces(b)){if(face.id==='underside'&&b.bottom===0)continue;const ts=T.mesh(face,frame,4).filter(t=>visible(face.id,t)&&(frame.nativeViewport||!(t.every(v=>v.x<0)||t.every(v=>v.x>W))));if(!ts.length)continue;const file=frame.assetPack==='hd-v3-candidate'?candidateFileFor(b,face.id,L):fileFor(b,face.id),raw=frame.surfaceTest?surfaceTexture(face.id):texture(file),im=frame.assetPack==='hd-v3-candidate'&&!frame.surfaceTest&&b.id.startsWith('pump')?numberedTexture(raw,face.id,pumpNumber(b,L)):raw,color=frame.surfaceTest?surfaceColors[face.id]:(face.color??shade(b,face.id));
  for(const tri of ts){const depth=tri.reduce((n,v)=>n+v.z,0)/3;queue(depth,()=>{c.save();try{if(im){T.drawTriangle(c,im,tri);if(frame.assetPack==='hd-v3-candidate'&&!frame.surfaceTest&&b.id==='canopy'&&face.id==='underside'){c.fillStyle='rgba(20,25,30,.10)';c.beginPath();tri.forEach((v,i)=>i?c.lineTo(v.x,v.y):c.moveTo(v.x,v.y));c.closePath();c.fill();}}else{c.fillStyle=color;c.beginPath();tri.forEach((v,i)=>i?c.lineTo(v.x,v.y):c.moveTo(v.x,v.y));c.closePath();c.fill();}}finally{c.restore();}},2);}
  }
 }}
-const api=Object.freeze({queueCore,drawGroundDetails,pumpNumber,fileFor,candidateFileFor,visible,status:()=>Object.fromEntries([...images].map(([k,v])=>[k,v.complete?(v.naturalWidth?'loaded':'missing'):'loading']))});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideCore=api;
+const api=Object.freeze({queueCore,drawGroundDetails,zoneMarkings,pumpNumber,fileFor,candidateFileFor,visible,status:()=>Object.fromEntries([...images].map(([k,v])=>[k,v.complete?(v.naturalWidth?'loaded':'missing'):'loading']))});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideCore=api;
 })(globalThis);
