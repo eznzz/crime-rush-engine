@@ -159,3 +159,6 @@ Owner rejected the first published visuals: pylon lower information hidden by gu
 
 ## 5E.11 — second visual review
 Owner requested corrected parking paint, unobstructed access to additional pumps and shop doorway, removal of rear boundary lamps and grass sprites in planted islands. Reserve a 48-unit transverse approach before canopy; paint each bay independently, not across gaps; keep central shop entrance clear, move tables close to facade; remove dedicated site lamps (ordinary road lighting retained); reuse original LIBRARY pixel grass masters on raised islands. CI and visual acceptance pending. Terrace walkway clearance and actual approach to additional pumps still require visual/functional confirmation.
+
+### Dedicated food zone (owner refinement)
+Tables removed entirely from the shop frontage. Separate paved pedestrian food zone in the near pocket, reserved before parking allocation; three tables for Small and six in two rows for Big. Small uses a compact portion of the planted pocket while retaining both islands; Big reserves parking area. No food zone in Service Only. Actual parking capacity, pedestrian access and visual acceptance pending CI and review.
