@@ -124,7 +124,7 @@ assert.doesNotMatch(read('crime-rush/engine/vehicles/garage-preview.js'),/t1-r11
 {
  const old=read('crime-rush/engine/vehicles/t1-r13/drive-preview.js');
  const canonical=read('crime-rush/engine/vehicles/renderer.js');
- assert.equal(canonical,old.replace("require('../../../../crime-rush-library/vehicles/catalog.js')","require('../../../crime-rush-library/vehicles/catalog.js')").replace(/require\('\.\.\/([^']+)'\)/g,"require('./$1')"));
+ assert.equal(canonical,old.replace("require('../../../../crime-rush-library/vehicles/catalog.js')","require('../../../crime-rush-library/vehicles/catalog.js')").replace(/require\('\.\.\/([a-z][a-z-]+\.js)'\)/g,"require('./$1')"));
  for(const file of ['modules/drive/index.html','scene-lab/index.html','vehicle-lab/index.html']){
   const source=read('crime-rush/'+file);assert.match(source,/engine\/vehicles\/renderer\.js/,file);assert.doesNotMatch(source,/t1-r13\/drive-preview\.js/,file);
  }

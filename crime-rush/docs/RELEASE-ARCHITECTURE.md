@@ -89,3 +89,7 @@ ENGINE and LIBRARY runtime ZIPs exclude the 32 nested source ZIPs; the separate 
 ## E.6 — Canonical Vehicle Renderer activation
 
 Drive, Scene Lab, Vehicle Lab and the dynamic Garage loader now use engine/vehicles/renderer.js. The renderer exposes CrimeRushVehicleRenderer and the identical historical browser alias CrimeRushT1R13Drive. Runtime and native workspace prefer the neutral API with mixed-cache fallback. The original R13 script remains a compatibility copy; CI enforces source equality after relative CommonJS import normalization. No numerical calibration, physics, artwork, view or passport changes. Historical CommonJS consumers remain supported. Prior HEAD 81ebb40d passed full CI, including split ENGINE/LIBRARY/SOURCES verification. Fresh CI is required; physical retirement of historical copies is not yet authorized.
+
+## E.6 regression correction
+
+Catalog CI caught an incorrect relative CommonJS catalog import in the canonical renderer: the normalization expression also matched nested parent paths. Restrict normalization to sibling JS dependencies and retain the correct three-level LIBRARY path. Release smoke independently timed out on rural shoulder contact despite passing browser shards; use trusted keyboard input in the focused drive frame, verify input state, and log physical/contact diagnostics on failure. Contact assertion and 20-second deadline remain unchanged. Exact cause of the shoulder timeout is not established yet; fresh full CI required.
