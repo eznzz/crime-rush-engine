@@ -8,19 +8,19 @@ const cases=[['clear','off'],['clear','low'],['clear','high'],['storm','off'],['
    const frame=page.frames().find(f=>f.url().includes('vehicleLab=1'));assert.ok(frame);
    await page.uncheck('#moving');await page.selectOption('#car',model);await page.waitForFunction(()=>!document.getElementById('car').disabled);await frame.waitForFunction(id=>CrimeRushDrivingLab.snapshot().renderedVehicleId===id,model,{timeout:60000});await page.selectOption('#environment','rural');
    await page.waitForFunction(()=>!document.getElementById('r13Panel').hidden&&document.getElementById('r13View').options.length===5);await page.locator('#r13Panel').evaluate(e=>e.open=true);await page.check('#r13RoadBeam');await page.uncheck('#r13LightSmooth');await page.selectOption('#r13LightTime','night');
-   const revisions=await frame.evaluate(()=>Object.fromEntries(CrimeRushT1R13Drive.ids.map(id=>[id,CrimeRushT1R13Drive.lightingMaskSnapshot(id).revision])));
+   const revisions=await frame.evaluate(()=>Object.fromEntries(CrimeRushVehicleRenderer.ids.map(id=>[id,CrimeRushVehicleRenderer.lightingMaskSnapshot(id).revision])));
    for(const [weather,mode] of cases){
     await page.uncheck('#moving');await page.selectOption('#r13LightWeather',weather);await page.selectOption('#r13RoadMode',mode);
-    await frame.waitForFunction(({weather,mode})=>CrimeRushAtmosphere.get()?.weather===weather&&CrimeRushAtmosphere.get().time==='night'&&CrimeRushT1R13Drive.roadBeamState(CrimeRushAtmosphere.get())?.mode===mode,{weather,mode});
+    await frame.waitForFunction(({weather,mode})=>CrimeRushAtmosphere.get()?.weather===weather&&CrimeRushAtmosphere.get().time==='night'&&CrimeRushVehicleRenderer.roadBeamState(CrimeRushAtmosphere.get())?.mode===mode,{weather,mode});
     await frame.evaluate(()=>{CrimeRushDrivingLab.restart(14000,66);CrimeRushPerformance.beginCapture(45);});await page.check('#moving');await frame.waitForFunction(()=>CrimeRushPerformance.captureReport()?.complete,{},{timeout:30000});
     const start=await frame.evaluate(()=>{CrimeRushPerformance.beginCapture(120);return CrimeRushRoadRuntime.world();});await frame.waitForFunction(()=>CrimeRushPerformance.captureReport()?.complete,{},{timeout:60000});
-    const r=await frame.evaluate(()=>({metrics:CrimeRushPerformance.captureReport(),world:CrimeRushRoadRuntime.world(),weather:CrimeRushAtmosphere.get().weather,time:CrimeRushAtmosphere.get().time,mode:CrimeRushT1R13Drive.roadBeamState(CrimeRushAtmosphere.get()).mode,revisions:Object.fromEntries(CrimeRushT1R13Drive.ids.map(id=>[id,CrimeRushT1R13Drive.lightingMaskSnapshot(id).revision]))}));
+    const r=await frame.evaluate(()=>({metrics:CrimeRushPerformance.captureReport(),world:CrimeRushRoadRuntime.world(),weather:CrimeRushAtmosphere.get().weather,time:CrimeRushAtmosphere.get().time,mode:CrimeRushVehicleRenderer.roadBeamState(CrimeRushAtmosphere.get()).mode,revisions:Object.fromEntries(CrimeRushVehicleRenderer.ids.map(id=>[id,CrimeRushVehicleRenderer.lightingMaskSnapshot(id).revision]))}));
     assert.equal(r.metrics.frames,120);assert.ok(r.world.distance>start.distance);assert.equal(r.weather,weather);assert.equal(r.time,'night');assert.equal(r.mode,mode);assert.deepEqual(r.revisions,revisions);
     for(const k of ['fps','frameP50','frameP95','frameP99','renderP95','simulationP95','roadLightP95','roadLightMean'])assert.ok(Number.isFinite(r.metrics[k])&&r.metrics[k]>=0,k);assert.ok(r.metrics.fps>0);assert.ok(r.metrics.frameP50<=r.metrics.frameP95&&r.metrics.frameP95<=r.metrics.frameP99);
     assert.equal(r.metrics.roadLightBeamsMax,mode==='off'?0:2);assert.equal(r.metrics.roadLightActiveFrames,mode==='off'?0:120);assert.deepEqual(errors,[]);
     const row={model,weather,mode,...r.metrics,worldTravel:r.world.distance-start.distance,cacheUnchanged:true};results.push(row);console.log('LIGHTING_PERF '+JSON.stringify(row));
    }
-   await page.uncheck('#moving');await page.uncheck('#r13RoadBeam');assert.equal(await frame.evaluate(()=>CrimeRushT1R13Drive.roadBeamState()),null);
+   await page.uncheck('#moving');await page.uncheck('#r13RoadBeam');assert.equal(await frame.evaluate(()=>CrimeRushVehicleRenderer.roadBeamState()),null);
   }finally{await page.close();}
  }
  assert.equal(results.length,10);
