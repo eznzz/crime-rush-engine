@@ -210,3 +210,6 @@ Remove the raised edge island, lamp and grass, all island/equipment automatic st
 
 ## 5E.25 — safety marking length
 For fuel complexes, derive the longitudinal extent from the outer faces of the first and last pumps (including their physical length), multiply by 1.15 and center on that extent. Extend 7.5% of the pump span at either end. Default calibration: 168 × 1.15 = 193.2 world units. Service Only has no pumps and retains its previous 140-unit marking. Width, flat paint, collision-free status, routes and speed limits unchanged.
+
+## 5E.26 — context overlay and enlarged safety marking
+Move the native context button into a fixed body overlay for LAB, mission and free drive. Position it above actual HUD top with 12px gap, minimum 48px hit height; LAB uses viewport bottom. Transparent text, 250ms appearance, 200ms disappearance, 1.8s opacity pulse, immediate input disable and reduced-motion support. Keep the dialog's existing service validation and modal input blocking. Scale safety marking length, width and hatch details by 1.4 around the existing center: default fuel 270.48 × .154, service-only 196 × .154; spans lateral .208–.362, crossing shoulder boundary .23 and through center .35. Paint only; collision and speed boundary unchanged. CI and mission/free-drive manual hit testing pending.

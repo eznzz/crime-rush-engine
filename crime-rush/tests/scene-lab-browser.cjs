@@ -45,7 +45,7 @@ for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-bi
   const scene=page.locator('#scene');
   await scene.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
   const prompt=roadside.locator('#roadsideMenu');
-  await prompt.waitFor({state:'visible',timeout:15000});
+  await prompt.waitFor({state:'visible',timeout:15000});assert.equal(await prompt.innerText(),'>> ОТКРЫТЬ КОНТЕКСТНОЕ МЕНЮ <<');assert.ok(await prompt.evaluate(e=>e.parentElement===document.body&&e.getBoundingClientRect().height>=48));
   const geometry=await page.evaluate(()=>{
    const f=document.getElementById('scene'),w=f.contentWindow,b=w.document.getElementById('roadsideMenu'),r=f.getBoundingClientRect(),p=b.getBoundingClientRect(),x=p.left+p.width/2,y=p.top+p.height/2;
    const hit=w.document.elementFromPoint(x,y),outer=document.elementFromPoint(r.left+f.clientLeft+x,r.top+f.clientTop+y);
