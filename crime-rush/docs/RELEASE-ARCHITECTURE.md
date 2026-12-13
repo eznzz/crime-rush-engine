@@ -77,3 +77,7 @@ Schema 5 inventories source ZIP members without extraction, records SHA256 and e
 ## E.3 / A.6 — Native LAB bootstrap and explicit dependency edges
 
 Native Vehicle Lab no longer loads the R11 calibration and compositor scripts; Scene Lab and compatibility consumers retain them. Shared archive helper exposes CrimeRushVehicleZip with T1Zip retained as the exact same compatibility API. Its existing physical path remains until all import consumers and frozen dependencies are resolved. Dependency audit schema 6 adds resolved literal HTML and CommonJS import edges and a separate legacy subset; dynamic and nonliteral edges remain review leads. No source ZIP or legacy artwork deletion is authorized by this report. HEAD 4d276bc8 passed full CI; fresh CI is required.
+
+## E.4 — Canonical shared vehicle helper entry points
+
+Wheel raster and vehicle ZIP helpers now have neutral entry points under engine/vehicles/side-wheels.js and engine/vehicles/vehicle-zip.js. Drive, Scene Lab, Vehicle Lab and the CommonJS wheel runtime use these paths. Historical implementations remain byte-identical compatibility copies for old script URLs and unresolved consumers; architecture CI checks equality to prevent drift. This is activation of canonical consumers, not physical retirement of the two historical copies. No wheel algorithm or archive format changes. Prior HEAD cf26ff1b passed full CI, including Schema 6 with no archive errors. Fresh CI required.

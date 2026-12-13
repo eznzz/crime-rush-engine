@@ -1,6 +1,6 @@
 /* Shared wheel geometry, axle phase and projected drawing; existing raster backend is retained. */
 (function(root){'use strict';
-const raster=typeof module==='object'&&module.exports?require('./t1-r11/side-wheels.js'):root.CrimeRushSideWheels;
+const raster=typeof module==='object'&&module.exports?require('./side-wheels.js'):root.CrimeRushSideWheels;
 if(!raster)throw Error('Wheel raster backend unavailable');
 const axes=Object.freeze([['front','F'],['rear','R']].map(Object.freeze));
 function options(wheels,view,w){const {front,rear,...style}=wheels,axis=w.id[0]==='F'?front:rear;return {...style,...axis,outwardOffsetMm:view.outwardOffsetMm??axis.outwardOffsetMm};}

@@ -98,8 +98,19 @@ console.log('Historical LAB routes and shared workspace contract OK');
  assert.doesNotMatch(source,/t1-r11\/(?:calibration|render)\.js/);
  assert.match(source,/t1-r13\/drive-preview\.js/);
  const context=vm.createContext({TextEncoder,TextDecoder,Uint8Array,Uint32Array,DataView,Map,Blob});
- vm.runInContext(read('crime-rush/engine/vehicles/t1-r11/zip.js'),context);
+ vm.runInContext(read('crime-rush/engine/vehicles/vehicle-zip.js'),context);
  assert.equal(context.CrimeRushVehicleZip,context.T1Zip);
  assert.equal(typeof context.CrimeRushVehicleZip.unpack,'function');
  assert.equal(typeof context.CrimeRushVehicleZip.pack,'function');
 }
+
+// Shared helpers have canonical entry points. Keep historical browser implementations byte-identical until all external consumers are retired.
+for(const [old,current] of [['t1-r11/side-wheels.js','side-wheels.js'],['t1-r11/zip.js','vehicle-zip.js']]){
+ assert.equal(read('crime-rush/engine/vehicles/'+old),read('crime-rush/engine/vehicles/'+current),'Compatibility copy drift: '+old);
+}
+for(const file of ['modules/drive/index.html','scene-lab/index.html','vehicle-lab/index.html']){
+ const source=read('crime-rush/'+file);
+ assert.match(source,/engine\/vehicles\/side-wheels\.js/,file);
+ assert.doesNotMatch(source,/t1-r11\/side-wheels\.js/,file);
+}
+assert.match(read('crime-rush/vehicle-lab/index.html'),/engine\/vehicles\/vehicle-zip\.js/);
