@@ -148,3 +148,11 @@ console.log('Retired Vehicle Lab editors and active Driving Lab modules verified
 
 assert.match(read('crime-rush/scene-lab/driving/index.html'),/src="vehicle-editor\.js\?/);
 assert.match(read('crime-rush/vehicle-lab/vehicle-workspace.js'),/root\.CrimeRushVehicleWorkspace=api;root\.CrimeRushR13Workspace=api;/);
+
+// Mission and Scene Lab must bootstrap the canonical runtime without the old compositor.
+for(const file of ['mission.html','scene-lab/index.html']){
+ const s=read('crime-rush/'+file);assert.doesNotMatch(s,/engine\/vehicles\/t1-r11\//);assert.match(s,/engine\/vehicles\/runtime\.js/);assert.match(s,/engine\/vehicles\/renderer\.js/);
+}
+for(const file of ['engine/renderer/renderer.js','modules/drive/driving-lab.js']){
+ const s=read('crime-rush/'+file);assert.doesNotMatch(s,/CrimeRushT1DrivePreview|CrimeRushT1R13Drive/);assert.match(s,/CrimeRushVehicleRenderer/);
+}

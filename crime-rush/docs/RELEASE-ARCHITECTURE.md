@@ -125,3 +125,7 @@ Vehicle Lab loads vehicle-workspace.js and vehicle-editor.js, Driving Lab loads 
 ## E.13A — Machine-readable traffic and T6 profile alignment
 
 TRFC profile lists all nine active native traffic models instead of four historical entries. Bus and truck retain scale 2, others scale 1, police beacon metadata unchanged. T6 declares calibration availability and preliminary test registration; production approval remains false. Registry tests compare exact traffic roster, scale, beacon role and production gates, and T6 capabilities. No renderer, physics, passport or artwork changes. HEAD 512694c6 Unit/Catalog passed; browser was pending when this package began. Remaining R11/R12 adapter retirement requires independent migration. Fresh full CI required.
+
+## E.13B — Disconnect historical compositor from active entry points
+
+Verified d61e04b1 full CI PASS. Mission and Scene Lab no longer load R11 calibration, render or adapter scripts. Both already use Vehicle Runtime for native rendering. Road renderer and Driving Lab now consume the canonical Vehicle Renderer directly, removing the inactive R11 preview fallback. Departure phase regression uses all 12 published mission passports and both axles at unchanged mm scale. Added architecture assertions on active entry points. Historical module files remain until fresh full CI and residual dependency review; no physical adapter deletion in this commit. No gameplay physics or asset changes.
