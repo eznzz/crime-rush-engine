@@ -100,3 +100,6 @@ RC follow-up: 9 decor assets moved (not duplicated) out of hd-v1 into `roadside/
 
 ### Architecture migration quality gate
 Any tracked-file deletion or rename triggers full browser/release CI even in a draft. Targeted-road label rejects deletions and renames. Both complete frozen Legacy trees are pinned by SHA, in addition to the independent snapshot check. Removed assets must have no remaining runtime/import/manifest references; update obsolete assertions only alongside migration and replacement coverage. Dedicated Roadside regressions remain mandatory.
+
+## 5E.6C.2 polish
+Native HD v3 removes the UV diagnostic UI and generated test texture path. Internal texture coordinates retained. One fuel zone at first pump; second zone beyond canopy (shop-only where no garage). Central stencils reduced to 40% of prior dimensions. Shop foundation exactly 5% of pump island height; pylon has independent full-height foundation, moved further before entry, outside carriageway. Candidate clip bleed addresses raster seams; visual proof pending. Shoulder color blends across taper. Approved asset bytes untouched. Separate approved repair/fuel sprites, red stripe alignment and expanded decor still pending.
