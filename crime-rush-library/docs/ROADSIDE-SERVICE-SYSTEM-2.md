@@ -123,3 +123,5 @@ Native/candidate placement uses shared relative road-edge envelope. Pylon anchor
 
 ## 5E.7A — Context interaction preview
 HUD-relative transparent BeetlePixel button with upward pixel arrow; native selected layout is the interaction authority in Scene Lab. Menu sections only from stopped marker context. Fuel amount is clamped to missing capacity; repair is clamped to missing condition in native half-heart increments. Shop catalog is a placeholder, no prices or economy. Modal blocks lab motion as well as mission input. Close/back do not service the vehicle. Existing opt-in mission scope retained; no default live migration. Fixed road-model VM regression by safe geometry fallback.
+
+5E.7A correction: interaction uses the same fixed world-space vehicle envelope as roadside swept collision, not projected sprite width. Native lab exposes authoritative roadside pose; no threshold reduction. Browser logs pose, overlap and clearance and verifies partial refuel/repair and road-side prompt hiding. Full CI pending.
