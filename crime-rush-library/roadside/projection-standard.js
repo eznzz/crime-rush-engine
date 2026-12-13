@@ -11,8 +11,8 @@ function plan(L){
   for(const b of station.supports)objects.push(box(b.id,b.world,b.offset,b.length,b.width,station.canopyHeight-station.foundationHeight,station.foundationHeight));
   for(const b of station.pumps)objects.push(box(b.id,b.world,b.offset,b.length,b.width,station.pumpHeight,station.foundationHeight));
   for(const b of station.bollards)objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height,station.foundationHeight));
-  const b=L.buildings.shop;objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height));
-  objects.push(box('pylon',L.site.start-65,L.release?1.05:.75,12,.20,250));
+  const b=L.buildings.shop,h=station.foundationHeight*.05;if(L.release)objects.push(box('foundation-shop',b.world,b.offset,b.length+.8,b.width+.012,h,0,false));objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height,h));
+  if(L.release)objects.push(box('foundation-pylon',L.site.start-135,1.05,22,.30,station.foundationHeight,0,false));objects.push(box('pylon',L.site.start-(L.release?135:65),L.release?1.05:.75,12,.20,250,station.foundationHeight));
  }
  if(c.hasService){const b=L.buildings.garage;objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height));}
  return Object.freeze({configuration:c,objects:Object.freeze(objects),zones:L.zones,parking:L.parking,site:L.site});
@@ -25,7 +25,7 @@ function beveledFaces(b,post=false){const a=b.world-b.length/2,d=b.world+b.lengt
  const bands=post?[[0,.23,'#c5a34d'],[.23,.40,'#41464a'],[.40,.64,'#c5a34d'],[.64,.81,'#41464a'],[.81,1,'#c5a34d']]:[[0,1,'#90928a']];
  for(const [lo,hi,color] of bands){const bottom=ring(b.bottom+b.height*lo),upper=ring(b.bottom+b.height*hi);for(let i=0;i<8;i++){const j=(i+1)%8;out.push({id:i===0?'road':i===4?'outer':i<4?'far':'near',points:[bottom[i],bottom[j],upper[j],upper[i]],color:!post&&i>=4?'#7d817a':color});}}
  return out;}
-function faces(b){if(b.id.startsWith('island-'))return beveledFaces(b);if(b.id.startsWith('bollard-'))return beveledFaces(b,true);const floor=corners(b,b.bottom),top=corners(b,b.bottom+b.height);return [{id:'roof',points:top},{id:'underside',points:[...floor].reverse()},...['road','far','outer','near'].map((id,i)=>({id,points:[floor[i],floor[(i+1)%4],top[(i+1)%4],top[i]]}))];}
+function faces(b){if(b.id.startsWith('island-')||b.id.startsWith('foundation-'))return beveledFaces(b);if(b.id.startsWith('bollard-'))return beveledFaces(b,true);const floor=corners(b,b.bottom),top=corners(b,b.bottom+b.height);return [{id:'roof',points:top},{id:'underside',points:[...floor].reverse()},...['road','far','outer','near'].map((id,i)=>({id,points:[floor[i],floor[(i+1)%4],top[(i+1)%4],top[i]]}))];}
 // Clip in world coordinates before perspective division. UV interpolation is
 // reserved for renderer phase; these reference polygons carry geometry only.
 function clipNear(points,distance,near=units.nearDepth){const edge=distance+near,out=[];for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],ina=a[0]>=edge,inb=b[0]>=edge;if(ina)out.push(a);if(ina!==inb){const t=(edge-a[0])/(b[0]-a[0]);out.push(a.map((x,j)=>x+(b[j]-x)*t));}}return out;}

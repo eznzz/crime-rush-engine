@@ -23,6 +23,17 @@ const configurations=Object.freeze(Object.fromEntries([['fuel-small',true,false,
 const fuelTypes=Object.freeze(Object.keys(configurations).filter(id=>configurations[id].hasFuel));
 const weights=Object.freeze(Object.fromEntries(Object.entries({motorway:[15,30,20,35],town:[20,35,15,30],industrial:[20,10,40,30],village:[70,10,15,5],rural:[55,15,20,10],forest:[80,5,15,0]}).map(([k,v])=>[k,Object.freeze(v)])));
 function chooseType(site,environment='rural',seed=1){if(site.asset==='motorway-service-area')return 'service-only';if(site.asset!=='motorway-fuel-station')throw Error('Invalid complex asset');let hash=2166136261;for(const c of String(seed)+':'+site.id+':'+site.world){hash=Math.imul(hash^c.charCodeAt(0),16777619);}let roll=(hash>>>0)/4294967296*100;const row=weights[environment]??weights.rural;for(let i=0;i<row.length;i++){if(roll<row[i])return fuelTypes[i];roll-=row[i];}return fuelTypes[3];}
+// Deterministic decorative parcels, with explicit reserved footprints.
+// Reused billboard art is confined to the parcel by the renderer.
+function landscaping(L){const items=[],parcels=[];const fits=b=>[b.world-b.halfLength,b.world,b.world+b.halfLength].every(w=>w>=L.split&&w<=L.join&&b.offset-b.halfWidth>=L.maneuverWidth+.08&&b.offset+b.halfWidth<=L.width(w)-.04);
+const intersects=(a,b)=>Math.abs(a.world-b.world)<a.halfLength+b.halfLength+3&&Math.abs(a.offset-b.offset)<a.halfWidth+b.halfWidth+.025;
+function place(key,w,o,halfLength,halfWidth,height,parcel=false){const b={id:'decor-'+items.length,key,world:w,offset:o,halfLength,halfWidth,height};if(!fits(b)||[...L.obstacles,...L.zones,...items].some(a=>intersects(a,b)))return false;items.push(Object.freeze(b));if(parcel)parcels.push(Object.freeze({...b,halfLength:halfLength+1,halfWidth:halfWidth+.008}));return true;}
+for(const b of [L.buildings.shop,L.buildings.garage].filter(Boolean)){const edge=b.offset-b.width/2;for(const sign of [-1,1]){const w=b.world+sign*(b.length/2-13);place('shrub-flower-02',w,edge-.16,10,.065,42,true);place('bin',w+sign*16,edge-.16,4,.028,28);}
+if(b.id==='garage'){const w=b.world+b.length/2+17;place('motorway-power-cabinet',w,b.offset,10,.09,65,true);place('motorway-utility-box',w,b.offset+.24,7,.065,45);}}
+for(const w of [L.split+24,L.join-24]){place('motorway-lamp-single',w,L.maneuverWidth+.30,8,.06,285);place('shrub-02',w,L.maneuverWidth+.51,12,.10,45,true);}
+for(const p of L.parking){const w=p.world-40;place('motorway-service-parking',w,p.offset,7,.05,60);}
+const perimeter=['shrub-flower-02','flower-02','shrub-02','flower-03','village-blossom-01','town-fence-01'];for(let w=L.split+35,i=0;w<=L.join-35;w+=43,i++){const key=perimeter[i%perimeter.length],big=key==='village-blossom-01',fence=key==='town-fence-01';place(key,w,L.fullWidth-.17,16,.11,big?110:fence?55:key.startsWith('flower')?24:48,!fence&&!big);}
+return Object.freeze({items:Object.freeze(items),parcels:Object.freeze(parcels)});}
 function layout(site,overrides=null,release=false){
  if(!site||!Number.isFinite(site.world)||site.side!==1||!['motorway-fuel-station','motorway-service-area'].includes(site.asset))throw Error('Invalid service site');
  const configuration=configurations[site.complexType??(site.asset==='motorway-fuel-station'?'fuel-service-big':'service-only')];if(!configuration||configuration.hasFuel!==(site.asset==='motorway-fuel-station'))throw Error('Invalid complex configuration');
@@ -39,11 +50,12 @@ function layout(site,overrides=null,release=false){
   return taper*(route==='service'?target:main);
  }
  const commonActions=[...(configuration.hasService?['repair']:[]),...(configuration.shopType!=='none'?['shop']:[])];
- const zones=Object.freeze((fuel?[{id:'fuel-stop',world:site.world-70,offset:target,actions:['refuel',...(configuration.shopType!=='none'?['shop']:[])]},{id:'service-stop',world:buildings.garage?.world??site.world+70,offset:target,actions:commonActions}]:[{id:'service-stop',world:site.world,offset:target,actions:commonActions}]).map(z=>Object.freeze({...z,halfLength:serviceZone.serviceZoneLength/2,halfWidth:serviceZone.serviceZoneWidth/2,actions:Object.freeze(z.actions)})));
+ const zones=Object.freeze((fuel?[{id:'fuel-stop',world:site.world-70,offset:target,actions:['refuel',...(configuration.shopType!=='none'?['shop']:[])]},...((!release||configuration.hasService)?[{id:'service-stop',world:buildings.garage?.world??site.world+70,offset:target,actions:commonActions}]:[])]:[{id:'service-stop',world:site.world,offset:target,actions:commonActions}]).map(z=>Object.freeze({...z,halfLength:serviceZone.serviceZoneLength/2,halfWidth:serviceZone.serviceZoneWidth/2,actions:Object.freeze(z.actions)})));
  const stop=Object.freeze({world:zones[0].world,offset:target,action:fuel?'refuel':'repair'});
  const parking=Object.freeze((configuration.shopType==='big'?[]:fuel?[-200,310]:[-160,160]).map(delta=>Object.freeze({world:site.world+delta,offset:fullWidth-.32})));
  const obstacles=Object.freeze([...(station?[...station.pumps,...station.supports].map(b=>({id:b.primary?'fixed-equipment':b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})):[]),...(station?[...station.islands,...station.bollards].map(b=>({id:b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})):[]),...[buildings.shop,buildings.garage].filter(Boolean).map(b=>({id:b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})),...parking.map((s,i)=>({id:'parking-'+i,...s,halfLength:26,halfWidth:.20}))].map(Object.freeze));
- return Object.freeze({site:Object.freeze(area),configuration,zones,fuel,station,buildings,calibration,release,fullWidth,split,join,stop,parking,obstacles,offset,maneuverWidth,maneuverEdge:world=>maneuverWidth*smooth(Math.min((world-start)/p.taper,(end-world)/p.taper)),width,actions:Object.freeze([...new Set(zones.flatMap(z=>z.actions))])});
+ const result={site:Object.freeze(area),configuration,zones,fuel,station,buildings,calibration,release,fullWidth,split,join,stop,parking,obstacles,offset,maneuverWidth,maneuverEdge:world=>maneuverWidth*smooth(Math.min((world-start)/p.taper,(end-world)/p.taper)),width,actions:Object.freeze([...new Set(zones.flatMap(z=>z.actions))])};
+const decor=release?landscaping(result):Object.freeze({items:Object.freeze([]),parcels:Object.freeze([])});return Object.freeze({...result,decor,obstacles:Object.freeze([...obstacles,...decor.items])});
 }
 function inside(L,world,offset){return Number.isFinite(world)&&Number.isFinite(offset)&&world>L.site.start&&world<L.site.end&&offset>0&&offset<=L.maneuverEdge(world);}
 function clear(L,world,offset,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth){
@@ -79,5 +91,5 @@ function reverseStep(L,state,dt,held){
  if(!clear(L,next,offset))return Object.freeze({world,offset,speed:0,advance:0});
  return Object.freeze({world:next,offset,speed:nextSpeed,advance});
 }
-const api=Object.freeze({rules,serviceZone,ownerCalibration,architecture,calibrationFields,calibrationDefaults,validateCalibration,configurations,weights,chooseType,layout,inside,clear,collision,overlapRatio,context,reverseStep,step});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
+const api=Object.freeze({rules,serviceZone,ownerCalibration,architecture,calibrationFields,calibrationDefaults,validateCalibration,configurations,weights,chooseType,layout,landscaping,inside,clear,collision,overlapRatio,context,reverseStep,step});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
 })(globalThis);

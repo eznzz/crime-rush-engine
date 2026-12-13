@@ -20,8 +20,7 @@ await page.evaluate(()=>{paused=true;driveVelocity=CrimeRushSpeed.toPhysicsSpeed
 await page.waitForFunction(()=>gameOver&&driveVelocity===0,{},{timeout:20000});assert.equal(await page.evaluate(()=>CrimeRushFuel.empty()),true);assert.deepEqual(renderErrors,[],'Beta fuel exhaustion rendering errors');console.log('Beta garage/departure, six rendered environments, gameplay and success/failure paths OK');
 await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/scene-lab/roadside/');
 await page.waitForFunction(()=>!document.querySelector('#controls').disabled&&document.getElementById('status').textContent.includes('Готово'),{},{timeout:180000});
-assert.equal(await page.locator('#surface').inputValue(),'candidate');
-assert.equal(await page.locator('#surface option[value="art"]').count(),0);
+assert.equal(await page.locator('#surface').count(),0);
 const roadside=page.frames().find(f=>f.url().includes('roadsideScene=1'));assert.ok(roadside);
 const readRoadside=()=>page.evaluate(()=>JSON.parse(document.getElementById('details').textContent));
 for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-big','service-only']){
@@ -29,7 +28,7 @@ for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-bi
  await page.waitForFunction(type=>{try{return JSON.parse(document.getElementById('details').textContent).configuration===type&&!document.getElementById('status').textContent.includes('Ошибка');}catch(e){return false;}},type,{timeout:30000});
  const info=await readRoadside();const expected=type==='service-only'?0:type.endsWith('big')?2:1;
  assert.equal(info.station?.islands.length??0,expected);assert.equal(info.station?.bollards.length??0,expected*4);
- assert.equal(info.station?.pumps.length??0,expected*2);
+ assert.equal(info.station?.pumps.length??0,expected*2);assert.equal(info.zones.length,type.startsWith('fuel-service-')?2:1);assert.ok(info.decor.items.length>=3);assert.ok(info.decor.items.some(b=>b.key==='motorway-lamp-single'));assert.equal(await page.locator('#position option[value="service"]').isDisabled(),info.zones.length<2);
  await page.selectOption('#position','fuel');
  await page.waitForFunction(()=>{try{return JSON.parse(document.getElementById('details').textContent).position==='fuel';}catch(e){return false;}},{},{timeout:30000});
  assert.equal(await roadside.evaluate(()=>{prepareRoadFrame();return racing(0);}),true,'Roadside RC render '+type);

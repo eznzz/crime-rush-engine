@@ -24,10 +24,11 @@ function affine(triangle,width,height){
  const m=[(dx*vy-ex*uy)/det,(dy*vy-ey*uy)/det,(ex*ux-dx*vx)/det,(ey*ux-dy*vx)/det];
  return [...m,a.x-m[0]*sx-m[2]*sy,a.y-m[1]*sx-m[3]*sy];
 }
-function drawTriangle(ctx,image,triangle){
+// Expand only the raster clip, leaving the affine mapping intact. Face boundaries remain clipped by the caller when applicable.
+function drawTriangle(ctx,image,triangle,bleed=0){
  const w=image.naturalWidth||image.width,h=image.naturalHeight||image.height;if(!(w>0&&h>0))return false;
  const m=affine(triangle,w,h);if(!m||!m.every(Number.isFinite))return false;
- ctx.save();try{ctx.beginPath();triangle.forEach((v,i)=>i?ctx.lineTo(v.x,v.y):ctx.moveTo(v.x,v.y));ctx.closePath();ctx.clip();ctx.transform(...m);ctx.imageSmoothingEnabled=false;ctx.drawImage(image,0,0,w,h);}finally{ctx.restore();}return true;
+ ctx.save();try{ctx.beginPath();const cx=triangle.reduce((s,v)=>s+v.x,0)/3,cy=triangle.reduce((s,v)=>s+v.y,0)/3;triangle.forEach((v,i)=>{const d=Math.hypot(v.x-cx,v.y-cy)||1,x=v.x+(v.x-cx)*bleed/d,y=v.y+(v.y-cy)*bleed/d;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();ctx.clip();ctx.transform(...m);ctx.imageSmoothingEnabled=false;ctx.drawImage(image,0,0,w,h);}finally{ctx.restore();}return true;
 }
 const canopyRoles=Object.freeze({roof:'roof',underside:'ceiling',road:'fascia-long',outer:'fascia-long',near:'fascia-short',far:'fascia-short'});
 const api=Object.freeze({mesh,affine,drawTriangle,canopyRoles});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideTextureProjection=api;
