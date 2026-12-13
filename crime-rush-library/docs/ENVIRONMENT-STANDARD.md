@@ -1,5 +1,17 @@
 # ENVIRONMENT LIBRARY v1
 
+## Active Roadside contract — 13.12.2026
+
+Native Drive uses Roadside HD v3 by default. ENGINE engine/roadside/sites.js owns deterministic discovery and reservations; environment.js uses cached shared release layout width for same-side apron and object exclusion. Layout depth is outer building edge + .08 road-half units; near/buildings/far parcels, planted Small and Service Only, marked parking Big, continuous outer fence. No road canister or repair-kit generation in active Drive. See [current Roadside contract](ROADSIDE-SERVICE-SYSTEM-2.md). Manual geometry and drive acceptance remain pending.
+
+---
+
+## Earlier standard and historical record
+
+The active Roadside contract supersedes inconsistent historical implementation statements below.
+
+# ENVIRONMENT LIBRARY v1
+
 Six independent visual environment presets: rural, forest, village, industrial, town, motorway. These are data definitions only until Phase 3. The legacy rural renderer remains the reference, including all eight existing layer switches. Other presets specify proposed ground/verge colors, enabled legacy layers, and procedural placement rules. No new art is supplied in this change; asset keys are semantic requests for the future renderer catalog. Do not treat them as file paths or available sprites.
 
 Each rule specifies asset key, step in engine world units, per-slot chance [0,1], lateral offset in projected road half-widths (outside the road), scale range, and side. World placement uses seed + asset key + slot + side, independent of camera position and frame rate. The query window is half-open [from,to), maximum length 50000 world units. Stable IDs permit future transition fades and collision-free visual placement; no collision system is connected. Rules are independently distributed: overlap avoidance, continuous guardrails and building spacing are renderer follow-up tasks. RURAL delegates placement to its existing renderer instead of duplicating it.

@@ -1,5 +1,17 @@
 # STANCE CRIME — Object Sprite Standard v1.0
 
+## Active Roadside contract — 13.12.2026
+
+Native Roadside HD v3 uses modular projected geometry and independent art, not a whole-building billboard. Independent parking markings, continuous world-space fences, raised planting islands and frontage terraces consume shared layout. Historical sprite standards below still apply to relevant raster assets. See [Roadside design](ROADSIDE-SERVICE-SYSTEM-2.md).
+
+---
+
+## Earlier standard and historical record
+
+The active Roadside contract supersedes inconsistent historical implementation statements below.
+
+# STANCE CRIME — Object Sprite Standard v1.0
+
 Approved baseline: Sprite Lab v22 — HD 16-bit Sprite Update.
 
 ## Visual quality
