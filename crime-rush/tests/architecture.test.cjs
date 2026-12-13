@@ -172,3 +172,6 @@ assert.match(read('crime-rush/engine/vehicles/renderer.js'),/showArch=showArch&&
 assert.match(read('crime-rush/engine/renderer/renderer.js'),/\?0:\.4\*speedShakeIntensity/);
 
 for(const name of ['stance-rush','final-games'])assert.ok(!fs.existsSync(path.join(root,name)),name+' must remain retired');
+
+// Active drive and LAB consumers must not depend on historical renderer globals.
+for(const file of ['modules/drive/adapter.js','modules/drive/road-preview-runtime.js','scene-lab/driving/editor.js','scene-lab/roadside/editor.js']){const source=read('crime-rush/'+file);assert.match(source,/CrimeRushVehicleRenderer/);assert.doesNotMatch(source,/\bCrimeRushT1R13Drive\b/,file);}
