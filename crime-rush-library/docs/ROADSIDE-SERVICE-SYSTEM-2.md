@@ -189,3 +189,6 @@ Use existing motorway-service-zone panel mounted on a single post, on the same s
 
 ## 5E.18 — shoulder speed and softer curb guidance
 Separate speed limit from general interaction context: native apron speed applies only on the facility side of the planted separator, not on road/shoulder. Replace edge-island flower decoration with existing grass pixel sprites. Guide begins 240 units before contact; smoothstep approach ramp, lower maximum lateral shift and easing near target. Solid swept collision checks remain. CI and visual acceptance pending.
+
+## 5E.19 — shorter planted separator
+Reduce native edge island length to 70% of its previous station-relative length, symmetrically around the original center. The physical collision and guidance footprint use the same shortened geometry. Use one lamp at the exact island center; retain width, grass, height, speed boundary and all service markings. CI and visual acceptance pending.
