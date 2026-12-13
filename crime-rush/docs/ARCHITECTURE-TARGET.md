@@ -1,5 +1,19 @@
 # CRIME RUSH ENGINE — approved architecture target
 
+## Active contract — 13.12.2026
+
+Native Drive uses Roadside HD v3 by default; generation is owned by ENGINE `engine/roadside/sites.js`, shared geometry by LIBRARY `roadside/service-model.js`, cached layout and render integration by `engine/world/environment.js`, service UI and transactions by `engine/gameplay/roadside-live.js`. Native mission and Roadside LAB share release layout/calibration, physics collision and service context. Road canisters and repair kits are no longer loaded, generated or collected by active Drive; medkits remain. Inert historical files and non-native compatibility previews remain pending complete reference audit. Frozen STANCE RUSH unchanged.
+
+Dependency direction: world/route → sites → shared geometry → cached layout → renderer, physics, context UI. Resource state remains in gameplay models. environment.js still owns several integration responsibilities. Do not treat proposed standalone runtime module as already created.
+
+---
+
+## Historical record — superseded where inconsistent
+
+The material below is retained for traceability. It is not an active Roadside instruction, current release status or authority to restore old pickup mechanics.
+
+# CRIME RUSH ENGINE — approved architecture target
+
 > **Owner-approved V1 scope (2026-11-29):** the current product is a small pixel-art Canvas game, not a general-purpose engine. The minimal plan at the top of ROADMAP.md supersedes broader targets below. Reuse existing working runtime and assets, fix concrete defects, avoid abstract rewrites. Vehicle needs existing calibrated T1 rendering/motion/wheels/suspension/lighting; World needs the existing road/environments/weather; Traffic needs bounded lane-based vehicles with speed/direction and simple collision, not advanced AI. Animation needs only an authorable simple clip contract and playback example, not a new animation suite or content production. Multiple full world instances, generalized optional-module architecture, networking, full global-script migration and physical simulation are deferred, not V1 release blockers. Compatibility, resource integrity, test/release gates and owner approval remain mandatory. Historical architecture below is retained as reference, not a commitment to implement everything.
 
 ## Current implementation snapshot — 2026-11-29

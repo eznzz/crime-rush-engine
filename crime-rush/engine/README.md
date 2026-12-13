@@ -1,5 +1,21 @@
 # CRIME RUSH — engine migration 2
 
+## Active contract — 13.12.2026
+
+13.12.2026 — ENGINE 2.0 RC, not Stable. Stacked [PR #309](https://github.com/eznzz/crime-rush-engine/pull/309), base #308 open/unmerged; documentation PR #307 also open. MAIN observed `2505993d022cf2aaf4894ccc857f44511bf7884f`. Runtime checkpoint `4c3b319479bdba03dd0388d7472d2987b791da6b`: [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065844), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065788), [Browser & Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065789) PASS; targeted road iteration skipped. Documentation commit requires its own CI.
+
+Native Drive uses Roadside HD v3 by default; generation is owned by ENGINE `engine/roadside/sites.js`, shared geometry by LIBRARY `roadside/service-model.js`, cached layout and render integration by `engine/world/environment.js`, service UI and transactions by `engine/gameplay/roadside-live.js`. Native mission and Roadside LAB share release layout/calibration, physics collision and service context. Road canisters and repair kits are no longer loaded, generated or collected by active Drive; medkits remain. Inert historical files and non-native compatibility previews remain pending complete reference audit. Frozen STANCE RUSH unchanged.
+
+Dependency direction: route → site index → shared layout → renderer/physics/context → fuel and vehicle-condition models. LAB injects test selection through native adapter. Full modular migration is not complete.
+
+---
+
+## Historical record — superseded where inconsistent
+
+The material below is retained for traceability. It is not an active Roadside instruction, current release status or authority to restore old pickup mechanics.
+
+# CRIME RUSH — engine migration 2
+
 > Current status: ENGINE 2.0 Release Candidate / Performance Optimization (2026-11-29). The five Legacy pairs remain supported for compatibility; STANCE RUSH is a frozen Legacy game, not an ENGINE 2.0 integration target. Historical migration notes below are not further implementation requirements. [Current ROADMAP](../../ROADMAP.md).
 
 Shared classic JavaScript / Canvas 2D runtime for Scene Preview and STANCE CRIME. Both pages load the same core, world, vehicles, renderer and input scripts; adapters preserve their different menus and startup behavior. No bundler. Existing asset paths and public HTML URLs stay unchanged.
