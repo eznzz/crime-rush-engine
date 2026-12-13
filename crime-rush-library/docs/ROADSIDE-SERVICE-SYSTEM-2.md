@@ -129,3 +129,7 @@ HUD-relative transparent BeetlePixel button with upward pixel arrow; native sele
 
 ## 5E.7A — Native interaction reliability follow-up
 The native road-preview clock updates the shared interaction controller and blocks motion during its dialog. Native lab prompt uses a viewport overlay outside the hidden HUD. Scene viewport has a bounded explicit height and precedes collapsed calibration controls; editor seeks reset stale dialogs and refresh context. Input adapter rejects driving commands while a service modal is open. Browser regression checks the real iframe and button hit targets, performs unforced clicks, and exercises partial fuel and repair at both combined-site service zones. Full CI and owner acceptance remain required.
+
+
+## 5E.8A — coherent landscape and parking candidate
+Raised shop-axis gardens before and after each shop; combined sites reserve a longer gap before the garage. No individual frontage plant parcels. Three Small / six Big umbrella tables. Service-only uses two truck bays per side, additional passenger rows and one unmarked frontage car. Fences use connected world-space rail segments around every island and along the outer tapered boundary; road-facing access remains open. Visual acceptance of projection, occupancy and art pending.
