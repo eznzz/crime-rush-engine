@@ -3,14 +3,12 @@
 const q=new URLSearchParams(location.search),lab=q.has('roadLab')&&q.get('roadsideScene')==='1',enabled=q.get('roadsideV2')==='1'&&!q.has('integration')&&(lab||!q.has('roadLab'));
 const S=window.CrimeRushRoadsideService;if(!enabled||!S)return;
 const button=document.getElementById('roadsideMenu'),dialog=document.getElementById('roadsideDialog'),status=document.getElementById('roadsideStatus'),actions=document.getElementById('roadsideActions'),title=document.getElementById('roadsideTitle');let lastDistance=null,screen='menu';
-// Road Lab deliberately hides the entire dashboard. Keep the same action
-// outside that hidden ancestor, anchored to the native scene viewport.
+// Native lab has no dashboard. Use an iframe-viewport fixed overlay,
+// independent of the transformed/clipped drive-stage and canvas geometry.
 if(lab){
- const viewport=document.querySelector('.drive-viewport');
- if(!viewport)throw Error('Missing native roadside viewport');
- viewport.append(button);
+ document.body.append(button);
  const style=document.createElement('style');
- style.textContent='.road-lab-mode #roadsideMenu:not([hidden]){position:absolute;z-index:25;left:50%;bottom:64px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:max-content;max-width:96vw;padding:4px 2px;background:transparent!important;border:0!important;box-shadow:none!important;color:#fff;font:normal clamp(10px,1.8vw,18px)/1.2 BeetlePixel,monospace;text-align:center;text-transform:uppercase;cursor:pointer;touch-action:manipulation}.road-lab-mode #roadsideMenu svg{width:18px;height:18px;display:block}.road-lab-mode #roadsideMenu[hidden]{display:none!important}.road-lab-mode #roadsideMenu:focus-visible{outline:1px dashed white}';
+ style.textContent='.road-lab-mode body>#roadsideMenu:not([hidden]){position:fixed;z-index:100;inset:auto;left:50%;top:65%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;box-sizing:border-box;width:max-content;max-width:calc(100% - 24px);margin:0;padding:4px 2px;background:transparent!important;border:0!important;box-shadow:none!important;color:#fff;text-shadow:1px 1px 2px #000;font:normal clamp(10px,1.8vw,18px)/1.2 BeetlePixel,monospace;text-align:center;text-transform:uppercase;cursor:pointer;touch-action:manipulation;pointer-events:auto}.road-lab-mode body>#roadsideMenu svg{width:18px;height:18px;display:block;flex:none}.road-lab-mode body>#roadsideMenu[hidden]{display:none!important}.road-lab-mode body>#roadsideMenu:focus-visible{outline:1px dashed white}';
  document.head.append(style);
 }
 function sample(){if(!window.CrimeRushDrivingLab?.active()||(!lab&&!window.CrimeRushMissionBridge?.nativeVehicle()))return null;const pp=playerTrafficPosition(),z=pp.z,p=project(z),world=distance+z,g=routeRoadGeometry(world),lane=window.CrimeRushDrivingLab.physicalPlayerLane?.(z)??(W/2+x*450-p.center)/p.half,E=CrimeRushEnvironment,A=CrimeRushMotorwayAssets;
