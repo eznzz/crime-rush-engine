@@ -4,7 +4,7 @@ function speedShakeIntensity(kmh,limit){return limit>0?Math.pow(clamp((kmh/limit
 let driveStopZoom=100;
 function racing(dt=0){
  const errorsBefore=driveRenderErrors;const cameraView=window.CrimeRushDrivingLab?.renderCameraPresentation?.();const immersive=cameraView&&cameraView.mode!=='classic';const nativeDrive=!!window.CrimeRushVehicleRenderer?.active();driveStopZoom=CrimeRushRoadCurvature.stopZoom(driveStopZoom,CrimeRushSpeed.toDisplaySpeed(driveVelocity),paused||gameOver?0:dt,nativeDrive);const extraZoom=Math.max(nativeDrive?driveStopZoom:100,cameraView?.serviceZoom??100);
- const shake=paused||gameOver||dt<=0?0:1*speedShakeIntensity(CrimeRushSpeed.toDisplaySpeed(driveVelocity),window.CrimeRushDrivingLab?.effectiveSpeedLimit?.()??CrimeRushSpeed.limitKmh());
+ const shake=paused||gameOver||dt<=0?0:.4*speedShakeIntensity(CrimeRushSpeed.toDisplaySpeed(driveVelocity),window.CrimeRushDrivingLab?.effectiveSpeedLimit?.()??CrimeRushSpeed.limitKmh());
  // Slight overscan avoids exposing unpainted canvas edges. HUD is separate DOM.
  renderGuard().scope(()=>{c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=false;if(immersive){const v=CrimeRushRoadCurvature.raster(cameraView,W,H,PLAYER_GROUND_Y,shake,t);c.translate(v.x,v.y);c.scale(v.scale,v.scale);}else if(shake>0){const dx=Math.round(shake*(.65*Math.sin(t*53)+.35*Math.sin(t*91))),dy=Math.round(shake*(.7*Math.sin(t*67)+.3*Math.sin(t*113)));c.translate(W/2+dx,H/2+dy);c.scale(1+4*shake/Math.min(W,H),1+4*shake/Math.min(W,H));c.translate(-W/2,-H/2);}if(extraZoom>100){const s=extraZoom/100;c.translate(W/2*(1-s),PLAYER_GROUND_Y*(1-s));c.scale(s,s);}
 

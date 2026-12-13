@@ -168,3 +168,7 @@ for(const [file,required] of [
  for(const name of required)assert.ok(source.includes(name),file+' missing '+name);
  assert.doesNotMatch(source,/\?\?\s*(?:root|window|w)\.(?:CrimeRushT1R13Drive|CrimeRushR13Workspace|T1Zip)\b/,file);
 }
+
+// Owner acceptance corrections: render-only arch exclusion and reduced limiter shake.
+assert.match(read('crime-rush/engine/vehicles/renderer.js'),/showArch=showArch&&!\['t3-solyanka','t3-shestroyka'\]/);
+assert.match(read('crime-rush/engine/renderer/renderer.js'),/\?0:\.4\*speedShakeIntensity/);

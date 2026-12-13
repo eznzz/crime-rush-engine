@@ -61,6 +61,10 @@ Stable только после явной финальной приёмки вл
 
 На `7250c0de`: Schema 10 PASS, 712 файлов LIBRARY, 562 visual, 617 manifest entries; отсутствуют missing manifest/canonical, archive и retirement errors, active-copy candidates и frozen changes. HD v1/v2 (одна пара одинаковых байтов), остаточные pickups и unlisted failrun-garage-720p.webp сохраняются до отдельного доказательства заменяемости; удаления не требуются ради счётчика. Release job: ENGINE 894 entries, LIBRARY 683 entries, CRC/SHA256/manifest/isolation PASS, standalone smoke обеих распаковок PASS, SOURCES 32 оригинальных ZIP byte-for-byte. Это результаты предыдущего кандидата, не подтверждение нового HEAD. Ручные gates: [Final Acceptance](crime-rush/docs/FINAL-ACCEPTANCE.md).
 
+### H — замечания ручной приёмки 13.12.2026
+
+Технический checkpoint `ad2c1c43`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49159160378), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49159160231), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49159160227). Владелец выявил реальные дефекты; H остаётся открыт. Первый пакет исправляет конфликт площадки/стелы с перекрёстками, остаточную разметку и площадку остановки, spacing городских/региональных знаков, сегментацию проекции островка, уменьшает shake до 40% и отключает композитные маски арок Солянки/Шестёрки независимо от локальной конфигурации. Требуются новый CI и визуальная проверка. Магистральный заезд, ракурсы друга, полная проверка знаков и миграция владельцев/имён (Василиса, Кремовая, Космич-У, Классика) остаются отдельными задачами. Frozen, оригинальные WebP, VERSION и MAIN неизменны.
+
 ---
 
 ## Исторический архив — все прежние статусы ниже неактуальны при противоречии этому срезу
