@@ -41,3 +41,7 @@ LIBRARY exposes CrimeRushSpriteIdentity for canonical and historical IDs using t
 ## A/D.6–D.7 — Resource loader behavior
 
 ENGINE SpriteLibrary retains its existing public API, per-store in-flight deduplication and fallback URLs. Invalid catalog entries and zero-width decoded images are rejected; successful images are published as own properties. Dedicated behavioral tests exercise concurrent requests, fallback, retry, cached reuse and invalid keys in Catalog CI. This is loader hardening, not yet a shared loader migration for Roadside and native vehicle consumers. No asset paths or frozen files changed. Exact HEAD CI is required.
+
+## C.4–C.6 — Physical migration prerequisites
+
+Resource audit compares baseline and HEAD visual Git blob IDs across the entire LIBRARY, permitting byte-identical relocation while rejecting loss of original visual bytes and changes to protected paths. This is a conservative migration gate; later intentional removals require separately reviewed policy changes and dependency evidence. It does not certify dynamic or frozen consumers of relocated assets. The collision-free vehicles/migration-map.json covers 21 native models with stable destination directory names and retains current runtime IDs. Architecture tests check map coverage and registry consistency. Status remains planned-not-applied: no binary paths have moved. Physical migration requires full tree access, consumer updates, manifest updates, and exact HEAD CI.
