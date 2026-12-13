@@ -4,35 +4,34 @@
 
 **ENGINE 2.0 RC — не Stable.** Последний наблюдавшийся MAIN: `310c4106f363d7503d5140594b2f611fe3b2f417` (PR [#318](https://github.com/eznzz/crime-rush-engine/pull/318), Roadside 5E.28). Все три обязательные pre-merge проверки #318 прошли: [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606280), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606340), [Browser & Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606295). Отдельная проверка точного post-merge MAIN и публикация Pages не подтверждены этим срезом. VERSION: ENGINE alpha.32, LIBRARY alpha.29; релизный тег не создан.
 
-Владелец утвердил этап **2.16 — Release Architecture & Cleanup**. Открытый draft [PR #319](https://github.com/eznzz/crime-rush-engine/pull/319) содержит инструмент аудита, документацию и дополнительную проверку каталога. На проверенном коде `3df833d3d3306d2b5fb866483ee2b34ccb3ffb8d`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49114457306), [Catalog + Resource Audit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49114457358), [Browser & Release не завершён на момент среза](https://github.com/eznzz/crime-rush-engine/actions/runs/49114457409). Targeted Road skipped. Любой последующий HEAD требует собственных проверок. #319 ещё не в MAIN.
+Владелец утвердил этап **2.16 — Release Architecture & Cleanup**. ENGINE 2.0 RC (not Stable). Draft [PR #319](https://github.com/eznzz/crime-rush-engine/pull/319), base MAIN `310c4106f363d7503d5140594b2f611fe3b2f417`. Verified implementation `4a8ec826`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49126789112), [Catalog/Audit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49126789114), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49126789125), including extracted ENGINE smoke. New commits require fresh CI. VERSION unchanged: ENGINE alpha.32, LIBRARY alpha.29. No Stable tag or publication; owner acceptance, real mobile, full 360-second manual missions and exact MAIN/Pages checks remain.
 
 ### Активная архитектура Roadside — 2.13 C / 5E.28
 
-- ENGINE генерирует объекты в `engine/roadside/sites.js`; LIBRARY владеет общей геометрией `roadside/service-model.js` и проекцией/артом; ENGINE кэширует и интегрирует layout в `engine/world/environment.js`; взаимодействие и транзакции — `engine/gameplay/roadside-live.js`. Native mission, free drive и Roadside LAB используют общий native layout. Текущий пакет HD v3 используется по умолчанию в native; старые пакеты пока сохраняются для совместимости.
+- ENGINE генерирует объекты в `engine/roadside/sites.js`; LIBRARY владеет общей геометрией `roadside/service-model.js` и проекцией/артом; ENGINE кэширует и интегрирует layout в `engine/world/environment.js`; взаимодействие и транзакции — `engine/gameplay/roadside-live.js`. Native mission, free drive и Roadside LAB используют общий native layout. Канонический native pack: `roadside/assets/` и `roadside/manifest.json`; HD v1/v2 сохраняются для совместимости.
 - Пять конфигураций: fuel-small, fuel-big, fuel-service-small, fuel-service-big, service-only. Каждая АЗС имеет магазин. Единая зона остановки с тремя пунктами меню (заправка, сервис, магазин), недоступные услуги показывают пояснение без транзакций. Магазин остаётся заглушкой экономики. Полное прекращение движения для контекста; overlap .60 при соответствующем условии. Service-only halfLength 78.75, halfWidth .27.
 - Native манёвровая ширина 1.12, центры through .35 и service .795; legacy остаётся отдельно. Это центры двух траекторий, не гарантия двух независимых полос для всех габаритов. Лимит 25 км/ч при offset > .23 внутри native зоны, не на дороге/обочине до .23. Нет автообъезда, автоматического руления, поднятого островка или коллизии с его разметкой. Коллизии с оборудованием и зданиями сохраняются.
 - Островок 5E.28: ширина .402, границы −.040/.362, номинальная длина 511.2072 на АЗС и 370.44 на Service Only, ограничивается сохранением ≥30 единиц на обоих концах full-width segment. Продольный контур .023 как дорожная кромочная разметка, скошенные торцы, диагональная штриховка, прерывистая правая кромочная линия подавлена внутри продольного интервала. Проезжаемость сохранена.
 - Контекстная кнопка 5E.26: «>> ОТКРЫТЬ КОНТЕКСТНОЕ МЕНЮ <<», прозрачный body overlay, минимум 48px, отступ 12px над HUD, появление 250ms, исчезновение 200ms, пульсация 1.8s. Владелец сообщил о работоспособности 5E.26; финальная визуальная приёмка 5E.28 отдельно не подтверждена.
 - Roadside LAB: [страница](https://eznzz.github.io/crime-rush-engine/crime-rush/scene-lab/roadside/), старт без движения за 2000 единиц, пять типов/автогенерация, seed, модель, повторяемый respawn, PNG и сворачиваемая диагностика. Fuel apron 1520 (tapers 420), service-only 1300 (tapers 380). Два сада, без столиков и физического островка, без парковочной разметки service-only. Дорожные канистры и ремкомплекты не загружаются/не генерируются/не собираются активным Drive, но файлы остаются до аудита; аптечки сохранены.
 
-### Релизный аудит: исходный срез и фактический результат
+### Релизный аудит — проверенный HEAD 4a8ec826
 
-LIBRARY: 708 файлов, 98 140 045 байт по Git tree, 562 графических файла, 616 записей ресурсного манифеста, 0 отсутствующих, один незарегистрированный visual `assets/webp/garage/failrun-garage-720p.webp`. 21 паспорт native транспорта (12 личных, 9 traffic), 15 персонажей, 32 ZIP исходников. HD v1/v2/v3: 10/18/104 файлов, 2 644 182 / 2 089 204 / 13 426 723 байт. Идентичные байты: fuel-support-hd.webp в v1 и v2.
+LIBRARY: 710 файлов, 98 153 602 байта, 562 visual, 617 записей manifest, 32 ZIP исходников. Schema 4: retired_paths=[], canonical_missing=[], cleanup_candidates=[], missing_manifest=[], missing_original_bytes=[], protected_path_changes=[], frozen_changed=[]. Классификация статическая и консервативная: 318 protected-shared, 54 runtime-reference, 188 dynamic-resolution-review, 1 tool-or-test-reference, 1 protected-waterfront. Это не доказательство недостижимости оставшихся legacy-ресурсов. Все 179 переходных файлов удалены; 8 258 084 байта дубликатов освобождено (не чистое изменение размера относительно MAIN).
 
-CI read-only audit #319 классифицировал 280 прямых ссылок runtime/LAB, 244 dynamic-resolution-review, 25 protected-shared, 11 manual-review, 1 tool-or-test-reference, 1 protected-waterfront. Это предварительная классификация, не разрешение на удаление. `python3 tools/audit-resources.py --check --output /tmp/resource-audit.json` создаёт отчёт с SHA-256, ссылками и членством в манифесте. Отчёт не доказывает динамическую недостижимость; полный граф зависимостей и браузерные запросы ещё нужны.
-
-### 2.16 — утверждённые этапы (текущий приоритет)
+### 2.16 — этапы и оставшиеся gates
 
 | Этап | Задача | Состояние / gate |
 |---|---|---|
-| A | Инвентаризация ресурсов и карта зависимостей | #319: инструмент и первичный отчёт готовы, Unit/Catalog PASS; Browser/Release и полный dynamic audit не завершены |
-| B | Удаление подтверждённо неиспользуемых ресурсов | Не начато; канистры, ремкомплекты, дубли, исходные ZIP и HD v1/v2 проверить по потребителям; набережную сохранить |
-| C | Единый транспорт T1 | Не начато; 21 модель в vehicles/models/<stable-name>/, общий стандарт T1 в паспорте, индивидуальные калибровки и роли сохраняются, старые ID через совместимость без конфликтов с legacy |
-| D | Постоянные названия без типов и версий | Не начато; Roadside Experience, Vehicle Lab, Vehicle Renderer; roadside/assets/ и manifest.json; версии в VERSION, schema metadata и тегах, стабильные ссылки/алиасы |
-| E | Устаревшие пакеты и модули | Не начато; удалить только после доказательства замены всех потребителей, сохранить LAB и frozen compatibility |
-| F | Документация | Этот срез синхронизирует ROADMAP/current; финальная синхронизация README, стандартов, манифестов после миграции |
-| G | Автономные сборки ENGINE/LIBRARY | Не начато; проверить состав, независимый запуск и целостность ZIP, замороженный game builder неизменен |
-| H | Финальная регрессия и приёмка | Не начато; полный CI, физические устройства, 360 секунд, визуальная приёмка владельца, exact MAIN/Pages |
+| A | Инвентаризация и зависимости | Schema 4 PASS; динамические связи, архивы исходников и legacy ещё требуют доказательства |
+| B | Cleanup | 179 переходных файлов удалены, оригинальные visual bytes сохранены; прочие кандидаты не удалять без доказательства |
+| C | Единый транспорт | 21/21 canonical storage, общий VLS, 12 personal / 9 traffic; индивидуальная визуальная приёмка отдельно |
+| D | Постоянные имена | Canonical models и Roadside assets/manifest готовы; исторические ID сохранены, raw URL удалённых файлов не гарантированы |
+| E | Legacy | HD v1/v2, старые модули, source ZIP, pickups требуют отдельного consumer audit |
+| F | Документация | Активные README, current и ROADMAP синхронизируются; стандарты и LAB ещё сверять |
+| G | Автономные сборки | ENGINE/LIBRARY ZIP CRC, SHA256, состав и manifest PASS; extracted ENGINE smoke PASS; frozen builder неизменен |
+| H | Финальная приёмка | Полный CI 4a8ec826 PASS; физические устройства, 360 секунд, owner visual, exact MAIN/Pages открыты |
+
 
 Архитектурный принцип: LIBRARY — канонические ресурсы и данные, ENGINE — игровая логика и runtime, LAB — инструменты поверх общего runtime. Не менять игровую механику при реорганизации. Не перегенерировать принятые оригиналы: сохранить байты, паспорта, освещение, колёса, подвеску, номера, размеры, физику и capabilities. Трафик/полиция/грузовики — роли, не отдельные стандарты. Никаких массовых удалений по одному лишь отсутствию буквальной ссылки. `stance-rush/` и `final-games/stance-rush/` заморожены; общие ресурсы, необходимые их потребителям, защищены. Существующее покрытие CI/CD 3.0 не сокращать.
 

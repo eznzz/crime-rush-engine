@@ -1,12 +1,7 @@
 # Vehicle library
 
-Current resources only. See [Vehicle Standard](../docs/VEHICLE-STANDARD.md) and [T1 v1](../docs/VEHICLE-T1-STANDARD.md) for all developer requirements.
+Canonical registry: `catalog.js`; `migration-map.json` records the applied storage migration. All 21 native models live in `models/<stable-name>/`, each with `vehicle.json`, `artwork.json` and five original WebP body views under `sprites/`. Runtime IDs remain stable, independent of storage name. Twelve personal models support mission/garage; nine traffic models are available to native traffic, including police and scaled trucks. Production approval remains separate from runtime capability.
 
-- `catalog.js`: canonical registry.
-- `physics/`: game-physics profiles.
-- `standards/`: machine-readable VLS and T1 specifications.
-- `t1/t1-master-white/` and `t1/t1-yaichnitsa/`: model passports, artwork integrity metadata and five original body WebP files per model.
+`physics/` contains game physics profiles; `standards/` contains machine-readable VLS and type specifications. Individual geometry, wheel, plate, light and physics calibration is preserved. `trfc/trfc-staging.json` retains staging metadata for four earlier traffic models, not a second model store; the catalog is authoritative for the complete roster. Legacy resources remain in `../assets/sprites/vehicles/` pending consumer review. Old raw resource URLs are not guaranteed.
 
-Legacy resources remain in `../assets/sprites/vehicles/`. Historical versions are recoverable from Git history; they are not active resource folders. T2–T5 are independent calibration drafts. `trfc/` contains traffic-only source bodies; see [TRFC staging contract](../docs/VEHICLE-TRFC-STANDARD.md). These resources are not yet active traffic.
-
-The five expansion candidates (`t1-niva`, `t3-shestroyka`, `t5-muniversal`, `t6-zazik`, `trfc-bychok`) are registered in Vehicle Lab only. Their original bytes are preserved under canonical `sprites/` paths. Individual wheel, plate, light, dimension and physics acceptance is required before gameplay activation. T6 is a draft type, not a production standard.
+See [Vehicle Standard](../docs/VEHICLE-STANDARD.md), [T1](../docs/VEHICLE-T1-STANDARD.md), [TRFC](../docs/VEHICLE-TRFC-STANDARD.md) and [CURRENT](../../current.md). Historical type directories were retired after parity and CI verification; do not recreate them.

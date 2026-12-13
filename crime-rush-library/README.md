@@ -2,9 +2,11 @@
 
 ## Active contract — 13.12.2026
 
-13.12.2026 — ENGINE 2.0 RC, not Stable. Stacked [PR #309](https://github.com/eznzz/crime-rush-engine/pull/309), base #308 open/unmerged; documentation PR #307 also open. MAIN observed `2505993d022cf2aaf4894ccc857f44511bf7884f`. Runtime checkpoint `4c3b319479bdba03dd0388d7472d2987b791da6b`: [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065844), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065788), [Browser & Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065789) PASS; targeted road iteration skipped. Documentation commit requires its own CI.
+ENGINE 2.0 RC (not Stable). Draft [PR #319](https://github.com/eznzz/crime-rush-engine/pull/319), base MAIN `310c4106f363d7503d5140594b2f611fe3b2f417`. Verified implementation `4a8ec826`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49126789112), [Catalog/Audit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49126789114), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49126789125), including extracted ENGINE smoke. New commits require fresh CI. VERSION unchanged: ENGINE alpha.32, LIBRARY alpha.29. No Stable tag or publication; owner acceptance, real mobile, full 360-second manual missions and exact MAIN/Pages checks remain.
 
-LIBRARY owns Roadside geometry, projection and art contracts and HD v3 asset pack; ENGINE owns runtime generation and interaction. Historical asset packs remain available for compatibility, not the native default. [Roadside standard](docs/ROADSIDE-SERVICE-SYSTEM-2.md).
+All 21 native models (12 personal, 9 traffic) resolve through `crime-rush-library/vehicles/models/<stable-name>/`; 32 active Roadside WebP textures resolve through `crime-rush-library/roadside/assets/`. Migration map is applied; 179 transition files removed (8,258,084 bytes). Historical IDs remain compatible; old raw asset URLs are not guaranteed. Original visual bytes and both frozen trees passed baseline verification. Legacy modules, HD v1/v2, source archives, and pickup art remain until their consumers are proven replaceable.
+
+See [Vehicle library](vehicles/README.md) and [Roadside standard](docs/ROADSIDE-SERVICE-SYSTEM-2.md). Native textures use `roadside/assets/` and `roadside/manifest.json`; HD v1/v2 remain compatibility packs. Source art is retained.
 
 ---
 
