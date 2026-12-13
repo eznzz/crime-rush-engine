@@ -10,7 +10,7 @@ const legacySprite=id=>typeof id==='string'&&id.startsWith('legacy:')?id.slice(7
 const isNative=a=>a?.kind==='vehicles'&&registry.has(a.sprite)&&!['side','front','rear','front-quarter'].includes(a.view);
 const actorVehicleId=a=>isNative(a)?unified.canonicalId(a.sprite):'legacy:'+legacySprite(a.sprite);
 const nativePath=(v,id=nativeId)=>registry.bodyPath(id,v);
-function withNativeCatalog(catalog){return {...catalog,vehicles:{...Object.fromEntries(Object.entries(catalog.vehicles).map(([id,v])=>[registry.has(id)?'legacy:'+id:id,v])),...Object.fromEntries(registry.list().map(d=>[d.id,d.bodyPaths]))}};}
+function withNativeCatalog(catalog){return {...catalog,vehicles:{...Object.fromEntries(Object.entries(catalog.vehicles).map(([id,v])=>[id.startsWith('legacy:')?id:'legacy:'+id,v])),...Object.fromEntries(registry.list().map(d=>[d.id,d.bodyPaths]))}};}
 
 const gradeDefaults=Object.freeze({brightness:1,contrast:1,saturation:1,warmth:0});
 const gradeLimits=Object.freeze({brightness:[.5,1.5],contrast:[.5,1.5],saturation:[0,2],warmth:[-1,1]});
@@ -22,7 +22,7 @@ function validate(s,catalog,assets){
  colorGrade(s.colorGrade);for(const o of [...s.layers,...s.actors])colorGrade(o.colorGrade);
  const ids=new Set();for(const o of [...s.layers,...s.actors]){if(typeof o.id!=='string'||!o.id||ids.has(o.id)||!number(o.x,-4096,8192)||!number(o.y,-4096,8192)||!number(o.z,-1000,1000)||!number(o.height,1,4096))throw Error('Некорректный объект: '+o.id);ids.add(o.id);}
  for(const l of s.layers)if(!assets.includes(l.asset)||!number(l.width,1,4096)||![undefined,'drift'].includes(l.motion))throw Error('Неизвестный слой: '+l.id);
- for(const a of s.actors){if(isNative(a)){if(!registry.get(a.sprite).views.includes(a.view)||!assets.includes(nativePath(a.view,a.sprite))||typeof a.shadow!=='boolean'||(a.mirror!==undefined&&typeof a.mirror!=='boolean'))throw Error('Некорректный T1: '+a.id);}else if(!['vehicles','characters'].includes(a.kind)||!Object.hasOwn(catalog[a.kind]||{},a.kind==='vehicles'?legacySprite(a.sprite):a.sprite)||!Object.hasOwn(catalog[a.kind][a.kind==='vehicles'?legacySprite(a.sprite):a.sprite],a.view)||typeof a.shadow!=='boolean')throw Error('Неизвестный спрайт: '+a.id);}
+ for(const a of s.actors){if(isNative(a)){if(!registry.get(a.sprite).views.includes(a.view)||!assets.includes(nativePath(a.view,a.sprite))||typeof a.shadow!=='boolean'||(a.mirror!==undefined&&typeof a.mirror!=='boolean'))throw Error('Некорректный T1: '+a.id);}else {const group=catalog[a.kind]||{},key=a.kind==='vehicles'?legacySprite(a.sprite):a.sprite,views=a.kind==='vehicles'?(group['legacy:'+key]??group[key]):group[key];if(!['vehicles','characters'].includes(a.kind)||!views||!Object.hasOwn(views,a.view)||typeof a.shadow!=='boolean')throw Error('Неизвестный спрайт: '+a.id);}}
  for(const a of s.actors)if(a.animation!==undefined){const q=a.animation;if(a.kind!=='characters'||!q||q.type!=='breathing'||typeof q.enabled!=='boolean'||!number(q.amplitude,0,.025)||!number(q.frequency,0,20)||typeof q.lockFeet!=='boolean')throw Error('Некорректная анимация: '+a.id);}
  return s;
 }
