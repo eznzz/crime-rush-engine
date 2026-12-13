@@ -4,14 +4,14 @@ import json
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "crime-rush-library/vehicles/t1"
+BASE = ROOT / "crime-rush-library/vehicles/models"
 OUT = ROOT / "artifacts/lighting-side-review"
 OUT.mkdir(parents=True, exist_ok=True)
 VIEWS = ("side-90", "front-00", "front-turn-01", "rear-turn-01")
 COLORS = {"turnLeft": "#ffdc65", "turnRight": "#ff9346"}
 
 for model in ("t1-master-white", "t1-yaichnitsa"):
-    folder = BASE / model
+    folder = BASE / model.removeprefix("t1-")
     config = json.loads((folder / "vehicle.json").read_text())
     sheet = Image.new("RGB", (1200, 50 + len(VIEWS)*260), "#222830")
     draw = ImageDraw.Draw(sheet)
