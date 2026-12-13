@@ -13,7 +13,7 @@ function plan(L){
   for(const b of station.pumps)objects.push(box(b.id,b.world,b.offset,b.length,b.width,station.pumpHeight,station.foundationHeight));
   for(const b of station.bollards)objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height,station.foundationHeight));
   const b=L.buildings.shop,h=station.foundationHeight*.05;if(L.release)objects.push(box('foundation-shop',b.world,b.offset,b.length+.8,b.width+.012,h,0,false));objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height,h));
-  const pylon=L.release?A.integrationPylon(L.site):{world:L.site.start-65,offset:.75,halfWidth:.12};if(L.release)objects.push(box('foundation-pylon',pylon.world,pylon.offset,22,pylon.halfWidth*2,64,0,false));objects.push(box('pylon',pylon.world,pylon.offset,12,.20,250,L.release?64:station.foundationHeight));
+  const pylon=L.release?A.integrationPylon(L.site):{world:L.site.start-65,offset:.75,halfWidth:.12};if(L.release)objects.push(box('foundation-pylon',pylon.world,pylon.offset,22,pylon.halfWidth*2,32,0,false));objects.push(box('pylon',pylon.world,pylon.offset,12,.20,250,L.release?32:station.foundationHeight));
  }
  for(const b of L.gardens??[])objects.push(box('foundation-'+b.id,b.world,b.offset,b.length,b.width,b.height,0,false));
  if(c.hasService){const b=L.buildings.garage;objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height));}
