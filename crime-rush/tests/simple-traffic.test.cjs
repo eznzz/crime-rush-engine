@@ -44,3 +44,7 @@ for(const type of ['horse','roadwork']){const sim=T.create(S.WORLD_PER_KMH);cons
 {assert.equal(Object.values(T.spawnWeights).reduce((a,b)=>a+b,0),100);const counts={};for(let i=0;i<1000;i++){const id=T.chooseModel((i+.5)/1000);counts[id]=(counts[id]||0)+1;}for(const id of T.spawnModels)assert.equal(counts[id],T.spawnWeights[id]*10);assert.equal(T.spawnModels.length,9);assert.equal(T.spawnWeights['trfc-kalinka']+T.spawnWeights['trfc-kalinka-1']+T.spawnWeights['trfc-kalinka-2']+T.spawnWeights['trfc-kalinka-3'],40);assert.equal(T.spawnWeights['trfc-priora-blue']+T.spawnWeights['trfc-prio'],45);}
 
 assert.equal(T.spawnWeights['trfc-bychok'],5);assert.equal(T.passingTurn({modelId:'trfc-bychok',z:100,lane:.75,scale:2},{z:100,lane:.25,halfWidth:.13}),false);
+
+// Native friend and TRFC rendering share the same close-pass frame contract.
+for(const modelId of ['t1-yaichnitsa','trfc-police1']){const a={modelId,z:100,playerZ:100,lateral:.5,rearNose:'right'};assert.deepEqual(T.nativeFrame(a),{nativeId:'rear-turn-01',mirror:true});assert.deepEqual(T.nativeFrame({...a,lateral:-.5}),{nativeId:'rear-turn-01',mirror:false});assert.deepEqual(T.nativeFrame({...a,z:150}),{nativeId:'rear-00',mirror:false});assert.deepEqual(T.nativeFrame({...a,direction:-1,screenRight:true}),{nativeId:'front-turn-01',mirror:true});}
+assert.deepEqual(T.nativeFrame({modelId:'trfc-bus-pazik',z:100,playerZ:100,lateral:.5}),{nativeId:'rear-00',mirror:false});
