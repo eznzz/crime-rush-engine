@@ -65,8 +65,6 @@ function gardensFor(L){
 function fencesFor(L){
  const segments=[];function line(id,a,b,lift=0){const n=Math.max(1,Math.ceil(Math.max(Math.abs(b[0]-a[0])/16,Math.abs(b[1]-a[1])/.14)));const point=t=>Object.freeze(t===0?[...a]:t===1?[...b]:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);for(let i=0;i<n;i++)segments.push(Object.freeze({id,from:point(i/n),to:point((i+1)/n),lift}));}
  for(const g of L.gardens){const a=g.world-g.halfLength+3,b=g.world+g.halfLength-3,l=g.offset-g.halfWidth+.025,r=g.offset+g.halfWidth-.025,p=[[a,l],[b,l],[b,r],[a,r]];for(let i=0;i<4;i++)line(g.id,p[i],p[(i+1)%4],g.height);}
- // Follow the entire non-road-facing boundary, with no gaps or detached end rails.
- let previous=null;for(let w=L.site.start;w<=L.site.end;w+=8){const edge=L.width(w);const point=[w,edge+.06];if(previous)line('site-perimeter',previous,point);previous=point;}const end=[L.site.end,.06];if(previous&&previous[0]<end[0])line('site-perimeter',previous,end);
  return Object.freeze(segments);
 }
 function parkingFor(L){
@@ -75,27 +73,31 @@ function parkingFor(L){
  function row(world,offset,n,truck=false,direction=1){const group=[];for(let i=0;i<n;i++){const b={world:world+direction*i*(truck?84:64),offset,halfLength:truck?39:29,halfWidth:truck?.30:.24,truck};if(!fits(b))break;group.push(b);spots.push(b);}if(group.length)groups.push(Object.freeze(group.map(Object.freeze)));}
  const c=L.site.world,s=L.buildings.shop,g=L.buildings.garage,big=L.configuration.shopType==='big';
  if(!s){
-  for(const sign of [-1,1]){row(c+sign*148,1.56,2,true,sign);row(c+sign*148,2.0,1,false,sign);}
+  for(const sign of [-1,1]){row(c+sign*148,1.56,2,true,sign);row(c+sign*148,2.0,1,false,sign);if(!spots.some(p=>!p.truck&&Math.sign(p.world-c)===sign))row(c+sign*320,1.56,1,false,sign);}
   const frontage={world:g.world,offset:1.55,halfLength:29,halfWidth:.24,truck:false,unmarked:true};if(fits(frontage))spots.push(frontage);
  }else if(big){
   for(const sign of [-1,1]){const p=sign<0?L.territory.near:L.territory.far,edge=sign<0?p.end:p.start;for(const o of [1.50,2.10,2.70,3.30].filter(o=>o+.29<=L.fullWidth))row(edge+sign*36,o,4,false,sign);}
  }else{
   // Limited passenger bays inside the pocket, with planting on the building axis.
   for(const sign of [-1,1]){const p=sign<0?L.territory.near:L.territory.far;row((sign<0?p.end:p.start)+sign*36,1.44,2,false,sign);}
+  if(L.configuration.hasService){const edge=L.territory.near.end;row(edge-164,1.44,2,false,-1);}
  }
  return Object.freeze({spots:Object.freeze(spots.map(Object.freeze)),groups:Object.freeze(groups)});
 }
 function landscaping(L){
- const entries=[];function place(key,w,o,scale=1){const e={key,delta:w-L.site.world,offset:o,scale};try{decorate(L,[...entries,e]);entries.push(e);return true;}catch{return false;}}
+ const entries=[];function place(key,w,o,scale=1,mirror=false){const e={key,delta:w-L.site.world,offset:o,scale,mirror};try{decorate(L,[...entries,e]);entries.push(e);return true;}catch{return false;}}
  const shop=L.buildings.shop;
- for(const [i,p] of L.parkingSpots.entries())if(!place(p.truck?'town-parked-truck-01':i%2?'car-02':'car-01',p.world,p.offset))throw Error('Occupied parking placement '+i);
+ const marked=L.parkingSpots.filter(p=>!p.unmarked),occupied=[],side=p=>p.world<L.site.world?-1:1;
+ if(!shop){for(const sign of [-1,1])for(const truck of [true,false]){const p=marked.find(p=>side(p)===sign&&p.truck===truck);if(p)occupied.push(p);}occupied.push(...L.parkingSpots.filter(p=>p.unmarked));}
+ else{const cap=({ 'fuel-small':3,'fuel-big':5,'fuel-service-small':4,'fuel-service-big':6})[L.configuration.id];const sides=[marked.filter(p=>side(p)<0),marked.filter(p=>side(p)>0)];while(occupied.length<cap&&sides.some(a=>a.length)){for(const a of sides){if(a.length&&occupied.length<cap){const i=Math.floor((a.length-1)/2);occupied.push(a.splice(i,1)[0]);}}}}
+ for(const [i,p] of occupied.entries())if(!place(p.truck?'town-parked-truck-01':i%2?'car-02':'car-01',p.world,p.offset))throw Error('Occupied parking placement '+i);
  if(shop){
   const big=L.configuration.shopType==='big',front=shop.offset-shop.width/2-.16;
   const deltas=big?[-75,-50,-25,25,50,75]:[-38,-13,38];
   for(const delta of deltas)if(!place('cafe-table',shop.world+delta,front))throw Error('Terrace placement '+L.configuration.id+' '+delta);
  }
- for(let w=L.site.start+80,i=0;w<=L.site.end-80;w+=88,i++){const edge=Math.max(...[-24,0,24].map(d=>L.width(w+d)));if(edge<1.4)continue;const green=['shrub-flower-02','village-blossom-01','shrub-02','flower-03'][i%4];place(green,w,edge+.36);if(i%3===0)place('motorway-lamp-single',w+22,edge+.20);}
- for(const w of [L.split+20,L.join-20])place('motorway-lamp-single',w,L.fullWidth+.22);
+ for(let w=L.site.start+80,i=0;w<=L.site.end-80;w+=88,i++){const edge=Math.max(...[-24,0,24].map(d=>L.width(w+d)));if(edge<1.4)continue;const green=['shrub-flower-02','village-blossom-01','shrub-02','flower-03'][i%4];place(green,w,edge+.36);}
+ for(const w of [L.split+20,L.join-20])place('motorway-lamp-single',w,L.fullWidth+.22,1,true);
  return decorate(L,entries);
 }
 function withDecor(L,entries){const decor=decorate(L,entries),fixed=L.obstacles.filter(b=>!b.id.startsWith('decor-')&&!b.id.startsWith('parking-'));const parking=L.parkingSpots??Object.freeze([]);return Object.freeze({...L,decor,parking:Object.freeze(parking),obstacles:Object.freeze([...fixed,...decor.items])});}
