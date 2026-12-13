@@ -44,6 +44,7 @@ assert.equal(atmos.resolve({time:'sunset',weather:'fog'},ap).fogColor,'#ebcec1')
 ;(async()=>{
  const catalog=ctx.SPRITE_CATALOG,assets=ctx.CrimeRushResourceManifest,extended=model.withNativeCatalog(catalog);
  assert.ok(!Object.hasOwn(catalog.vehicles,model.nativeId));assert.equal(Object.keys(extended.vehicles[model.nativeId]).length,5);for(const id of ['classic','yaichnitsa']){assert.equal(Object.keys(extended.vehicles[id]).length,5);const r=model.fromPreset(ctx.CrimeRushScenePresets.presets[0]);r.actors[0].sprite=id;for(const view of Object.keys(extended.vehicles[id])){r.actors[0].view=view;assert.equal(model.validate(r,catalog,assets),r);}r.actors[0].view='rear-20';assert.throws(()=>model.validate(r,catalog,assets));}
+ const legacy=model.fromPreset(ctx.CrimeRushScenePresets.presets[1]);assert.equal(model.actorVehicleId(legacy.actors[0]),'legacy:pobeditel');assert.equal(model.isNative(legacy.actors[0]),false);assert.equal(model.validate(legacy,catalog,assets),legacy);
  const scene=model.fromPreset(ctx.CrimeRushScenePresets.presets[0]),a=scene.actors[0];a.sprite=model.nativeId;a.view='side-90';a.mirror=false;
  for(const view of model.nativeViews){a.view=view;assert.equal(model.validate(scene,catalog,assets),scene);assert.ok(fs.existsSync(path.join(root,'crime-rush-library',model.nativePath(view))));}
  a.view='rear-turn-01';assert.throws(()=>model.validate(scene,catalog,assets.filter(p=>p!==model.nativePath(a.view))));a.mirror='yes';assert.throws(()=>model.validate(scene,catalog,assets));a.mirror=true;
