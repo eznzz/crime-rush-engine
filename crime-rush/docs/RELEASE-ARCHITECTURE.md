@@ -93,3 +93,7 @@ Drive, Scene Lab, Vehicle Lab and the dynamic Garage loader now use engine/vehic
 ## E.6 regression correction
 
 Catalog CI caught an incorrect relative CommonJS catalog import in the canonical renderer: the normalization expression also matched nested parent paths. Restrict normalization to sibling JS dependencies and retain the correct three-level LIBRARY path. Release smoke independently timed out on rural shoulder contact despite passing browser shards; use trusted keyboard input in the focused drive frame, verify input state, and log physical/contact diagnostics on failure. Contact assertion and 20-second deadline remain unchanged. Exact cause of the shoulder timeout is not established yet; fresh full CI required.
+
+## E.7 — Canonical renderer consumers and regression coverage
+
+Verified HEAD 2eb41763 passed Unit, Catalog and full Browser/Release, including rural shoulder smoke and extracted ENGINE. Five behavioral unit suites now import the canonical renderer, while architecture retains explicit historical compatibility coverage. Vehicle Lab editor, Driving Lab editor, Roadside Lab, lighting input and loop prefer the neutral global with historical fallback; browser smoke asserts alias identity on actual Drive and Mission pages. No calibration or physical changes. Historical copies remain until remaining consumers are resolved. Fresh CI required.
