@@ -1,3 +1,25 @@
+# CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
+
+## Актуальный план — 13.12.2026 / после PR #306
+
+**ENGINE 2.0 RC — не Stable.** Кодовый MAIN после [PR #306](https://github.com/eznzz/crime-rush-engine/pull/306): `2505993d022cf2aaf4894ccc857f44511bf7884f`. Точный pre-merge HEAD `136f12a47a243f3afe169aaf9fb82efc49bba782`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49063668527), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49063668482), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49063668491); Targeted Road штатно skipped. CI итогового MAIN и публикация Pages проверяются отдельно. Не считать визуальную приёмку выполненной.
+
+- 12 личных машин, 9 TRFC, 15 персонажей по предыдущему зафиксированному реестру; 2.12 Mission Integration merged (180 car/character combinations), ручные проверки и 360-секундные заезды остаются.
+- 2.13 C — текущий приоритет: Roadside HD v3 RC, Native ENGINE / R13. Обычная игра сохраняет прежний режим; новый Roadside включается opt-in. CI/CD 3.0 и frozen `stance-rush/`, `final-games/stance-rush/` не изменять.
+
+## Приоритеты
+- [x] 2.12 — Mission & Gameplay Integration: код merged; визуальная и физическая приёмка отдельно.
+- [ ] 2.13 A — индивидуальная визуальная калибровка 12 personal / 9 TRFC, оптика, арки, колёса, маячки и выхлоп, bodyHitbox отдельно от физики.
+- [ ] 2.13 B — визуальная приёмка 11 новых персонажей, включая Джулса.
+- [ ] 2.13 C — Roadside: 5E.6C.7–5E.7A технический пакет merged; завершить визуальную и функциональную приёмку Native Scene Lab, затем native reverse, swept collision и реальную поездку, магазин/экономику только после согласования, rollout в обычную игру только после приёмки. Не выбирать колонку свободно.
+- [ ] 2.14 — LAB Workspace Unification после 2.13: существующий Garage/Drive UI, settings dialog, preview tools, landscape, JSON/ZIP, расширения калибровки без нового runtime.
+- [ ] 2.15 — Driving Experience & Physics: контакты, трафик, обгоны, подвеска, звук и освещение.
+- [ ] Stable — явная приёмка владельца, реальные iOS/Android, полные 360-секундные заезды, независимые Engine/Library releases, Pages.
+
+Подробный текущий статус: [current.md](current.md).
+
+## Архив прежних срезов — не действующий план
+
 
 ## 2.13 C — Phase 5E.2–5E.5 candidate
 Owner approved a single 1.5–2 lane maneuver area. Candidate uses 1.00 normalized width (two .50 lanes); common center .60 and existing 220/180-unit eased approaches, no 76-unit branch to pump. Two sequential stop zones on fuel sites at −70/+70, each 100 world units long, gap 40; second zone shop/repair as available; service-only one zone. Buildings outside corridor; pump and canopy relocated, shop upstream and garage downstream. Core pump projected as faces, UV winding corrected, Surface Test with labeled asymmetric grid default in core preview; HD v2 original binaries retained. Ordinary gameplay unchanged; opt-in runtime corridor adjusted, collisions/reverse and final art still pending. Full CI and owner visual acceptance required. HD v3 generation only after surface approval. No Stable claim.
