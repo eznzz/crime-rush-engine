@@ -10,7 +10,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 VIEWS = ("front-00", "front-turn-01", "side-90")
 COLORS = {"lowBeam": "#e6f7ff", "turnLeft": "#ffc04c", "turnRight": "#ff883d"}
 
-for model in ("t1-master-white", "t1-yaichnitsa"):
+for model in ("classic", "yaichnitsa"):
     model_dir = BASE / model.removeprefix("t1-")
     config = json.loads((model_dir / "vehicle.json").read_text())
     sheet = Image.new("RGB", (1200, 4 * 550 + 50), "#222830")

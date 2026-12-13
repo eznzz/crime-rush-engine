@@ -10,7 +10,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 VIEWS = ("rear-00", "rear-turn-01")
 COLORS = {"rearRed": "#ff5454", "turnLeft": "#ffd74d", "turnRight": "#ff9b46"}
 
-for model in ("t1-master-white", "t1-yaichnitsa"):
+for model in ("classic", "yaichnitsa"):
     folder = BASE / model.removeprefix("t1-")
     config = json.loads((folder / "vehicle.json").read_text())
     sheet = Image.new("RGB", (1200, len(VIEWS) * 550 + 50), "#222830")
