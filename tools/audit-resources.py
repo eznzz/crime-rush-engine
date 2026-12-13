@@ -202,6 +202,27 @@ def build():
             "literal_review": [{"source": src, "kind": kind} for src, kind, source in sources
                 if kind not in {"documentation", "frozen-consumer"} and src != target
                 and (old in source or name in source)]})
+    # Retired editor files are exact paths, not generic basenames shared by Driving Lab.
+    retired_lab_editors = [
+        "crime-rush/vehicle-lab/workspace.js",
+        "crime-rush/vehicle-lab/calibration-editor.js",
+        "crime-rush/vehicle-lab/manager.js",
+        "crime-rush/vehicle-lab/t1-r12-review.js",
+        "crime-rush/vehicle-lab/t1-r5-artwork.js",
+    ]
+    for target in retired_lab_editors:
+        if (ROOT/target).exists():
+            module_retirement_errors.append({"path": target, "reason": "retired editor reintroduced"})
+        for edge in import_edges:
+            if edge["target"] == target:
+                module_retirement_errors.append({"path": target, "source": edge["source"], "reason": "retired editor import"})
+        relative = target.removeprefix("crime-rush/")
+        basename = Path(target).name
+        for src, kind, source in sources:
+            if kind in {"documentation", "frozen-consumer", "test"}:
+                continue
+            if relative in source or (src.startswith("crime-rush/vehicle-lab/") and re.search(r"""['"](?:\./)?""" + re.escape(basename) + r"""(?:[?#][^'"]*)?['"]""", source)):
+                module_retirement_errors.append({"path": target, "source": src, "reason": "retired editor literal"})
     dynamic_sites = []
     for src, kind, source in sources:
         if kind not in {"runtime-or-lab", "frozen-consumer", "tooling"}:
@@ -209,7 +230,7 @@ def build():
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
                 dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
-    return {"schema":9,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+    return {"schema":10,"retired_lab_editors":retired_lab_editors,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)

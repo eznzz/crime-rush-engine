@@ -132,3 +132,16 @@ for(const [local,engine] of [['interaction.css','ui/interaction.css'],['touch-gu
 for(const match of read('crime-rush-library/index.html').matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/g)){
  assert.doesNotMatch(match[1],/\.\.\/crime-rush\//,'LIBRARY cannot bootstrap from ENGINE');
 }
+
+// Disconnected Vehicle Lab editors are retired; identical frozen copies remain available.
+for(const name of ["workspace.js","calibration-editor.js","manager.js","t1-r12-review.js","t1-r5-artwork.js"]){
+ assert.ok(!fs.existsSync(path.join(root,'crime-rush/vehicle-lab',name)),'Retired Vehicle Lab editor: '+name);
+ assert.ok(fs.existsSync(path.join(root,'final-games/stance-rush/crime-rush/vehicle-lab',name)),'Frozen editor missing: '+name);
+}
+for(const name of ['workspace.js','calibration-editor.js']){
+ assert.ok(fs.existsSync(path.join(root,'crime-rush/scene-lab/driving',name)),'Active Driving Lab module: '+name);
+}
+const vehicleLabSource=read('crime-rush/vehicle-lab/index.html');
+assert.match(vehicleLabSource,/src="r13-workspace\.js\?/);
+assert.match(vehicleLabSource,/src="r13-editor\.js\?/);
+console.log('Retired Vehicle Lab editors and active Driving Lab modules verified');
