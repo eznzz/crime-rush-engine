@@ -42,3 +42,23 @@ const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.te
  assert.ok(checked>=40,'Roadside texture coverage unexpectedly reduced');
  console.log('Roadside active texture resolution OK: '+checked+' role mappings');
 }
+
+// Shared identity must preserve canonical IDs and old persisted selections.
+{
+ const identity=ctx.CrimeRushSpriteIdentity,registry=ctx.CrimeRushSpriteRegistry;
+ const manifest=new Set(ctx.CrimeRushResourceManifest);
+ assert.equal(Object.keys(registry.characters).length,15);
+ for(const kind of ['characters','vehicles','traffic'])for(const [id,entry] of Object.entries(registry[kind])){
+  assert.equal(identity.canonicalId(kind,id),id);
+  assert.equal(identity.label(kind,id),entry.label);
+  if(entry.legacyId)assert.equal(identity.canonicalId(kind,entry.legacyId),id);
+ }
+ for(const [alias,id] of Object.entries({gubernator:'governor',tosha08:'tosha','alex-tan':'alex'}))assert.equal(identity.canonicalId('characters',alias),id);
+ for(const id of ['constructor','__proto__','toString','unknown-character'])assert.equal(identity.canonicalId('characters',id),null);
+ assert.equal(identity.canonicalId('unknown','alex'),null);
+ assert.deepEqual(Object.keys(registry.characters).sort(),Object.keys(ctx.SPRITE_CATALOG.characters).sort());
+ for(const [id,poses] of Object.entries(ctx.SPRITE_CATALOG.characters))for(const role of ['man','man-front','man-side']){
+  const resource=poses[role];assert.equal(typeof resource,'string',id+'/'+role);assert.ok(manifest.has(resource),resource);
+ }
+ console.log('Character identity, compatibility and pose resource contracts OK');
+}
