@@ -102,27 +102,32 @@
     {
       "id": "t3-shestroyka",
       "from": "vehicles/t3/t3-shestroyka",
-      "to": "vehicles/models/shestroyka"
+      "to": "vehicles/models/shestroyka",
+      "status": "active-copy"
     },
     {
       "id": "t5-muniversal",
       "from": "vehicles/t5/t5-muniversal",
-      "to": "vehicles/models/muniversal"
+      "to": "vehicles/models/muniversal",
+      "status": "active-copy"
     },
     {
       "id": "t6-zazik",
       "from": "vehicles/t6/t6-zazik",
-      "to": "vehicles/models/zazik"
+      "to": "vehicles/models/zazik",
+      "status": "active-copy"
     },
     {
       "id": "trfc-bychok",
       "from": "vehicles/trfc/trfc-bychok",
-      "to": "vehicles/models/bychok"
+      "to": "vehicles/models/bychok",
+      "status": "active-copy"
     },
     {
       "id": "t3-solyanka",
       "from": "vehicles/t3/t3-solyanka",
-      "to": "vehicles/models/solyanka"
+      "to": "vehicles/models/solyanka",
+      "status": "active-copy"
     }
   ]
 }

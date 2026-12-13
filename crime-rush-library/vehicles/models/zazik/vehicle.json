@@ -1,0 +1,238 @@
+{
+  "id": "t6-zazik",
+  "title": "Зазик",
+  "manifest": "vehicles/models/zazik/artwork.json",
+  "directory": "vehicles/models/zazik/sprites",
+  "rearNose": "right",
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "type": "t6",
+  "typeVersion": 1,
+  "calibrationStatus": "draft",
+  "wheels": {
+    "retroCapScalePct": 144,
+    "design": "W03",
+    "rimColor": "#8a867b",
+    "tireStyle": "T02",
+    "front": {
+      "rimDiameterInch": 12,
+      "tireOuterDiameterMm": 480,
+      "tireWidthMm": 175,
+      "outwardOffsetMm": 0
+    },
+    "rear": {
+      "rimDiameterInch": 12,
+      "tireOuterDiameterMm": 480,
+      "tireWidthMm": 185,
+      "outwardOffsetMm": 0
+    }
+  },
+  "bodyDy": 0,
+  "views": {
+    "side-90": {
+      "wheels": [
+        {
+          "id": "FL",
+          "x": 160.414,
+          "ground": 240,
+          "face": 1,
+          "dir": 0,
+          "depth": 0,
+          "referenceRadius": 47.5
+        },
+        {
+          "id": "RL",
+          "x": 425.85,
+          "ground": 240,
+          "face": 1,
+          "dir": 0,
+          "depth": 0,
+          "referenceRadius": 47.5
+        }
+      ],
+      "brakes": [],
+      "manualArchMask": []
+    },
+    "front-00": {
+      "wheels": [
+        {
+          "id": "FR",
+          "x": 219.527,
+          "ground": 232,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "referenceRadius": 47.5
+        },
+        {
+          "id": "FL",
+          "x": 378.756,
+          "ground": 232,
+          "face": 0,
+          "dir": 1,
+          "depth": 0,
+          "referenceRadius": 47.5
+        }
+      ],
+      "brakes": [],
+      "outwardOffsetMm": -40,
+      "manualArchMask": []
+    },
+    "front-turn-01": {
+      "wheels": [
+        {
+          "id": "RL",
+          "x": 386.441,
+          "ground": 224,
+          "face": 0.12,
+          "dir": 1,
+          "depth": -1,
+          "referenceRadius": 40
+        },
+        {
+          "id": "FR",
+          "x": 223.656,
+          "ground": 235.2,
+          "face": 0.15,
+          "dir": 1,
+          "depth": 0,
+          "referenceRadius": 47.5
+        },
+        {
+          "id": "FL",
+          "x": 359.828,
+          "ground": 232.1,
+          "face": 0.15,
+          "dir": 1,
+          "depth": 0,
+          "referenceRadius": 47.5
+        }
+      ],
+      "brakes": [],
+      "manualArchMask": []
+    },
+    "rear-00": {
+      "wheels": [
+        {
+          "id": "RR",
+          "x": 223.983,
+          "ground": 233,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "referenceRadius": 47.5
+        },
+        {
+          "id": "RL",
+          "x": 372.133,
+          "ground": 233,
+          "face": 0,
+          "dir": 1,
+          "depth": 0,
+          "referenceRadius": 47.5
+        }
+      ],
+      "brakes": [],
+      "outwardOffsetMm": -40,
+      "manualArchMask": [],
+      "plateRect": [
+        275,
+        155,
+        54,
+        21
+      ]
+    },
+    "rear-turn-01": {
+      "wheels": [
+        {
+          "id": "FL",
+          "x": 387.3,
+          "ground": 221,
+          "face": 0.12,
+          "dir": 1,
+          "depth": -1,
+          "referenceRadius": 40
+        },
+        {
+          "id": "RR",
+          "x": 228.766,
+          "ground": 232.7,
+          "face": 0.15,
+          "dir": 1,
+          "depth": 0,
+          "referenceRadius": 47.5
+        },
+        {
+          "id": "RL",
+          "x": 361.423,
+          "ground": 233.3,
+          "face": 0.15,
+          "dir": 1,
+          "depth": 0,
+          "referenceRadius": 47.5
+        }
+      ],
+      "brakes": [],
+      "manualArchMask": [],
+      "plateRect": [
+        257,
+        156,
+        52,
+        19
+      ]
+    }
+  },
+  "suspension": {
+    "referenceDiameterMm": 600,
+    "loweringMm": 32
+  },
+  "maxSpeedKmh": 110,
+  "personalPlate": "3A33IK",
+  "engineTone": "classic",
+  "lighting": {
+    "schemaVersion": 1,
+    "rearRedSource": "views.brakes",
+    "views": {
+      "side-90": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "front-00": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "front-turn-01": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "rear-00": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      },
+      "rear-turn-01": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [],
+        "turnRight": [],
+        "reverse": []
+      }
+    }
+  }
+}

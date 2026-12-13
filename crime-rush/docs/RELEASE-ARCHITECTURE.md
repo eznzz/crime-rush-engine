@@ -12,7 +12,7 @@ Run `python3 tools/audit-resources.py --check --output /tmp/resource-audit.json`
 
 B: prove each removal against active engine, compatibility and shared consumers; retain waterfront and original artwork needed by tools. C: migrate 21 model directories into vehicles/models/<stable-name>/, one shared T1 rendering/geometry contract; preserve per-model passport and role flags, calibration, physics and original hashes; alias old IDs without collisions with legacy IDs. D: stable unversioned paths/labels, versions only in metadata and release tags; preserve old links via compatibility mapping as needed. E: retire historical packs/modules only after replacement and dependency proof. F: reconcile current.md, README, ROADMAP and standards with actual runtime. G: build and test standalone engine/library archives; frozen game uses its frozen source tree. H: full CI, real mobile, six-minute mission, owner visual acceptance, exact MAIN and Pages verification; release tagging/publication only after gates.
 
-Frozen paths stance-rush/ and final-games/stance-rush/ must not be modified. This PR changes no runtime or binary assets. Existing CI coverage must not be reduced. No automatic deletion or Stable version bump.
+Frozen paths stance-rush/ and final-games/stance-rush/ must not be modified. Runtime changes are staged behind regression gates; original binary artwork bytes remain protected. Existing CI coverage must not be reduced. No automatic deletion or Stable version bump.
 
 ### D — first presentation cleanup
 
@@ -45,3 +45,7 @@ ENGINE SpriteLibrary retains its existing public API, per-store in-flight dedupl
 ## C.4–C.6 — Physical migration prerequisites
 
 Resource audit compares baseline and HEAD visual Git blob IDs across the entire LIBRARY, permitting byte-identical relocation while rejecting loss of original visual bytes and changes to protected paths. This is a conservative migration gate; later intentional removals require separately reviewed policy changes and dependency evidence. It does not certify dynamic or frozen consumers of relocated assets. The collision-free vehicles/migration-map.json covers 21 native models with stable destination directory names and retains current runtime IDs. Architecture tests check map coverage and registry consistency. Status remains planned-not-applied: no binary paths have moved. Physical migration requires full tree access, consumer updates, manifest updates, and exact HEAD CI.
+
+## C.8–C.10 — Canonical vehicle storage activation
+
+All 21 native models now resolve through vehicles/models/<stable-name>/. Original historical paths remain as compatibility copies during consumer verification; this is not cleanup completion. Each new directory contains its original five artwork blobs and artwork manifest, with passport path references updated only. Runtime IDs, type metadata, physics and capability policy are unchanged. The migration map records active-copy per model; removal requires verified consumer and packaging coverage. Exact HEAD CI and physical visual acceptance remain required.
