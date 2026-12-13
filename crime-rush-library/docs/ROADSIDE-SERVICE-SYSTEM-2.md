@@ -192,3 +192,6 @@ Separate speed limit from general interaction context: native apron speed applie
 
 ## 5E.19 — shorter planted separator
 Reduce native edge island length to 70% of its previous station-relative length, symmetrically around the original center. The physical collision and guidance footprint use the same shortened geometry. Use one lamp at the exact island center; retain width, grass, height, speed boundary and all service markings. CI and visual acceptance pending.
+
+## 5E.20 — intent-based curb guidance, no native apron speed cap
+Observe explicit steering input up to 400 units before the island. Persist the selected side for the current site/direction until explicit steering reversal before the solid nose; preserve nearest safe path for neutral approaches. Swept collision remains authoritative; if longitudinal travel is constrained, reduce speed progressively. Remove native Roadside 20 km/h cap from all five configurations; ordinary vehicle/route limits, stop-to-interact and legacy fixtures remain. No island geometry changes. CI and manual review pending.
