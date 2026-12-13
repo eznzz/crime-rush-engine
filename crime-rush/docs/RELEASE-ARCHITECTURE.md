@@ -85,3 +85,7 @@ Wheel raster and vehicle ZIP helpers now have neutral entry points under engine/
 ## E.5/G.3 — Source archive separation and neutral Garage bootstrap
 
 ENGINE and LIBRARY runtime ZIPs exclude the 32 nested source ZIPs; the separate SOURCES package retains their exact bytes and LICENSE. The release verifier checks membership and SHA256 for all three packages, and extracted ENGINE browser smoke remains mandatory. Repository source ZIPs, registered PNGs and frozen game packaging are unchanged. Garage now uses engine/vehicles/garage-preview.js and the neutral wheel helper; the historical entry remains compatible. Prior HEAD 67971598 passed full CI. Fresh CI is required; archive separation does not prove all optional source materials are unused.
+
+## E.6 — Canonical Vehicle Renderer activation
+
+Drive, Scene Lab, Vehicle Lab and the dynamic Garage loader now use engine/vehicles/renderer.js. The renderer exposes CrimeRushVehicleRenderer and the identical historical browser alias CrimeRushT1R13Drive. Runtime and native workspace prefer the neutral API with mixed-cache fallback. The original R13 script remains a compatibility copy; CI enforces source equality after relative CommonJS import normalization. No numerical calibration, physics, artwork, view or passport changes. Historical CommonJS consumers remain supported. Prior HEAD 81ebb40d passed full CI, including split ENGINE/LIBRARY/SOURCES verification. Fresh CI is required; physical retirement of historical copies is not yet authorized.

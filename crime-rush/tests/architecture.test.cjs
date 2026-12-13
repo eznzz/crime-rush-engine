@@ -96,7 +96,7 @@ console.log('Historical LAB routes and shared workspace contract OK');
 // Native workspace does not bootstrap the historical compositor; the shared ZIP API retains its old alias.
 {const source=read('crime-rush/vehicle-lab/index.html');
  assert.doesNotMatch(source,/t1-r11\/(?:calibration|render)\.js/);
- assert.match(source,/t1-r13\/drive-preview\.js/);
+ assert.match(source,/engine\/vehicles\/renderer\.js/);
  const context=vm.createContext({TextEncoder,TextDecoder,Uint8Array,Uint32Array,DataView,Map,Blob});
  vm.runInContext(read('crime-rush/engine/vehicles/vehicle-zip.js'),context);
  assert.equal(context.CrimeRushVehicleZip,context.T1Zip);
@@ -119,3 +119,17 @@ assert.match(read('crime-rush/vehicle-lab/index.html'),/engine\/vehicles\/vehicl
 assert.match(read('crime-rush/modules/garage/index.html'),/engine\/vehicles\/garage-preview\.js/);
 assert.match(read('crime-rush/engine/vehicles/garage-preview.js'),/\['side-wheels\.js','CrimeRushSideWheels'\]/);
 assert.doesNotMatch(read('crime-rush/engine/vehicles/garage-preview.js'),/t1-r11\//);
+
+// Canonical renderer and historical entry point must differ only in relative CommonJS imports.
+{
+ const old=read('crime-rush/engine/vehicles/t1-r13/drive-preview.js');
+ const canonical=read('crime-rush/engine/vehicles/renderer.js');
+ assert.equal(canonical,old.replace("require('../../../../crime-rush-library/vehicles/catalog.js')","require('../../../crime-rush-library/vehicles/catalog.js')").replace(/require\('\.\.\/([^']+)'\)/g,"require('./$1')"));
+ for(const file of ['modules/drive/index.html','scene-lab/index.html','vehicle-lab/index.html']){
+  const source=read('crime-rush/'+file);assert.match(source,/engine\/vehicles\/renderer\.js/,file);assert.doesNotMatch(source,/t1-r13\/drive-preview\.js/,file);
+ }
+ const context=vm.createContext({}); // Runtime behavior remains covered by the native browser suites.
+ assert.match(canonical,/root\.CrimeRushVehicleRenderer=api;root\.CrimeRushT1R13Drive=api;/);
+ const R=require('../engine/vehicles/renderer.js'),L=require('../engine/vehicles/t1-r13/drive-preview.js');
+ assert.deepEqual(Object.keys(R).sort(),Object.keys(L).sort());assert.equal(typeof R.createInstance,'function');
+}
