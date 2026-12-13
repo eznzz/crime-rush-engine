@@ -32,7 +32,7 @@ async function start(){
   engine=root.CrimeRushEngine.create({canvas:cv,library:new URL('../../../crime-rush-library/',location.href),clock:{step:1/60,maxFrame:8/60,maxSteps:8,renderInterval:1000/60-1,onError:e=>{reportDriveError(e);root.FailrunLoading?.fail('Ошибка отрисовки сцены: '+e.message);}},adapter:()=>({
    update:dt=>{
     const mark=performance.now();if(root.CrimeRushOrientation?.blocked()!==true)visualDelta+=dt;
-    if(root.CrimeRushOrientation?.blocked()!==true&&root.CrimeRushRoadLab.moving()&&!gameOver){
+    if(root.CrimeRushOrientation?.blocked()!==true&&root.CrimeRushRoadLab.moving()&&!gameOver&&!root.CrimeRushRoadsideLive?.blocksInput()){
      prepareRoadFrame();DriveCrossroads.prepareFrame(distance-3000,distance+FOG_DEPTH+4000);
      const experimental=root.CrimeRushDrivingLab.active()&&root.CrimeRushRoadLab.driveMode()==='manual';
      const command=root.CrimeRushDriveInput.sample(),suspensionStep=beginSuspensionStep(experimental);
@@ -47,6 +47,7 @@ async function start(){
    render:f=>{
     const mark=performance.now(),interval=lastRender===null?0:f.now-lastRender;lastRender=f.now;root.CrimeRushPerformance?.begin();
     prepareRoadFrame();DriveCrossroads.prepareFrame(distance-3000,distance+FOG_DEPTH+4000);
+    root.CrimeRushRoadsideLive?.update();
     if(paused)CrimeRushSystems.clearWarnings();DriveHUD.update(driveVelocity);c.imageSmoothingEnabled=false;
     if(racing(Math.min(.05,visualDelta)))root.FailrunLoading?.ready();
     root.CrimeRushPerformance?.record(interval,simulationMs,performance.now()-mark,suspensionMs);simulationMs=0;suspensionMs=0;visualDelta=0;

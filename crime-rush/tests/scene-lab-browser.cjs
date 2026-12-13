@@ -28,12 +28,51 @@ for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-bi
  await page.waitForFunction(type=>{try{return JSON.parse(document.getElementById('details').textContent).configuration===type&&!document.getElementById('status').textContent.includes('Ошибка');}catch(e){return false;}},type,{timeout:30000});
  const info=await readRoadside();const expected=type==='service-only'?0:type.endsWith('big')?2:1;
  assert.equal(info.station?.islands.length??0,expected);assert.equal(info.station?.bollards.length??0,expected*4);
- assert.equal(info.station?.pumps.length??0,expected*2);assert.equal(info.zones.length,type.startsWith('fuel-service-')?2:1);assert.ok(info.decor.items.length>=3);assert.ok(info.decor.items.some(b=>b.car));assert.ok(info.decor.items.some(b=>b.ground==='green'));assert.ok(info.decor.items.some(b=>b.key==='motorway-lamp-single'));assert.equal(await page.locator('#position option[value="service"]').isDisabled(),info.zones.length<2);
+ assert.equal(info.station?.pumps.length??0,expected*2);assert.equal(info.zones.length,type.startsWith('fuel-service-')?2:1);assert.ok(info.decor.items.length>=3);assert.ok(info.decor.items.some(b=>b.car));assert.equal(info.gardens.length,type.endsWith('small')?2:0);assert.ok(info.parking.length>0);assert.ok(info.decor.items.some(b=>b.ground==='green'));assert.ok(info.decor.items.some(b=>b.key==='motorway-lamp-single'));assert.equal(await page.locator('#position option[value="service"]').isDisabled(),info.zones.length<2);
  await page.selectOption('#position','fuel');
  await page.waitForFunction(()=>{try{return JSON.parse(document.getElementById('details').textContent).position==='fuel';}catch(e){return false;}},{},{timeout:30000});
  assert.equal(await roadside.evaluate(()=>{prepareRoadFrame();return racing(0);}),true,'Roadside RC render '+type);
+ for(const position of type.startsWith('fuel-service-')?['fuel','service']:['fuel']){
+  await page.selectOption('#position',position);
+  await page.waitForFunction(p=>JSON.parse(document.getElementById('details').textContent).position===p,position);
+  const pose=await roadside.evaluate(()=>CrimeRushRoadsideLive.snapshot());
+  console.log('Roadside interaction pose',type,position,JSON.stringify(pose));
+  assert.ok(pose?.context.firstButton,JSON.stringify(pose));
+  const repair=type==='service-only'||position==='service';
+  assert.ok(pose.context.actions.some(a=>a.id===(repair?'repair':'refuel')&&a.enabled));
+  // Scroll the actual parent document, not the non-scrollable embedded Drive.
+  const scene=page.locator('#scene');
+  await scene.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+  const prompt=roadside.locator('#roadsideMenu');
+  await prompt.waitFor({state:'visible',timeout:15000});
+  const geometry=await page.evaluate(()=>{
+   const f=document.getElementById('scene'),w=f.contentWindow,b=w.document.getElementById('roadsideMenu'),r=f.getBoundingClientRect(),p=b.getBoundingClientRect(),x=p.left+p.width/2,y=p.top+p.height/2;
+   const hit=w.document.elementFromPoint(x,y),outer=document.elementFromPoint(r.left+f.clientLeft+x,r.top+f.clientTop+y);
+   return {frame:{x:r.x,y:r.y,width:r.width,height:r.height},parent:{width:innerWidth,height:innerHeight},child:{width:w.innerWidth,height:w.innerHeight},button:{x:p.x,y:p.y,width:p.width,height:p.height},inside:x>=0&&y>=0&&x<w.innerWidth&&y<w.innerHeight,hit:hit===b||b.contains(hit),outerHit:outer===f};
+  });
+  console.log('Roadside prompt geometry',type,position,JSON.stringify(geometry));
+  assert.ok(geometry.inside&&geometry.hit&&geometry.outerHit,JSON.stringify(geometry));
+  await prompt.click();
+  await roadside.locator('#roadsideDialog').waitFor({state:'visible'});
+  assert.equal(await roadside.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),true);
+  const before=await roadside.evaluate(repair=>{if(repair){CrimeRushVehicleCondition.set(3);return CrimeRushVehicleCondition.get();}CrimeRushFuel.reset();CrimeRushFuel.tick(100,0);return CrimeRushFuel.get();},repair);
+  await roadside.getByRole('button',{name:repair?'СЕРВИС':'ЗАПРАВКА',exact:true}).click();
+  await roadside.locator('#roadsideAmount').waitFor({state:'visible'});
+  await roadside.locator('#roadsideAmount').evaluate((el,n)=>{el.value=String(n);el.dispatchEvent(new Event('input',{bubbles:true}));},repair?.5:2);
+  await roadside.getByRole('button',{name:repair?'Починить':'Заправить',exact:true}).click();
+  const after=await roadside.evaluate(repair=>repair?CrimeRushVehicleCondition.get():CrimeRushFuel.get(),repair);
+  assert.ok(Math.abs(after-before-(repair?.5:2))<.011,JSON.stringify({type,position,before,after}));
+  await roadside.getByRole('button',{name:'Назад',exact:true}).click();
+  await roadside.locator('#roadsideClose').click();
+  await roadside.locator('#roadsideDialog').waitFor({state:'hidden'});
+  assert.equal(await roadside.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);
+ }
+ await page.selectOption('#position','road');
+ await page.waitForFunction(()=>JSON.parse(document.getElementById('details').textContent).position==='road');
+ assert.equal(await roadside.evaluate(()=>!!CrimeRushRoadsideLive.snapshot()?.context.firstButton),false);
+ await roadside.locator('#roadsideMenu').waitFor({state:'hidden'});
 }
-await page.selectOption('#type','fuel-service-big');await page.waitForFunction(()=>JSON.parse(document.getElementById('details').textContent).configuration==='fuel-service-big');const beforeDecor=(await readRoadside()).decor.items.length;await page.selectOption('#decorSelect','0');await page.click('#decorDelete');await page.waitForFunction(n=>JSON.parse(document.getElementById('details').textContent).decor.items.length===n,beforeDecor-1);await page.click('#decorReset');await page.waitForFunction(n=>JSON.parse(document.getElementById('details').textContent).decor.items.length===n,beforeDecor);await page.selectOption('#decorSelect','0');await page.fill('#decorY','0.5');await page.click('#decorApply');assert.match(await page.locator('#decorStatus').textContent(),/Отклонено/);assert.equal((await readRoadside()).decor.items.length,beforeDecor);
+await page.selectOption('#type','fuel-service-big');await page.waitForFunction(()=>JSON.parse(document.getElementById('details').textContent).configuration==='fuel-service-big');assert.equal(await page.locator('#decorMap').count(),0);assert.equal(await page.locator('#decorSelect').count(),0);
 await page.selectOption('#position','approach');await page.fill('#distance','1000');await page.click('#apply');
 await roadside.waitForFunction(()=>Object.entries(CrimeRushRoadsideCore.status()).some(([k,v])=>k.endsWith('/price-pylon.webp')&&v==='loaded'),{},{timeout:30000});
 assert.equal(await roadside.evaluate(()=>{prepareRoadFrame();return racing(0);}),true);

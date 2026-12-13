@@ -1,6 +1,7 @@
 /* Phase 5C: road-aligned architectural reference, not live collision geometry. */
 (function(root){'use strict';
 const S=typeof module==='object'&&module.exports?require('./service-model.js'):root.CrimeRushRoadsideService;
+const A=typeof module==='object'&&module.exports?require('../presets/motorway-assets.js'):root.CrimeRushMotorwayAssets;
 const units=Object.freeze({longitudinal:'engine-world',lateral:'road-half-width',vertical:'reference-screen-pixels-at-q1',horizonRatio:.62,nearDepth:1});
 const box=(id,world,offset,length,width,height,bottom=0,solid=true)=>Object.freeze({id,world,offset,length,width,height,bottom,solid});
 function plan(L){
@@ -12,8 +13,9 @@ function plan(L){
   for(const b of station.pumps)objects.push(box(b.id,b.world,b.offset,b.length,b.width,station.pumpHeight,station.foundationHeight));
   for(const b of station.bollards)objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height,station.foundationHeight));
   const b=L.buildings.shop,h=station.foundationHeight*.05;if(L.release)objects.push(box('foundation-shop',b.world,b.offset,b.length+.8,b.width+.012,h,0,false));objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height,h));
-  if(L.release)objects.push(box('foundation-pylon',L.site.start-135,1.05,22,.30,station.foundationHeight,0,false));objects.push(box('pylon',L.site.start-(L.release?135:65),L.release?1.05:.75,12,.20,250,station.foundationHeight));
+  const pylon=L.release?A.integrationPylon(L.site):{world:L.site.start-65,offset:.75,halfWidth:.12};if(L.release)objects.push(box('foundation-pylon',pylon.world,pylon.offset,22,pylon.halfWidth*2,station.foundationHeight,0,false));objects.push(box('pylon',pylon.world,pylon.offset,12,.20,250,station.foundationHeight));
  }
+ for(const b of L.gardens??[])objects.push(box('foundation-'+b.id,b.world,b.offset,b.length,b.width,b.height,0,false));
  if(c.hasService){const b=L.buildings.garage;objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height));}
  return Object.freeze({configuration:c,objects:Object.freeze(objects),zones:L.zones,parking:L.parking,site:L.site});
 }

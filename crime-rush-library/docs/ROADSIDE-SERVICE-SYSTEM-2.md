@@ -114,3 +114,18 @@ Native concrete top is a single octagonal polygon, each solid face filled withou
 
 ## 5E.6C.6 — Owner parking reference and green verge
 Parking targets: six for big combined, four big fuel, three small combined, two others; exact count conditional on valid footprint. Reference entrance, shop flank, stepped exit parking; no moving traffic. Green verge editor extends 1.25 road-half-width units beyond plateau; vegetation, fences and lamps only in verified outside-apron zone. Cars stay on pavement. Tall lamp/tree sprite proportions no longer limited by narrow ground footprint; visual scale and orientation remain acceptance items. No new source art.
+
+## 5E.6C.7 — Parking, Patio and Small gardens
+Removed nonfunctional placement UI and custom scene input, retained geometry calibration and diagnostic JSON. Separate reserved parking rows, open-ended shared markings instead of per-car rectangles. Service-only truck/vehicle rows on both sides and one front space subject to clearance. Cafe tables use provisional Canvas2D art; count conditional on available pavement. Small stations receive two raised green islands aligned with shop, with library trees/flowers/fence pieces, physical footprint. Combined small station uses the shorter gap between shop and garage. Visual acceptance and exact occupancy pending. No source textures changed.
+
+## 5E.6C.8 — Site integration contract
+Native/candidate placement uses shared relative road-edge envelope. Pylon anchor .46 instead of 1.05, foundation width .24, same longitudinal position. Sightline ahead of pylon blends over 320 world units. Apron exclusion follows actual width with smooth edge buffer; same side only. Existing vegetation shifts outward by footprint intrusion rather than clearing entire region; nonvegetation intruders omitted. Power spans and pole anchors checked together, town wires and rural fences checked. Original terrain palette unchanged. Other side and distant background retained. Candidate-only; normal legacy runtime unchanged until live migration. Visual acceptance required; wall modules and safety signage retain existing stricter policies.
+
+## 5E.7A — Context interaction preview
+HUD-relative transparent BeetlePixel button with upward pixel arrow; native selected layout is the interaction authority in Scene Lab. Menu sections only from stopped marker context. Fuel amount is clamped to missing capacity; repair is clamped to missing condition in native half-heart increments. Shop catalog is a placeholder, no prices or economy. Modal blocks lab motion as well as mission input. Close/back do not service the vehicle. Existing opt-in mission scope retained; no default live migration. Fixed road-model VM regression by safe geometry fallback.
+
+5E.7A correction: interaction uses the same fixed world-space vehicle envelope as roadside swept collision, not projected sprite width. Native lab exposes authoritative roadside pose; no threshold reduction. Browser logs pose, overlap and clearance and verifies partial refuel/repair and road-side prompt hiding. Full CI pending.
+
+
+## 5E.7A — Native interaction reliability follow-up
+The native road-preview clock updates the shared interaction controller and blocks motion during its dialog. Native lab prompt uses a viewport overlay outside the hidden HUD. Scene viewport has a bounded explicit height and precedes collapsed calibration controls; editor seeks reset stale dialogs and refresh context. Input adapter rejects driving commands while a service modal is open. Browser regression checks the real iframe and button hit targets, performs unforced clicks, and exercises partial fuel and repair at both combined-site service zones. Full CI and owner acceptance remain required.
