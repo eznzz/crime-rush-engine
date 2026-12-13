@@ -14,6 +14,7 @@ function plan(L){
   const b=L.buildings.shop,h=station.foundationHeight*.05;if(L.release)objects.push(box('foundation-shop',b.world,b.offset,b.length+.8,b.width+.012,h,0,false));objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height,h));
   if(L.release)objects.push(box('foundation-pylon',L.site.start-135,1.05,22,.30,station.foundationHeight,0,false));objects.push(box('pylon',L.site.start-(L.release?135:65),L.release?1.05:.75,12,.20,250,station.foundationHeight));
  }
+ for(const b of L.gardens??[])objects.push(box('foundation-'+b.id,b.world,b.offset,b.length,b.width,b.height,0,false));
  if(c.hasService){const b=L.buildings.garage;objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height));}
  return Object.freeze({configuration:c,objects:Object.freeze(objects),zones:L.zones,parking:L.parking,site:L.site});
 }

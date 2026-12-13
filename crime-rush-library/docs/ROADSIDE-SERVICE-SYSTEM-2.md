@@ -114,3 +114,6 @@ Native concrete top is a single octagonal polygon, each solid face filled withou
 
 ## 5E.6C.6 — Owner parking reference and green verge
 Parking targets: six for big combined, four big fuel, three small combined, two others; exact count conditional on valid footprint. Reference entrance, shop flank, stepped exit parking; no moving traffic. Green verge editor extends 1.25 road-half-width units beyond plateau; vegetation, fences and lamps only in verified outside-apron zone. Cars stay on pavement. Tall lamp/tree sprite proportions no longer limited by narrow ground footprint; visual scale and orientation remain acceptance items. No new source art.
+
+## 5E.6C.7 — Parking, Patio and Small gardens
+Removed nonfunctional placement UI and custom scene input, retained geometry calibration and diagnostic JSON. Separate reserved parking rows, open-ended shared markings instead of per-car rectangles. Service-only truck/vehicle rows on both sides and one front space subject to clearance. Cafe tables use provisional Canvas2D art; count conditional on available pavement. Small stations receive two raised green islands aligned with shop, with library trees/flowers/fence pieces, physical footprint. Combined small station uses the shorter gap between shop and garage. Visual acceptance and exact occupancy pending. No source textures changed.
