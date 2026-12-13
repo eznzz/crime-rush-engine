@@ -12,12 +12,21 @@ function shade(b,f){const top=f==='roof',side=f==='near'||f==='outer';if(b.id===
 // R.faces outward winding projects to positive signed area on visible faces.
 // Screen y increases downward.
 function visible(face,tri){const [a,b,c]=tri,area=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);return area>1e-7;}
+function groundPolygon(c,frame,points,color){const pts=R.clipNear(points,frame.distance,frame.nearDepth??R.units.nearDepth);if(pts.length<3)return;const projected=pts.map(p=>R.point(p,frame));c.fillStyle=color;c.beginPath();projected.forEach((v,i)=>i?c.lineTo(v.x,v.y):c.moveTo(v.x,v.y));c.closePath();c.fill();}
+function footprint(w,o,l,r){return [[w-l,o-r,0],[w+l,o-r,0],[w+l,o+r,0],[w-l,o+r,0]];}
+// All ground overlays execute before the depth-sorted objects and car.
+function drawGroundDetails(c,L,frame){c.save();try{const roof=L.station;if(roof){for(let i=0;i<5;i++){const t=1-i/4;groundPolygon(c,frame,footprint(roof.world,roof.offset,roof.length/2+18*t,roof.width/2+.06*t),'rgba(22,27,32,.031)');}}for(const b of [...(roof?[...roof.pumps,...roof.supports]:[]),...[L.buildings.shop,L.buildings.garage].filter(Boolean)]){for(let i=0;i<3;i++){const t=1-i/2;groundPolygon(c,frame,footprint(b.world,b.offset,b.length/2+9*t,b.width/2+.035*t),'rgba(20,25,30,.065)');}}
+// Ground paint in world coordinates: no screen-space width or baked markings.
+const stripe=(a,b,l,r,color='#b9bbae')=>groundPolygon(c,frame,[[a,l,0],[b,l,0],[b,r,0],[a,r,0]],color);for(let w=L.split+12;w+20<L.join;w+=46)stripe(w,w+20,.494,.506);for(const z of L.zones){const a=z.world-z.halfLength,b=z.world+z.halfLength,l=z.offset-z.halfWidth,r=z.offset+z.halfWidth,color=z.id==='fuel-stop'?'#d9b95b':'#e0e0ce';stripe(a,b,l,l+.012,color);stripe(a,b,r-.012,r,color);stripe(a,a+2,l,r,color);stripe(b-2,b,l,r,color);}for(const p of L.parking){const a=p.world-29,b=p.world+29,l=p.offset-.22,r=p.offset+.22;if([a,b].every(w=>L.width(w)>=r)){stripe(a,b,l,l+.012);stripe(a,b,r-.012,r);stripe(a,a+2,l,r);stripe(b-2,b,l,r);}}
+// Direction arrows centered in the unobstructed transit lane.
+for(const w of [L.split+35,L.join-35]){groundPolygon(c,frame,[[w-12,.23,0],[w+3,.23,0],[w+3,.17,0],[w+17,.25,0],[w+3,.33,0],[w+3,.27,0],[w-12,.27,0]],'#b9bbae');}
+}finally{c.restore();}}
 function queueCore(c,queue,L,frame,W){const plan=R.plan(L),near=frame.nearDepth??R.units.nearDepth;for(const b of plan.objects){if(b.id==='pylon')continue;if(b.world+b.length/2<frame.distance+near||b.world-b.length/2>2600+frame.distance)continue;
  // Pump uses the same face projection as every other core object.
  // Geometry-only fallback stays visible if candidate WebP is not uploaded.
  for(const face of R.faces(b)){if(face.id==='underside'&&b.bottom===0)continue;const ts=T.mesh(face,frame,4).filter(t=>visible(face.id,t)&&(frame.nativeViewport||!(t.every(v=>v.x<0)||t.every(v=>v.x>W))));if(!ts.length)continue;const file=frame.assetPack==='hd-v3-candidate'?candidateFileFor(b,face.id,L):fileFor(b,face.id),im=frame.surfaceTest?surfaceTexture(face.id):texture(file),color=frame.surfaceTest?surfaceColors[face.id]:shade(b,face.id);
- for(const tri of ts){const depth=tri.reduce((n,v)=>n+v.z,0)/3;queue(depth,()=>{c.save();try{if(im){T.drawTriangle(c,im,tri);}else{c.fillStyle=color;c.beginPath();tri.forEach((v,i)=>i?c.lineTo(v.x,v.y):c.moveTo(v.x,v.y));c.closePath();c.fill();}}finally{c.restore();}},2);}
+ for(const tri of ts){const depth=tri.reduce((n,v)=>n+v.z,0)/3;queue(depth,()=>{c.save();try{if(im){T.drawTriangle(c,im,tri);if(frame.assetPack==='hd-v3-candidate'&&!frame.surfaceTest&&b.id==='canopy'&&face.id==='underside'){c.fillStyle='rgba(20,25,30,.10)';c.beginPath();tri.forEach((v,i)=>i?c.lineTo(v.x,v.y):c.moveTo(v.x,v.y));c.closePath();c.fill();}}else{c.fillStyle=color;c.beginPath();tri.forEach((v,i)=>i?c.lineTo(v.x,v.y):c.moveTo(v.x,v.y));c.closePath();c.fill();}}finally{c.restore();}},2);}
  }
 }}
-const api=Object.freeze({queueCore,fileFor,candidateFileFor,visible,status:()=>Object.fromEntries([...images].map(([k,v])=>[k,v.complete?(v.naturalWidth?'loaded':'missing'):'loading']))});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideCore=api;
+const api=Object.freeze({queueCore,drawGroundDetails,fileFor,candidateFileFor,visible,status:()=>Object.fromEntries([...images].map(([k,v])=>[k,v.complete?(v.naturalWidth?'loaded':'missing'):'loading']))});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideCore=api;
 })(globalThis);

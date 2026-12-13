@@ -41,7 +41,7 @@ function layout(site,overrides=null){
  const stop=Object.freeze({world:zones[0].world,offset:target,action:fuel?'refuel':'repair'});
  const parking=Object.freeze((configuration.shopType==='big'?[]:fuel?[-200,310]:[-160,160]).map(delta=>Object.freeze({world:site.world+delta,offset:fullWidth-.32})));
  const obstacles=Object.freeze([...(station?[...station.pumps,...station.supports].map(b=>({id:b.primary?'fixed-equipment':b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})):[]),...[buildings.shop,buildings.garage].filter(Boolean).map(b=>({id:b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})),...parking.map((s,i)=>({id:'parking-'+i,...s,halfLength:26,halfWidth:.20}))].map(Object.freeze));
- return Object.freeze({site:Object.freeze(area),configuration,zones,fuel,station,buildings,calibration,fullWidth,split,join,stop,parking,obstacles,offset,maneuverWidth,maneuverEdge:world=>Math.min(maneuverWidth,width(world)+.22),width,actions:Object.freeze([...new Set(zones.flatMap(z=>z.actions))])});
+ return Object.freeze({site:Object.freeze(area),configuration,zones,fuel,station,buildings,calibration,fullWidth,split,join,stop,parking,obstacles,offset,maneuverWidth,maneuverEdge:world=>maneuverWidth*smooth(Math.min((world-start)/p.taper,(end-world)/p.taper)),width,actions:Object.freeze([...new Set(zones.flatMap(z=>z.actions))])});
 }
 function inside(L,world,offset){return Number.isFinite(world)&&Number.isFinite(offset)&&world>L.site.start&&world<L.site.end&&offset>0&&offset<=L.maneuverEdge(world);}
 function clear(L,world,offset,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth){
