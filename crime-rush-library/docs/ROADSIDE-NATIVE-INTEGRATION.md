@@ -54,3 +54,6 @@ Owner approved implementation. Site discovery, signs, access and reservation ext
 
 ## 5E.9B — first native runtime connection
 Corrected site-index global dependency resolution exposed by VM unit test. Normal native missions now opt into HD v3 by default without Roadside query flags. Renderer, service context and swept collision share cached owner-calibrated release layout; native mission collision and camera zoom enabled. Non-native historical test modes remain isolated for now. CI and actual mission approach/exit, reverse, cleanup of compatibility scripts and final asset audit pending. Do not merge yet.
+
+## 5E.9B — active bootstrap cleanup
+Removed the old pickup scripts from Drive HTML, migrated remaining known road-object/event callers, consolidated fuel/service site queries and removed dependency on the old whole-station sprite for route-transition station rendering. Browser-only URL query detection restored for headless model tests. Native mission browser asserts mandatory release, absence of old pickup globals, and shared layout identity. Historical inert adapter files retained until repository-wide references are verified; non-native compatibility previews remain. Actual manual approach/exit, reverse, all CI and subsequent territory/LAB redesign remain pending.
