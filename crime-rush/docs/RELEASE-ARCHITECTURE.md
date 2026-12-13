@@ -29,3 +29,7 @@ First test corrections: touch-guard cache token is no longer fixed; resource man
 ## C.1–C.3 — Native catalog preparation
 
 Explicit compatibilityAliases preserve the two historical native IDs and avoid inherited object keys. Native storage directories are explicit metadata for all 21 models, independent of type; existing physical paths and model IDs are unchanged. Catalog-driven architecture tests enumerate native and calibration models, resolve passport/artwork/body resources against the shared manifest, and guard roster size, mission/traffic capabilities and historical aliases. New HEAD CI is required; no physical migration or deletion yet.
+
+## D.1 — Roadside asset pack contract
+
+Core renderer exports active and compatibility pack IDs and a shared active-pack predicate. Native environment consumes that contract; active face and pump-number textures use one path builder. Existing physical pack directories and historical IDs remain unchanged. Architecture tests resolve face mappings for both shop sizes against registered files. No geometry, physics, artwork or legacy pack deletion is intended. The manifest's historical candidate status and remaining direct consumers must be reconciled before moving assets. CI for this checkpoint is required.
