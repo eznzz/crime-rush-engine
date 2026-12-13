@@ -320,6 +320,7 @@ def main():
     parser.add_argument("--check",action="store_true",help="Fail only on missing manifest entries or lost waterfront asset")
     args=parser.parse_args()
     report=build()
+    report["retired_runtime_aliases"] = [{"path": rel(p), "alias": alias} for base in (ROOT/"crime-rush", LIB) for p in files(base) if p.suffix in {".js", ".html"} and "tests" not in p.relative_to(base).parts for alias in sorted(set(re.findall(r"\b(?:CrimeRushT1R13Drive|CrimeRushR13Workspace|T1Zip)\b", p.read_text(encoding="utf-8", errors="replace"))))]
     report["retired_project_paths"] = [name for name in ("stance-rush", "final-games") if (ROOT/name).exists()]
     if args.baseline:
         # Protect original visual bytes even when canonical storage paths change.
@@ -360,7 +361,7 @@ def main():
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k not in {"assets", "dynamic_sites_review", "source_archive_inventory", "import_edges", "legacy_import_edges"}},ensure_ascii=False,indent=2))
-    if args.check and (report["retired_project_paths"] or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["module_retirement_errors"] or report["archive_errors"] or report["retired_paths"] or report["canonical_missing"] or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
+    if args.check and (report["retired_project_paths"] or report["retired_runtime_aliases"] or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["module_retirement_errors"] or report["archive_errors"] or report["retired_paths"] or report["canonical_missing"] or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
         raise SystemExit(1)
 if __name__=="__main__":
     main()

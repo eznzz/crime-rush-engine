@@ -93,13 +93,13 @@ for(const file of ['vehicle-lab/index.html','scene-lab/driving/index.html']){
 }
 console.log('Historical LAB routes and shared workspace contract OK');
 
-// Native workspace does not bootstrap the historical compositor; the shared ZIP API retains its old alias.
+// Native workspace does not bootstrap the historical compositor; the shared ZIP API exposes only its canonical name.
 {const source=read('crime-rush/vehicle-lab/index.html');
  assert.doesNotMatch(source,/t1-r11\/(?:calibration|render)\.js/);
  assert.match(source,/engine\/vehicles\/renderer\.js/);
  const context=vm.createContext({TextEncoder,TextDecoder,Uint8Array,Uint32Array,DataView,Map,Blob});
  vm.runInContext(read('crime-rush/engine/vehicles/vehicle-zip.js'),context);
- assert.equal(context.CrimeRushVehicleZip,context.T1Zip);
+ assert.equal(context.T1Zip,undefined);
  assert.equal(typeof context.CrimeRushVehicleZip.unpack,'function');
  assert.equal(typeof context.CrimeRushVehicleZip.pack,'function');
 }
@@ -120,7 +120,7 @@ assert.match(read('crime-rush/modules/garage/index.html'),/engine\/vehicles\/gar
 assert.match(read('crime-rush/engine/vehicles/garage-preview.js'),/\['side-wheels\.js','CrimeRushSideWheels'\]/);
 assert.match(read('crime-rush/engine/vehicles/garage-preview.js'),/\['renderer\.js','CrimeRushVehicleRenderer'\]/);
 const canonicalRenderer=read('crime-rush/engine/vehicles/renderer.js');
-assert.match(canonicalRenderer,/root\.CrimeRushVehicleRenderer=api;root\.CrimeRushT1R13Drive=api;/);
+assert.match(canonicalRenderer,/root\.CrimeRushVehicleRenderer=api;/);
 assert.equal(typeof require('../engine/vehicles/renderer.js').createInstance,'function');
 console.log('Nine historical implementation copies retired; canonical entry points verified');
 
@@ -145,7 +145,7 @@ assert.match(vehicleLabSource,/src="vehicle-editor\.js\?/);
 console.log('Retired Vehicle Lab editors and active Driving Lab modules verified');
 
 assert.match(read('crime-rush/scene-lab/driving/index.html'),/src="vehicle-editor\.js\?/);
-assert.match(read('crime-rush/vehicle-lab/vehicle-workspace.js'),/root\.CrimeRushVehicleWorkspace=api;root\.CrimeRushR13Workspace=api;/);
+assert.match(read('crime-rush/vehicle-lab/vehicle-workspace.js'),/root\.CrimeRushVehicleWorkspace=api;/);
 
 // Mission and Scene Lab must bootstrap the canonical runtime without the old compositor.
 for(const file of ['mission.html','scene-lab/index.html']){
@@ -155,7 +155,7 @@ for(const file of ['engine/renderer/renderer.js','modules/drive/driving-lab.js']
  const s=read('crime-rush/'+file);assert.doesNotMatch(s,/CrimeRushT1DrivePreview|CrimeRushT1R13Drive/);assert.match(s,/CrimeRushVehicleRenderer/);
 }
 
-// E.14: internal consumers use canonical exports; public aliases remain at their owners.
+// E.14: internal consumers use canonical exports; historical runtime aliases are retired.
 for(const [file,required] of [
  ['engine/vehicles/runtime.js',['CrimeRushVehicleRenderer']],
  ['vehicle-lab/vehicle-workspace.js',['CrimeRushVehicleRenderer','CrimeRushVehicleZip']],
@@ -175,3 +175,6 @@ for(const name of ['stance-rush','final-games'])assert.ok(!fs.existsSync(path.jo
 
 // Active drive and LAB consumers must not depend on historical renderer globals.
 for(const file of ['modules/drive/adapter.js','modules/drive/road-preview-runtime.js','scene-lab/driving/editor.js','scene-lab/roadside/editor.js']){const source=read('crime-rush/'+file);assert.match(source,/CrimeRushVehicleRenderer/);assert.doesNotMatch(source,/\bCrimeRushT1R13Drive\b/,file);}
+
+// E.16–E.19: no historical runtime globals anywhere in active production JS/HTML.
+for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path.join(root,dir)).filter(f=>/\.(js|html)$/.test(f)&&!f.includes('/tests/'))){assert.doesNotMatch(fs.readFileSync(file,'utf8'),/\b(?:CrimeRushT1R13Drive|CrimeRushR13Workspace|T1Zip)\b/,file);}

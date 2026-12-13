@@ -30,4 +30,4 @@ async function unpack(input){
  }
  if(cursor!==e)fail('размер каталога');return result;
 }
-const api={pack,unpack,crc};if(typeof module==='object'&&module.exports)module.exports=api;else {root.CrimeRushVehicleZip=api;root.T1Zip=api;}})(globalThis);
+const api={pack,unpack,crc};if(typeof module==='object'&&module.exports)module.exports=api;else {root.CrimeRushVehicleZip=api;}})(globalThis);

@@ -1,5 +1,5 @@
 /* Isolated R13 native experimental drive adapter. Never mutates R11 or production catalog. */
-(function(root,factory){const api=Object.freeze({...factory(root),createInstance:()=>factory(root)});if(typeof module==='object'&&module.exports)module.exports=api;else {root.CrimeRushVehicleRenderer=api;root.CrimeRushT1R13Drive=api;}})(globalThis,root=>{
+(function(root,factory){const api=Object.freeze({...factory(root),createInstance:()=>factory(root)});if(typeof module==='object'&&module.exports)module.exports=api;else {root.CrimeRushVehicleRenderer=api;}})(globalThis,root=>{
 'use strict';
 const registry=typeof module==='object'&&module.exports?require('../../../crime-rush-library/vehicles/catalog.js').unified:root.CrimeRushVehicleRegistry;
 const W=typeof module==='object'&&module.exports?require('./wheel-runtime.js'):root.CrimeRushWheelRuntime;
