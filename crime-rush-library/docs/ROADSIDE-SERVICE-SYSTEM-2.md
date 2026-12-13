@@ -207,3 +207,6 @@ Supersedes 5E.20's removal of the native cap. Apply 25 km/h to the facility-side
 
 ## 5E.24 — painted safety island and two nominal routes
 Remove the raised edge island, lamp and grass, all island/equipment automatic steering and intent state. Replace with white diagonal hatching and outline at road surface, no collision footprint. Restore native through center .350 and service center .795 within existing 1.12 corridor; .350 chosen to maintain 0.30 half-width clearance without the physical separator. Keep solid pump/support/building collisions and 25 km/h facility cap beyond .23 (road-side shoulder unaffected). Preserve legacy routes and service menu. Replace superseded island/auto-guidance tests with crossing, both routes, service and speed regressions. CI and manual acceptance pending.
+
+## 5E.25 — safety marking length
+For fuel complexes, derive the longitudinal extent from the outer faces of the first and last pumps (including their physical length), multiply by 1.15 and center on that extent. Extend 7.5% of the pump span at either end. Default calibration: 168 × 1.15 = 193.2 world units. Service Only has no pumps and retains its previous 140-unit marking. Width, flat paint, collision-free status, routes and speed limits unchanged.
