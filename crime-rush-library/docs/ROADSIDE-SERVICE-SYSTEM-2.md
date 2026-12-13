@@ -180,3 +180,6 @@ Supersedes separate repair-stop rules in earlier sections. Native release has ex
 
 ## 5E.15 — wide passage and grounded lamps
 Native single shared passage: maneuver width 1.12, through reference .66, service .795. Island width .11 at .285, collision only against footprints with escape from existing overlap permitted. Lamp base anchored by opaque bottom pixels rather than sprite center; height 245. Remove all parking paint; retain parked vehicles. Service Only visible stop 157.5 × .54; activation 189 × .648 (+50% from previous). CI and actual free driving review pending.
+
+## 5E.16 — curb guidance
+Before either end of the edge island, guide a threatened vehicle toward the nearest side with a bounded lateral shift proportional to travel. Keep longitudinal movement when the swept footprint is free; if blocked, allow lateral clearance without advancing into the obstacle. Steering collision retains the previous safe lateral pose. No teleport through the curb, no bounce. Other solid objects retain normal collision. Native LAB and missions share the helper. Unit tests cover approach from both longitudinal directions and multiple lateral offsets; actual driving and CI pending.
