@@ -33,3 +33,7 @@ Explicit compatibilityAliases preserve the two historical native IDs and avoid i
 ## D.1 — Roadside asset pack contract
 
 Core renderer exports active and compatibility pack IDs and a shared active-pack predicate. Native environment consumes that contract; active face and pump-number textures use one path builder. Existing physical pack directories and historical IDs remain unchanged. Architecture tests resolve face mappings for both shop sizes against registered files. No geometry, physics, artwork or legacy pack deletion is intended. The manifest's historical candidate status and remaining direct consumers must be reconciled before moving assets. CI for this checkpoint is required.
+
+## D.3–D.5 — Shared sprite identity
+
+LIBRARY exposes CrimeRushSpriteIdentity for canonical and historical IDs using the existing live sprite registry. Garage persisted selections and ENGINE sprite labels consume the shared resolver. Catalog tests preserve 15 characters, their three pose roles, manifest registration and historical aliases. Unknown IDs do not become inherited object properties. This checkpoint does not change character artwork, pose calibration, cache tokens, native mission selection semantics or frozen consumers. Full CI is required on the exact new HEAD.
