@@ -42,7 +42,7 @@ function drawGroundDetails(c,L,frame){c.save();try{const roof=L.station;if(roof)
  // Each bay is painted from its actual footprint; never bridge gaps between separate rows.
  if(L.foodZone){const b=L.foodZone;groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength,b.halfWidth),'#b2ada0');groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength-3,b.halfWidth-.025),'#8f8b80');}
 
- if(L.edgeIsland){const b=L.edgeIsland;drawIsland(c,{...b,id:'foundation-edge-island',bottom:0},frame);groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength-4,b.halfWidth-.008,b.height+.05),'#687b45');}
+ if(L.safetyMarking){const b=L.safetyMarking,a=b.world-b.halfLength,z=b.world+b.halfLength,left=b.offset-b.halfWidth,right=b.offset+b.halfWidth,t=.009;for(const o of [left+t/2,right-t/2])groundPolygon(c,frame,footprint(b.world,o,b.halfLength,t/2,.04),paint);for(const w of [a+2,z-2])groundPolygon(c,frame,footprint(w,b.offset,2,b.halfWidth,.04),paint);for(let w=a+6;w+10<z-4;w+=15)groundPolygon(c,frame,[[w,left+t,.04],[w+3,left+t,.04],[w+10,right-t,.04],[w+7,right-t,.04]],paint);}
  for(const b of L.gardens??[]){drawIsland(c,{...b,id:'foundation-'+b.id,bottom:0},frame);groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength-4,b.halfWidth-.035,b.height+.05),'#687b45');}
 }finally{c.restore();}}
 function queueCore(c,queue,L,frame,W){const plan=R.plan(L),near=frame.nearDepth??R.units.nearDepth;for(const b of plan.objects){if(b.id==='pylon'&&(!L.release||frame.assetPack!=='hd-v3-candidate')||frame.groundDetails&&(b.id.startsWith('island-')||b.id.startsWith('foundation-garden-')))continue;if(b.world+b.length/2<frame.distance+near||b.world-b.length/2>2600+frame.distance)continue;

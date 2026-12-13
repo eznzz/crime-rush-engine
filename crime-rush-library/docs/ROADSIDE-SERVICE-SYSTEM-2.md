@@ -192,3 +192,21 @@ Separate speed limit from general interaction context: native apron speed applie
 
 ## 5E.19 — shorter planted separator
 Reduce native edge island length to 70% of its previous station-relative length, symmetrically around the original center. The physical collision and guidance footprint use the same shortened geometry. Use one lamp at the exact island center; retain width, grass, height, speed boundary and all service markings. CI and visual acceptance pending.
+
+## 5E.20 — intent-based curb guidance, no native apron speed cap
+Observe explicit steering input up to 400 units before the island. Persist the selected side for the current site/direction until explicit steering reversal before the solid nose; preserve nearest safe path for neutral approaches. Swept collision remains authoritative; if longitudinal travel is constrained, reduce speed progressively. Remove native Roadside 20 km/h cap from all five configurations; ordinary vehicle/route limits, stop-to-interact and legacy fixtures remain. No island geometry changes. CI and manual review pending.
+
+## 5E.21 — pump equipment corridor
+Compute safe lateral edge from actual solid pump/support/island/bollard footprints plus the current vehicle envelope. Prevent steering farther into equipment within 120 units; guide left smoothly within 160 units of equipment, retaining forward travel only if swept collision is clear. Permit departure from a boundary-only contact. No geometry, speed limit or service menu changes. Regression tests include different vehicle widths, both directions, multiple approach offsets and contact departure. CI/manual verification pending.
+
+## 5E.22 — unified native route
+Use a single nominal lateral center .750 for through travel and service stops in all five native configurations. Preserve the existing tapered access and 1.12 maneuver width. Legacy through/service identifiers are aliases for native layouts; historical non-native layouts retain their original routes. Equipment guidance aims at .750 or a narrower safe bound calculated from the actual vehicle envelope. Marking retains the approved +.065 visual offset; dimensions and geometry unchanged. Regression checks cover matching route aliases, clearance at three vehicle widths, swept passage, and stopped-only interaction. CI/manual verification pending.
+
+## 5E.23 — restore native service speed limit at 25 km/h
+Supersedes 5E.20's removal of the native cap. Apply 25 km/h to the facility-side maneuvering corridor in all five native configurations, beyond the outer edge of the planted separator. Main road and road-side shoulder remain unaffected. Legacy model cap remains 20 km/h. Unified .750 route, geometry and collision guidance unchanged. CI/manual verification pending.
+
+## 5E.24 — painted safety island and two nominal routes
+Remove the raised edge island, lamp and grass, all island/equipment automatic steering and intent state. Replace with white diagonal hatching and outline at road surface, no collision footprint. Restore native through center .350 and service center .795 within existing 1.12 corridor; .350 chosen to maintain 0.30 half-width clearance without the physical separator. Keep solid pump/support/building collisions and 25 km/h facility cap beyond .23 (road-side shoulder unaffected). Preserve legacy routes and service menu. Replace superseded island/auto-guidance tests with crossing, both routes, service and speed regressions. CI and manual acceptance pending.
+
+## 5E.25 — safety marking length
+For fuel complexes, derive the longitudinal extent from the outer faces of the first and last pumps (including their physical length), multiply by 1.15 and center on that extent. Extend 7.5% of the pump span at either end. Default calibration: 168 × 1.15 = 193.2 world units. Service Only has no pumps and retains its previous 140-unit marking. Width, flat paint, collision-free status, routes and speed limits unchanged.
