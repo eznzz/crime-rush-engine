@@ -78,3 +78,6 @@ Owner-approved corridor 1.00, transit center .25, service center .75, zone .45 x
 
 ## 5E.5D.3B.2 — native near clipping experiment
 Native Scene Lab only: extend near plane from +1 to -120 (perspective singularity at -155 remains excluded), preserve UV interpolation and original world geometry. Native core no longer depends on billboard sprite readiness or center projection before dispatch; Canvas viewport handles lateral clipping. Optional service zoom +60/+80% over existing raster, smooth distance/lateral weight near fuel stop, off by default. No independent camera/top view or physics changes. Browser visual acceptance required.
+
+## 5E.5D.3B.3A — Sandbox navigation and owner reference
+Sandbox Roadside HD entry now targets native scene lab; old core preview remains directly accessible for regression. Native editor starts and resets to Owner Calibration V1 / Auto for both archetypes (small uses one row) and service-only. Big owner accepted; Small derived reference still requires visual confirmation. Stop Zoom and longer exit are separate integration changes pending.
