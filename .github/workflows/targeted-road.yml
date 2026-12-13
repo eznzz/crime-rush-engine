@@ -22,6 +22,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -o pipefail
+          if [ -n "$(git diff --no-renames --diff-filter=D --name-only "$BASE"..."$HEAD_SHA")" ]; then echo "::error::Deletion or rename requires full CI; remove targeted-road label."; exit 1; fi
           git diff --name-only "$BASE" "$HEAD_SHA" | while IFS= read -r file; do
             case "$file" in
               crime-rush-library/presets/motorway-assets.js|crime-rush/engine/world/environment.js|crime-rush/engine/gameplay/road-obstacles.js|crime-rush-library/assets/webp/drive/road-event-tire.webp|crime-rush-library/manifest.js|crime-rush-library/vehicles/trfc/trfc-bus-pazik/vehicle.json|crime-rush/modules/drive/index.html|crime-rush/tests/road-model.test.cjs|current.md|ROADMAP.md|.github/workflows/browser-release.yml|.github/workflows/crime-rush-tests.yml|.github/workflows/targeted-road.yml) ;;
