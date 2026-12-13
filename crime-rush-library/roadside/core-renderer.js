@@ -35,6 +35,7 @@ function drawGroundDetails(c,L,frame){c.save();try{const roof=L.station;if(roof)
  const contact=(b,h=0)=>{for(let i=0;i<3;i++){const t=1-i/2;groundPolygon(c,frame,footprint(b.world,b.offset,b.length/2+5*t,b.width/2+.018*t,h),'rgba(20,25,30,.065)');}};
  for(const b of [...(roof?(roof.islands.length?roof.islands:[...roof.pumps,...roof.supports]):[]),...[L.buildings.shop,L.buildings.garage].filter(Boolean)])contact(b);
  if(roof?.islands.length){for(const b of R.plan(L).objects.filter(b=>b.id.startsWith('island-')))drawIsland(c,b,frame);for(const b of [...roof.pumps,...roof.supports,...roof.bollards])contact(b,roof.foundationHeight+.01);}
+ for(const b of L.decor?.parcels??[]){groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength+1,b.halfWidth+.008),'rgba(20,25,30,.16)');groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength,b.halfWidth),'#b2b1a6');groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength-1,b.halfWidth-.012),b.key.includes('cabinet')?'#858984':'#6d7950');}
  for(const z of L.zones){for(const m of zoneMarkings(z))groundPolygon(c,frame,m.points,paint); // small worn chips, confined to corner paint
  for(const s of [-1,1]){const w=z.world+s*(z.halfLength-12),o=z.offset+s*(z.halfWidth-.012);groundPolygon(c,frame,footprint(w,o,.8,.006),'rgba(74,79,82,.24)');}}
  for(const p of L.parking){const a=p.world-29,b=p.world+29,l=p.offset-.22,r=p.offset+.22;if([a,b].every(w=>L.width(w)>=r)){for(const [x,y,u,v] of [[a,b,l,l+.023],[a,b,r-.023,r],[a,a+4,l,r],[b-4,b,l,r]])groundPolygon(c,frame,[[x,u,0],[y,u,0],[y,v,0],[x,v,0]],paint);}}
