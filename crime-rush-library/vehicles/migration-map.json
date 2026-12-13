@@ -97,25 +97,25 @@
       "id": "t1-niva",
       "from": "vehicles/t1/t1-niva",
       "to": "vehicles/models/niva",
-      "status": "active-copy"
+      "status": "cleaned"
     },
     {
       "id": "t3-shestroyka",
       "from": "vehicles/t3/t3-shestroyka",
       "to": "vehicles/models/shestroyka",
-      "status": "active-copy"
+      "status": "cleaned"
     },
     {
       "id": "t5-muniversal",
       "from": "vehicles/t5/t5-muniversal",
       "to": "vehicles/models/muniversal",
-      "status": "active-copy"
+      "status": "cleaned"
     },
     {
       "id": "t6-zazik",
       "from": "vehicles/t6/t6-zazik",
       "to": "vehicles/models/zazik",
-      "status": "active-copy"
+      "status": "cleaned"
     },
     {
       "id": "trfc-bychok",
@@ -127,7 +127,7 @@
       "id": "t3-solyanka",
       "from": "vehicles/t3/t3-solyanka",
       "to": "vehicles/models/solyanka",
-      "status": "active-copy"
+      "status": "cleaned"
     }
   ]
 }
