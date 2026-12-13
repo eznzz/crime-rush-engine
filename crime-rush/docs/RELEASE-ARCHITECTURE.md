@@ -49,3 +49,7 @@ Resource audit compares baseline and HEAD visual Git blob IDs across the entire 
 ## C.8–C.10 — Canonical vehicle storage activation
 
 All 21 native models now resolve through vehicles/models/<stable-name>/. Original historical paths remain as compatibility copies during consumer verification; this is not cleanup completion. Each new directory contains its original five artwork blobs and artwork manifest, with passport path references updated only. Runtime IDs, type metadata, physics and capability policy are unchanged. The migration map records active-copy per model; removal requires verified consumer and packaging coverage. Exact HEAD CI and physical visual acceptance remain required.
+
+## D.9 — Canonical Roadside textures
+
+The active renderer resolves 32 original WebP resources from roadside/assets/, with a stable roadside/manifest.json and SHA256 checks. Historical candidateFileFor and HD packs remain available for compatibility. Source PNG, ZIP and reference assets remain in the historical pack. No geometry, transactions, physics, or visual calibration changes. Cleanup requires consumer proof and exact HEAD CI.

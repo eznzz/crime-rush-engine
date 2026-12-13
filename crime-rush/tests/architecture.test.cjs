@@ -31,7 +31,7 @@ const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.te
  const lib=path.join(root,'crime-rush-library'),manifest=new Set(ctx.CrimeRushResourceManifest);
  let checked=0;
  for(const shopType of ['small','big'])for(const id of ['canopy','pylon','pump-1','support-1','shop-'+shopType,'garage'])for(const face of ['road','outer','near','far','roof','underside']){
-  const file=core.candidateFileFor({id},face,{configuration:{shopType}});
+  const file=core.activeFileFor({id},face,{configuration:{shopType}});
   if(file===null)continue;
   const resolved=path.resolve(lib,'roadside','hd-v2',file),relative=path.relative(lib,resolved).split(path.sep).join('/');
   assert.ok(resolved.startsWith(lib+path.sep),file);
@@ -39,6 +39,9 @@ const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.te
   assert.ok(manifest.has(relative),'Unregistered Roadside texture: '+relative);
   checked++;
  }
+ const pack=JSON.parse(read('crime-rush-library/roadside/manifest.json'));
+ assert.equal(pack.assets.length,32);
+ for(const a of pack.assets){const relative='roadside/'+a.file;assert.ok(manifest.has(relative));const bytes=fs.readFileSync(path.join(lib,relative));assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),a.sha256);}
  assert.ok(checked>=40,'Roadside texture coverage unexpectedly reduced');
  console.log('Roadside active texture resolution OK: '+checked+' role mappings');
 }
