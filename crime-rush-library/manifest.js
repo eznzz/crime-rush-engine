@@ -422,117 +422,117 @@ window.CrimeRushResourceManifest=Object.freeze([
   "vehicles/models/kosmich/vehicle.json",
   "vehicles/standards/trfc.json",
   "vehicles/trfc/trfc-staging.json",
-  "vehicles/trfc/trfc-bus-pazik/sprites/body-side-90.webp",
+  
   "vehicles/models/bus-pazik/sprites/body-side-90.webp",
-  "vehicles/trfc/trfc-bus-pazik/sprites/body-front-00.webp",
+  
   "vehicles/models/bus-pazik/sprites/body-front-00.webp",
-  "vehicles/trfc/trfc-bus-pazik/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/bus-pazik/sprites/body-front-turn-01.webp",
-  "vehicles/trfc/trfc-bus-pazik/sprites/body-rear-00.webp",
+  
   "vehicles/models/bus-pazik/sprites/body-rear-00.webp",
-  "vehicles/trfc/trfc-bus-pazik/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/bus-pazik/sprites/body-rear-turn-01.webp",
-  "vehicles/trfc/trfc-bus-pazik/vehicle.json",
+  
   "vehicles/models/bus-pazik/vehicle.json",
-  "vehicles/trfc/trfc-bus-pazik/artwork.json",
+  
   "vehicles/models/bus-pazik/artwork.json",
-  "vehicles/trfc/trfc-kalinka/sprites/body-side-90.webp",
+  
   "vehicles/models/kalinka/sprites/body-side-90.webp",
-  "vehicles/trfc/trfc-kalinka/sprites/body-front-00.webp",
+  
   "vehicles/models/kalinka/sprites/body-front-00.webp",
-  "vehicles/trfc/trfc-kalinka/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/kalinka/sprites/body-front-turn-01.webp",
-  "vehicles/trfc/trfc-kalinka/sprites/body-rear-00.webp",
+  
   "vehicles/models/kalinka/sprites/body-rear-00.webp",
-  "vehicles/trfc/trfc-kalinka/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/kalinka/sprites/body-rear-turn-01.webp",
-  "vehicles/trfc/trfc-kalinka/vehicle.json",
+  
   "vehicles/models/kalinka/vehicle.json",
-  "vehicles/trfc/trfc-kalinka/artwork.json",
+  
   "vehicles/models/kalinka/artwork.json",
-  "vehicles/trfc/trfc-police1/sprites/body-side-90.webp",
+  
   "vehicles/models/police1/sprites/body-side-90.webp",
-  "vehicles/trfc/trfc-police1/sprites/body-front-00.webp",
+  
   "vehicles/models/police1/sprites/body-front-00.webp",
-  "vehicles/trfc/trfc-police1/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/police1/sprites/body-front-turn-01.webp",
-  "vehicles/trfc/trfc-police1/sprites/body-rear-00.webp",
+  
   "vehicles/models/police1/sprites/body-rear-00.webp",
-  "vehicles/trfc/trfc-police1/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/police1/sprites/body-rear-turn-01.webp",
-  "vehicles/trfc/trfc-police1/vehicle.json",
+  
   "vehicles/models/police1/vehicle.json",
-  "vehicles/trfc/trfc-police1/artwork.json",
+  
   "vehicles/models/police1/artwork.json",
-  "vehicles/trfc/trfc-priora-blue/sprites/body-side-90.webp",
+  
   "vehicles/models/priora-blue/sprites/body-side-90.webp",
-  "vehicles/trfc/trfc-priora-blue/sprites/body-front-00.webp",
+  
   "vehicles/models/priora-blue/sprites/body-front-00.webp",
-  "vehicles/trfc/trfc-priora-blue/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/priora-blue/sprites/body-front-turn-01.webp",
-  "vehicles/trfc/trfc-priora-blue/sprites/body-rear-00.webp",
+  
   "vehicles/models/priora-blue/sprites/body-rear-00.webp",
-  "vehicles/trfc/trfc-priora-blue/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/priora-blue/sprites/body-rear-turn-01.webp",
-  "vehicles/trfc/trfc-priora-blue/vehicle.json",
+  
   "vehicles/models/priora-blue/vehicle.json",
-  "vehicles/trfc/trfc-priora-blue/artwork.json",
+  
   "vehicles/models/priora-blue/artwork.json",
-  "vehicles/trfc/trfc-kalinka-1/sprites/body-side-90.webp",
+  
   "vehicles/models/kalinka-1/sprites/body-side-90.webp",
-  "vehicles/trfc/trfc-kalinka-1/sprites/body-front-00.webp",
+  
   "vehicles/models/kalinka-1/sprites/body-front-00.webp",
-  "vehicles/trfc/trfc-kalinka-1/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/kalinka-1/sprites/body-front-turn-01.webp",
-  "vehicles/trfc/trfc-kalinka-1/sprites/body-rear-00.webp",
+  
   "vehicles/models/kalinka-1/sprites/body-rear-00.webp",
-  "vehicles/trfc/trfc-kalinka-1/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/kalinka-1/sprites/body-rear-turn-01.webp",
-  "vehicles/trfc/trfc-kalinka-1/vehicle.json",
+  
   "vehicles/models/kalinka-1/vehicle.json",
-  "vehicles/trfc/trfc-kalinka-1/artwork.json",
+  
   "vehicles/models/kalinka-1/artwork.json",
-  "vehicles/trfc/trfc-kalinka-2/sprites/body-side-90.webp",
+  
   "vehicles/models/kalinka-2/sprites/body-side-90.webp",
-  "vehicles/trfc/trfc-kalinka-2/sprites/body-front-00.webp",
+  
   "vehicles/models/kalinka-2/sprites/body-front-00.webp",
-  "vehicles/trfc/trfc-kalinka-2/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/kalinka-2/sprites/body-front-turn-01.webp",
-  "vehicles/trfc/trfc-kalinka-2/sprites/body-rear-00.webp",
+  
   "vehicles/models/kalinka-2/sprites/body-rear-00.webp",
-  "vehicles/trfc/trfc-kalinka-2/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/kalinka-2/sprites/body-rear-turn-01.webp",
-  "vehicles/trfc/trfc-kalinka-2/vehicle.json",
+  
   "vehicles/models/kalinka-2/vehicle.json",
-  "vehicles/trfc/trfc-kalinka-2/artwork.json",
+  
   "vehicles/models/kalinka-2/artwork.json",
-  "vehicles/trfc/trfc-kalinka-3/sprites/body-side-90.webp",
+  
   "vehicles/models/kalinka-3/sprites/body-side-90.webp",
-  "vehicles/trfc/trfc-kalinka-3/sprites/body-front-00.webp",
+  
   "vehicles/models/kalinka-3/sprites/body-front-00.webp",
-  "vehicles/trfc/trfc-kalinka-3/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/kalinka-3/sprites/body-front-turn-01.webp",
-  "vehicles/trfc/trfc-kalinka-3/sprites/body-rear-00.webp",
+  
   "vehicles/models/kalinka-3/sprites/body-rear-00.webp",
-  "vehicles/trfc/trfc-kalinka-3/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/kalinka-3/sprites/body-rear-turn-01.webp",
-  "vehicles/trfc/trfc-kalinka-3/vehicle.json",
+  
   "vehicles/models/kalinka-3/vehicle.json",
-  "vehicles/trfc/trfc-kalinka-3/artwork.json",
+  
   "vehicles/models/kalinka-3/artwork.json",
-  "vehicles/trfc/trfc-prio/sprites/body-side-90.webp",
+  
   "vehicles/models/prio/sprites/body-side-90.webp",
-  "vehicles/trfc/trfc-prio/sprites/body-front-00.webp",
+  
   "vehicles/models/prio/sprites/body-front-00.webp",
-  "vehicles/trfc/trfc-prio/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/prio/sprites/body-front-turn-01.webp",
-  "vehicles/trfc/trfc-prio/sprites/body-rear-00.webp",
+  
   "vehicles/models/prio/sprites/body-rear-00.webp",
-  "vehicles/trfc/trfc-prio/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/prio/sprites/body-rear-turn-01.webp",
-  "vehicles/trfc/trfc-prio/vehicle.json",
+  
   "vehicles/models/prio/vehicle.json",
-  "vehicles/trfc/trfc-prio/artwork.json",
+  
   "vehicles/models/prio/artwork.json",
   "vehicles/models/niva/sprites/body-side-90.webp",
 
@@ -589,19 +589,19 @@ window.CrimeRushResourceManifest=Object.freeze([
   "vehicles/models/zazik/vehicle.json",
 
   "vehicles/models/zazik/artwork.json",
-"vehicles/trfc/trfc-bychok/sprites/body-side-90.webp",
+
   "vehicles/models/bychok/sprites/body-side-90.webp",
-"vehicles/trfc/trfc-bychok/sprites/body-front-00.webp",
+
   "vehicles/models/bychok/sprites/body-front-00.webp",
-"vehicles/trfc/trfc-bychok/sprites/body-front-turn-01.webp",
+
   "vehicles/models/bychok/sprites/body-front-turn-01.webp",
-"vehicles/trfc/trfc-bychok/sprites/body-rear-00.webp",
+
   "vehicles/models/bychok/sprites/body-rear-00.webp",
-"vehicles/trfc/trfc-bychok/sprites/body-rear-turn-01.webp",
+
   "vehicles/models/bychok/sprites/body-rear-turn-01.webp",
-"vehicles/trfc/trfc-bychok/vehicle.json",
+
   "vehicles/models/bychok/vehicle.json",
-"vehicles/trfc/trfc-bychok/artwork.json",
+
   "vehicles/models/bychok/artwork.json",
 "vehicles/standards/t6.json",
 "assets/sprites/characters/alex-vo/front-quarter.webp",

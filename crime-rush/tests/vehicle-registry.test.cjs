@@ -21,7 +21,7 @@ const vehicleRoot=path.join(lib,'vehicles'),standardsRoot=path.join(vehicleRoot,
 const modelDirectories=new Set([...U.nativeModels,...U.calibrationModels].map(d=>path.relative(vehicleRoot,path.dirname(path.join(lib,d.passport))).split(path.sep)[0]));
 const migrationPlan=JSON.parse(fs.readFileSync(path.join(vehicleRoot,'migration-map.json')));
 const compatibilityRoots=new Set(migrationPlan.models.filter(m=>m.status==='active-copy').map(m=>m.from.split('/')[1]));
-assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),[...new Set(['README.md','catalog.js','migration-map.json','physics','standards',...modelDirectories,...compatibilityRoots])].sort());
+assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),[...new Set(['README.md','catalog.js','migration-map.json','physics','standards','trfc',...modelDirectories,...compatibilityRoots])].sort());
 assert.deepEqual(fs.readdirSync(standardsRoot).sort(),['t1.json','t2.json','t3.json','t4.json','t5.json','t6.json','trfc.json','vehicle-lab-standard.json']);
 for(const name of ['VEHICLE-STANDARD.md','VEHICLE-T1-STANDARD.md'])assert.ok(fs.existsSync(path.join(lib,'docs',name)),name);
 assert.ok(!s.CrimeRushResourceManifest.some(p=>p.startsWith('vehicles/t1-sg-')));
@@ -66,3 +66,5 @@ for(const d of U.listFor('traffic',context)){assert.equal(d.capabilities.sceneLa
 {const policy=require('./vehicle-policy.cjs');for(const cap of ['vehicleLab','drivingLab','physicsLab','garage','mission','sceneLab','traffic']){const expected=cap==='sceneLab'?[...policy.personal,...policy.traffic]:cap==='traffic'?policy.traffic:policy.personal;assert.deepEqual(U.listFor(cap,context).filter(d=>d.family==='vehicle-lab').map(d=>d.id).sort(),[...expected].sort(),cap);}}
 
 {const ids=["t1-niva","t6-zazik","t5-muniversal","t3-solyanka","t3-shestroyka","t1-surfer","t2-pobeditel","t4-sputnik","t3-vasilek","t5-kosmich","trfc-bychok"];for(const id of ids){const d=U.resolveCalibration(id),p=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));for(const v of d.views)assert.deepEqual(p.views[v].manualArchMask,[],id+' '+v);}}
+
+{const stage=JSON.parse(fs.readFileSync(path.join(vehicleRoot,'trfc/trfc-staging.json'),'utf8'));for(const m of stage.models){const d=U.resolveCalibration(m.id);assert.ok(d);for(const v of m.views){assert.ok(Object.values(d.bodyPaths).includes(v.path),v.path);const b=fs.readFileSync(path.join(lib,v.path));assert.equal(b.length,v.bytes);assert.equal(require('node:crypto').createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),v.gitBlobSHA1);}}}
