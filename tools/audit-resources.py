@@ -124,6 +124,27 @@ def build():
                     record["members"].append({"name": name, "bytes": len(data), "sha256": digest, "matching_library_visuals": hashes.get(digest, [])})
         except (BadZipFile, OSError, RuntimeError, ValueError, NotImplementedError) as exc:
             archive_errors.append({"path": rel(archive), "error": str(exc)})
+    # Resolve literal local script/style imports and CommonJS dependencies.
+    # This is an edge inventory, not a proof of unreachability.
+    import_edges = []
+    for src, kind, source in sources:
+        if kind == "documentation":
+            continue
+        suffix = Path(src).suffix.lower()
+        refs = []
+        if suffix == ".html":
+            refs.extend((m.group(1), "html-import") for m in re.finditer(r"""<(?:script|link)\b[^>]*?\b(?:src|href)\s*=\s*["']([^"']+)["']""", source, re.I))
+        if suffix in {".js", ".cjs", ".mjs"}:
+            refs.extend((m.group(1), "commonjs") for m in re.finditer(r"""\brequire\(\s*["'](\.[^"']+)["']\s*\)""", source))
+        for ref, edge_kind in refs:
+            value = re.split(r"[?#]", ref, maxsplit=1)[0]
+            if not value or value.startswith(("/", "//")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", value):
+                continue
+            target = (ROOT / src).parent.joinpath(value).resolve()
+            if not target.is_relative_to(ROOT):
+                continue
+            import_edges.append({"source": src, "kind": kind, "type": edge_kind, "target": rel(target), "exists": target.is_file()})
+    legacy_import_edges = [edge for edge in import_edges if re.search(r"/(?:t1-r11|t1-r12|hd-v1|hd-v2)/", edge["target"])]
     dynamic_sites = []
     for src, kind, source in sources:
         if kind not in {"runtime-or-lab", "frozen-consumer", "tooling"}:
@@ -131,7 +152,7 @@ def build():
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
                 dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
-    return {"schema":5,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+    return {"schema":6,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)
@@ -184,7 +205,7 @@ def main():
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({k:v for k,v in report.items() if k not in {"assets", "dynamic_sites_review", "source_archive_inventory"}},ensure_ascii=False,indent=2))
+    print(json.dumps({k:v for k,v in report.items() if k not in {"assets", "dynamic_sites_review", "source_archive_inventory", "import_edges", "legacy_import_edges"}},ensure_ascii=False,indent=2))
     if args.check and (report.get("frozen_changed") or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["archive_errors"] or report["retired_paths"] or report["canonical_missing"] or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
         raise SystemExit(1)
 if __name__=="__main__":

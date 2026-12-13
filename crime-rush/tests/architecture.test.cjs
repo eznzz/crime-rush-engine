@@ -92,3 +92,14 @@ for(const file of ['vehicle-lab/index.html','scene-lab/driving/index.html']){
  assert.match(s,/engine\/ui\/lab-workspace\.css/,file);
 }
 console.log('Historical LAB routes and shared workspace contract OK');
+
+// Native workspace does not bootstrap the historical compositor; the shared ZIP API retains its old alias.
+{const source=read('crime-rush/vehicle-lab/index.html');
+ assert.doesNotMatch(source,/t1-r11\/(?:calibration|render)\.js/);
+ assert.match(source,/t1-r13\/drive-preview\.js/);
+ const context=vm.createContext({TextEncoder,TextDecoder,Uint8Array,Uint32Array,DataView,Map,Blob});
+ vm.runInContext(read('crime-rush/engine/vehicles/t1-r11/zip.js'),context);
+ assert.equal(context.CrimeRushVehicleZip,context.T1Zip);
+ assert.equal(typeof context.CrimeRushVehicleZip.unpack,'function');
+ assert.equal(typeof context.CrimeRushVehicleZip.pack,'function');
+}
