@@ -17,3 +17,6 @@ assert.equal(plan({draft:true,files:['README.md','crime-rush-library/vehicles/t3
 assert.deepEqual(matrix(plan({draft:true,files:['README.md']})).include.map(x=>x.group),['core']);
 assert.ok(matrix(plan({draft:true,files:[known[1]]})).include.filter(x=>x.group.startsWith('mission-')).every(x=>x.functional));
 assert.ok(matrix(plan({draft:false,files:[known[1]]})).include.filter(x=>x.group.startsWith('mission-')).every(x=>!x.functional));
+
+// Deletion and rename (represented as deletion + addition) must run the full gate even for otherwise targeted paths.
+for(const file of known){const p=plan({draft:true,files:[file],removed:true});assert.deepEqual(p,{mode:'full',groups:all});assert.ok(matrix(p).include.every(x=>!x.functional));}

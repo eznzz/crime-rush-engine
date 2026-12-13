@@ -4,7 +4,7 @@
 const assets=Object.freeze({
  roof:{w:560,h:118,height:108,anchor:0},support:{w:36,h:172,height:172,anchor:0},pump:{w:72,h:112,height:110,anchor:0},shop:{w:420,h:210,height:205,anchor:0},garage:{w:460,h:235,height:228,anchor:0},pylon:{w:86,h:254,height:250,anchor:0},table:{w:126,h:124,height:120,anchor:0}
 });
-const hdFiles=Object.freeze({roof:'fuel-canopy-hd.webp',support:'fuel-support-hd.webp',pump:'fuel-pump-island-hd.webp',shop:'fuel-shop-hd.webp',garage:'auto-service-hd.webp',pylon:'fuel-pylon-hd.webp',table:'cafe-table-hd.webp'});
+const hdFiles=Object.freeze({roof:'fuel-canopy-hd.webp',support:'fuel-support-hd.webp',pump:'fuel-pump-island-hd.webp',shop:'fuel-shop-hd.webp',garage:'auto-service-hd.webp',pylon:'fuel-pylon-hd.webp',table:'../decor/cafe-table-hd.webp'});
 const hdBase=typeof document!=='undefined'&&document.currentScript?new URL('hd-v1/',document.currentScript.src):null,hdImages=new Map();
 function image(id){if(!hdBase||typeof Image!=='function')return raster(id);if(!hdImages.has(id)){const a=new Image();a.decoding='async';a.src=new URL(hdFiles[id],hdBase).href;hdImages.set(id,a);}const a=hdImages.get(id);return a.complete&&a.naturalWidth>0?a:raster(id);}
 function status(){return Object.fromEntries(Object.keys(hdFiles).map(id=>{const a=hdImages.get(id);return [id,!a?'idle':!a.complete?'loading':a.naturalWidth?'hd':'fallback'];}));}

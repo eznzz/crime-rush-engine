@@ -19,7 +19,11 @@ jobs:
         with:
           fetch-depth: 0
       - name: Verify independent frozen game snapshot
-        run: test "$(git rev-parse HEAD:final-games/stance-rush/stance-rush)" = 87a835361773bf00b16f2f23b288fff9c2f14c0c
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD:stance-rush)" = 87a835361773bf00b16f2f23b288fff9c2f14c0c
+          test "$(git rev-parse HEAD:final-games/stance-rush)" = b501d156fedb39e96a6085f3880c86f671fbd8a4
+          test "$(git rev-parse HEAD:final-games/stance-rush/stance-rush)" = 87a835361773bf00b16f2f23b288fff9c2f14c0c
       - uses: actions/setup-node@v6
         with:
           node-version: '22'

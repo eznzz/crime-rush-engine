@@ -1,0 +1,178 @@
+{
+  "schema": "roadside-decor-reuse-v1",
+  "status": "not-active",
+  "source": "hd-v1",
+  "assets": [
+    {
+      "id": "cafe-table-02-hd",
+      "file": "cafe-table-02-hd.webp",
+      "width": 193,
+      "height": 182,
+      "sourceRect": [
+        987,
+        334,
+        1193,
+        538
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate-needs-alpha-cleanup",
+      "sha256": "fd86be4fb857380609f9c8c9a9679caaca1a25eb14ebf12d911e7d261a7a44b9",
+      "gitBlob": "415f7803b9e17db0f1bfc540e712fbc49118fe8b"
+    },
+    {
+      "id": "cafe-table-hd",
+      "file": "cafe-table-hd.webp",
+      "width": 194,
+      "height": 182,
+      "sourceRect": [
+        765,
+        334,
+        983,
+        538
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate-needs-alpha-cleanup",
+      "sha256": "c3a81ee8170478c3c0f477119b6265cfacc12fda35616934d180de7d091b7140",
+      "gitBlob": "70e7175ce02b85316708b18f399bb84af3a4d699"
+    },
+    {
+      "id": "service-curb-hd",
+      "file": "service-curb-hd.webp",
+      "width": 164,
+      "height": 56,
+      "sourceRect": [
+        1460,
+        580,
+        1645,
+        674
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate-needs-alpha-cleanup",
+      "sha256": "b57005ce28c9af2a5a32e7ee10ceceb5e3e58836dc4dfa324bceb6ae37dabc7a",
+      "gitBlob": "a8a34c4eafb2dd1522c34612a3b4973f30221334"
+    },
+    {
+      "id": "service-fence-02-hd",
+      "file": "service-fence-02-hd.webp",
+      "width": 216,
+      "height": 93,
+      "sourceRect": [
+        794,
+        556,
+        1035,
+        673
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate-needs-alpha-cleanup",
+      "sha256": "b64f0760defc396ac3a4754f86d762ad98418c536203d3b8e8d55c1fd0e54e03",
+      "gitBlob": "82c356eb2b66c13398b3bc29170d39e64cd7f10d"
+    },
+    {
+      "id": "service-fence-hd",
+      "file": "service-fence-hd.webp",
+      "width": 177,
+      "height": 94,
+      "sourceRect": [
+        1039,
+        556,
+        1235,
+        673
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate-needs-alpha-cleanup",
+      "sha256": "633ddcc861504f41810e935680106d4f4e9524818a3bca924e91d852e4063907",
+      "gitBlob": "f79b73e7a7a092eb8b13532c370b37c1ff907296"
+    },
+    {
+      "id": "service-flower-island-hd",
+      "file": "service-flower-island-hd.webp",
+      "width": 292,
+      "height": 79,
+      "sourceRect": [
+        303,
+        576,
+        612,
+        693
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate-needs-alpha-cleanup",
+      "sha256": "694a8b929af317e44a02251b6feed9f7c362f0e1ab09eacee3defa751f82d098",
+      "gitBlob": "b152467bfe8c585aab38b2b2380f6e1fb21666bc"
+    },
+    {
+      "id": "service-flowerbed-hd",
+      "file": "service-flowerbed-hd.webp",
+      "width": 444,
+      "height": 119,
+      "sourceRect": [
+        1296,
+        386,
+        1759,
+        533
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate-needs-alpha-cleanup",
+      "sha256": "e6a90de273c1750e425b9ea296ea02a8fb858f2145317f002e59d2d456b9bdac",
+      "gitBlob": "c20131185496d59a47ed56f77398c6e27a389d98"
+    },
+    {
+      "id": "service-light-island-hd",
+      "file": "service-light-island-hd.webp",
+      "width": 216,
+      "height": 370,
+      "sourceRect": [
+        1897,
+        311,
+        2172,
+        724
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate-needs-alpha-cleanup",
+      "sha256": "3f25152bb8c8d41e98f81fa92dc4436bcfd5e242995c1cd1193aaa0463411829",
+      "gitBlob": "d228c1b932bd622f79927d8f957feab6370db47d"
+    },
+    {
+      "id": "service-shrub-hd",
+      "file": "service-shrub-hd.webp",
+      "width": 125,
+      "height": 120,
+      "sourceRect": [
+        1759,
+        386,
+        1903,
+        533
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "candidate-needs-alpha-cleanup",
+      "sha256": "ef216e081ef0ccb5701c0efec277ce3db9012cb30c3898ba6f41a93cf05142b4",
+      "gitBlob": "51891d5c55f4d7ac0af65a4b4c98c103036481d3"
+    }
+  ]
+}
