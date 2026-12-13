@@ -186,3 +186,6 @@ Before either end of the edge island, guide a threatened vehicle toward the near
 
 ## 5E.17 — Service Only advance sign
 Use existing motorway-service-zone panel mounted on a single post, on the same shoulder anchor as motorway-sign-fuel. Place exactly 500 world units before Service Only access start (not building center), width 1.5 times rendered fuel sign, preserve panel proportions and mounted artwork aspect ratio. Reserve sign space and suppress legacy rest sign in native Roadside. Fuel signs unchanged. CI and visual acceptance pending.
+
+## 5E.18 — shoulder speed and softer curb guidance
+Separate speed limit from general interaction context: native apron speed applies only on the facility side of the planted separator, not on road/shoulder. Replace edge-island flower decoration with existing grass pixel sprites. Guide begins 240 units before contact; smoothstep approach ramp, lower maximum lateral shift and easing near target. Solid swept collision checks remain. CI and visual acceptance pending.
