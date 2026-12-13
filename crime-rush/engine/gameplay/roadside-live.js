@@ -3,10 +3,20 @@
 const q=new URLSearchParams(location.search),lab=q.has('roadLab')&&q.get('roadsideScene')==='1',enabled=q.get('roadsideV2')==='1'&&!q.has('integration')&&(lab||!q.has('roadLab'));
 const S=window.CrimeRushRoadsideService;if(!enabled||!S)return;
 const button=document.getElementById('roadsideMenu'),dialog=document.getElementById('roadsideDialog'),status=document.getElementById('roadsideStatus'),actions=document.getElementById('roadsideActions'),title=document.getElementById('roadsideTitle');let lastDistance=null,screen='menu';
+// Road Lab deliberately hides the entire dashboard. Keep the same action
+// outside that hidden ancestor, anchored to the native scene viewport.
+if(lab){
+ const viewport=document.querySelector('.drive-viewport');
+ if(!viewport)throw Error('Missing native roadside viewport');
+ viewport.append(button);
+ const style=document.createElement('style');
+ style.textContent='.road-lab-mode #roadsideMenu:not([hidden]){position:absolute;z-index:25;left:50%;bottom:64px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:max-content;max-width:96vw;padding:4px 2px;background:transparent!important;border:0!important;box-shadow:none!important;color:#fff;font:normal clamp(10px,1.8vw,18px)/1.2 BeetlePixel,monospace;text-align:center;text-transform:uppercase;cursor:pointer;touch-action:manipulation}.road-lab-mode #roadsideMenu svg{width:18px;height:18px;display:block}.road-lab-mode #roadsideMenu[hidden]{display:none!important}.road-lab-mode #roadsideMenu:focus-visible{outline:1px dashed white}';
+ document.head.append(style);
+}
 function sample(){if(!window.CrimeRushDrivingLab?.active()||(!lab&&!window.CrimeRushMissionBridge?.nativeVehicle()))return null;const pp=playerTrafficPosition(),z=pp.z,p=project(z),world=distance+z,g=routeRoadGeometry(world),lane=window.CrimeRushDrivingLab.physicalPlayerLane?.(z)??(W/2+x*450-p.center)/p.half,E=CrimeRushEnvironment,A=CrimeRushMotorwayAssets;
 let L=lab?E.roadsideSelectedLayout():null;if(!L&&!lab){const fuel=window.CrimeRushFuelPickups?.accessAt(world,1),rest=E.routeAt(world)==='motorway'?A.accessAt(world,1,E.seed()):null,site=fuel||(rest?.asset==='motorway-service-area'?rest:null);if(site)L=S.layout({...site,complexType:S.chooseType(site,E.routeAt(site.world),E.seed())});}if(!L)return null;
 const pose=lab?window.CrimeRushDrivingLab.roadsidePose?.():null;const state=pose??{world,offset:lane-g.outer,speed:CrimeRushSpeed.toDisplaySpeed(driveVelocity),halfLength:S.rules.vehicleHalfLength,halfWidth:S.rules.vehicleHalfWidth};const context=S.context(L,state);return {L,...state,context};}
-const valid=v=>v?.context.firstButton&&!gameOver&&(!paused||lab)&&!window.CrimeRushOrientation?.blocked();
+const valid=v=>v?.context.firstButton&&(lab||(!gameOver&&!paused))&&!window.CrimeRushOrientation?.blocked();
 function limit(){const v=sample();return v?.context.active?S.rules.speedLimit:Infinity;}
 function update(){if(lastDistance!==null&&distance<lastDistance-1000)reset();lastDistance=distance;const v=sample(),ok=valid(v);if(dialog.open&&!ok)dialog.close();button.hidden=!ok||dialog.open;button.disabled=button.hidden;}
 function reset(){lastDistance=null;button.hidden=true;if(dialog.open)dialog.close();}
