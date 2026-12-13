@@ -1,0 +1,443 @@
+{
+  "schema": "crime-rush.roadside.hd-v3.candidate/1",
+  "status": "art-approved; extracted candidate; not runtime-ready",
+  "targetDirectory": "crime-rush-library/roadside/hd-v3/",
+  "geometry": {
+    "units": "longitudinal engine world / lateral road half-width / vertical reference pixels",
+    "canopySmall": [
+      248,
+      0.48,
+      60
+    ],
+    "canopyBig": [
+      248,
+      1.3,
+      60
+    ],
+    "canopyBottom": 280,
+    "pump": [
+      18,
+      0.1,
+      110
+    ],
+    "support": [
+      6,
+      0.12,
+      280
+    ],
+    "shopSmall": [
+      108,
+      0.88,
+      240
+    ],
+    "shopBig": [
+      176,
+      1.18,
+      240
+    ],
+    "garage": [
+      164,
+      1.18,
+      240
+    ],
+    "garageStandalone": [
+      200,
+      1.18,
+      240
+    ]
+  },
+  "assets": [
+    {
+      "id": "canopy-fascia-long",
+      "file": "webp/canopy-fascia-long.webp",
+      "sourcePng": "png/canopy-fascia-long.png",
+      "width": 2142,
+      "height": 274,
+      "sha256": "8bfe88115d6041f682435dd72946f936f263a4bafdcc422e858203d594241953",
+      "kind": "surface",
+      "source": "fascia",
+      "notes": "Interior trim; inspect edges before final use.",
+      "approval": "candidate"
+    },
+    {
+      "id": "canopy-small-fascia-short",
+      "file": "webp/canopy-small-fascia-short.webp",
+      "sourcePng": "png/canopy-small-fascia-short.png",
+      "width": 77,
+      "height": 50,
+      "sha256": "4636ac0149a8eab1fd7cb3aff5f1b350c0e7ffedc2addec3bb5ea67896f56312",
+      "kind": "surface",
+      "source": "sheet",
+      "notes": "Extracted concept crop; tile seams not validated.",
+      "approval": "candidate"
+    },
+    {
+      "id": "canopy-big-fascia-short",
+      "file": "webp/canopy-big-fascia-short.webp",
+      "sourcePng": "png/canopy-big-fascia-short.png",
+      "width": 168,
+      "height": 50,
+      "sha256": "221048e090da1050d9080738c68564c453d2d16ac27ffb9d2494069e1f09a905",
+      "kind": "surface",
+      "source": "sheet",
+      "notes": "Extracted concept crop; tile seams not validated.",
+      "approval": "candidate"
+    },
+    {
+      "id": "canopy-ceiling-tile",
+      "file": "webp/canopy-ceiling-tile.webp",
+      "sourcePng": "png/canopy-ceiling-tile.png",
+      "width": 53,
+      "height": 55,
+      "sha256": "b286421f9cff66fe5406638c9e9b0376330cd847312786e3fa9cf0b20945a18e",
+      "kind": "surface",
+      "source": "sheet",
+      "notes": "Extracted concept crop; tile seams not validated.",
+      "approval": "candidate"
+    },
+    {
+      "id": "canopy-roof-tile",
+      "file": "webp/canopy-roof-tile.webp",
+      "sourcePng": "png/canopy-roof-tile.png",
+      "width": 107,
+      "height": 54,
+      "sha256": "33f35f96cfe1b0382a0981a0ea556db6ccb7b0a3b536e1f815dcdfe84df81a3d",
+      "kind": "surface",
+      "source": "sheet",
+      "notes": "Extracted concept crop; tile seams not validated.",
+      "approval": "candidate"
+    },
+    {
+      "id": "fuel-pump-left",
+      "file": "webp/fuel-pump-left.webp",
+      "sourcePng": "png/fuel-pump-left.png",
+      "width": 154,
+      "height": 299,
+      "sha256": "1004c95965cbd26fde6e8be3119f755df5818e804e7a55581cdeac65b63bebf6",
+      "kind": "surface",
+      "source": "pump",
+      "notes": "Orthographic concept crop; functional sides contain static number 2 and display; replace with dynamic layers before release.",
+      "approval": "candidate"
+    },
+    {
+      "id": "fuel-pump-right",
+      "file": "webp/fuel-pump-right.webp",
+      "sourcePng": "png/fuel-pump-right.png",
+      "width": 151,
+      "height": 299,
+      "sha256": "414aae84d4e9670ac03090e56eda1e6bdaecced392bc3277a2ebe0557fe6bbf4",
+      "kind": "surface",
+      "source": "pump",
+      "notes": "Orthographic concept crop; functional sides contain static number 2 and display; replace with dynamic layers before release.",
+      "approval": "candidate"
+    },
+    {
+      "id": "fuel-pump-front",
+      "file": "webp/fuel-pump-front.webp",
+      "sourcePng": "png/fuel-pump-front.png",
+      "width": 58,
+      "height": 299,
+      "sha256": "9eba11a177a12b3b8656592301872427c4378f646f424cbe6d7c3b8387ec1b2a",
+      "kind": "surface",
+      "source": "pump",
+      "notes": "Orthographic concept crop; functional sides contain static number 2 and display; replace with dynamic layers before release.",
+      "approval": "candidate"
+    },
+    {
+      "id": "fuel-pump-back",
+      "file": "webp/fuel-pump-back.webp",
+      "sourcePng": "png/fuel-pump-back.png",
+      "width": 56,
+      "height": 299,
+      "sha256": "19dff7c15fb0e66d4c7da883d4e876e7de3401ef7732d597b5f26b7c9fb9a675",
+      "kind": "surface",
+      "source": "pump",
+      "notes": "Orthographic concept crop; functional sides contain static number 2 and display; replace with dynamic layers before release.",
+      "approval": "candidate"
+    },
+    {
+      "id": "support-front",
+      "file": "webp/support-front.webp",
+      "sourcePng": "png/support-front.png",
+      "width": 23,
+      "height": 174,
+      "sha256": "978f8d0a49b8a019999033d49c65416053726de887bc9073d80c3d96279a9442",
+      "kind": "surface",
+      "source": "sheet",
+      "notes": "Concept crop; fourth face not independently generated.",
+      "approval": "candidate"
+    },
+    {
+      "id": "support-side",
+      "file": "webp/support-side.webp",
+      "sourcePng": "png/support-side.png",
+      "width": 30,
+      "height": 174,
+      "sha256": "d5fab6bf235ceef0e5aafe48601cbf3883adc14e302069a0991fc04e1c756524",
+      "kind": "surface",
+      "source": "sheet",
+      "notes": "Concept crop; fourth face not independently generated.",
+      "approval": "candidate"
+    },
+    {
+      "id": "support-back",
+      "file": "webp/support-back.webp",
+      "sourcePng": "png/support-back.png",
+      "width": 21,
+      "height": 174,
+      "sha256": "d239781573ee22b676318e52c7856615e51e546c6f8b8e76e3ac87307e767920",
+      "kind": "surface",
+      "source": "sheet",
+      "notes": "Concept crop; fourth face not independently generated.",
+      "approval": "candidate"
+    },
+    {
+      "id": "shop-small-front",
+      "file": "webp/shop-small-front.webp",
+      "sourcePng": "png/shop-small-front.png",
+      "width": 362,
+      "height": 217,
+      "sha256": "dd2bcf3dea9541268aee62be16c55452c9a84821585c0c216186fb069484b21d",
+      "kind": "surface",
+      "source": "design",
+      "notes": "Presentation facade; baked lighting and edge decoration require cleanup; not final albedo.",
+      "approval": "candidate"
+    },
+    {
+      "id": "shop-big-front",
+      "file": "webp/shop-big-front.webp",
+      "sourcePng": "png/shop-big-front.png",
+      "width": 656,
+      "height": 217,
+      "sha256": "df76184b95f7335cf9968fec5d8e48067dba68d57d4709700c132e63cd9e22c4",
+      "kind": "surface",
+      "source": "design",
+      "notes": "Presentation facade; baked lighting and edge decoration require cleanup; not final albedo.",
+      "approval": "candidate"
+    },
+    {
+      "id": "garage-front",
+      "file": "webp/garage-front.webp",
+      "sourcePng": "png/garage-front.png",
+      "width": 532,
+      "height": 217,
+      "sha256": "d0bba8c1b9a3337c7ab7ba05f35e72d804208ce25d66971b0a1ff7ab90963724",
+      "kind": "surface",
+      "source": "design",
+      "notes": "Presentation facade; baked lighting and edge decoration require cleanup; not final albedo.",
+      "approval": "candidate"
+    },
+    {
+      "id": "shop-side",
+      "file": "webp/shop-side.webp",
+      "sourcePng": "png/shop-side.png",
+      "width": 141,
+      "height": 103,
+      "sha256": "d5e388bffec4d92299cc9a4af25cfc30ea453d870235b6d01efe29d2e8feed2b",
+      "kind": "surface",
+      "source": "sheet",
+      "notes": "Shared concept wall; UV assignment pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "shop-back",
+      "file": "webp/shop-back.webp",
+      "sourcePng": "png/shop-back.png",
+      "width": 200,
+      "height": 103,
+      "sha256": "1807f8f38c1adcd555076d0e8aa251ee1baa5c76f43df4a92b509ab9839d634e",
+      "kind": "surface",
+      "source": "sheet",
+      "notes": "Shared concept wall; UV assignment pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "garage-side",
+      "file": "webp/garage-side.webp",
+      "sourcePng": "png/garage-side.png",
+      "width": 139,
+      "height": 103,
+      "sha256": "f7e3176150661d05b456eb261ea478d5ef5dcc4e9a09195f19e3d612968c6a64",
+      "kind": "surface",
+      "source": "sheet",
+      "notes": "Shared concept wall; UV assignment pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "garage-back",
+      "file": "webp/garage-back.webp",
+      "sourcePng": "png/garage-back.png",
+      "width": 207,
+      "height": 103,
+      "sha256": "63b90d14fc8256ff52d4f69c3f40eda081b3c26c883a701f0e5a8d7bc44e6fbb",
+      "kind": "surface",
+      "source": "sheet",
+      "notes": "Shared concept wall; UV assignment pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "price-pylon",
+      "file": "webp/price-pylon.webp",
+      "sourcePng": "png/price-pylon.png",
+      "width": 152,
+      "height": 386,
+      "sha256": "4695518a260c7877a7692f347604c7f3a574f20d201e0b3cd67991b3c6fe673e",
+      "kind": "sprite-candidate",
+      "source": "design",
+      "notes": "Opaque presentation background near edges, static sample prices; alpha and dynamic labels pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "bollard-u",
+      "file": "webp/bollard-u.webp",
+      "sourcePng": "png/bollard-u.png",
+      "width": 37,
+      "height": 49,
+      "sha256": "e7f15b3b84e533d6635b5c1d0379b6685acb24bca217a7a4132272b5c7b4e960",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "bin",
+      "file": "webp/bin.webp",
+      "sourcePng": "png/bin.png",
+      "width": 35,
+      "height": 53,
+      "sha256": "dfed7685bc556d386fc69d3833bf3ac4a4b95c1b731e62aacc684146fbdabb88",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "barrier",
+      "file": "webp/barrier.webp",
+      "sourcePng": "png/barrier.png",
+      "width": 52,
+      "height": 32,
+      "sha256": "8abd023f63df7ab57f7445d964a618fce0ae1a73c0bf0b7fc24ee13bd9eff03b",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "air-conditioner",
+      "file": "webp/air-conditioner.webp",
+      "sourcePng": "png/air-conditioner.png",
+      "width": 58,
+      "height": 46,
+      "sha256": "27351afad7452158f6285b6af3ceb82a63557beb72c23beeb3aa5ff9545f35a4",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "electrical-box",
+      "file": "webp/electrical-box.webp",
+      "sourcePng": "png/electrical-box.png",
+      "width": 44,
+      "height": 46,
+      "sha256": "24167c18576bd97b5fb88a1f40f144356605005e4f509604e2cc93109ebedf45",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "vent",
+      "file": "webp/vent.webp",
+      "sourcePng": "png/vent.png",
+      "width": 39,
+      "height": 41,
+      "sha256": "087fbe40795eb8cb7e9f343ae9b1fcbcb49cf36cadf921f0cb74a31cfa348db3",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "wall-lamp",
+      "file": "webp/wall-lamp.webp",
+      "sourcePng": "png/wall-lamp.png",
+      "width": 36,
+      "height": 22,
+      "sha256": "3a6faf1a8d0423a921984df4a911c86eb6683d16716254b919a3308f1e621f79",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "number-1",
+      "file": "webp/number-1.webp",
+      "sourcePng": "png/number-1.png",
+      "width": 44,
+      "height": 50,
+      "sha256": "88c27629db5266d2fbfbe49303c982b4a933aa2796bcbe372a8c721915fda34e",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "number-2",
+      "file": "webp/number-2.webp",
+      "sourcePng": "png/number-2.png",
+      "width": 45,
+      "height": 50,
+      "sha256": "e50756fe250700b5ded60895af2ff14ae7c3cb887acd3974f9a7253c271d2465",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "number-3",
+      "file": "webp/number-3.webp",
+      "sourcePng": "png/number-3.png",
+      "width": 44,
+      "height": 50,
+      "sha256": "bad99eacb093ba555171be4b913051df8316b6242099eaaf0ffe1883cbb59db5",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "number-4",
+      "file": "webp/number-4.webp",
+      "sourcePng": "png/number-4.png",
+      "width": 45,
+      "height": 50,
+      "sha256": "54e9539555dd194e395d341d2730815719a0cbff88791d68d0de490fdb5f22af",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    },
+    {
+      "id": "service-icon",
+      "file": "webp/service-icon.webp",
+      "sourcePng": "png/service-icon.png",
+      "width": 43,
+      "height": 47,
+      "sha256": "e39bacd1ee178f0f5ef42c17c0ecb3c0e97a362f01ff3b70d3502252938d987b",
+      "kind": "sprite-candidate",
+      "source": "sheet",
+      "notes": "Presentation crop; opaque background cleanup and anchor validation pending.",
+      "approval": "candidate"
+    }
+  ],
+  "missingOrPending": [
+    "Separate Small/Big roof and ceiling UV surfaces (tiles supplied only)",
+    "Independent left/right walls and roof for each building; standalone garage variant",
+    "Unlit shop windows and lamp albedo; separate emission masks",
+    "Pump top, dynamic display/number layers, fourth support face",
+    "Transparent decoration sprites and pylon; parking/landscaping art",
+    "Renderer HD v3 adapter and native scene visual/mobile checks"
+  ]
+}
