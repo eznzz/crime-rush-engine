@@ -133,3 +133,7 @@ assert.doesNotMatch(read('crime-rush/engine/vehicles/garage-preview.js'),/t1-r11
  const R=require('../engine/vehicles/renderer.js'),L=require('../engine/vehicles/t1-r13/drive-preview.js');
  assert.deepEqual(Object.keys(R).sort(),Object.keys(L).sort());assert.equal(typeof R.createInstance,'function');
 }
+
+// Compatibility Garage must not dynamically load a second native renderer.
+assert.match(read('crime-rush/engine/vehicles/t1-r11/garage-preview.js'),/\['renderer\.js','CrimeRushVehicleRenderer'\]/);
+assert.doesNotMatch(read('crime-rush/engine/vehicles/t1-r11/garage-preview.js'),/t1-r13\/drive-preview\.js/);

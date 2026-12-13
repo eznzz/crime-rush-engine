@@ -145,6 +145,27 @@ def build():
                 continue
             import_edges.append({"source": src, "kind": kind, "type": edge_kind, "target": rel(target), "exists": target.is_file()})
     legacy_import_edges = [edge for edge in import_edges if re.search(r"/(?:t1-r11|t1-r12|hd-v1|hd-v2)/", edge["target"])]
+    # Explicit compatibility candidates. Frozen copies are independent only when
+    # their resolved targets stay within their own frozen tree.
+    module_candidates = []
+    for old, new in [
+        ("t1-r11/side-wheels.js", "side-wheels.js"),
+        ("t1-r11/zip.js", "vehicle-zip.js"),
+        ("t1-r11/garage-preview.js", "garage-preview.js"),
+        ("t1-r13/drive-preview.js", "renderer.js"),
+    ]:
+        prefix = "crime-rush/engine/vehicles/"
+        old_path, new_path = prefix + old, prefix + new
+        direct = [edge for edge in import_edges if edge["target"] == old_path]
+        literal = [{"source": src, "kind": kind} for src, kind, source in sources
+                   if old in source and kind != "documentation"
+                   and src != "crime-rush/tests/architecture.test.cjs"]
+        module_candidates.append({"historical": old_path, "canonical": new_path,
+                                  "canonical_exists": (ROOT/new_path).is_file(),
+                                  "historical_exists": (ROOT/old_path).is_file(),
+                                  "resolved_consumers": direct,
+                                  "literal_review": literal,
+                                  "status": "review-required"})
     dynamic_sites = []
     for src, kind, source in sources:
         if kind not in {"runtime-or-lab", "frozen-consumer", "tooling"}:
@@ -152,7 +173,7 @@ def build():
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
                 dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
-    return {"schema":6,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+    return {"schema":7,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)

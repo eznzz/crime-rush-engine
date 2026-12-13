@@ -97,3 +97,7 @@ Catalog CI caught an incorrect relative CommonJS catalog import in the canonical
 ## E.7 — Canonical renderer consumers and regression coverage
 
 Verified HEAD 2eb41763 passed Unit, Catalog and full Browser/Release, including rural shoulder smoke and extracted ENGINE. Five behavioral unit suites now import the canonical renderer, while architecture retains explicit historical compatibility coverage. Vehicle Lab editor, Driving Lab editor, Roadside Lab, lighting input and loop prefer the neutral global with historical fallback; browser smoke asserts alias identity on actual Drive and Mission pages. No calibration or physical changes. Historical copies remain until remaining consumers are resolved. Fresh CI required.
+
+## E.8 — Compatibility module retirement evidence
+
+HEAD d8f545b9 passed all mandatory CI, including canonical renderer behavior tests. Historical Garage now dynamically loads the canonical Renderer, removing its remaining R13 file dependency. Schema 7 reports resolved consumers and literal review leads for four compatibility copies (wheel, ZIP, Garage and Renderer), separating resolved targets from ambiguous frozen references. No physical deletion until these results and dynamic consumers have been reviewed. Raw historical URLs remain supported in this checkpoint. Fresh full CI required.
