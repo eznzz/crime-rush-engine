@@ -46,14 +46,14 @@ function territoryFor(L){
 }
 function gardensFor(L){
  const out=[],small=L.configuration.shopType==='small',service=!L.fuel,s=L.buildings.shop??L.buildings.garage;
- if(!small&&!service)return Object.freeze(out);
+ // All five complexes use paired landscape islands.
  for(const [name,p,sign] of [['before',L.territory.near,-1],['after',L.territory.far,1]]){
   // In a service pocket trucks occupy the inner row, planting fills the outer strip.
-  const low=service?2.16:s.offset-s.width/2,high=service?L.fullWidth-.08:s.offset+s.width/2,width=high-low,offset=(low+high)/2;
+  const low=service?2.16:s.offset-s.width/2,high=Math.min(L.fullWidth-.08,s.offset+s.width/2),width=high-low,offset=(low+high)/2;
   const inner=sign<0?p.end-5:p.start+5;let outer=inner;
   for(let w=inner;w>=p.start&&w<=p.end;w+=sign*2){if(L.width(w)<high+.04)break;outer=w;}
   // The combined complex extends into the exit taper; use a shallower island on that taper if necessary.
-  if(Math.abs(outer-inner)<100&&small&&L.configuration.hasService&&sign>0){
+  if(Math.abs(outer-inner)<100&&L.configuration.hasService&&L.fuel&&sign>0){
    const lo=L.maneuverWidth+.24,hi=Math.min(L.width(inner)-.06,2.0);if(hi-lo<.25)continue;
    outer=inner;for(let w=inner;w<=p.end;w+=2){if(L.width(w)<hi+.04)break;outer=w;}
    const length=outer-inner;if(length>=32)out.push(Object.freeze({id:'garden-'+name,world:(inner+outer)/2,offset:(lo+hi)/2,length,width:hi-lo,height:8,halfLength:length/2,halfWidth:(hi-lo)/2}));continue;
@@ -63,21 +63,6 @@ function gardensFor(L){
  return Object.freeze(out);
 }
 // Dedicated pedestrian terrace in the near pocket, independent of the shop facade.
-function foodZoneFor(L,gardens){
- if(!L.fuel)return {foodZone:null,gardens};
- const big=L.configuration.shopType==='big',length=88,width=big?.82:.68,edge=L.station.world-L.station.length/2,near=gardens.find(g=>g.id==='garden-before');
- let world=edge-108,offset=L.fullWidth-width/2-.10,remaining=gardens;
- if(near){
-  // Use one end of the landscaped pocket, leaving the rest as a continuous island.
-  world=near.world-near.halfLength+length/2+2;offset=near.offset;
-  const start=world+length/2+5,end=near.world+near.halfLength;
-  if(end-start<32)throw Error('Insufficient garden remainder for food zone');
-  remaining=Object.freeze(gardens.map(g=>g===near?Object.freeze({...g,world:(start+end)/2,length:end-start,halfLength:(end-start)/2}):g));
- }
- const foodZone=Object.freeze({id:'food-zone',world,offset,length,width,halfLength:length/2,halfWidth:width/2,height:0});
- if(world+length/2>edge-48||[world-length/2,world+length/2].some(w=>w<L.site.start||offset+width/2>L.width(w)-.04)||offset-width/2<L.maneuverWidth+.12)throw Error('Food zone outside dedicated pocket');
- return {foodZone,gardens:remaining};
-}
 function fencesFor(L){
  const segments=[];function line(id,a,b,lift=0){const n=Math.max(1,Math.ceil(Math.max(Math.abs(b[0]-a[0])/16,Math.abs(b[1]-a[1])/.14)));const point=t=>Object.freeze(t===0?[...a]:t===1?[...b]:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);for(let i=0;i<n;i++)segments.push(Object.freeze({id,from:point(i/n),to:point((i+1)/n),lift}));}
  for(const g of L.gardens){const a=g.world-g.halfLength+3,b=g.world+g.halfLength-3,l=g.offset-g.halfWidth+.025,r=g.offset+g.halfWidth-.025,p=[[a,l],[b,l],[b,r],[a,r]];for(let i=0;i<4;i++)line(g.id,p[i],p[(i+1)%4],g.height);}
@@ -108,10 +93,6 @@ function landscaping(L){
  if(!shop){for(const sign of [-1,1])for(const truck of [true,false]){const p=marked.find(p=>side(p)===sign&&p.truck===truck);if(p)occupied.push(p);}occupied.push(...L.parkingSpots.filter(p=>p.unmarked));}
  else{const cap=({ 'fuel-small':3,'fuel-big':5,'fuel-service-small':4,'fuel-service-big':6})[L.configuration.id];const sides=[marked.filter(p=>side(p)<0),marked.filter(p=>side(p)>0)];while(occupied.length<cap&&sides.some(a=>a.length)){for(const a of sides){if(a.length&&occupied.length<cap){const i=Math.floor((a.length-1)/2);occupied.push(a.splice(i,1)[0]);}}}}
  for(const [i,p] of occupied.entries())if(!place(p.truck?'town-parked-truck-01':i%2?'car-02':'car-01',p.world,p.offset))throw Error('Occupied parking placement '+i);
- if(shop){
-  const zone=L.foodZone,rows=L.configuration.shopType==='big'?[-.18,.18]:[0];
-  for(const row of rows)for(const delta of [-25,0,25])if(!place('cafe-table',zone.world+delta,zone.offset+row))throw Error('Food zone table placement '+L.configuration.id+' '+delta);
- }
  for(let w=L.site.start+80,i=0;w<=L.site.end-80;w+=88,i++){const edge=Math.max(...[-24,0,24].map(d=>L.width(w+d)));if(edge<1.4)continue;const green=['shrub-flower-02','village-blossom-01','shrub-02','flower-03'][i%4];place(green,w,edge+.36);}
  
  return decorate(L,entries);
@@ -134,13 +115,14 @@ function layout(site,overrides=null,release=false){
   return taper*(route==='service'?target:main);
  }
  const commonActions=[...(configuration.hasService?['repair']:[]),...(configuration.shopType!=='none'?['shop']:[])];
- const zones=Object.freeze((fuel?[{id:'fuel-stop',world:site.world-70,offset:target,actions:['refuel',...(configuration.shopType!=='none'?['shop']:[])]},...((!release||configuration.hasService)?[{id:'service-stop',world:buildings.garage?.world??site.world+70,offset:target,actions:commonActions}]:[])]:[{id:'service-stop',world:site.world,offset:target,actions:commonActions}]).map(z=>Object.freeze({...z,halfLength:serviceZone.serviceZoneLength/2,halfWidth:serviceZone.serviceZoneWidth/2,actions:Object.freeze(z.actions)})));
+ const zones=Object.freeze((fuel?[{id:'fuel-stop',world:release?station.world:site.world-70,offset:target,actions:['refuel',...(configuration.shopType!=='none'?['shop']:[])]},...((!release||configuration.hasService)?[{id:'service-stop',world:buildings.garage?.world??site.world+70,offset:target,actions:commonActions}]:[])]:[{id:'service-stop',world:site.world,offset:target,actions:commonActions}]).map(z=>Object.freeze({...z,halfLength:release&&z.id==='fuel-stop'?Math.max(52.5,(station.pumps[1].world-station.pumps[0].world)/2+26):serviceZone.serviceZoneLength/2,halfWidth:serviceZone.serviceZoneWidth/2,actions:Object.freeze(z.actions)})));
+ const markingZones=Object.freeze(zones.map(z=>Object.freeze({...z,offset:z.offset+(release?.025:0)})));
  const activationZones=Object.freeze(zones.map(z=>Object.freeze({...z,halfLength:z.halfLength*1.2,halfWidth:z.halfWidth*1.2})));
  const stop=Object.freeze({world:zones[0].world,offset:target,action:fuel?'refuel':'repair'});
  const parking=Object.freeze((configuration.shopType==='big'?[]:fuel?[-200,310]:[-160,160]).map(delta=>Object.freeze({world:site.world+delta,offset:fullWidth-.32})));
  const obstacles=Object.freeze([...(station?[...station.pumps,...station.supports].map(b=>({id:b.primary?'fixed-equipment':b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})):[]),...(station?[...station.islands,...station.bollards].map(b=>({id:b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})):[]),...[buildings.shop,buildings.garage].filter(Boolean).map(b=>({id:b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})),...parking.map((s,i)=>({id:'parking-'+i,...s,halfLength:26,halfWidth:.20}))].map(Object.freeze));
- const result={site:Object.freeze(area),configuration,zones,activationZones,fuel,station,buildings,calibration,release,fullWidth,split,join,stop,parking,obstacles,offset,maneuverWidth,maneuverEdge:world=>maneuverWidth*smooth(Math.min((world-start)/p.taper,(end-world)/p.taper)),width,actions:Object.freeze([...new Set(zones.flatMap(z=>z.actions))])};
-if(release){const parcelled={...result,territory:territoryFor(result)},food=foodZoneFor(parcelled,gardensFor(parcelled)),gardens=food.gardens,reserved={...parcelled,foodZone:food.foodZone,gardens,obstacles:Object.freeze([...obstacles,...gardens])},p=parkingFor(reserved),planned={...reserved,parkingSpots:p.spots,parkingGroups:p.groups,fences:fencesFor(reserved)};return withDecor(planned,landscaping(planned).items);}return Object.freeze({...result,decor:Object.freeze({items:Object.freeze([]),parcels:Object.freeze([])})});
+ const result={site:Object.freeze(area),configuration,zones,markingZones,activationZones,fuel,station,buildings,calibration,release,fullWidth,split,join,stop,parking,obstacles,offset,maneuverWidth,maneuverEdge:world=>maneuverWidth*smooth(Math.min((world-start)/p.taper,(end-world)/p.taper)),width,actions:Object.freeze([...new Set(zones.flatMap(z=>z.actions))])};
+if(release){const parcelled={...result,territory:territoryFor(result)},gardens=gardensFor(parcelled),edgeIsland=Object.freeze({id:'edge-island',world:station?.world??site.world,offset:-.015,length:station?.length??200,width:.06,height:8,halfLength:(station?.length??200)/2,halfWidth:.03}),reserved={...parcelled,foodZone:null,gardens,edgeIsland,obstacles:Object.freeze([...obstacles,...gardens,edgeIsland])},p=parkingFor(reserved),planned={...reserved,parkingSpots:p.spots,parkingGroups:p.groups,fences:fencesFor(reserved)};return withDecor(planned,landscaping(planned).items);}return Object.freeze({...result,decor:Object.freeze({items:Object.freeze([]),parcels:Object.freeze([])})});
 }
 function inside(L,world,offset){return Number.isFinite(world)&&Number.isFinite(offset)&&world>L.site.start&&world<L.site.end&&offset>0&&offset<=L.maneuverEdge(world);}
 function clear(L,world,offset,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth){
