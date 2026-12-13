@@ -41,7 +41,7 @@ function drawGroundDetails(c,L,frame){c.save();try{const roof=L.station;if(roof)
  for(const s of [-1,1]){const w=z.world+s*(z.halfLength-12),o=z.offset+s*(z.halfWidth-.012);groundPolygon(c,frame,footprint(w,o,.8,.006),'rgba(74,79,82,.24)');}}
  // Each bay is painted from its actual footprint; never bridge gaps between separate rows.
  if(L.foodZone){const b=L.foodZone;groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength,b.halfWidth),'#b2ada0');groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength-3,b.halfWidth-.025),'#8f8b80');}
- if(!L.fuel)for(const group of L.parkingGroups??[])for(const p of group){const a=p.world-p.halfLength,b=p.world+p.halfLength,l=p.offset-p.halfWidth,r=p.offset+p.halfWidth;for(const x of [a,b-2])groundPolygon(c,frame,[[x,l,0],[x+2,l,0],[x+2,r,0],[x,r,0]],paint);groundPolygon(c,frame,[[a,r-.018,0],[b,r-.018,0],[b,r,0],[a,r,0]],paint);}
+
  if(L.edgeIsland){const b=L.edgeIsland;drawIsland(c,{...b,id:'foundation-edge-island',bottom:0},frame);groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength-4,b.halfWidth-.008,b.height+.05),'#687b45');}
  for(const b of L.gardens??[]){drawIsland(c,{...b,id:'foundation-'+b.id,bottom:0},frame);groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength-4,b.halfWidth-.035,b.height+.05),'#687b45');}
 }finally{c.restore();}}
