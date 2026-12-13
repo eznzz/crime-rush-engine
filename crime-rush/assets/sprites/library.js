@@ -3,7 +3,7 @@ window.SpriteLibrary = (()=>{
  const driveQuery=new URLSearchParams(location.search),vehicleLabPreview=driveQuery.get('vehicleLab')==='1'&&driveQuery.has('roadLab')&&driveQuery.has('drivingLab')&&!driveQuery.has('integration');
  const root=new URL('../../../crime-rush-library/',document.currentScript.src);
  const registry=window.CrimeRushSpriteRegistry;
- const displayLabel=(kind,id)=>registry[kind]?.[id]?.label||id;
+ const displayLabel=(kind,id)=>window.CrimeRushSpriteIdentity?.label(kind,id)??registry[kind]?.[id]?.label??id;
  const url=p=>new URL(p.split('/').map(encodeURIComponent).join('/'),root).href;
  const select=(el,items)=>{el.replaceChildren();for(const [id,label] of items){const o=new Option(label,id);el.add(o);}};
  const poses={'man-front':'Спереди','man':'¾ спереди','man-side':'Сбоку'};
