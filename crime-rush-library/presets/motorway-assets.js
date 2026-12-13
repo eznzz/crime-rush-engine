@@ -54,8 +54,8 @@ const gantryCuts=Object.freeze({
 });
 const fuelAdvance=Object.freeze({distance:24000,supports:2,clearance:.18,reserve:240});
 function fuelSignOffset(g,halfWidth){return Math.max(g.rail,g.outer+.28)+fuelAdvance.clearance+Math.max(0,halfWidth);}
-const serviceProfile=Object.freeze({before:450,after:450,taper:180,width:3.20,buildingHeight:390,buildingOffset:.95});
-const fuelProfile=Object.freeze({before:560,after:560,taper:220,width:4.20,length:520,offset:1.25,height:375,compression:.75});// Clear the approach sightline as well as the actual service apron; never remove opposite-side panels.
+const serviceProfile=Object.freeze({before:570,after:570,taper:300,width:3.20,buildingHeight:390,buildingOffset:.95});
+const fuelProfile=Object.freeze({before:680,after:680,taper:340,width:4.20,length:520,offset:1.25,height:375,compression:.75});// Clear the approach sightline as well as the actual service apron; never remove opposite-side panels.
 const fuelPylonProfile=Object.freeze({distance:650,offset:.72,height:409.5,aspect:48/137});
 function fuelPylon(site){return {id:site.id+':price',world:site.world-fuelPylonProfile.distance,side:site.side,offset:fuelPylonProfile.offset,asset:'motorway-fuel-price-pylon'};}
 const fuelWallClearance=Object.freeze({before:1200,after:300});
