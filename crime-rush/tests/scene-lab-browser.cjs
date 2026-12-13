@@ -33,7 +33,8 @@ for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-bi
  await page.waitForFunction(()=>{try{return JSON.parse(document.getElementById('details').textContent).position==='fuel';}catch(e){return false;}},{},{timeout:30000});
  assert.equal(await roadside.evaluate(()=>{prepareRoadFrame();return racing(0);}),true,'Roadside RC render '+type);
 }
-await page.selectOption('#type','fuel-service-big');await page.selectOption('#position','approach');await page.fill('#distance','1000');await page.click('#apply');
+await page.selectOption('#type','fuel-service-big');await page.waitForFunction(()=>JSON.parse(document.getElementById('details').textContent).configuration==='fuel-service-big');const beforeDecor=(await readRoadside()).decor.items.length;await page.selectOption('#decorSelect','0');await page.click('#decorDelete');await page.waitForFunction(n=>JSON.parse(document.getElementById('details').textContent).decor.items.length===n,beforeDecor-1);await page.click('#decorReset');await page.waitForFunction(n=>JSON.parse(document.getElementById('details').textContent).decor.items.length===n,beforeDecor);await page.selectOption('#decorSelect','0');await page.fill('#decorY','0.5');await page.click('#decorApply');assert.match(await page.locator('#decorStatus').textContent(),/Отклонено/);assert.equal((await readRoadside()).decor.items.length,beforeDecor);
+await page.selectOption('#position','approach');await page.fill('#distance','1000');await page.click('#apply');
 await roadside.waitForFunction(()=>Object.entries(CrimeRushRoadsideCore.status()).some(([k,v])=>k.endsWith('/price-pylon.webp')&&v==='loaded'),{},{timeout:30000});
 assert.equal(await roadside.evaluate(()=>{prepareRoadFrame();return racing(0);}),true);
 assert.deepEqual(renderErrors,[],'Roadside RC rendering errors');

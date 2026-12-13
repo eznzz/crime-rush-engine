@@ -36,7 +36,7 @@ function validatePlan(L,P=plan(L)){const errors=[];const solid=P.objects.filter(
  const mounted=(base,item)=>base.id.startsWith('island-')&&/^(pump|support-|bollard-)/.test(item.id)&&item.bottom===base.bottom+base.height&&Math.abs(base.world-item.world)+item.length/2<=base.length/2+1e-8&&Math.abs(base.offset-item.offset)+item.width/2<=base.width/2+1e-8;
  for(let i=0;i<solid.length;i++)for(let j=i+1;j<solid.length;j++)if(overlap(solid[i],solid[j])&&!mounted(solid[i],solid[j])&&!mounted(solid[j],solid[i]))errors.push(solid[i].id+':overlap:'+solid[j].id);
  if(L.release&&L.station){for(const b of solid.filter(b=>/^(pump|support-|bollard-)/.test(b.id)))if(solid.filter(a=>mounted(a,b)).length!==1)errors.push(b.id+':missing-island');}
- for(const b of solid)for(const p of L.parking)if(overlap(b,{...p,length:52,width:.4}))errors.push(b.id+':parking-overlap');
+ for(const b of solid)for(const p of L.parking)if(overlap(b,{...p,length:(p.halfLength??26)*2,width:(p.halfWidth??.20)*2}))errors.push(b.id+':parking-overlap');
  const roof=P.objects.find(b=>b.id==='canopy');if(roof){for(const b of P.objects.filter(b=>b.id.startsWith('pump')||b.id.startsWith('support-'))){if(Math.abs(b.world-roof.world)+b.length/2>roof.length/2+1e-8||Math.abs(b.offset-roof.offset)+b.width/2>roof.width/2+1e-8)errors.push(b.id+':outside-canopy');}for(const b of solid.filter(b=>b.id.startsWith('shop-')||b.id==='garage'))if(overlap(roof,b))errors.push(b.id+':canopy-overlap');}
  return errors;}
 const api=Object.freeze({units,plan,corners,faces,clipNear,point,projectPlan,validatePlan});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideProjection=api;
