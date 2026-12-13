@@ -19,7 +19,7 @@
       "id": "t1-surfer",
       "from": "vehicles/t1/t1-surfer",
       "to": "vehicles/models/surfer",
-      "status": "active-copy"
+      "status": "cleaned"
     },
     {
       "id": "t2-pobeditel",
