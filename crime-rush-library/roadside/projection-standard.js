@@ -21,7 +21,7 @@ function corners(b,height=0){const a=b.world-b.length/2,d=b.world+b.length/2,l=b
 // Chamfered ends are projected as quads; collision remains conservative AABB.
 function beveledFaces(b,post=false){const a=b.world-b.length/2,d=b.world+b.length/2,l=b.offset-b.width/2,r=b.offset+b.width/2,ch=Math.min(b.length*.25,post?1:8),cw=Math.min(b.width*.25,post?.009:.035);
  const ring=h=>[[a+ch,l,h],[d-ch,l,h],[d,l+cw,h],[d,r-cw,h],[d-ch,r,h],[a+ch,r,h],[a,r-cw,h],[a,l+cw,h]];
- const top=ring(b.bottom+b.height),out=[[0,1,4,5],[1,2,3,4],[7,0,5,6]].map(ids=>({id:'roof',points:ids.map(i=>top[i]),color:post?'#c5a34d':'#b4b5ab'}));
+ const top=ring(b.bottom+b.height),out=[{id:'roof',points:top,color:post?'#c5a34d':'#b4b5ab'}];
  const bands=post?[[0,.23,'#c5a34d'],[.23,.40,'#41464a'],[.40,.64,'#c5a34d'],[.64,.81,'#41464a'],[.81,1,'#c5a34d']]:[[0,1,'#90928a']];
  for(const [lo,hi,color] of bands){const bottom=ring(b.bottom+b.height*lo),upper=ring(b.bottom+b.height*hi);for(let i=0;i<8;i++){const j=(i+1)%8;out.push({id:i===0?'road':i===4?'outer':i<4?'far':'near',points:[bottom[i],bottom[j],upper[j],upper[i]],color:!post&&i>=4?'#7d817a':color});}}
  return out;}
@@ -36,7 +36,7 @@ function validatePlan(L,P=plan(L)){const errors=[];const solid=P.objects.filter(
  const mounted=(base,item)=>base.id.startsWith('island-')&&/^(pump|support-|bollard-)/.test(item.id)&&item.bottom===base.bottom+base.height&&Math.abs(base.world-item.world)+item.length/2<=base.length/2+1e-8&&Math.abs(base.offset-item.offset)+item.width/2<=base.width/2+1e-8;
  for(let i=0;i<solid.length;i++)for(let j=i+1;j<solid.length;j++)if(overlap(solid[i],solid[j])&&!mounted(solid[i],solid[j])&&!mounted(solid[j],solid[i]))errors.push(solid[i].id+':overlap:'+solid[j].id);
  if(L.release&&L.station){for(const b of solid.filter(b=>/^(pump|support-|bollard-)/.test(b.id)))if(solid.filter(a=>mounted(a,b)).length!==1)errors.push(b.id+':missing-island');}
- for(const b of solid)for(const p of L.parking)if(overlap(b,{...p,length:52,width:.4}))errors.push(b.id+':parking-overlap');
+ for(const b of solid)for(const p of L.parking)if(overlap(b,{...p,length:(p.halfLength??26)*2,width:(p.halfWidth??.20)*2}))errors.push(b.id+':parking-overlap');
  const roof=P.objects.find(b=>b.id==='canopy');if(roof){for(const b of P.objects.filter(b=>b.id.startsWith('pump')||b.id.startsWith('support-'))){if(Math.abs(b.world-roof.world)+b.length/2>roof.length/2+1e-8||Math.abs(b.offset-roof.offset)+b.width/2>roof.width/2+1e-8)errors.push(b.id+':outside-canopy');}for(const b of solid.filter(b=>b.id.startsWith('shop-')||b.id==='garage'))if(overlap(roof,b))errors.push(b.id+':canopy-overlap');}
  return errors;}
 const api=Object.freeze({units,plan,corners,faces,clipNear,point,projectPlan,validatePlan});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideProjection=api;
