@@ -63,9 +63,6 @@ def review_legacy_vehicle_dependencies(sources, import_edges, root):
     for target, row in report.items():
         if row["exists"]:
             errors.append({"path": target, "reason": "retired legacy implementation reintroduced"})
-        frozen_target = "final-games/stance-rush/" + target
-        if not (root/frozen_target).is_file():
-            errors.append({"path": frozen_target, "reason": "missing frozen legacy implementation"})
         if not row["exists"]:
             for edge in row["resolved_consumers"]:
                 errors.append({"path": target, "source": edge["source"], "reason": "retired legacy resolved import"})
@@ -319,16 +316,12 @@ def build():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)
-    parser.add_argument("--baseline", help="Git ref whose frozen trees must remain unchanged")
+    parser.add_argument("--baseline", help="Git ref for original shared visual byte integrity")
     parser.add_argument("--check",action="store_true",help="Fail only on missing manifest entries or lost waterfront asset")
     args=parser.parse_args()
     report=build()
+    report["retired_project_paths"] = [name for name in ("stance-rush", "final-games") if (ROOT/name).exists()]
     if args.baseline:
-        frozen = ["stance-rush", "final-games/stance-rush"]
-        def tree(ref, name):
-            return subprocess.check_output(["git", "rev-parse", "--verify", f"{ref}:{name}"], cwd=ROOT, text=True).strip()
-        report["frozen_trees"] = {name: {"baseline": tree(args.baseline, name), "head": tree("HEAD", name)} for name in frozen}
-        report["frozen_changed"] = [name for name, pair in report["frozen_trees"].items() if pair["baseline"] != pair["head"]]
         # Protect original visual bytes even when canonical storage paths change.
         # Git blob hashes include the original byte content, not the filename.
         raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", args.baseline, "--", "crime-rush-library"], cwd=ROOT)
@@ -363,13 +356,11 @@ def main():
         # Waterfront path identities remain protected, including baseline names
         # absent from the current inventory.
         report["baseline_visual_integrity"]["protected_path_changes"] = sorted(set(report["baseline_visual_integrity"]["protected_path_changes"]) | {name for name, oid in baseline_visuals.items() if re.search(r"promenade|waterfront|embankment|quay|naberezh", name, re.I) and current_visuals.get(name) != oid})
-        if report["frozen_changed"]:
-            print("Frozen tree changed:", report["frozen_changed"])
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k not in {"assets", "dynamic_sites_review", "source_archive_inventory", "import_edges", "legacy_import_edges"}},ensure_ascii=False,indent=2))
-    if args.check and (report.get("frozen_changed") or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["module_retirement_errors"] or report["archive_errors"] or report["retired_paths"] or report["canonical_missing"] or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
+    if args.check and (report["retired_project_paths"] or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["module_retirement_errors"] or report["archive_errors"] or report["retired_paths"] or report["canonical_missing"] or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
         raise SystemExit(1)
 if __name__=="__main__":
     main()

@@ -2,6 +2,11 @@
 
 ## Актуальный контракт — 13.12.2026
 
+### Scope reduction — owner approved
+
+Both standalone STANCE RUSH projects (`stance-rush/`, `final-games/`) are retired from the active repository. Their exact pre-removal contents remain in Git history at `71eb4e6a38f7ddbe864e843647c8b986d01a8e71`. This supersedes earlier frozen-tree requirements. Only CRIME RUSH ENGINE, LIBRARY, Sandbox and Test Mission remain supported; LAB tools remain internal development utilities. Shared originals, source archives and active scene compatibility are retained. CI now enforces absence of retired projects, not presence of frozen copies. No MAIN merge, version change or Stable publication.
+
+
 **ENGINE 2.0 RC — не Stable.** Последний наблюдавшийся MAIN: `310c4106f363d7503d5140594b2f611fe3b2f417` (PR [#318](https://github.com/eznzz/crime-rush-engine/pull/318), Roadside 5E.28). Все три обязательные pre-merge проверки #318 прошли: [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606280), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606340), [Browser & Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606295). Отдельная проверка точного post-merge MAIN и публикация Pages не подтверждены этим срезом. VERSION: ENGINE alpha.32, LIBRARY alpha.29; релизный тег не создан.
 
 Владелец утвердил этап **2.16 — Release Architecture & Cleanup**. ENGINE 2.0 RC (not Stable). Draft [PR #319](https://github.com/eznzz/crime-rush-engine/pull/319), base MAIN `310c4106f363d7503d5140594b2f611fe3b2f417`. Полная контрольная точка `f3f29c9c` (E.13C): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790860), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790931), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790852). E.14/F `7250c0de`: Catalog и Browser/Release PASS, Unit FAIL в Scene Model fixture (старое имя Renderer); fixture исправлен в кандидате G/H, требуется полный CI. VERSION unchanged: ENGINE alpha.32, LIBRARY alpha.29. Stable, публикация и ручная приёмка отдельно.

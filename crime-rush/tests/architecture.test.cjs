@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 
 for(const name of ['index.css','theme.css','buttons.css','dialogs.css','navigation.css','responsive.css','menu.js'])assert.ok(fs.existsSync(path.join(root,'crime-rush/engine/ui',name)),name);for(const file of ['crime-rush/modules/garage/index.html','crime-rush/modules/drive/index.html'])assert.match(read(file),/engine\/ui\/index\.css/);console.log('Shared engine pixel UI OK');
 
-{const css=read('crime-rush/engine/ui/interaction.css');assert.match(css,/user-select:none/);assert.match(css,/textarea/);assert.match(css,/user-select:text/);for(const p of ['crime-rush/modules/garage/index.html','crime-rush/modules/drive/index.html','stance-rush/scenes/race-garage.html','crime-rush/scene-lab/index.html','crime-rush/scene-lab/road/index.html'])assert.match(read(p),/touch-guard\.js(?:\?[^"\s<>]*)?(?=["\s<>])/);}
+{const css=read('crime-rush/engine/ui/interaction.css');assert.match(css,/user-select:none/);assert.match(css,/textarea/);assert.match(css,/user-select:text/);for(const p of ['crime-rush/modules/garage/index.html','crime-rush/modules/drive/index.html','crime-rush/scene-lab/index.html','crime-rush/scene-lab/road/index.html'])assert.match(read(p),/touch-guard\.js(?:\?[^"\s<>]*)?(?=["\s<>])/);}
 
 // Audit literal PNG references and the shared manifest, including root PWA files.
 const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.test(f));const pngNames=new Set(pngFiles.map(f=>path.basename(f)));const libraryRoot=path.join(root,'crime-rush-library');const allSources=['crime-rush','crime-rush-library'].flatMap(d=>walk(path.join(root,d))).concat([path.join(root,'index.html'),path.join(root,'manifest.webmanifest')]);let pngRefs=0;for(const f of allSources.filter(f=>/\.(?:js|html|css|json|webmanifest|svg)$/i.test(f)&&!f.includes('/tests/'))){const source=fs.readFileSync(f,'utf8');for(const m of source.matchAll(/["']([a-zA-Z0-9_./-]+\.png)(?:[?#][^"'<>]*)?["']/gi)){const url=m[1];if(/^(?:https?:|data:)/i.test(url))continue;const candidates=[path.resolve(path.dirname(f),url),path.resolve(root,url),path.resolve(libraryRoot,url)];const exists=candidates.some(x=>fs.existsSync(x));assert.ok(exists||(!url.includes('/')&&pngNames.has(url)),f+' -> missing PNG: '+url);pngRefs++;}}for(const f of pngFiles){const rel=path.relative(libraryRoot,f).split(path.sep).join('/');assert.ok(ctx.CrimeRushResourceManifest.includes(rel),'PNG missing from LIBRARY manifest: '+rel);}for(const f of pngFiles.filter(f=>f.includes('/assets/sources/'))){const counterpart=f.replace('/assets/sources/','/assets/webp/').replace(/\.png$/i,'.webp');assert.ok(!fs.existsSync(counterpart),'Redundant PNG/WebP pair: '+f);}console.log('PNG references and duplicate audit OK: '+pngRefs+' literal references, '+pngFiles.length+' PNG files');
@@ -108,7 +108,6 @@ console.log('Historical LAB routes and shared workspace contract OK');
 const retiredVehicleModules=['t1-r11/side-wheels.js','t1-r11/zip.js','t1-r11/garage-preview.js','t1-r13/drive-preview.js',...['adapter','calibration','drive-preview','render'].map(name=>'t1-r11/'+name+'.js'),'t1-r12/'+'review.js'];
 for(const name of retiredVehicleModules){
  assert.ok(!fs.existsSync(path.join(root,'crime-rush/engine/vehicles',name)),name);
- assert.ok(fs.existsSync(path.join(root,'final-games/stance-rush/crime-rush/engine/vehicles',name)),'Frozen copy missing: '+name);
 }
 for(const file of ['modules/drive/index.html','scene-lab/index.html','vehicle-lab/index.html','mission.html']){
  const source=read('crime-rush/'+file);
@@ -123,7 +122,7 @@ assert.match(read('crime-rush/engine/vehicles/garage-preview.js'),/\['renderer\.
 const canonicalRenderer=read('crime-rush/engine/vehicles/renderer.js');
 assert.match(canonicalRenderer,/root\.CrimeRushVehicleRenderer=api;root\.CrimeRushT1R13Drive=api;/);
 assert.equal(typeof require('../engine/vehicles/renderer.js').createInstance,'function');
-console.log('Nine historical implementation copies retired; canonical entry points and frozen copies verified');
+console.log('Nine historical implementation copies retired; canonical entry points verified');
 
 // LIBRARY's catalogue must bootstrap without ENGINE files.
 for(const [local,engine] of [['interaction.css','ui/interaction.css'],['touch-guard.js','input/touch-guard.js']]){
@@ -133,10 +132,9 @@ for(const match of read('crime-rush-library/index.html').matchAll(/<(?:script|li
  assert.doesNotMatch(match[1],/\.\.\/crime-rush\//,'LIBRARY cannot bootstrap from ENGINE');
 }
 
-// Disconnected Vehicle Lab editors are retired; identical frozen copies remain available.
+// Disconnected Vehicle Lab editors are retired; historical copies remain in Git.
 for(const name of ["workspace.js","calibration-editor.js","manager.js","t1-r12-review.js","t1-r5-artwork.js"]){
  assert.ok(!fs.existsSync(path.join(root,'crime-rush/vehicle-lab',name)),'Retired Vehicle Lab editor: '+name);
- assert.ok(fs.existsSync(path.join(root,'final-games/stance-rush/crime-rush/vehicle-lab',name)),'Frozen editor missing: '+name);
 }
 for(const name of ['workspace.js','calibration-editor.js']){
  assert.ok(fs.existsSync(path.join(root,'crime-rush/scene-lab/driving',name)),'Active Driving Lab module: '+name);
@@ -172,3 +170,5 @@ for(const [file,required] of [
 // Owner acceptance corrections: render-only arch exclusion and reduced limiter shake.
 assert.match(read('crime-rush/engine/vehicles/renderer.js'),/showArch=showArch&&!\['solyanka','kremovaya'\]/);
 assert.match(read('crime-rush/engine/renderer/renderer.js'),/\?0:\.4\*speedShakeIntensity/);
+
+for(const name of ['stance-rush','final-games'])assert.ok(!fs.existsSync(path.join(root,name)),name+' must remain retired');
