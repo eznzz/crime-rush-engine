@@ -115,7 +115,7 @@ function layout(site,overrides=null,release=false){
   return taper*(route==='service'?target:release?.50:main);
  }
  const commonActions=[...(configuration.hasService?['repair']:[]),...(configuration.shopType!=='none'?['shop']:[])];
- const zones=Object.freeze((fuel?[{id:'fuel-stop',world:release?station.world:site.world-70,offset:target,actions:['refuel',...(configuration.shopType!=='none'?['shop']:[])]},...((!release||configuration.hasService)?[{id:'service-stop',world:buildings.garage?.world??site.world+70,offset:target,actions:commonActions}]:[])]:[{id:'service-stop',world:site.world,offset:target,actions:commonActions}]).map(z=>Object.freeze({...z,halfLength:release&&z.id==='fuel-stop'?Math.max(52.5,(station.pumps[1].world-station.pumps[0].world)/2+26):serviceZone.serviceZoneLength/2,halfWidth:serviceZone.serviceZoneWidth/2,actions:Object.freeze(z.actions)})));
+ const zones=Object.freeze((fuel?[{id:'fuel-stop',world:release?station.world:site.world-70,offset:target,actions:['refuel',...(release&&configuration.hasService?['repair']:[]),...(configuration.shopType!=='none'?['shop']:[])]},...(!release?[{id:'service-stop',world:buildings.garage?.world??site.world+70,offset:target,actions:commonActions}]:[])]:[{id:'service-stop',world:site.world,offset:target,actions:commonActions}]).map(z=>Object.freeze({...z,halfLength:release&&z.id==='fuel-stop'?Math.max(52.5,(station.pumps[1].world-station.pumps[0].world)/2+26):serviceZone.serviceZoneLength/2,halfWidth:serviceZone.serviceZoneWidth/2,actions:Object.freeze(z.actions)})));
  const markingZones=Object.freeze(zones.map(z=>Object.freeze({...z,offset:z.offset+(release?.065:0)})));
  const activationZones=Object.freeze(zones.map(z=>Object.freeze({...z,halfLength:z.halfLength*1.2,halfWidth:z.halfWidth*1.2})));
  const stop=Object.freeze({world:zones[0].world,offset:target,action:fuel?'refuel':'repair'});
@@ -148,7 +148,7 @@ function context(L,{world,offset,speed,halfLength=rules.vehicleHalfLength,halfWi
  const active=inside(L,world,offset),stopped=Number.isFinite(speed)&&Math.abs(speed)<=1e-6;
  const pavedClear=L.release&&[world-halfLength,world,world+halfLength].every(w=>w>L.site.start&&w<L.site.end&&offset+halfWidth<=L.width(w))&&offset>=halfWidth&&!L.obstacles.some(o=>Math.abs(world-o.world)<halfLength+o.halfLength&&Math.abs(offset-o.offset)<halfWidth+o.halfWidth);
  const zone=stopped&&(L.release?pavedClear:active&&clear(L,world,offset,halfLength,halfWidth))?(L.release?L.activationZones:L.zones).find(z=>{if(L.release){const paint=L.markingZones.find(p=>p.id===z.id);if(Math.abs(world-paint.world)<=paint.halfLength+1e-8&&Math.abs(offset-paint.offset)<=paint.halfWidth+1e-8)return true;}return overlapRatio(z,{world,offset,halfLength,halfWidth})+1e-9>=serviceZone.minOverlap;}):null;
- return Object.freeze({active:active||!!zone,zone:zone?.id??null,firstButton:zone?'service-menu':null,canReverse:active&&stopped&&clear(L,world,offset,halfLength,halfWidth),actions:Object.freeze((zone?.actions??[]).map(id=>Object.freeze({id,enabled:true})))});
+ return Object.freeze({active:active||!!zone,zone:zone?.id??null,firstButton:zone?'service-menu':null,canReverse:active&&stopped&&clear(L,world,offset,halfLength,halfWidth),actions:Object.freeze((zone?(L.release?['refuel','repair','shop']:zone.actions):[]).map(id=>Object.freeze({id,enabled:zone.actions.includes(id)})))});
 }
 function reverseStep(L,state,dt,held){
  const {world,offset,speed}=state;if(![world,offset,speed,dt].every(Number.isFinite)||dt<0)throw Error('Invalid reverse state');
