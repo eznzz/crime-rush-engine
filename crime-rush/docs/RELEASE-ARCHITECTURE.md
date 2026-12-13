@@ -1,0 +1,15 @@
+# 2.16 — Release Architecture & Cleanup
+
+Status: RC. Baseline MAIN `310c4106f363d7503d5140594b2f611fe3b2f417` (5E.28 merged). Owner approved the cleanup direction; publication and Stable remain separate gates.
+
+## A — Resource inventory
+
+Baseline tree: 708 library files, 562 visual files, 98,140,045 bytes of library content (Git tree size), 21 native vehicle passports, 32 ZIP source archives. Roadside historical packs: HD v1 10 files / 2,644,182 bytes; HD v2 18 / 2,089,204; HD v3 104 / 13,426,723. The prior manifest check found 616 resource paths, zero missing and one unlisted visual (failrun-garage-720p.webp). These are inventory counts, not proven unused assets. Exact duplicate example: HD v1/v2 fuel-support-hd.webp.
+
+Run `python3 tools/audit-resources.py --check --output /tmp/resource-audit.json`. This read-only audit records hashes, manifest membership, literal references, weak filename evidence, shared consumers, waterfront protection and dynamic-path review. It does not execute JavaScript or certify unused resources. CI will run the audit integrity check alongside existing catalog validation. Review computed paths, all active and compatibility LABs, actual browser requests and packaging before deleting any file. In particular old fuel-canister/repair-kit, source ZIPs and HD v1/v2 are candidates for investigation, not approved deletion.
+
+## B–H — staged migration
+
+B: prove each removal against active engine, compatibility and shared consumers; retain waterfront and original artwork needed by tools. C: migrate 21 model directories into vehicles/models/<stable-name>/, one shared T1 rendering/geometry contract; preserve per-model passport and role flags, calibration, physics and original hashes; alias old IDs without collisions with legacy IDs. D: stable unversioned paths/labels, versions only in metadata and release tags; preserve old links via compatibility mapping as needed. E: retire historical packs/modules only after replacement and dependency proof. F: reconcile current.md, README, ROADMAP and standards with actual runtime. G: build and test standalone engine/library archives; frozen game uses its frozen source tree. H: full CI, real mobile, six-minute mission, owner visual acceptance, exact MAIN and Pages verification; release tagging/publication only after gates.
+
+Frozen paths stance-rush/ and final-games/stance-rush/ must not be modified. This PR changes no runtime or binary assets. Existing CI coverage must not be reduced. No automatic deletion or Stable version bump.
