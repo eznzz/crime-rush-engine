@@ -131,7 +131,7 @@
     }
   ],
   "identityMigration": {
-    "status": "candidate-awaiting-ci",
+    "status": "ci-verified",
     "policy": "Canonical ID equals model folder and physics key. Preserve original WebP Git blobs; old IDs and standards are import compatibility only.",
     "owners": {
       "classic": [
@@ -225,10 +225,12 @@
         "to": "vehicles/models/kosmich-u",
         "title": "Космич-У"
       }
-    ]
+    ],
+    "verifiedCommit": "3aea40f859b33e3b6b807cf84b3187b4c11e1fcb",
+    "manualAcceptance": "pending"
   },
   "targetContract": {
-    "status": "candidate-awaiting-ci",
+    "status": "ci-verified",
     "types": [
       "vehicles",
       "traffic"
@@ -363,6 +365,8 @@
         "type": "vehicles",
         "directory": "vehicles/models/solyanka"
       }
-    ]
+    ],
+    "verifiedCommit": "3aea40f859b33e3b6b807cf84b3187b4c11e1fcb",
+    "manualAcceptance": "pending"
   }
 }

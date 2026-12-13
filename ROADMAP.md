@@ -1,6 +1,8 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
-## Актуальный контракт — 13.12.2026
+## Актуальный контракт — 14.12.2026
+
+Automated checkpoint `3aea40f859b33e3b6b807cf84b3187b4c11e1fcb`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488481), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488484), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488476). Both standalone STANCE RUSH projects retired (640 files); their last complete tree is retained in Git at `71eb4e6a38f7ddbe864e843647c8b986d01a8e71`. Only ENGINE, LIBRARY, Sandbox and Test Mission are supported; LAB tools remain development utilities. 21 canonical models (12 vehicles / 9 traffic), `vehicle-standard` v1, no active typeVersion, historical import aliases retained. Manual visual review, physical devices, full 360-second owner playthrough, exact MAIN/Pages checks and release approval remain open. No VERSION change, merge or Stable publication. New commits require fresh CI.
 
 ### Scope reduction — owner approved
 
@@ -82,9 +84,9 @@ Stable только после явной финальной приёмки вл
 
 21 модель, два типа `vehicles` (12) и `traffic` (9), единый `vehicle-standard` v1. ID совпадает с директорией и ключом физического профиля, без T1–T6/TRFC. Типы и стандарты прежних паспортов остаются исключительно для совместимого импорта. Индивидуальные геометрия, физика, колёса, свет, номера, звук, масштабы и спецсигналы сохраняются. Исторические sprite IDs необходимо изолировать от новых native IDs. Карта всех 21 переходов зафиксирована в `crime-rush-library/vehicles/migration-map.json` (targetContract). Это утверждённая цель, не реализованный runtime. HEAD `8dcd65f5` — Unit, Catalog, Browser/Release PASS; ручная H приёмка открыта. Расширенный Schema 10 инвентаризирует потребителей typed IDs и type/standard contracts до атомарной миграции.
 
-### Vehicle Identity Migration — кандидат (CI pending)
+### Vehicle Identity Migration — automated checkpoint PASS
 
-Сформирован кандидат миграции: 21 модель, `vehicles` (12) и `traffic` (9), `vehicle-standard` v1, ID = директория = ключ физики. Перенесены classic, vasilisa, kremovaya, kosmich-u; оригинальные WebP сохранены. Обновлены каталоги, ENGINE, Workspace и регрессионные тесты. 27 aliases для исторического импорта; конфликтующие локальные записи сохраняются. Полная совместимость Legacy, CI и ручная приёмка пока не подтверждены. MAIN, VERSION и frozen STANCE RUSH не изменяются.
+Сформирован кандидат миграции: 21 модель, `vehicles` (12) и `traffic` (9), `vehicle-standard` v1, ID = директория = ключ физики. Перенесены classic, vasilisa, kremovaya, kosmich-u; оригинальные WebP сохранены. Обновлены каталоги, ENGINE, Workspace и регрессионные тесты. 27 aliases для исторического импорта; конфликтующие локальные записи сохраняются. Автоматические проверки на 3aea40f8 пройдены; ручная приёмка остаётся открытой. MAIN, VERSION и frozen STANCE RUSH не изменяются.
 
 ---
 
