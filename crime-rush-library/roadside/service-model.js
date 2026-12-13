@@ -73,13 +73,14 @@ function parkingFor(L){
  function row(world,offset,n,truck=false,direction=1){const group=[];for(let i=0;i<n;i++){const b={world:world+direction*i*(truck?84:64),offset,halfLength:truck?39:29,halfWidth:truck?.30:.24,truck};if(!fits(b))break;group.push(b);spots.push(b);}if(group.length)groups.push(Object.freeze(group.map(Object.freeze)));}
  const c=L.site.world,s=L.buildings.shop,g=L.buildings.garage,big=L.configuration.shopType==='big';
  if(!s){
-  for(const sign of [-1,1]){row(c+sign*148,1.56,2,true,sign);row(c+sign*148,2.0,1,false,sign);}
+  for(const sign of [-1,1]){row(c+sign*148,1.56,2,true,sign);row(c+sign*148,2.0,1,false,sign);if(!spots.some(p=>!p.truck&&Math.sign(p.world-c)===sign))row(c+sign*320,1.56,1,false,sign);}
   const frontage={world:g.world,offset:1.55,halfLength:29,halfWidth:.24,truck:false,unmarked:true};if(fits(frontage))spots.push(frontage);
  }else if(big){
   for(const sign of [-1,1]){const p=sign<0?L.territory.near:L.territory.far,edge=sign<0?p.end:p.start;for(const o of [1.50,2.10,2.70,3.30].filter(o=>o+.29<=L.fullWidth))row(edge+sign*36,o,4,false,sign);}
  }else{
   // Limited passenger bays inside the pocket, with planting on the building axis.
   for(const sign of [-1,1]){const p=sign<0?L.territory.near:L.territory.far;row((sign<0?p.end:p.start)+sign*36,1.44,2,false,sign);}
+  if(L.configuration.hasService){const edge=L.territory.near.end;row(edge-164,1.44,2,false,-1);}
  }
  return Object.freeze({spots:Object.freeze(spots.map(Object.freeze)),groups:Object.freeze(groups)});
 }
