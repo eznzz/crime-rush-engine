@@ -32,21 +32,26 @@ const decorCatalog=Object.freeze(Object.fromEntries(Object.entries({
 const decorIntersects=(a,b)=>Math.abs(a.world-b.world)<a.halfLength+b.halfLength+3&&Math.abs(a.offset-b.offset)<a.halfWidth+b.halfWidth+.025;
 function decorate(L,entries){if(!Array.isArray(entries)||entries.length>80)throw Error('Invalid decor list');const items=[],parcels=[],fixed=L.obstacles.filter(b=>!b.id.startsWith('decor-')&&!b.id.startsWith('parking-'));
 for(const [i,e] of entries.entries()){if(!e||!Object.hasOwn(decorCatalog,e.key)||!Number.isFinite(e.delta)||!Number.isFinite(e.offset)||!Number.isFinite(e.scale??1)||(e.scale??1)<.6||(e.scale??1)>1.4)throw Error('Invalid decor item '+i);const [l,w,h,parcel]=decorCatalog[e.key],scale=e.scale??1,car=/^(car-|town-parked-truck)/.test(e.key),b={id:'decor-'+i,key:e.key,delta:e.delta,world:L.site.world+e.delta,offset:e.offset,scale,mirror:!!e.mirror,halfLength:l*scale,halfWidth:w*scale,height:h*scale,car};
-const margin=parcel?.025:0;if(![b.world-b.halfLength-3,b.world,b.world+b.halfLength+3].every(z=>z>=L.split&&z<=L.join&&b.offset-b.halfWidth-margin>=L.maneuverWidth+.12&&b.offset+b.halfWidth+margin<=L.width(z)-.04)||[...fixed,...L.zones,...items].some(a=>decorIntersects(a,b)))throw Error('Decor collision/outside: '+i+' '+b.key);
-items.push(Object.freeze(b));if(parcel)parcels.push(Object.freeze({...b,halfLength:b.halfLength+1,halfWidth:b.halfWidth+.008}));}
+const margin=parcel?.025:0,greenAllowed=/^(shrub|flower|village-blossom|town-fence|motorway-lamp)/.test(b.key),samples=Array.from({length:9},(_,j)=>b.world+(j/4-1)*(b.halfLength+3)),low=b.offset-b.halfWidth-margin,high=b.offset+b.halfWidth+margin;
+const paved=samples.every(z=>z>=L.site.start&&z<=L.site.end&&low>=L.maneuverWidth+.12&&high<=L.width(z)-.04);
+const verge=greenAllowed&&samples.every(z=>z>=L.site.start&&z<=L.site.end&&low>=Math.max(L.width(z)+.025,1.35)&&high<=L.fullWidth+1.15);
+if(!(paved||verge)||[...fixed,...L.zones,...items].some(a=>decorIntersects(a,b)))throw Error('Decor collision/outside: '+i+' '+b.key);b.ground=verge?'green':'paved';
+items.push(Object.freeze(b));if(parcel&&b.ground==='paved')parcels.push(Object.freeze({...b,halfLength:b.halfLength+1,halfWidth:b.halfWidth+.008}));}
 return Object.freeze({items:Object.freeze(items),parcels:Object.freeze(parcels)});}
 function landscaping(L){const entries=[];function place(key,w,o,scale=1){const e={key,delta:w-L.site.world,offset:o,scale};try{decorate(L,[...entries,e]);entries.push(e);return true;}catch{return false;}}
 const buildings=[L.buildings.shop,L.buildings.garage].filter(Boolean);
-// Cars use broad dedicated parking pockets, not the stop or through lane.
-const carTarget=L.configuration.shopType==='big'?3:buildings.length>1?2:1;
-let count=0;for(const b of buildings){for(const sign of [-1,1]){if(count>=carTarget)break;const w=b.world+sign*(b.length/2+38);if(place(count%2?'car-02':'car-01',w,b.offset))count++;}}
-for(const w of [L.split+40,L.join-40,L.split+110,L.join-110]){if(count>=carTarget)break;if(place(count%2?'car-02':'car-01',w,L.fullWidth-.42))count++;}
-for(const b of buildings){const edge=b.offset-b.width/2;for(const sign of [-1,1]){const w=b.world+sign*(b.length/2-14);place('shrub-flower-02',w,edge-.16);place('bin',w-sign*18,edge-.16);}
-if(b.id==='garage'){place('motorway-power-cabinet',b.world+b.length/2+18,b.offset);place('motorway-utility-box',b.world+b.length/2+18,b.offset+.24);}
-place('motorway-lamp-single',b.world-b.length/2-12,edge-.15);}
-for(const w of [L.split+22,L.join-22])place('motorway-lamp-single',w,L.fullWidth-.24);
-for(const w of [L.split+75,L.join-75]){place('village-blossom-01',w,L.fullWidth-.23);for(const d of [-24,24])place('shrub-flower-02',w+d,L.fullWidth-.23);}
-for(const w of [L.site.world-100,L.site.world,L.site.world+100])place('flower-02',w,L.fullWidth-.16);
+// Owner reference: entrance pocket, two beside shop, three stepped along exit edge.
+const big=L.configuration.shopType==='big',combined=big&&L.configuration.hasService,carTarget=combined?6:big?4:buildings.length>1?3:2;
+let count=0;const car=(w,o)=>{if(count>=carTarget)return; if(place(count%2?'car-02':'car-01',w,o))count++;};
+const center=L.site.world,span=L.site.end-center,shop=L.buildings.shop,garage=L.buildings.garage;
+if(combined){car(center-span*.70,2.0);car(shop.world-shop.length/2-110,2.95);car(shop.world-shop.length/2-40,3.35);for(const [d,o] of [[.50,2.65],[.61,2.20],[.70,1.55]])car(center+span*d,o);}
+for(const w of [center-span*.63,center+span*.53,center-span*.48,center+span*.38,center-span*.35,center+span*.25]){for(const o of [L.width(w)-.42,L.width(w)-.95,1.60])car(w,o);}
+for(const building of buildings){const edge=building.offset-building.width/2;for(const sign of [-1,1]){const w=building.world+sign*(building.length/2-14);place('shrub-flower-02',w,edge-.16);place('bin',w-sign*18,edge-.16);}
+if(building.id==='garage'){place('motorway-power-cabinet',building.world+building.length/2+18,building.offset);place('motorway-utility-box',building.world+building.length/2+18,building.offset+.24);}
+}
+// Continuous green border outside the actual apron, separated from cars and buildings.
+for(let w=L.site.start+80,i=0;w<=L.site.end-80;w+=72,i++){const edge=Math.max(...[-24,0,24].map(d=>L.width(w+d)));if(edge<1.4)continue;place('town-fence-01',w,edge+.14);const green=['shrub-flower-02','village-blossom-01','shrub-02','flower-03'][i%4];place(green,w,edge+.50);if(i%3===0)place('motorway-lamp-single',w+22,edge+.32);}
+for(const w of [L.split+20,L.join-20])place('motorway-lamp-single',w,L.fullWidth+.35);
 return decorate(L,entries);}
 function withDecor(L,entries){const decor=decorate(L,entries),fixed=L.obstacles.filter(b=>!b.id.startsWith('decor-')&&!b.id.startsWith('parking-'));const parking=decor.items.filter(b=>b.car).map(b=>Object.freeze({world:b.world,offset:b.offset,halfLength:b.halfLength,halfWidth:b.halfWidth}));return Object.freeze({...L,decor,parking:Object.freeze(parking),obstacles:Object.freeze([...fixed,...decor.items])});}
 function layout(site,overrides=null,release=false){
