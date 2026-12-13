@@ -117,3 +117,7 @@ HEAD 5e456a0c passed Unit, Catalog, LAB, Mobile, World, Performance, both native
 ## E.11 — Retire disconnected Vehicle Lab editors
 
 HEAD 1022e9e6 passed all mandatory CI, including extracted ENGINE and LIBRARY. Schema 9 found zero resolved imports for the five old Vehicle Lab scripts; same-basename hits belong to active Driving Lab, shared manager or R13 workspace files. The three historical Vehicle Lab HTML routes redirect to the current editor and their browser tests pass. Removed five inactive scripts (40,988 bytes); identical Git blobs remain in the untouched frozen snapshot. Preserve the historical HTML redirects and old IndexedDB data; no automatic migration or deletion of local records. Schema 10 rejects reintroduced retired scripts, resolved imports and active qualified references. Active R11 calibration, renderer and adapter remain pending migration; no claim of complete R11/R12 retirement. Fresh full CI required.
+
+## E.12 — Neutral LAB entry points and intermediate documentation
+
+Vehicle Lab loads vehicle-workspace.js and vehicle-editor.js, Driving Lab loads vehicle-editor.js. Workspace exposes CrimeRushVehicleWorkspace and the historical alias. Existing database names, DOM IDs, tab identifiers, formats and model IDs are deliberately unchanged. Browser instrumentation targets the canonical workspace. CURRENT and ROADMAP record verified versus pending CI and retain historical sections. Remaining R11/R12 adapters require separate consumer migration. Fresh full CI required.

@@ -142,6 +142,9 @@ for(const name of ['workspace.js','calibration-editor.js']){
  assert.ok(fs.existsSync(path.join(root,'crime-rush/scene-lab/driving',name)),'Active Driving Lab module: '+name);
 }
 const vehicleLabSource=read('crime-rush/vehicle-lab/index.html');
-assert.match(vehicleLabSource,/src="r13-workspace\.js\?/);
-assert.match(vehicleLabSource,/src="r13-editor\.js\?/);
+assert.match(vehicleLabSource,/src="vehicle-workspace\.js\?/);
+assert.match(vehicleLabSource,/src="vehicle-editor\.js\?/);
 console.log('Retired Vehicle Lab editors and active Driving Lab modules verified');
+
+assert.match(read('crime-rush/scene-lab/driving/index.html'),/src="vehicle-editor\.js\?/);
+assert.match(read('crime-rush/vehicle-lab/vehicle-workspace.js'),/root\.CrimeRushVehicleWorkspace=api;root\.CrimeRushR13Workspace=api;/);

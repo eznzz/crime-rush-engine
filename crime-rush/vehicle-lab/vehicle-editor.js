@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id),W=CrimeRushR13Workspace,U=CrimeRushVehicleRegistry,R=window.CrimeRushVehicleRenderer??window.CrimeRushT1R13Drive,S=CrimeRushWheelRuntime,ref=U.typeProfiles.t1.referenceId,clone=x=>JSON.parse(JSON.stringify(x));
+const $=id=>document.getElementById(id),W=window.CrimeRushVehicleWorkspace??window.CrimeRushR13Workspace,U=CrimeRushVehicleRegistry,R=window.CrimeRushVehicleRenderer??window.CrimeRushT1R13Drive,S=CrimeRushWheelRuntime,ref=U.typeProfiles.t1.referenceId,clone=x=>JSON.parse(JSON.stringify(x));
 const suspension=CrimeRushSuspension.createPreview(U.typeProfiles.t1),bench=CrimeRushSuspensionDynamics.create(U.typeProfiles.t1);let trace=[];
 let record=null,active=null,working=null,locals=[],busy=false,initialized=false,speed=0,phase={F:0,R:0},last=0;
 const setOptions=(id,items,value)=>{$(id).replaceChildren(...items.map(([v,t])=>new Option(t,v)));if(value!==undefined)$(id).value=value;};
@@ -85,7 +85,7 @@ $('r13RegisterForm').onsubmit=e=>{e.preventDefault();if(!canLeave())return;run(a
 setOptions('r13NewOwner',[['','Без владельца'],...Object.keys(SPRITE_CATALOG.characters).map(id=>[id,CrimeRushSpriteRegistry.characters[id]?.label||id])]);
 document.querySelector('[data-tab="r13"]').addEventListener('click',()=>{if(initialized)return;run(async()=>{const requested=U.canonicalId(new URLSearchParams(location.search).get('vehicle'));await refreshCatalog(ref);const target=[...$('r13Catalog').options].some(o=>o.value===requested)?requested:ref;await choose(target);initialized=true;});});
 window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue='';}});
-CrimeRushEditorSnapshot.mount($('chatExport'),{editor:'vehicle-lab',sourceFiles:['crime-rush/vehicle-lab/r13-editor.js','crime-rush-library/vehicles/catalog.js'],capture:()=>({configuration:working,context:{modelId:record?.id,view:$('r13View').value,dirty:dirty(),version:record?.version??0}})});
+CrimeRushEditorSnapshot.mount($('chatExport'),{editor:'vehicle-lab',sourceFiles:['crime-rush/vehicle-lab/vehicle-editor.js','crime-rush-library/vehicles/catalog.js'],capture:()=>({configuration:working,context:{modelId:record?.id,view:$('r13View').value,dirty:dirty(),version:record?.version??0}})});
 syncButtons();function animate(t){const dt=Math.min(.1,Math.max(0,(t-last)/1000));last=t;if(active&&!document.hidden&&!window.CrimeRushOrientation?.blocked()&&!$('tab-r13').hidden){const moving=suspension.snapshot(working).active,running=bench.snapshot(working).active;if(running){const d=bench.advance(dt,working);if(trace.at(-1)?.timeSeconds!==d.timeSeconds)trace.push(d);benchGraph();}if(speed>0)phase=S.advancePhases(phase,working.wheels,speed,dt);if(moving)suspension.step(dt,working);active.runtime.stepLighting(dt);if(speed>0||moving||running||beaconPreview||$('r13Signal').value!=='off')draw();}requestAnimationFrame(animate);}requestAnimationFrame(animate);
 visual=setupVisual();
 const hitCanvas=$('r13HitboxCanvas');let hitDrag=null;
