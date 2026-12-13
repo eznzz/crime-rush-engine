@@ -162,3 +162,6 @@ Owner requested corrected parking paint, unobstructed access to additional pumps
 
 ### Dedicated food zone (owner refinement)
 Tables removed entirely from the shop frontage. Separate paved pedestrian food zone in the near pocket, reserved before parking allocation; three tables for Small and six in two rows for Big. Small uses a compact portion of the planted pocket while retaining both islands; Big reserves parking area. No food zone in Service Only. Actual parking capacity, pedestrian access and visual acceptance pending CI and review.
+
+### Owner refinement: pylon, signs, vegetation and activation
+Pylon foundation reduced from 64 to 32. Standard fuel advance sign is 800 world units before the pylon, only in motorway/rural/forest/industrial at the sign location; existing motorway 3km sign unchanged. Island planting uses shrub-flower-02, village-lilac-01, flower-02, flower-03 and town-tree-01 plus shared grass. Painted zone remains 105 x .36, native invisible activation envelope is 126 x .432, same center; mandatory stopped state, 60% overlap and safe physical vehicle envelope remain. Proposed visual style (not yet implemented): darker inset asphalt, restrained white corner markings, centered fuel/repair stencil and small amber accents; no change to painted footprint. CI pending.
