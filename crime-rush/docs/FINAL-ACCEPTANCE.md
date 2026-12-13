@@ -1,5 +1,27 @@
 # CRIME RUSH ENGINE 2.0 — финальная приёмка RC
 
+## Active contract — 13.12.2026
+
+13.12.2026 — ENGINE 2.0 RC, not Stable. Stacked [PR #309](https://github.com/eznzz/crime-rush-engine/pull/309), base #308 open/unmerged; documentation PR #307 also open. MAIN observed `2505993d022cf2aaf4894ccc857f44511bf7884f`. Runtime checkpoint `4c3b319479bdba03dd0388d7472d2987b791da6b`: [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065844), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065788), [Browser & Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065789) PASS; targeted road iteration skipped. Documentation commit requires its own CI.
+
+Manual gates: capture all five types on approach, frontage and exit, check compact depth, planting, parking occupancy, terraces, connected fences, visibility, clear ingress/egress; drive from 2000-unit spawn, stop at each service zone, verify partial refuel/half-step repair and modal input guard, exit without teleport, test reverse separately (native reverse not yet confirmed), verify no road pickups and medkits unaffected. Shop economy remains placeholder. Physical iOS/Android and 360-second mission runs, owner approval and exact post-merge MAIN CI/Pages required before Stable.
+
+- [ ] Fuel Small
+- [ ] Fuel Big
+- [ ] Fuel Service Small
+- [ ] Fuel Service Big
+- [ ] Service Only
+- [ ] Native mission full approach/service/exit and reverse
+- [ ] Physical iOS/Android, 360 seconds, owner approval, MAIN release verification
+
+---
+
+## Historical record — superseded where inconsistent
+
+The material below is retained for traceability. It is not an active Roadside instruction, current release status or authority to restore old pickup mechanics.
+
+# CRIME RUSH ENGINE 2.0 — финальная приёмка RC
+
 **Дата проверки:** 29.11.2026. **Рабочая ветка:** `reconstruction/t1-library-paths`.
 **Проверяемый код:** `770ddf4e951d08e5b6cccb4358d0d437e0445bb5` (исправленный тест и документация поверх `18637b7`). Документ не присваивает статус Stable и не является одобрением владельца. VERSION сохраняются: ENGINE alpha.32, LIBRARY alpha.29, STANCE RUSH alpha.31.
 

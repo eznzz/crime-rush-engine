@@ -1,5 +1,25 @@
 # Roadside Service System 2.0 — 2.13 C
 
+## Active contract — 13.12.2026
+
+13.12.2026 — ENGINE 2.0 RC, not Stable. Stacked [PR #309](https://github.com/eznzz/crime-rush-engine/pull/309), base #308 open/unmerged; documentation PR #307 also open. MAIN observed `2505993d022cf2aaf4894ccc857f44511bf7884f`. Runtime checkpoint `4c3b319479bdba03dd0388d7472d2987b791da6b`: [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065844), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065788), [Browser & Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065789) PASS; targeted road iteration skipped. Documentation commit requires its own CI.
+
+Native Drive uses Roadside HD v3 by default; generation is owned by ENGINE `engine/roadside/sites.js`, shared geometry by LIBRARY `roadside/service-model.js`, cached layout and render integration by `engine/world/environment.js`, service UI and transactions by `engine/gameplay/roadside-live.js`. Native mission and Roadside LAB share release layout/calibration, physics collision and service context. Road canisters and repair kits are no longer loaded, generated or collected by active Drive; medkits remain. Inert historical files and non-native compatibility previews remain pending complete reference audit. Frozen STANCE RUSH unchanged.
+
+Five types: fuel-small, fuel-big, fuel-service-small, fuel-service-big, service-only. Fuel types always have shop; fixed player pump, separate repair stop for combined sites. Corridor width 1.00, through offset .25, service offset .795, stop length 105 and overlap >= .60; stationary contextual action. Fuel apron 1520 units (420 tapers), service-only 1300 (380 tapers). Paved maximum depth equals outer building edge + .08 road-half units. Near/buildings/far parcels; small has two planted islands (combined far island may be shallower on taper), big prioritizes marked parking, service-only combines trucks/passenger bays and planted strips with unmarked frontage car. Three/six umbrella tables at shop frontage. Connected perimeter follows outer taper, road-facing access stays open. Geometry tested; visual proportions and fence clearance require acceptance.
+
+Roadside Driving LAB: `crime-rush/scene-lab/roadside/`. Stationary spawn 2000 world units before selected site; manual motion active, five types or automatic generation, starting seed and vehicle settings, repeatable respawn, distance/speed indicator, pause and canvas PNG. Calibration and direct seek are optional collapsed diagnostics. CI covers real acceleration, movement, respawn, PNG and seven service contexts via diagnostic seeks. It does NOT certify a complete unaided approach/stop/service/exit, reverse, all touch controls or actual-device acceptance.
+
+Manual gates: capture all five types on approach, frontage and exit, check compact depth, planting, parking occupancy, terraces, connected fences, visibility, clear ingress/egress; drive from 2000-unit spawn, stop at each service zone, verify partial refuel/half-step repair and modal input guard, exit without teleport, test reverse separately (native reverse not yet confirmed), verify no road pickups and medkits unaffected. Shop economy remains placeholder. Physical iOS/Android and 360-second mission runs, owner approval and exact post-merge MAIN CI/Pages required before Stable.
+
+---
+
+## Historical record — superseded where inconsistent
+
+The material below is retained for traceability. It is not an active Roadside instruction, current release status or authority to restore old pickup mechanics.
+
+# Roadside Service System 2.0 — 2.13 C
+
 Owner-approved design: one fixed player pump, optional through route without refuelling, common tapered access/exit, no free pump selection. Context service button first in existing preview-tools row only on site. Shop/repair interactions through that menu, not a separate driving destination. Reverse only inside service territory, with low-speed hold control and blocked outside, stop on release/blur/orientation. Provisional limits 20 km/h forward and 8 km/h reverse, subject to acceptance.
 
 Existing geometry: fuel 1120 world units (220 tapers), service 900 (180 tapers), width 4.20/3.20 in road-half units. New independent contract in roadside/service-model.js describes routes, fixed target, reserved equipment and parking footprints, context availability and bounded reverse step. It does not change current live road access, fuel pickup, collision, renderer or mission mechanics. Numbers for target, footprints and speed are candidate parameters, not calibrated art.
@@ -129,3 +149,7 @@ HUD-relative transparent BeetlePixel button with upward pixel arrow; native sele
 
 ## 5E.7A — Native interaction reliability follow-up
 The native road-preview clock updates the shared interaction controller and blocks motion during its dialog. Native lab prompt uses a viewport overlay outside the hidden HUD. Scene viewport has a bounded explicit height and precedes collapsed calibration controls; editor seeks reset stale dialogs and refresh context. Input adapter rejects driving commands while a service modal is open. Browser regression checks the real iframe and button hit targets, performs unforced clicks, and exercises partial fuel and repair at both combined-site service zones. Full CI and owner acceptance remain required.
+
+
+## 5E.8A — coherent landscape and parking candidate
+Raised shop-axis gardens before and after each shop; combined sites reserve a longer gap before the garage. No individual frontage plant parcels. Three Small / six Big umbrella tables. Service-only uses two truck bays per side, additional passenger rows and one unmarked frontage car. Fences use connected world-space rail segments around every island and along the outer tapered boundary; road-facing access remains open. Visual acceptance of projection, occupancy and art pending.
