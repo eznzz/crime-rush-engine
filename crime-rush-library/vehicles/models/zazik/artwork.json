@@ -1,11 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "t6-zazik",
+  "id": "zazik",
   "title": "Зазик",
-  "standard": "vehicle-lab-standard",
+  "standard": "vehicle-standard",
   "standardVersion": 1,
-  "type": "t6",
-  "typeVersion": 1,
+  "type": "vehicles",
   "status": "calibration-draft-owner-uploaded",
   "canvas": {
     "width": 600,

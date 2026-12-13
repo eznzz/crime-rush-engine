@@ -1,11 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "t1-surfer",
+  "id": "surfer",
   "title": "Сёрфер",
-  "standard": "vehicle-lab-standard",
+  "standard": "vehicle-standard",
   "standardVersion": 1,
-  "type": "t1",
-  "typeVersion": 1,
+  "type": "vehicles",
   "status": "calibration-draft-owner-uploaded",
   "canvas": {
     "width": 600,

@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{const browser=await chromium.launch({args:['--no-sandbox']}),results=[];try{
- for(const model of ['t1-master-white','t1-yaichnitsa'])for(const full of [false,true]){
+ for(const model of ['classic','yaichnitsa'])for(const full of [false,true]){
   const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1}),errors=[];page.on('pageerror',e=>errors.push(e.message));try{
    await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/scene-lab/driving/');await page.waitForFunction(()=>!document.getElementById('car').disabled,{},{timeout:120000});
    const frame=page.frames().find(f=>f.url().includes('vehicleLab=1'));assert.ok(frame);await page.uncheck('#moving');await page.selectOption('#car',model);await page.waitForFunction(()=>!document.getElementById('car').disabled);await frame.waitForFunction(id=>CrimeRushDrivingLab.snapshot().renderedVehicleId===id,model,{timeout:60000});await page.selectOption('#environment','rural');

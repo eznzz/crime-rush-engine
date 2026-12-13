@@ -1,8 +1,8 @@
 {
-  "id": "t1-master-white",
-  "title": "Классика 1",
-  "manifest": "vehicles/models/master-white/artwork.json",
-  "directory": "vehicles/models/master-white/sprites",
+  "id": "classic",
+  "title": "Классика",
+  "manifest": "vehicles/models/classic/artwork.json",
+  "directory": "vehicles/models/classic/sprites",
   "rearNose": "left",
   "wheels": {
     "retroCapScalePct": 144,
@@ -190,7 +190,7 @@
     "referenceDiameterMm": 550,
     "loweringMm": 65
   },
-  "standard": "T1-SG-1.8",
+  "standard": "vehicle-standard",
   "lighting": {
     "schemaVersion": 1,
     "rearRedSource": "views.brakes",
@@ -386,5 +386,7 @@
   },
   "maxSpeedKmh": 140,
   "personalPlate": null,
-  "engineTone": "classic"
+  "engineTone": "classic",
+  "type": "vehicles",
+  "standardVersion": 1
 }

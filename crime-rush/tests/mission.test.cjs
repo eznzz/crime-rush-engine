@@ -45,7 +45,7 @@ require('./t1-r13-drive.test.cjs');
  console.log('T1 native mission: route isolation, selection gating, 360-second objective and physical departure rotation OK');}
 
 // A published T1 variant uses the same isolated six-minute mission without rewriting it.
-{const V=require('../../crime-rush-library/vehicles/catalog.js'),white=V.get(V.defaultId),variant=V.get('t1-yaichnitsa'),registry=V,m=project.missions.find(x=>x.id==='t1-native-mission');
+{const V=require('../../crime-rush-library/vehicles/catalog.js'),white=V.get(V.defaultId),variant=V.get('yaichnitsa'),registry=V,m=project.missions.find(x=>x.id==='t1-native-mission');
 assert.equal(model.nativeVehicle(m,'',registry),white.id);
 assert.equal(model.nativeVehicle(m,'?nativeVehicle='+variant.id,registry),variant.id);
 assert.throws(()=>model.nativeVehicle(m,'?nativeVehicle=t1-unknown',registry));

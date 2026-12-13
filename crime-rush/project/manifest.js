@@ -21,4 +21,4 @@ window.CrimeRushProject.modules.push({id:'vehicle-lab-t1',kind:'tool',title:'VEH
 
 
 // Native vehicle integration mission; keep the original and beta missions unchanged.
-{const list=window.CrimeRushProject.missions,source=list.find(m=>m.id==='reference-mission'),native=JSON.parse(JSON.stringify(source));native.id='t1-native-mission';native.title='T1 / 6 MIN';native.settings={...native.settings,nativeVehicle:'t1-master-white'};native.stages.find(s=>s.id==='intro').config.text='T1 · Шесть минут в пути.';list.splice(list.findIndex(m=>m.id==='beta-preview'),0,native);}
+{const list=window.CrimeRushProject.missions,source=list.find(m=>m.id==='reference-mission'),native=JSON.parse(JSON.stringify(source));native.id='t1-native-mission';native.title='T1 / 6 MIN';native.settings={...native.settings,nativeVehicle:'classic'};native.stages.find(s=>s.id==='intro').config.text='T1 · Шесть минут в пути.';list.splice(list.findIndex(m=>m.id==='beta-preview'),0,native);}

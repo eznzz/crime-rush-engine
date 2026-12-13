@@ -1,13 +1,12 @@
 {
-  "id": "t4-sputnik",
+  "id": "sputnik",
   "title": "Спутник",
   "manifest": "vehicles/models/sputnik/artwork.json",
   "directory": "vehicles/models/sputnik/sprites",
   "rearNose": "right",
-  "standard": "vehicle-lab-standard",
+  "standard": "vehicle-standard",
   "standardVersion": 1,
-  "type": "t4",
-  "typeVersion": 1,
+  "type": "vehicles",
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,

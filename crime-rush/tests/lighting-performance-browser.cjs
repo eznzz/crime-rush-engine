@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 const cases=[['clear','off'],['clear','low'],['clear','high'],['storm','off'],['storm','high']];
 (async()=>{const browser=await chromium.launch({args:['--no-sandbox']}),results=[];try{
- for(const model of ['t1-master-white','t1-yaichnitsa']){
+ for(const model of ['classic','yaichnitsa']){
   const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&m.text().includes('Drive scene:'))errors.push(m.text());});
   try{
    await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/scene-lab/driving/');await page.waitForFunction(()=>!document.getElementById('car').disabled,{},{timeout:120000});

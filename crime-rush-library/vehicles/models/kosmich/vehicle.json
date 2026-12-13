@@ -1,13 +1,12 @@
 {
-  "id": "t5-kosmich",
+  "id": "kosmich",
   "title": "Космич",
   "manifest": "vehicles/models/kosmich/artwork.json",
   "directory": "vehicles/models/kosmich/sprites",
   "rearNose": "right",
-  "standard": "vehicle-lab-standard",
+  "standard": "vehicle-standard",
   "standardVersion": 1,
-  "type": "t5",
-  "typeVersion": 1,
+  "type": "vehicles",
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,

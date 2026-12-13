@@ -1,9 +1,11 @@
 {
   "schemaVersion": 1,
-  "standard": "vehicle-lab-standard",
-  "id": "t1-master-white",
-  "title": "Классика 1",
-  "status": "current-upload-pixel-revalidation-required",
+  "id": "kosmich-u",
+  "title": "Космич-У",
+  "standard": "vehicle-standard",
+  "standardVersion": 1,
+  "type": "vehicles",
+  "status": "calibration-draft-owner-uploaded",
   "canvas": {
     "width": 600,
     "height": 256,
@@ -44,7 +46,7 @@
     "count": 5
   },
   "artworkPolicy": {
-    "alpha": "Exact decoded alpha equality for derivative recolors of the canonical model; no thresholding, resizing, or re-registration. Independent approved models retain their own artwork integrity metadata and calibration. Preserve arch openings and original alpha values, including partial alpha.",
+    "alpha": "Independent published source: exact Git blob integrity; no new derivative imports enabled.",
     "master": "Exact original bytes are authoritative; preserve VP8X/VP8L/PSAI on side-90. No re-encoding the master.",
     "optics": "Side front headlamp narrow convex vertical ellipse, silver/cool gray chrome and lens, no red; separate amber repeaters. Rear lens rectangular in edge-on view, red, thin chrome surround, no glow.",
     "style": "White master; thin natural contours; no wheels, exhaust, baked shadows, glow, or external background. No change to geometry, panel seams, or light locations.",
@@ -58,9 +60,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 95492,
-      "gitBlobSHA1": "7cecf5018e6b73dcf63d14974d9f788314235f0d",
-      "boundingRectangleTargetWidthPx": 586.42
+      "bytes": 93304,
+      "gitBlobSHA1": "e5df90a3378ac18499ea4cf5d873a2874dad1266"
     },
     {
       "id": "front-00",
@@ -69,9 +70,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 60032,
-      "gitBlobSHA1": "c069c3e35f29e1566b3f748b88d1e225035ab6f5",
-      "boundingRectangleTargetWidthPx": 231.95
+      "bytes": 57070,
+      "gitBlobSHA1": "6f72fe4b9eb595f0b72125d472f2b82897fa876e"
     },
     {
       "id": "front-turn-01",
@@ -80,9 +80,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 74708,
-      "gitBlobSHA1": "cb5910ca3c427c6c6bc1ba9f6b7d7a3d578956fd",
-      "boundingRectangleTargetWidthPx": 262.32
+      "bytes": 74240,
+      "gitBlobSHA1": "b60d796be171474b6bb88780ef0a154481340060"
     },
     {
       "id": "rear-00",
@@ -91,9 +90,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 56594,
-      "gitBlobSHA1": "9eae4d44b449d0f4e7fe24049c688453b7c7a2c7",
-      "boundingRectangleTargetWidthPx": 231.95
+      "bytes": 52682,
+      "gitBlobSHA1": "5fc1bf4304ae98635c555755e41f0a36ede3edc2"
     },
     {
       "id": "rear-turn-01",
@@ -102,14 +100,10 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 68450,
-      "gitBlobSHA1": "e794d691ea9bc129d0465f2763007114a21b616e",
-      "boundingRectangleTargetWidthPx": 262.32
+      "bytes": 71446,
+      "gitBlobSHA1": "81fc41e27990090aeaa9f4f8a504119d6177bb1a"
     }
   ],
   "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
-  "sourceCommit": "d74eb0621f4911484337c7a240e154c3b6b22b1f",
-  "standardVersion": 1,
-  "type": "t1",
-  "typeVersion": 1
+  "sourceCommit": "83bf040eb3e16d2a5e09149c9b5f6ef32b03563d"
 }

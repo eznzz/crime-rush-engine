@@ -1,13 +1,12 @@
 {
-  "id": "trfc-bychok",
+  "id": "bychok",
   "title": "Бычок",
   "manifest": "vehicles/models/bychok/artwork.json",
   "directory": "vehicles/models/bychok/sprites",
   "rearNose": "right",
-  "standard": "vehicle-lab-standard",
+  "standard": "vehicle-standard",
   "standardVersion": 1,
-  "type": "trfc",
-  "typeVersion": 1,
+  "type": "traffic",
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,

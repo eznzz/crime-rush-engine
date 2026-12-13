@@ -1,13 +1,12 @@
 {
-  "id": "trfc-priora-blue",
+  "id": "priora-blue",
   "title": "Приора синяя",
   "manifest": "vehicles/models/priora-blue/artwork.json",
   "directory": "vehicles/models/priora-blue/sprites",
   "rearNose": "right",
-  "standard": "vehicle-lab-standard",
+  "standard": "vehicle-standard",
   "standardVersion": 1,
-  "type": "trfc",
-  "typeVersion": 1,
+  "type": "traffic",
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,

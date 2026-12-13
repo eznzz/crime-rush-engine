@@ -1,13 +1,12 @@
 {
-  "id": "trfc-kalinka-2",
+  "id": "kalinka-2",
   "title": "Калинка серебристая",
   "manifest": "vehicles/models/kalinka-2/artwork.json",
   "directory": "vehicles/models/kalinka-2/sprites",
   "rearNose": "right",
-  "standard": "vehicle-lab-standard",
+  "standard": "vehicle-standard",
   "standardVersion": 1,
-  "type": "trfc",
-  "typeVersion": 1,
+  "type": "traffic",
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,

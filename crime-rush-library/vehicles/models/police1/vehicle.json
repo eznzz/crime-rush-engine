@@ -1,13 +1,12 @@
 {
-  "id": "trfc-police1",
+  "id": "police1",
   "title": "Полиция 1",
   "manifest": "vehicles/models/police1/artwork.json",
   "directory": "vehicles/models/police1/sprites",
   "rearNose": "right",
-  "standard": "vehicle-lab-standard",
+  "standard": "vehicle-standard",
   "standardVersion": 1,
-  "type": "trfc",
-  "typeVersion": 1,
+  "type": "traffic",
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,

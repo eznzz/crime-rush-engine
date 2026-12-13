@@ -9,7 +9,7 @@ Promise.resolve().then(()=>{if(!nativeOnly)SpriteLibrary.driveSetup(ASSETS,I,win
  if(!nativeOnly)SpriteLibrary.driveInitialize();
  const q=driveQuery;
  
- driveInitMark('vehicle-passport');if(nativeMission||vehicleLabOnly){const id=nativeMission?CrimeRushMissionBridge.nativeVehicle():q.get('vehicle')||CrimeRushVehicleRegistry.typeProfiles.t1.referenceId;const d=CrimeRushVehicleRegistry.resolve(id);if(d?.family!=='vehicle-lab'||!(nativeMission?d.capabilities.mission:d.capabilities.drivingLab)||!await CrimeRushT1R13Drive.prepare(d.id,location.href,{mission:nativeMission}))throw Error('Vehicle Lab: автомобиль не загружен');}
+ driveInitMark('vehicle-passport');if(nativeMission||vehicleLabOnly){const id=nativeMission?CrimeRushMissionBridge.nativeVehicle():q.get('vehicle')||CrimeRushVehicleRegistry.vehicleStandard.referenceId;const d=CrimeRushVehicleRegistry.resolve(id);if(d?.family!=='vehicle-lab'||!(nativeMission?d.capabilities.mission:d.capabilities.drivingLab)||!await CrimeRushT1R13Drive.prepare(d.id,location.href,{mission:nativeMission}))throw Error('Vehicle Lab: автомобиль не загружен');}
 
 
  // Include rare cars in startup rather than decoding them during active driving.

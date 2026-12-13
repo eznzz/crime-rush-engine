@@ -17,7 +17,7 @@ const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.te
  assert.equal(models.length,21,'Preserve native roster during migration');
  assert.equal(models.filter(m=>m.capabilities.mission).length,12);assert.equal(models.filter(m=>m.capabilities.traffic).length,9);
  for(const [alias,id] of Object.entries(registry.compatibilityAliases)){assert.ok(!ids.has(alias));assert.ok(ids.has(id));assert.equal(registry.resolveCalibration(alias),registry.resolveCalibration(id));}
- assert.equal(registry.canonicalId('t1-master-white-r13'),'t1-master-white');assert.equal(registry.canonicalId('t1-yaichnitsa-r5'),'t1-yaichnitsa');
+ assert.equal(registry.canonicalId('t1-master-white-r13'),'classic');assert.equal(registry.canonicalId('t1-yaichnitsa-r5'),'yaichnitsa');
  for(const id of ['constructor','__proto__','toString','unknown-vehicle']){assert.equal(registry.canonicalId(id),id);assert.equal(registry.resolveCalibration(id),null);}
  console.log('Native catalog dynamic resource and compatibility contracts OK');
 }
@@ -80,7 +80,7 @@ const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.te
 }
 
 // Historical LAB URLs must remain redirects to the canonical workspace, not obsolete scripts.
-for(const [file,id] of [['legacy.html','t1-master-white'],['t1-r12-review.html','t1-master-white'],['t1-r5-artwork.html','t1-yaichnitsa']]){
+for(const [file,id] of [['legacy.html','classic'],['t1-r12-review.html','classic'],['t1-r5-artwork.html','yaichnitsa']]){
  const s=read('crime-rush/vehicle-lab/'+file);
  assert.ok(s.includes('location.replace("index.html?vehicle='+id+'")'),file);
  assert.doesNotMatch(s,/<script\b[^>]*\bsrc=/,file);
@@ -170,5 +170,5 @@ for(const [file,required] of [
 }
 
 // Owner acceptance corrections: render-only arch exclusion and reduced limiter shake.
-assert.match(read('crime-rush/engine/vehicles/renderer.js'),/showArch=showArch&&!\['t3-solyanka','t3-shestroyka'\]/);
+assert.match(read('crime-rush/engine/vehicles/renderer.js'),/showArch=showArch&&!\['solyanka','kremovaya'\]/);
 assert.match(read('crime-rush/engine/renderer/renderer.js'),/\?0:\.4\*speedShakeIntensity/);

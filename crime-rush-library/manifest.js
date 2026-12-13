@@ -324,25 +324,26 @@ window.CrimeRushResourceManifest=Object.freeze([
   "support/preview-panel.svg",
   "vehicles/catalog.js",
   "vehicles/standards/vehicle-lab-standard.json",
+  "vehicles/standards/vehicle-standard.json",
   "vehicles/standards/t1.json",
   
-  "vehicles/models/master-white/artwork.json",
+  "vehicles/models/classic/artwork.json",
   
-  "vehicles/models/master-white/vehicle.json",
+  "vehicles/models/classic/vehicle.json",
   
   "vehicles/models/yaichnitsa/artwork.json",
   
   "vehicles/models/yaichnitsa/vehicle.json",
   
-  "vehicles/models/master-white/sprites/body-side-90.webp",
+  "vehicles/models/classic/sprites/body-side-90.webp",
   
-  "vehicles/models/master-white/sprites/body-front-00.webp",
+  "vehicles/models/classic/sprites/body-front-00.webp",
   
-  "vehicles/models/master-white/sprites/body-front-turn-01.webp",
+  "vehicles/models/classic/sprites/body-front-turn-01.webp",
   
-  "vehicles/models/master-white/sprites/body-rear-00.webp",
+  "vehicles/models/classic/sprites/body-rear-00.webp",
   
-  "vehicles/models/master-white/sprites/body-rear-turn-01.webp",
+  "vehicles/models/classic/sprites/body-rear-turn-01.webp",
   
   "vehicles/models/yaichnitsa/sprites/body-side-90.webp",
   
@@ -379,19 +380,19 @@ window.CrimeRushResourceManifest=Object.freeze([
   
   "vehicles/models/pobeditel/vehicle.json",
   
-  "vehicles/models/vasilek/artwork.json",
+  "vehicles/models/vasilisa/artwork.json",
   
-  "vehicles/models/vasilek/sprites/body-front-00.webp",
+  "vehicles/models/vasilisa/sprites/body-front-00.webp",
   
-  "vehicles/models/vasilek/sprites/body-front-turn-01.webp",
+  "vehicles/models/vasilisa/sprites/body-front-turn-01.webp",
   
-  "vehicles/models/vasilek/sprites/body-rear-00.webp",
+  "vehicles/models/vasilisa/sprites/body-rear-00.webp",
   
-  "vehicles/models/vasilek/sprites/body-rear-turn-01.webp",
+  "vehicles/models/vasilisa/sprites/body-rear-turn-01.webp",
   
-  "vehicles/models/vasilek/sprites/body-side-90.webp",
+  "vehicles/models/vasilisa/sprites/body-side-90.webp",
   
-  "vehicles/models/vasilek/vehicle.json",
+  "vehicles/models/vasilisa/vehicle.json",
   
   "vehicles/models/sputnik/artwork.json",
   
@@ -548,33 +549,33 @@ window.CrimeRushResourceManifest=Object.freeze([
 
   "vehicles/models/niva/artwork.json",
 
-  "vehicles/models/shestroyka/sprites/body-side-90.webp",
+  "vehicles/models/kremovaya/sprites/body-side-90.webp",
 
-  "vehicles/models/shestroyka/sprites/body-front-00.webp",
+  "vehicles/models/kremovaya/sprites/body-front-00.webp",
 
-  "vehicles/models/shestroyka/sprites/body-front-turn-01.webp",
+  "vehicles/models/kremovaya/sprites/body-front-turn-01.webp",
 
-  "vehicles/models/shestroyka/sprites/body-rear-00.webp",
+  "vehicles/models/kremovaya/sprites/body-rear-00.webp",
 
-  "vehicles/models/shestroyka/sprites/body-rear-turn-01.webp",
+  "vehicles/models/kremovaya/sprites/body-rear-turn-01.webp",
 
-  "vehicles/models/shestroyka/vehicle.json",
+  "vehicles/models/kremovaya/vehicle.json",
 
-  "vehicles/models/shestroyka/artwork.json",
+  "vehicles/models/kremovaya/artwork.json",
 
-  "vehicles/models/muniversal/sprites/body-side-90.webp",
+  "vehicles/models/kosmich-u/sprites/body-side-90.webp",
 
-  "vehicles/models/muniversal/sprites/body-front-00.webp",
+  "vehicles/models/kosmich-u/sprites/body-front-00.webp",
 
-  "vehicles/models/muniversal/sprites/body-front-turn-01.webp",
+  "vehicles/models/kosmich-u/sprites/body-front-turn-01.webp",
 
-  "vehicles/models/muniversal/sprites/body-rear-00.webp",
+  "vehicles/models/kosmich-u/sprites/body-rear-00.webp",
 
-  "vehicles/models/muniversal/sprites/body-rear-turn-01.webp",
+  "vehicles/models/kosmich-u/sprites/body-rear-turn-01.webp",
 
-  "vehicles/models/muniversal/vehicle.json",
+  "vehicles/models/kosmich-u/vehicle.json",
 
-  "vehicles/models/muniversal/artwork.json",
+  "vehicles/models/kosmich-u/artwork.json",
 
   "vehicles/models/zazik/sprites/body-side-90.webp",
 

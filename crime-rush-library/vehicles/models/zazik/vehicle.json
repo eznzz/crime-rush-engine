@@ -1,13 +1,12 @@
 {
-  "id": "t6-zazik",
+  "id": "zazik",
   "title": "Зазик",
   "manifest": "vehicles/models/zazik/artwork.json",
   "directory": "vehicles/models/zazik/sprites",
   "rearNose": "right",
-  "standard": "vehicle-lab-standard",
+  "standard": "vehicle-standard",
   "standardVersion": 1,
-  "type": "t6",
-  "typeVersion": 1,
+  "type": "vehicles",
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,

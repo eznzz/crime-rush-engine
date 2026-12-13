@@ -1,10 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "trfc-kalinka-1",
+  "id": "kalinka-1",
   "title": "Калинка золотистая",
-  "type": "trfc",
-  "typeVersion": 1,
-  "standard": "vehicle-lab-standard",
+  "type": "traffic",
+  "standard": "vehicle-standard",
   "standardVersion": 1,
   "status": "calibration-draft-owner-uploaded",
   "canvas": {

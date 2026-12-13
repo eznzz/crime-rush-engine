@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "t1-yaichnitsa",
+  "id": "yaichnitsa",
   "title": "Яичница",
-  "type": "t1",
+  "type": "vehicles",
   "owner": "schoolboy",
   "physicsDonor": "yaichnitsa",
   "referenceStandard": "vehicle-lab-standard",
@@ -74,7 +74,6 @@
   ],
   "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
   "sourceCommit": "e92aeccb222a32856dafbbf7e09fb8415e4070c0",
-  "standard": "vehicle-lab-standard",
-  "standardVersion": 1,
-  "typeVersion": 1
+  "standard": "vehicle-standard",
+  "standardVersion": 1
 }

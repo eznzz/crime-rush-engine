@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   const lib=new URL('../../crime-rush-library/',location.href),rows=[],sheets=[],check=(v,msg)=>{if(!v)throw Error(msg);};
   const eq=(a,b)=>a.every((v,i)=>v===b[i]),diff=(a,b)=>{const out=[];for(let i=0;i<a.length;i+=4)if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2]||a[i+3]!==b[i+3])out.push(i/4);return out;};
   const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
-  for(const model of ['t1-master-white','t1-yaichnitsa']){
+  for(const model of ['classic','yaichnitsa']){
    const r=CrimeRushT1R13Drive.createInstance();
    try{
     await r.prepare(model,location.href,{libraryURL:lib});check(r.lightEmissionEnabled(),'standard emission');const dy=r.bodyDisplacement(r.getConfig()),sheet=canvas(1800,50+5*280),g=sheet.getContext('2d');g.fillStyle='#29313b';g.fillRect(0,0,sheet.width,sheet.height);g.font='14px monospace';g.fillStyle='#fff';g.fillText(model+' | OFF / LOW + LEFT / HIGH + HAZARD',12,24);

@@ -3,11 +3,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const page=await browser.newPage();await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/vehicle-lab/');
  const out=path.resolve(__dirname,'../../artifacts/lighting-mask-review');fs.mkdirSync(out,{recursive:true});
  const result=await page.evaluate(async()=>{
-  const lib=new URL('../../crime-rush-library/',location.href),R=CrimeRushT1R13Drive, P=CrimeRushVehicleRegistry.typeProfiles.t1,M=CrimeRushLightingMasks,L=CrimeRushVehicleLighting,Passport=CrimeRushLightingPassport;
+  const lib=new URL('../../crime-rush-library/',location.href),R=CrimeRushT1R13Drive, P=CrimeRushVehicleRegistry.vehicleStandard,M=CrimeRushLightingMasks,L=CrimeRushVehicleLighting,Passport=CrimeRushLightingPassport;
   const colors={rearRed:[255,45,30],frontPosition:[130,205,255],lowBeam:[170,235,255],highBeam:[255,255,170],turnLeft:[255,190,25],turnRight:[255,135,25],reverse:[255,255,255]};
   const check=(v,msg)=>{if(!v)throw Error(msg);},canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const rows=[],sheets=[],issues=[];
-  for(const model of ['t1-master-white','t1-yaichnitsa']){
+  for(const model of ['classic','yaichnitsa']){
    const r=R.createInstance(),scope=CrimeRushAssets.shared.scope();
    try{
     await r.prepare(model,location.href,{libraryURL:lib});const config=r.getConfig(),optics=Passport.resolve(config,P).views;

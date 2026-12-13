@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),R=require('../engine/world/road-light-projection.js'),P=require('../../crime-rush-library/vehicles/catalog.js').unified.typeProfiles.t1.lighting.roadBeam,J=require('../../crime-rush-library/vehicles/standards/t1.json').lighting.roadBeam;
+const assert=require('node:assert/strict'),R=require('../engine/world/road-light-projection.js'),P=require('../../crime-rush-library/vehicles/catalog.js').unified.vehicleStandard.lighting.roadBeam,J=require('../../crime-rush-library/vehicles/standards/t1.json').lighting.roadBeam;
 assert.deepEqual(P,J);const project=z=>{const q=1/(1+z/155);return {center:432,half:600*q,y:180+252*q};};
 const options={lane:.25,z:30,angle:0,mode:'low',anchors:[-.085,.085],profile:P},low=R.geometry(project,options),high=R.geometry(project,{...options,mode:'high'});
 assert.equal(low.length,2);assert.equal(low[0].length,P.segments+1);assert.equal(low[0][0].z,68);assert.equal(low[0].at(-1).z,68+P.low.range*.5);assert.ok(high[0].at(-1).z>low[0].at(-1).z);assert.ok(low[0][0].center<low[1][0].center);

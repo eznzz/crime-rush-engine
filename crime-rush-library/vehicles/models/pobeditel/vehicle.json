@@ -1,13 +1,12 @@
 {
-  "id": "t2-pobeditel",
+  "id": "pobeditel",
   "title": "Победитель",
   "manifest": "vehicles/models/pobeditel/artwork.json",
   "directory": "vehicles/models/pobeditel/sprites",
   "rearNose": "right",
-  "standard": "vehicle-lab-standard",
+  "standard": "vehicle-standard",
   "standardVersion": 1,
-  "type": "t2",
-  "typeVersion": 1,
+  "type": "vehicles",
   "calibrationStatus": "draft",
   "wheels": {
     "retroCapScalePct": 144,

@@ -1,5 +1,5 @@
 {
-  "id": "t1-yaichnitsa",
+  "id": "yaichnitsa",
   "title": "Яичница",
   "manifest": "vehicles/models/yaichnitsa/artwork.json",
   "directory": "vehicles/models/yaichnitsa/sprites",
@@ -294,7 +294,7 @@
     "referenceDiameterMm": 550,
     "loweringMm": 55
   },
-  "standard": "T1-SG-1.8",
+  "standard": "vehicle-standard",
   "lighting": {
     "schemaVersion": 1,
     "rearRedSource": "views.brakes",
@@ -478,5 +478,7 @@
   },
   "maxSpeedKmh": 140,
   "personalPlate": null,
-  "engineTone": "classic"
+  "engineTone": "classic",
+  "type": "vehicles",
+  "standardVersion": 1
 }
