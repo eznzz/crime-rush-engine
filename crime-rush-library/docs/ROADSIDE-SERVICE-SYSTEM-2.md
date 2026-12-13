@@ -201,3 +201,6 @@ Compute safe lateral edge from actual solid pump/support/island/bollard footprin
 
 ## 5E.22 — unified native route
 Use a single nominal lateral center .750 for through travel and service stops in all five native configurations. Preserve the existing tapered access and 1.12 maneuver width. Legacy through/service identifiers are aliases for native layouts; historical non-native layouts retain their original routes. Equipment guidance aims at .750 or a narrower safe bound calculated from the actual vehicle envelope. Marking retains the approved +.065 visual offset; dimensions and geometry unchanged. Regression checks cover matching route aliases, clearance at three vehicle widths, swept passage, and stopped-only interaction. CI/manual verification pending.
+
+## 5E.23 — restore native service speed limit at 25 km/h
+Supersedes 5E.20's removal of the native cap. Apply 25 km/h to the facility-side maneuvering corridor in all five native configurations, beyond the outer edge of the planted separator. Main road and road-side shoulder remain unaffected. Legacy model cap remains 20 km/h. Unified .750 route, geometry and collision guidance unchanged. CI/manual verification pending.
