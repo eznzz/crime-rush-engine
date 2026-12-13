@@ -102,3 +102,10 @@ console.log('All seven vehicle type profiles share the verified native rendering
  const zazik=U.resolveCalibration(t6.referenceVehicle);assert.ok(zazik.capabilities.mission&&zazik.capabilities.vehicleLab);assert.equal(zazik.capabilities.production,false);
 }
 console.log('Complete TRFC roster and T6 calibration/production metadata verified');
+
+// Owner-approved native identity mapping; ownership does not narrow mission combinations.
+const expectedNativeOwners={"t1-master-white":["juls"],"t1-yaichnitsa":["schoolboy"],"t1-surfer":["volodya"],"t2-pobeditel":["governor"],"t3-vasilek":["alex"],"t4-sputnik":["tosha"],"t5-kosmich":["danzel"],"t1-niva":["oldie"],"t3-shestroyka":["alex-vo"],"t5-muniversal":["gorry"],"t6-zazik":["jaffrey"],"t3-solyanka":["muscle-bob"],"trfc-police1":["traffic-police","traffic-police-2"]};
+for(const [id,owners] of Object.entries(expectedNativeOwners)){const d=U.resolveCalibration(id);assert.deepEqual(d.ownerIds,owners,id);assert.equal(d.owner,owners[0]);for(const owner of owners){assert.ok(s.SPRITE_CATALOG.characters[owner],owner);assert.ok(U.vehiclesForOwner(owner).some(v=>v.id===id));}}
+assert.deepEqual(U.vehiclesForOwner('oldie-2').map(d=>d.id),['t1-master-white']);
+assert.equal(U.resolveCalibration('trfc-police1').capabilities.mission,false);
+for(const [alias,id] of Object.entries({"t1-classic":"t1-master-white","t3-vasilisa":"t3-vasilek","t3-kremovaya":"t3-shestroyka","t5-kosmich-u":"t5-muniversal"})){assert.equal(U.canonicalId(alias),id);assert.equal(U.resolveCalibration(alias),U.resolveCalibration(id));}

@@ -129,5 +129,79 @@
       "to": "vehicles/models/solyanka",
       "status": "cleaned"
     }
-  ]
+  ],
+  "identityMigration": {
+    "status": "ownership-applied-storage-pending",
+    "policy": "Preserve technical IDs and WebP Git blobs. Folder migration requires complete branch dependency inventory and exact CI.",
+    "owners": {
+      "t1-master-white": [
+        "juls"
+      ],
+      "t1-yaichnitsa": [
+        "schoolboy"
+      ],
+      "t1-surfer": [
+        "volodya"
+      ],
+      "t2-pobeditel": [
+        "governor"
+      ],
+      "t3-vasilek": [
+        "alex"
+      ],
+      "t4-sputnik": [
+        "tosha"
+      ],
+      "t5-kosmich": [
+        "danzel"
+      ],
+      "t1-niva": [
+        "oldie"
+      ],
+      "t3-shestroyka": [
+        "alex-vo"
+      ],
+      "t5-muniversal": [
+        "gorry"
+      ],
+      "t6-zazik": [
+        "jaffrey"
+      ],
+      "t3-solyanka": [
+        "muscle-bob"
+      ],
+      "trfc-police1": [
+        "traffic-police",
+        "traffic-police-2"
+      ]
+    },
+    "aliases": {
+      "t1-classic": "t1-master-white",
+      "t3-vasilisa": "t3-vasilek",
+      "t3-kremovaya": "t3-shestroyka",
+      "t5-kosmich-u": "t5-muniversal"
+    },
+    "renames": [
+      {
+        "from": "vehicles/models/master-white",
+        "to": "vehicles/models/classic",
+        "title": "Классика"
+      },
+      {
+        "from": "vehicles/models/vasilek",
+        "to": "vehicles/models/vasilisa",
+        "title": "Василиса"
+      },
+      {
+        "from": "vehicles/models/shestroyka",
+        "to": "vehicles/models/kremovaya",
+        "title": "Кремовая"
+      },
+      {
+        "from": "vehicles/models/muniversal",
+        "to": "vehicles/models/kosmich-u",
+        "title": "Космич-У"
+      }
+    ]
+  }
 }

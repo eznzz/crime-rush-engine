@@ -88,6 +88,18 @@ def build():
             s = p.read_text(encoding="utf-8", errors="replace")
             kind = "frozen-consumer" if p.relative_to(ROOT).parts[0] in {"stance-rush", "final-games"} else "test" if "tests" in p.parts else "documentation" if p.suffix in {".md", ".txt"} else "tooling" if p.relative_to(ROOT).parts[0] in {"tools", ".github"} else "runtime-or-lab"
             sources.append((rel(p),kind,s))
+    # Owner-requested identity migration: inventory old storage paths, including
+    # dynamic directory fragments, without authorizing removal or modifying frozen files.
+    identity_paths = []
+    identity_pattern = re.compile(r"(?:vehicles[/\\\\]models[/\\\\]|models[/\\\\])(?:master-white|vasilek|shestroyka|muniversal)(?![\\w-])")
+    identity_fragments = re.compile(r"(?<![\\w-])(?:master-white|vasilek|shestroyka|muniversal)(?![\\w-])")
+    for src, kind, source in sources + [(rel(LIB/"manifest.js"), "runtime-or-lab", (LIB/"manifest.js").read_text(encoding="utf-8"))]:
+        if kind == "frozen-consumer":
+            continue
+        exact = [n for n, line in enumerate(source.splitlines(), 1) if identity_pattern.search(line)]
+        fragments = [n for n, line in enumerate(source.splitlines(), 1) if identity_fragments.search(line)]
+        if exact or fragments:
+            identity_paths.append({"source": src, "kind": kind, "exact_lines": exact, "fragment_lines": fragments})
     byname=collections.Counter(p.name for p in assets)
     rows=[]
     hashes=collections.defaultdict(list)
@@ -292,7 +304,7 @@ def build():
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
                 dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
-    return {"schema":10,"legacy_vehicle_dependencies":legacy_vehicle_dependencies,"retired_lab_editors":retired_lab_editors,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+    return {"schema":10,"vehicle_identity_path_review":identity_paths,"legacy_vehicle_dependencies":legacy_vehicle_dependencies,"retired_lab_editors":retired_lab_editors,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)
