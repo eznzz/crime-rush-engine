@@ -6,3 +6,18 @@ for(const name of ['index.css','theme.css','buttons.css','dialogs.css','navigati
 
 // Audit literal PNG references and the shared manifest, including root PWA files.
 const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.test(f));const pngNames=new Set(pngFiles.map(f=>path.basename(f)));const libraryRoot=path.join(root,'crime-rush-library');const allSources=['crime-rush','crime-rush-library'].flatMap(d=>walk(path.join(root,d))).concat([path.join(root,'index.html'),path.join(root,'manifest.webmanifest')]);let pngRefs=0;for(const f of allSources.filter(f=>/\.(?:js|html|css|json|webmanifest|svg)$/i.test(f)&&!f.includes('/tests/'))){const source=fs.readFileSync(f,'utf8');for(const m of source.matchAll(/["']([a-zA-Z0-9_./-]+\.png)(?:[?#][^"'<>]*)?["']/gi)){const url=m[1];if(/^(?:https?:|data:)/i.test(url))continue;const candidates=[path.resolve(path.dirname(f),url),path.resolve(root,url),path.resolve(libraryRoot,url)];const exists=candidates.some(x=>fs.existsSync(x));assert.ok(exists||(!url.includes('/')&&pngNames.has(url)),f+' -> missing PNG: '+url);pngRefs++;}}for(const f of pngFiles){const rel=path.relative(libraryRoot,f).split(path.sep).join('/');assert.ok(ctx.CrimeRushResourceManifest.includes(rel),'PNG missing from LIBRARY manifest: '+rel);}for(const f of pngFiles.filter(f=>f.includes('/assets/sources/'))){const counterpart=f.replace('/assets/sources/','/assets/webp/').replace(/\.png$/i,'.webp');assert.ok(!fs.existsSync(counterpart),'Redundant PNG/WebP pair: '+f);}console.log('PNG references and duplicate audit OK: '+pngRefs+' literal references, '+pngFiles.length+' PNG files');
+
+// Resolve native resources through the public catalog, not type-prefixed directory guesses.
+{
+ const catalog=require('../../crime-rush-library/vehicles/catalog.js'),registry=catalog.unified;
+ const models=[...registry.nativeModels,...registry.calibrationModels];
+ const ids=new Set(),lib=path.join(root,'crime-rush-library'),manifest=new Set(ctx.CrimeRushResourceManifest);
+ const resource=p=>{assert.equal(typeof p,'string');const resolved=path.resolve(lib,p);assert.ok(resolved.startsWith(lib+path.sep),p);assert.ok(fs.statSync(resolved).isFile(),p);assert.ok(manifest.has(p),'Unregistered native resource: '+p);return resolved;};
+ for(const model of models){assert.ok(!ids.has(model.id),'Duplicate model: '+model.id);ids.add(model.id);assert.equal(registry.resolveCalibration(model.id),model);const passport=JSON.parse(fs.readFileSync(resource(model.passport),'utf8'));const art=JSON.parse(fs.readFileSync(resource(model.artwork),'utf8'));assert.equal(passport.id,model.id);assert.equal(art.id,model.id);assert.deepEqual(Object.keys(model.bodyPaths).sort(),[...model.views].sort());for(const p of Object.values(model.bodyPaths))resource(p);}
+ assert.equal(models.length,21,'Preserve native roster during migration');
+ assert.equal(models.filter(m=>m.capabilities.mission).length,12);assert.equal(models.filter(m=>m.capabilities.traffic).length,9);
+ for(const [alias,id] of Object.entries(registry.compatibilityAliases)){assert.ok(!ids.has(alias));assert.ok(ids.has(id));assert.equal(registry.resolveCalibration(alias),registry.resolveCalibration(id));}
+ assert.equal(registry.canonicalId('t1-master-white-r13'),'t1-master-white');assert.equal(registry.canonicalId('t1-yaichnitsa-r5'),'t1-yaichnitsa');
+ for(const id of ['constructor','__proto__','toString','unknown-vehicle']){assert.equal(registry.canonicalId(id),id);assert.equal(registry.resolveCalibration(id),null);}
+ console.log('Native catalog dynamic resource and compatibility contracts OK');
+}
