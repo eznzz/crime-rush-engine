@@ -51,3 +51,6 @@ This contract is planning only. No runtime switch, asset deletion, visual accept
 
 ## Implementation checkpoint — 5E.9A / extraction
 Owner approved implementation. Site discovery, signs, access and reservation extracted into ENGINE `engine/roadside/sites.js`. Primary environment, interaction and reset callers use the new API. Old pickup files are transitional inert adapters pending complete caller audit. Core loop and renderer no longer collect or render canisters/repair kits. Medkits unchanged. Native default, authoritative live geometry/collision and new territory/LAB remain pending; this intermediate branch is not a release candidate because ordinary gameplay replenishment is not yet fully integrated. CI pending.
+
+## 5E.9B — first native runtime connection
+Corrected site-index global dependency resolution exposed by VM unit test. Normal native missions now opt into HD v3 by default without Roadside query flags. Renderer, service context and swept collision share cached owner-calibrated release layout; native mission collision and camera zoom enabled. Non-native historical test modes remain isolated for now. CI and actual mission approach/exit, reverse, cleanup of compatibility scripts and final asset audit pending. Do not merge yet.
