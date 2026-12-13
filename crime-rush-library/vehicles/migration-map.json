@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "status": "in-progress",
+  "status": "applied",
   "policy": "Preserve old IDs and original artwork bytes; destination paths are independent of type. No deletion until consumers and compatibility are proven.",
   "models": [
     {
       "id": "t1-master-white",
       "from": "vehicles/t1/t1-master-white",
       "to": "vehicles/models/master-white",
-      "status": "active-copy"
+      "status": "cleaned"
     },
     {
       "id": "t1-yaichnitsa",
       "from": "vehicles/t1/t1-yaichnitsa",
       "to": "vehicles/models/yaichnitsa",
-      "status": "active-copy"
+      "status": "cleaned"
     },
     {
       "id": "t1-surfer",

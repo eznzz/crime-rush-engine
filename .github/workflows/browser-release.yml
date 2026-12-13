@@ -126,6 +126,21 @@ jobs:
           if-no-files-found: warn
       - run: python3 tools/build-release.py all
       - run: python3 tools/verify-release.py dist
+      - name: Smoke test extracted ENGINE archive in isolation
+        run: |
+          set -eu
+          release_dir=$(mktemp -d)
+          archive=$(find dist -maxdepth 1 -name 'crime-rush-engine-*.zip' -print)
+          test -f "$archive"
+          python3 -m zipfile -e "$archive" "$release_dir"
+          test ! -e "$release_dir/stance-rush"
+          test ! -e "$release_dir/final-games"
+          python3 -m http.server 8001 --bind 127.0.0.1 --directory "$release_dir" > /tmp/crime-http-extracted.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true; rm -rf "$release_dir"' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8001/ > /dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8001/ > /dev/null
+          BASE_URL=http://127.0.0.1:8001 ENGINE_ONLY=1 node crime-rush/tests/browser-smoke.cjs
       - uses: actions/upload-artifact@v6
         with:
           name: crime-rush-releases

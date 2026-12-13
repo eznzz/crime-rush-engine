@@ -4,11 +4,10 @@ const R=typeof module==='object'&&module.exports?require('./projection-standard.
 const assetPacks=Object.freeze({active:'hd-v3-candidate',compatibility:'hd-v2'});
 const isActivePack=pack=>pack===assetPacks.active;
 const activeTexturePath=id=>'../assets/'+id+'.webp';
-const historicalTexturePath=id=>'../hd-v3/webp/'+id+'.webp';
 const base=typeof document!=='undefined'&&document.currentScript?new URL('hd-v2/',document.currentScript.src):null,images=new Map();
 // Candidate-only UV mapping: geometry is unchanged. Longitudinal faces road/outer are functional pump sides; near/far are decorative ends.
 function activeFileFor(b,f,L){let id=null;if(b.id==='canopy'){id=({road:'canopy-fascia-long',outer:'canopy-fascia-long',near:'canopy-'+(L.configuration.shopType==='big'?'big':'small')+'-fascia-short',far:'canopy-'+(L.configuration.shopType==='big'?'big':'small')+'-fascia-short',roof:'canopy-roof-tile',underside:'canopy-ceiling-tile'})[f];}else if(b.id==='pylon'){id=f==='near'||f==='far'?'price-pylon':null;}else if(b.id.startsWith('pump')){id=({road:'fuel-pump-left',outer:'fuel-pump-right',near:'fuel-pump-front',far:'fuel-pump-back'})[f];}else if(b.id.startsWith('support')){id=({road:'support-side',outer:'support-side',near:'support-front',far:'support-back'})[f];}else if(b.id.startsWith('shop-')||b.id==='garage'){const prefix=b.id==='garage'?'garage':'shop';id=({road:b.id+'-front',outer:prefix+'-back',near:prefix+'-side',far:prefix+'-side',roof:'canopy-roof-tile'})[f];}return id?activeTexturePath(id):null;}
-function candidateFileFor(b,f,L){const file=activeFileFor(b,f,L);return file?historicalTexturePath(file.split('/').pop().replace(/\.webp$/,'')):null;}
+function candidateFileFor(b,f,L){return activeFileFor(b,f,L);}
 function fileFor(b,f){if(b.id==='canopy')return 'canopy-'+T.canopyRoles[f]+'.webp';if(b.id.startsWith('shop-')||b.id==='garage'){const prefix=b.id;return f==='road'?prefix+'-front.webp':f==='near'?prefix+'-right.webp':null;}return null;}
 function texture(file){if(!file||!base)return null;if(!images.has(file)){const im=new Image();im.src=new URL(file,base).href;images.set(file,im);}const im=images.get(file);return im.complete&&im.naturalWidth?im:null;}
 // Replace the baked #2 badge on the two functional faces with a per-pump badge, cached once per face/number. Original asset bytes remain untouched.

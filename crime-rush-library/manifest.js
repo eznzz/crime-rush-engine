@@ -325,33 +325,33 @@ window.CrimeRushResourceManifest=Object.freeze([
   "vehicles/catalog.js",
   "vehicles/standards/vehicle-lab-standard.json",
   "vehicles/standards/t1.json",
-  "vehicles/t1/t1-master-white/artwork.json",
+  
   "vehicles/models/master-white/artwork.json",
-  "vehicles/t1/t1-master-white/vehicle.json",
+  
   "vehicles/models/master-white/vehicle.json",
-  "vehicles/t1/t1-yaichnitsa/artwork.json",
+  
   "vehicles/models/yaichnitsa/artwork.json",
-  "vehicles/t1/t1-yaichnitsa/vehicle.json",
+  
   "vehicles/models/yaichnitsa/vehicle.json",
-  "vehicles/t1/t1-master-white/sprites/body-side-90.webp",
+  
   "vehicles/models/master-white/sprites/body-side-90.webp",
-  "vehicles/t1/t1-master-white/sprites/body-front-00.webp",
+  
   "vehicles/models/master-white/sprites/body-front-00.webp",
-  "vehicles/t1/t1-master-white/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/master-white/sprites/body-front-turn-01.webp",
-  "vehicles/t1/t1-master-white/sprites/body-rear-00.webp",
+  
   "vehicles/models/master-white/sprites/body-rear-00.webp",
-  "vehicles/t1/t1-master-white/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/master-white/sprites/body-rear-turn-01.webp",
-  "vehicles/t1/t1-yaichnitsa/sprites/body-side-90.webp",
+  
   "vehicles/models/yaichnitsa/sprites/body-side-90.webp",
-  "vehicles/t1/t1-yaichnitsa/sprites/body-front-00.webp",
+  
   "vehicles/models/yaichnitsa/sprites/body-front-00.webp",
-  "vehicles/t1/t1-yaichnitsa/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/yaichnitsa/sprites/body-front-turn-01.webp",
-  "vehicles/t1/t1-yaichnitsa/sprites/body-rear-00.webp",
+  
   "vehicles/models/yaichnitsa/sprites/body-rear-00.webp",
-  "vehicles/t1/t1-yaichnitsa/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/yaichnitsa/sprites/body-rear-turn-01.webp",
   "vehicles/standards/t2.json",
   "vehicles/standards/t3.json",
@@ -715,69 +715,69 @@ window.CrimeRushResourceManifest=Object.freeze([
 "roadside/hd-v3/references/a_detailed_game_art_sheet_in_pixel_clean_digital_s.png",
 "roadside/hd-v3/references/a_detailed_pixel_art_sprite_sheet_texture_atlas.png",
 "roadside/hd-v3/references/a_flat_clean_graphic_texture_panel_no_background.png",
-"roadside/hd-v3/webp/air-conditioner.webp",
+
 "roadside/assets/air-conditioner.webp",
-"roadside/hd-v3/webp/barrier.webp",
+
 "roadside/assets/barrier.webp",
-"roadside/hd-v3/webp/bin.webp",
+
 "roadside/assets/bin.webp",
-"roadside/hd-v3/webp/bollard-u.webp",
+
 "roadside/assets/bollard-u.webp",
-"roadside/hd-v3/webp/canopy-big-fascia-short.webp",
+
 "roadside/assets/canopy-big-fascia-short.webp",
-"roadside/hd-v3/webp/canopy-ceiling-tile.webp",
+
 "roadside/assets/canopy-ceiling-tile.webp",
-"roadside/hd-v3/webp/canopy-fascia-long.webp",
+
 "roadside/assets/canopy-fascia-long.webp",
-"roadside/hd-v3/webp/canopy-roof-tile.webp",
+
 "roadside/assets/canopy-roof-tile.webp",
-"roadside/hd-v3/webp/canopy-small-fascia-short.webp",
+
 "roadside/assets/canopy-small-fascia-short.webp",
-"roadside/hd-v3/webp/electrical-box.webp",
+
 "roadside/assets/electrical-box.webp",
-"roadside/hd-v3/webp/fuel-pump-back.webp",
+
 "roadside/assets/fuel-pump-back.webp",
-"roadside/hd-v3/webp/fuel-pump-front.webp",
+
 "roadside/assets/fuel-pump-front.webp",
-"roadside/hd-v3/webp/fuel-pump-left.webp",
+
 "roadside/assets/fuel-pump-left.webp",
-"roadside/hd-v3/webp/fuel-pump-right.webp",
+
 "roadside/assets/fuel-pump-right.webp",
-"roadside/hd-v3/webp/garage-back.webp",
+
 "roadside/assets/garage-back.webp",
-"roadside/hd-v3/webp/garage-front.webp",
+
 "roadside/assets/garage-front.webp",
-"roadside/hd-v3/webp/garage-side.webp",
+
 "roadside/assets/garage-side.webp",
-"roadside/hd-v3/webp/number-1.webp",
+
 "roadside/assets/number-1.webp",
-"roadside/hd-v3/webp/number-2.webp",
+
 "roadside/assets/number-2.webp",
-"roadside/hd-v3/webp/number-3.webp",
+
 "roadside/assets/number-3.webp",
-"roadside/hd-v3/webp/number-4.webp",
+
 "roadside/assets/number-4.webp",
-"roadside/hd-v3/webp/price-pylon.webp",
+
 "roadside/assets/price-pylon.webp",
-"roadside/hd-v3/webp/service-icon.webp",
+
 "roadside/assets/service-icon.webp",
-"roadside/hd-v3/webp/shop-back.webp",
+
 "roadside/assets/shop-back.webp",
-"roadside/hd-v3/webp/shop-big-front.webp",
+
 "roadside/assets/shop-big-front.webp",
-"roadside/hd-v3/webp/shop-side.webp",
+
 "roadside/assets/shop-side.webp",
-"roadside/hd-v3/webp/shop-small-front.webp",
+
 "roadside/assets/shop-small-front.webp",
-"roadside/hd-v3/webp/support-back.webp",
+
 "roadside/assets/support-back.webp",
-"roadside/hd-v3/webp/support-front.webp",
+
 "roadside/assets/support-front.webp",
-"roadside/hd-v3/webp/support-side.webp",
+
 "roadside/assets/support-side.webp",
-"roadside/hd-v3/webp/vent.webp",
+
 "roadside/assets/vent.webp",
-"roadside/hd-v3/webp/wall-lamp.webp",
+
 "roadside/assets/wall-lamp.webp",
 "roadside/decor/cafe-table-02-hd.webp",
 "roadside/decor/cafe-table-hd.webp",

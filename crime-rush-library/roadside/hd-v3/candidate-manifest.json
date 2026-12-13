@@ -1,7 +1,7 @@
 {
   "schema": "crime-rush.roadside.hd-v3.candidate/1",
-  "status": "art-approved; extracted candidate; not runtime-ready",
-  "targetDirectory": "crime-rush-library/roadside/hd-v3/",
+  "status": "historical source record; runtime textures relocated to roadside/assets; visual acceptance pending",
+  "targetDirectory": "crime-rush-library/roadside/",
   "geometry": {
     "units": "longitudinal engine world / lateral road half-width / vertical reference pixels",
     "canopySmall": [
@@ -49,7 +49,7 @@
   "assets": [
     {
       "id": "canopy-fascia-long",
-      "file": "webp/canopy-fascia-long.webp",
+      "file": "../assets/canopy-fascia-long.webp",
       "sourcePng": "png/canopy-fascia-long.png",
       "width": 2142,
       "height": 274,
@@ -61,7 +61,7 @@
     },
     {
       "id": "canopy-small-fascia-short",
-      "file": "webp/canopy-small-fascia-short.webp",
+      "file": "../assets/canopy-small-fascia-short.webp",
       "sourcePng": "png/canopy-small-fascia-short.png",
       "width": 77,
       "height": 50,
@@ -73,7 +73,7 @@
     },
     {
       "id": "canopy-big-fascia-short",
-      "file": "webp/canopy-big-fascia-short.webp",
+      "file": "../assets/canopy-big-fascia-short.webp",
       "sourcePng": "png/canopy-big-fascia-short.png",
       "width": 168,
       "height": 50,
@@ -85,7 +85,7 @@
     },
     {
       "id": "canopy-ceiling-tile",
-      "file": "webp/canopy-ceiling-tile.webp",
+      "file": "../assets/canopy-ceiling-tile.webp",
       "sourcePng": "png/canopy-ceiling-tile.png",
       "width": 53,
       "height": 55,
@@ -97,7 +97,7 @@
     },
     {
       "id": "canopy-roof-tile",
-      "file": "webp/canopy-roof-tile.webp",
+      "file": "../assets/canopy-roof-tile.webp",
       "sourcePng": "png/canopy-roof-tile.png",
       "width": 107,
       "height": 54,
@@ -109,7 +109,7 @@
     },
     {
       "id": "fuel-pump-left",
-      "file": "webp/fuel-pump-left.webp",
+      "file": "../assets/fuel-pump-left.webp",
       "sourcePng": "png/fuel-pump-left.png",
       "width": 154,
       "height": 299,
@@ -121,7 +121,7 @@
     },
     {
       "id": "fuel-pump-right",
-      "file": "webp/fuel-pump-right.webp",
+      "file": "../assets/fuel-pump-right.webp",
       "sourcePng": "png/fuel-pump-right.png",
       "width": 151,
       "height": 299,
@@ -133,7 +133,7 @@
     },
     {
       "id": "fuel-pump-front",
-      "file": "webp/fuel-pump-front.webp",
+      "file": "../assets/fuel-pump-front.webp",
       "sourcePng": "png/fuel-pump-front.png",
       "width": 58,
       "height": 299,
@@ -145,7 +145,7 @@
     },
     {
       "id": "fuel-pump-back",
-      "file": "webp/fuel-pump-back.webp",
+      "file": "../assets/fuel-pump-back.webp",
       "sourcePng": "png/fuel-pump-back.png",
       "width": 56,
       "height": 299,
@@ -157,7 +157,7 @@
     },
     {
       "id": "support-front",
-      "file": "webp/support-front.webp",
+      "file": "../assets/support-front.webp",
       "sourcePng": "png/support-front.png",
       "width": 23,
       "height": 174,
@@ -169,7 +169,7 @@
     },
     {
       "id": "support-side",
-      "file": "webp/support-side.webp",
+      "file": "../assets/support-side.webp",
       "sourcePng": "png/support-side.png",
       "width": 30,
       "height": 174,
@@ -181,7 +181,7 @@
     },
     {
       "id": "support-back",
-      "file": "webp/support-back.webp",
+      "file": "../assets/support-back.webp",
       "sourcePng": "png/support-back.png",
       "width": 21,
       "height": 174,
@@ -193,7 +193,7 @@
     },
     {
       "id": "shop-small-front",
-      "file": "webp/shop-small-front.webp",
+      "file": "../assets/shop-small-front.webp",
       "sourcePng": "png/shop-small-front.png",
       "width": 362,
       "height": 217,
@@ -205,7 +205,7 @@
     },
     {
       "id": "shop-big-front",
-      "file": "webp/shop-big-front.webp",
+      "file": "../assets/shop-big-front.webp",
       "sourcePng": "png/shop-big-front.png",
       "width": 656,
       "height": 217,
@@ -217,7 +217,7 @@
     },
     {
       "id": "garage-front",
-      "file": "webp/garage-front.webp",
+      "file": "../assets/garage-front.webp",
       "sourcePng": "png/garage-front.png",
       "width": 532,
       "height": 217,
@@ -229,7 +229,7 @@
     },
     {
       "id": "shop-side",
-      "file": "webp/shop-side.webp",
+      "file": "../assets/shop-side.webp",
       "sourcePng": "png/shop-side.png",
       "width": 141,
       "height": 103,
@@ -241,7 +241,7 @@
     },
     {
       "id": "shop-back",
-      "file": "webp/shop-back.webp",
+      "file": "../assets/shop-back.webp",
       "sourcePng": "png/shop-back.png",
       "width": 200,
       "height": 103,
@@ -253,7 +253,7 @@
     },
     {
       "id": "garage-side",
-      "file": "webp/garage-side.webp",
+      "file": "../assets/garage-side.webp",
       "sourcePng": "png/garage-side.png",
       "width": 139,
       "height": 103,
@@ -265,7 +265,7 @@
     },
     {
       "id": "garage-back",
-      "file": "webp/garage-back.webp",
+      "file": "../assets/garage-back.webp",
       "sourcePng": "png/garage-back.png",
       "width": 207,
       "height": 103,
@@ -277,7 +277,7 @@
     },
     {
       "id": "price-pylon",
-      "file": "webp/price-pylon.webp",
+      "file": "../assets/price-pylon.webp",
       "sourcePng": "png/price-pylon.png",
       "width": 152,
       "height": 386,
@@ -289,7 +289,7 @@
     },
     {
       "id": "bollard-u",
-      "file": "webp/bollard-u.webp",
+      "file": "../assets/bollard-u.webp",
       "sourcePng": "png/bollard-u.png",
       "width": 37,
       "height": 49,
@@ -301,7 +301,7 @@
     },
     {
       "id": "bin",
-      "file": "webp/bin.webp",
+      "file": "../assets/bin.webp",
       "sourcePng": "png/bin.png",
       "width": 35,
       "height": 53,
@@ -313,7 +313,7 @@
     },
     {
       "id": "barrier",
-      "file": "webp/barrier.webp",
+      "file": "../assets/barrier.webp",
       "sourcePng": "png/barrier.png",
       "width": 52,
       "height": 32,
@@ -325,7 +325,7 @@
     },
     {
       "id": "air-conditioner",
-      "file": "webp/air-conditioner.webp",
+      "file": "../assets/air-conditioner.webp",
       "sourcePng": "png/air-conditioner.png",
       "width": 58,
       "height": 46,
@@ -337,7 +337,7 @@
     },
     {
       "id": "electrical-box",
-      "file": "webp/electrical-box.webp",
+      "file": "../assets/electrical-box.webp",
       "sourcePng": "png/electrical-box.png",
       "width": 44,
       "height": 46,
@@ -349,7 +349,7 @@
     },
     {
       "id": "vent",
-      "file": "webp/vent.webp",
+      "file": "../assets/vent.webp",
       "sourcePng": "png/vent.png",
       "width": 39,
       "height": 41,
@@ -361,7 +361,7 @@
     },
     {
       "id": "wall-lamp",
-      "file": "webp/wall-lamp.webp",
+      "file": "../assets/wall-lamp.webp",
       "sourcePng": "png/wall-lamp.png",
       "width": 36,
       "height": 22,
@@ -373,7 +373,7 @@
     },
     {
       "id": "number-1",
-      "file": "webp/number-1.webp",
+      "file": "../assets/number-1.webp",
       "sourcePng": "png/number-1.png",
       "width": 44,
       "height": 50,
@@ -385,7 +385,7 @@
     },
     {
       "id": "number-2",
-      "file": "webp/number-2.webp",
+      "file": "../assets/number-2.webp",
       "sourcePng": "png/number-2.png",
       "width": 45,
       "height": 50,
@@ -397,7 +397,7 @@
     },
     {
       "id": "number-3",
-      "file": "webp/number-3.webp",
+      "file": "../assets/number-3.webp",
       "sourcePng": "png/number-3.png",
       "width": 44,
       "height": 50,
@@ -409,7 +409,7 @@
     },
     {
       "id": "number-4",
-      "file": "webp/number-4.webp",
+      "file": "../assets/number-4.webp",
       "sourcePng": "png/number-4.png",
       "width": 45,
       "height": 50,
@@ -421,7 +421,7 @@
     },
     {
       "id": "service-icon",
-      "file": "webp/service-icon.webp",
+      "file": "../assets/service-icon.webp",
       "sourcePng": "png/service-icon.png",
       "width": 43,
       "height": 47,

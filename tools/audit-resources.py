@@ -80,6 +80,23 @@ def build():
             elif p.read_bytes() != target.read_bytes():
                 differences.append(rel(p))
         cleanup_candidates.append({"id":model["id"],"old":old,"new":new,"files":len(old_files),"bytes":sum(p.stat().st_size for p in old_files),"differences":differences,"literal_or_dynamic_review":blockers,"status":"review-required"})
+    retired_paths = []
+    for model in migration["models"]:
+        if model.get("status") == "cleaned":
+            retired_paths.extend(rel(p) for p in files(LIB/model["from"]))
+    active_roadside = json.loads((LIB/"roadside/manifest.json").read_text(encoding="utf-8"))
+    retired_paths.extend(rel(p) for p in files(LIB/"roadside/hd-v3/webp"))
+    canonical_missing = []
+    for model in migration["models"]:
+        if model.get("status") in {"active-copy", "cleaned"}:
+            for name in ["vehicle.json", "artwork.json", "sprites/body-side-90.webp", "sprites/body-front-00.webp", "sprites/body-front-turn-01.webp", "sprites/body-rear-00.webp", "sprites/body-rear-turn-01.webp"]:
+                key = model["to"] + "/" + name
+                if key not in manifest or not (LIB/key).is_file():
+                    canonical_missing.append(key)
+    for asset in active_roadside["assets"]:
+        key = "roadside/" + asset["file"]
+        if key not in manifest or not (LIB/key).is_file() or hashlib.sha256((LIB/key).read_bytes()).hexdigest() != asset["sha256"]:
+            canonical_missing.append(key)
     dynamic_sites = []
     for src, kind, source in sources:
         if kind not in {"runtime-or-lab", "frozen-consumer", "tooling"}:
@@ -87,7 +104,7 @@ def build():
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
                 dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
-    return {"schema":3,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+    return {"schema":4,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)
@@ -141,7 +158,7 @@ def main():
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k not in {"assets", "dynamic_sites_review"}},ensure_ascii=False,indent=2))
-    if args.check and (report.get("frozen_changed") or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
+    if args.check and (report.get("frozen_changed") or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["retired_paths"] or report["canonical_missing"] or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
         raise SystemExit(1)
 if __name__=="__main__":
     main()
