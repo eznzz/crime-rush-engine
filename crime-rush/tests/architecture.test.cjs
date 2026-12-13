@@ -124,3 +124,11 @@ const canonicalRenderer=read('crime-rush/engine/vehicles/renderer.js');
 assert.match(canonicalRenderer,/root\.CrimeRushVehicleRenderer=api;root\.CrimeRushT1R13Drive=api;/);
 assert.equal(typeof require('../engine/vehicles/renderer.js').createInstance,'function');
 console.log('Four historical implementation copies retired; canonical entry points and frozen copies verified');
+
+// LIBRARY's catalogue must bootstrap without ENGINE files.
+for(const [local,engine] of [['interaction.css','ui/interaction.css'],['touch-guard.js','input/touch-guard.js']]){
+ assert.equal(read('crime-rush-library/support/'+local),read('crime-rush/engine/'+engine),'Shared mobile contract drift: '+local);
+}
+for(const match of read('crime-rush-library/index.html').matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/g)){
+ assert.doesNotMatch(match[1],/\.\.\/crime-rush\//,'LIBRARY cannot bootstrap from ENGINE');
+}

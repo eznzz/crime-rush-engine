@@ -179,6 +179,29 @@ def build():
         for hit in row["literal_review"]:
             if hit["kind"] not in {"frozen-consumer", "test"}:
                 module_retirement_errors.append({"path": row["historical"], "source": hit["source"], "reason": "retired runtime literal"})
+    # Inventory historical adapters and disconnected editor scripts separately.
+    legacy_adapter_review = []
+    for old in [
+        "engine/vehicles/t1-r11/adapter.js",
+        "engine/vehicles/t1-r11/calibration.js",
+        "engine/vehicles/t1-r11/drive-preview.js",
+        "engine/vehicles/t1-r11/render.js",
+        "engine/vehicles/t1-r12/review.js",
+        "vehicle-lab/workspace.js",
+        "vehicle-lab/calibration-editor.js",
+        "vehicle-lab/manager.js",
+        "vehicle-lab/t1-r12-review.js",
+        "vehicle-lab/t1-r5-artwork.js",
+    ]:
+        target = "crime-rush/" + old
+        # Filename-only review is intentionally conservative and may include unrelated files.
+        name = Path(old).name
+        legacy_adapter_review.append({"path": target,
+            "exists": (ROOT/target).is_file(),
+            "resolved_consumers": [edge for edge in import_edges if edge["target"] == target],
+            "literal_review": [{"source": src, "kind": kind} for src, kind, source in sources
+                if kind not in {"documentation", "frozen-consumer"} and src != target
+                and (old in source or name in source)]})
     dynamic_sites = []
     for src, kind, source in sources:
         if kind not in {"runtime-or-lab", "frozen-consumer", "tooling"}:
@@ -186,7 +209,7 @@ def build():
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
                 dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
-    return {"schema":8,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+    return {"schema":9,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)

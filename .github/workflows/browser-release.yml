@@ -147,6 +147,22 @@ jobs:
           name: extracted-engine-dependencies
           path: artifacts/extracted-engine-requests.json
           if-no-files-found: warn
+      - name: Smoke test extracted LIBRARY archive in isolation
+        run: |
+          set -eu
+          release_dir=$(mktemp -d)
+          archive=$(find dist -maxdepth 1 -name 'crime-rush-library-*.zip' -print)
+          test -f "$archive"
+          python3 -m zipfile -e "$archive" "$release_dir"
+          test ! -e "$release_dir/crime-rush"
+          test ! -e "$release_dir/stance-rush"
+          test ! -e "$release_dir/final-games"
+          python3 -m http.server 8002 --bind 127.0.0.1 --directory "$release_dir" > /tmp/crime-http-library.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true; rm -rf "$release_dir"' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8002/ > /dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8002/ > /dev/null
+          BASE_URL=http://127.0.0.1:8002 node crime-rush/tests/library-standalone-browser.cjs
       - uses: actions/upload-artifact@v6
         with:
           name: crime-rush-releases

@@ -26,7 +26,7 @@ for target in (["engine","library"] if a.target=="all" else [a.target]):
     source=frozen if target=="game" else root
     version=(source/("stance-rush" if target=="game" else "crime-rush-library" if target=="library" else "crime-rush")/"VERSION").read_text().strip()
     dest=out/f"crime-rush-{target}-{version}.zip"
-    entry={"engine":"crime-rush/","game":"stance-rush/","library":"crime-rush-library/"}[target]
+    entry={"engine":"crime-rush/","game":"stance-rush/","library":"crime-rush-library/?standalone=1"}[target]
     with ZipFile(dest,"w",ZIP_DEFLATED) as z:
         for group in groups[target]:
             for f in sorted((source/group).rglob("*")):
