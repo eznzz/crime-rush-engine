@@ -19,7 +19,9 @@ assert.equal(U.resolve('traffic-01',context),null,'traffic must not enter person
 // Stable resource structure: human docs in docs/, current machine profiles only.
 const vehicleRoot=path.join(lib,'vehicles'),standardsRoot=path.join(vehicleRoot,'standards');
 const modelDirectories=new Set([...U.nativeModels,...U.calibrationModels].map(d=>path.relative(vehicleRoot,path.dirname(path.join(lib,d.passport))).split(path.sep)[0]));
-assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),['README.md','catalog.js','migration-map.json','physics','standards',...modelDirectories].sort());
+const migrationPlan=JSON.parse(fs.readFileSync(path.join(vehicleRoot,'migration-map.json')));
+const compatibilityRoots=new Set(migrationPlan.models.filter(m=>m.status==='active-copy').map(m=>m.from.split('/')[1]));
+assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),[...new Set(['README.md','catalog.js','migration-map.json','physics','standards',...modelDirectories,...compatibilityRoots])].sort());
 assert.deepEqual(fs.readdirSync(standardsRoot).sort(),['t1.json','t2.json','t3.json','t4.json','t5.json','t6.json','trfc.json','vehicle-lab-standard.json']);
 for(const name of ['VEHICLE-STANDARD.md','VEHICLE-T1-STANDARD.md'])assert.ok(fs.existsSync(path.join(lib,'docs',name)),name);
 assert.ok(!s.CrimeRushResourceManifest.some(p=>p.startsWith('vehicles/t1-sg-')));

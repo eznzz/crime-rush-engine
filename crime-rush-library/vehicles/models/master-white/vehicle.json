@@ -1,0 +1,390 @@
+{
+  "id": "t1-master-white",
+  "title": "Классика 1",
+  "manifest": "vehicles/models/master-white/artwork.json",
+  "directory": "vehicles/models/master-white/sprites",
+  "rearNose": "left",
+  "wheels": {
+    "retroCapScalePct": 144,
+    "design": "W03",
+    "rimColor": "#969b9d",
+    "tireStyle": "T01",
+    "front": {
+      "rimDiameterInch": 13,
+      "tireOuterDiameterMm": 480,
+      "tireWidthMm": 200,
+      "outwardOffsetMm": 70
+    },
+    "rear": {
+      "rimDiameterInch": 13,
+      "tireOuterDiameterMm": 495,
+      "tireWidthMm": 215,
+      "outwardOffsetMm": 65
+    }
+  },
+  "bodyDy": 7,
+  "views": {
+    "side-90": {
+      "wheels": [
+        {
+          "id": "FL",
+          "x": 114,
+          "ground": 240,
+          "face": 1,
+          "dir": 0,
+          "depth": 0,
+          "referenceRadius": 47.5
+        },
+        {
+          "id": "RL",
+          "x": 445,
+          "ground": 240,
+          "face": 1,
+          "dir": 0,
+          "depth": 0,
+          "referenceRadius": 47.5
+        }
+      ],
+      "brakes": []
+    },
+    "front-00": {
+      "wheels": [
+        {
+          "id": "FR",
+          "x": 211.055,
+          "ground": 240,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "referenceRadius": 47
+        },
+        {
+          "id": "FL",
+          "x": 388.945,
+          "ground": 240,
+          "face": 0,
+          "dir": 1,
+          "depth": 0,
+          "referenceRadius": 47
+        }
+      ],
+      "brakes": [],
+      "outwardOffsetMm": 30
+    },
+    "front-turn-01": {
+      "wheels": [
+        {
+          "id": "RL",
+          "x": 419.829,
+          "ground": 222,
+          "face": 0.12,
+          "dir": 1,
+          "depth": -1,
+          "referenceRadius": 40
+        },
+        {
+          "id": "FR",
+          "x": 164.151,
+          "ground": 240,
+          "face": 0.24,
+          "dir": 1,
+          "depth": 0,
+          "referenceRadius": 47
+        },
+        {
+          "id": "FL",
+          "x": 364.761,
+          "ground": 240,
+          "face": 0.24,
+          "dir": 1,
+          "depth": 0,
+          "referenceRadius": 47
+        }
+      ],
+      "brakes": []
+    },
+    "rear-00": {
+      "wheels": [
+        {
+          "id": "RR",
+          "x": 211.123,
+          "ground": 240,
+          "face": 0,
+          "dir": -1,
+          "depth": 0,
+          "referenceRadius": 47
+        },
+        {
+          "id": "RL",
+          "x": 388.877,
+          "ground": 240,
+          "face": 0,
+          "dir": 1,
+          "depth": 0,
+          "referenceRadius": 47
+        }
+      ],
+      "brakes": [
+        [
+          195,
+          149,
+          48,
+          14
+        ],
+        [
+          360,
+          149,
+          49,
+          14
+        ]
+      ],
+      "outwardOffsetMm": 30
+    },
+    "rear-turn-01": {
+      "wheels": [
+        {
+          "id": "FL",
+          "x": 177.993,
+          "ground": 221,
+          "face": 0.11,
+          "dir": -1,
+          "depth": -1,
+          "referenceRadius": 40
+        },
+        {
+          "id": "RL",
+          "x": 227.752,
+          "ground": 240,
+          "face": 0.22,
+          "dir": -1,
+          "depth": 0,
+          "referenceRadius": 47
+        },
+        {
+          "id": "RR",
+          "x": 422.507,
+          "ground": 240,
+          "face": 0.22,
+          "dir": -1,
+          "depth": 0,
+          "referenceRadius": 47
+        }
+      ],
+      "brakes": [
+        [
+          230,
+          149,
+          47,
+          14
+        ],
+        [
+          392,
+          149,
+          46,
+          14
+        ]
+      ]
+    }
+  },
+  "suspension": {
+    "referenceDiameterMm": 550,
+    "loweringMm": 65
+  },
+  "standard": "T1-SG-1.8",
+  "lighting": {
+    "schemaVersion": 1,
+    "rearRedSource": "views.brakes",
+    "views": {
+      "side-90": {
+        "frontPosition": [],
+        "lowBeam": [
+          [
+            36,
+            144,
+            7,
+            25
+          ]
+        ],
+        "highBeam": [
+          [
+            36,
+            144,
+            7,
+            25
+          ]
+        ],
+        "turnLeft": [
+          [
+            58,
+            143,
+            7,
+            6
+          ]
+        ],
+        "turnRight": [],
+        "reverse": []
+      },
+      "front-00": {
+        "frontPosition": [],
+        "lowBeam": [
+          [
+            198,
+            143,
+            31,
+            31
+          ],
+          [
+            372,
+            143,
+            31,
+            31
+          ]
+        ],
+        "highBeam": [
+          [
+            198,
+            143,
+            31,
+            31
+          ],
+          [
+            372,
+            143,
+            31,
+            31
+          ]
+        ],
+        "turnLeft": [
+          [
+            378,
+            179,
+            18,
+            7
+          ],
+          [
+            413,
+            141,
+            3,
+            7
+          ]
+        ],
+        "turnRight": [
+          [
+            205,
+            179,
+            18,
+            7
+          ],
+          [
+            185,
+            141,
+            3,
+            7
+          ]
+        ],
+        "reverse": []
+      },
+      "front-turn-01": {
+        "frontPosition": [],
+        "lowBeam": [
+          [
+            156,
+            144,
+            29,
+            30
+          ],
+          [
+            332,
+            144,
+            30,
+            30
+          ]
+        ],
+        "highBeam": [
+          [
+            156,
+            144,
+            29,
+            30
+          ],
+          [
+            332,
+            144,
+            30,
+            30
+          ]
+        ],
+        "turnLeft": [
+          [
+            337,
+            179,
+            18,
+            7
+          ],
+          [
+            374,
+            140,
+            6,
+            7
+          ]
+        ],
+        "turnRight": [
+          [
+            163,
+            179,
+            17,
+            7
+          ]
+        ],
+        "reverse": []
+      },
+      "rear-00": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [
+          [
+            196,
+            150,
+            20,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            386,
+            150,
+            22,
+            12
+          ]
+        ],
+        "reverse": []
+      },
+      "rear-turn-01": {
+        "frontPosition": [],
+        "lowBeam": [],
+        "highBeam": [],
+        "turnLeft": [
+          [
+            232,
+            150,
+            20,
+            12
+          ]
+        ],
+        "turnRight": [
+          [
+            416,
+            150,
+            20,
+            12
+          ]
+        ],
+        "reverse": []
+      }
+    }
+  },
+  "maxSpeedKmh": 140,
+  "personalPlate": null,
+  "engineTone": "classic"
+}

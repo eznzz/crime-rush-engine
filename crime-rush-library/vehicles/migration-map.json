@@ -6,12 +6,14 @@
     {
       "id": "t1-master-white",
       "from": "vehicles/t1/t1-master-white",
-      "to": "vehicles/models/master-white"
+      "to": "vehicles/models/master-white",
+      "status": "active-copy"
     },
     {
       "id": "t1-yaichnitsa",
       "from": "vehicles/t1/t1-yaichnitsa",
-      "to": "vehicles/models/yaichnitsa"
+      "to": "vehicles/models/yaichnitsa",
+      "status": "active-copy"
     },
     {
       "id": "t1-surfer",
@@ -22,17 +24,20 @@
     {
       "id": "t2-pobeditel",
       "from": "vehicles/t2/t2-pobeditel",
-      "to": "vehicles/models/pobeditel"
+      "to": "vehicles/models/pobeditel",
+      "status": "active-copy"
     },
     {
       "id": "t3-vasilek",
       "from": "vehicles/t3/t3-vasilek",
-      "to": "vehicles/models/vasilek"
+      "to": "vehicles/models/vasilek",
+      "status": "active-copy"
     },
     {
       "id": "t4-sputnik",
       "from": "vehicles/t4/t4-sputnik",
-      "to": "vehicles/models/sputnik"
+      "to": "vehicles/models/sputnik",
+      "status": "active-copy"
     },
     {
       "id": "t5-kosmich",

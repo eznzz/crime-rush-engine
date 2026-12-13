@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "t1-yaichnitsa",
+  "title": "Яичница",
+  "type": "t1",
+  "owner": "schoolboy",
+  "physicsDonor": "yaichnitsa",
+  "referenceStandard": "vehicle-lab-standard",
+  "status": "current-upload-pixel-revalidation-required",
+  "runtimeEnabled": true,
+  "canonicalAlphaMatch": false,
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240,
+    "origin": "top-left",
+    "boundsConvention": "right/bottom exclusive",
+    "rgbaOrder": "row-major RGBA uint8",
+    "alphaOrder": "row-major uint8"
+  },
+  "bodyDirectory": "sprites",
+  "views": [
+    {
+      "id": "side-90",
+      "file": "body-side-90.webp",
+      "bytes": 147664,
+      "gitBlobSHA1": "a687de3493b3857afb5db92883a6239eb5717eed",
+      "targetYaw": 90,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256
+    },
+    {
+      "id": "front-00",
+      "file": "body-front-00.webp",
+      "bytes": 73368,
+      "gitBlobSHA1": "28f2ddac84a6d266b9d9c04cd0ef16a4811da977",
+      "targetYaw": 0,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256
+    },
+    {
+      "id": "front-turn-01",
+      "file": "body-front-turn-01.webp",
+      "bytes": 82024,
+      "gitBlobSHA1": "7435f113e227a89c82cbfa2f5c6ffd4a0024b726",
+      "targetYaw": 3,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256
+    },
+    {
+      "id": "rear-00",
+      "file": "body-rear-00.webp",
+      "bytes": 73234,
+      "gitBlobSHA1": "07191339bdf4c56883b333307d2021e39cae5b8f",
+      "targetYaw": 0,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256
+    },
+    {
+      "id": "rear-turn-01",
+      "file": "body-rear-turn-01.webp",
+      "bytes": 81256,
+      "gitBlobSHA1": "5d954b452244d1e53f031d1a0dff7c80f0e4087c",
+      "targetYaw": 3,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256
+    }
+  ],
+  "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
+  "sourceCommit": "e92aeccb222a32856dafbbf7e09fb8415e4070c0",
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "typeVersion": 1
+}
