@@ -195,3 +195,6 @@ Reduce native edge island length to 70% of its previous station-relative length,
 
 ## 5E.20 — intent-based curb guidance, no native apron speed cap
 Observe explicit steering input up to 400 units before the island. Persist the selected side for the current site/direction until explicit steering reversal before the solid nose; preserve nearest safe path for neutral approaches. Swept collision remains authoritative; if longitudinal travel is constrained, reduce speed progressively. Remove native Roadside 20 km/h cap from all five configurations; ordinary vehicle/route limits, stop-to-interact and legacy fixtures remain. No island geometry changes. CI and manual review pending.
+
+## 5E.21 — pump equipment corridor
+Compute safe lateral edge from actual solid pump/support/island/bollard footprints plus the current vehicle envelope. Prevent steering farther into equipment within 120 units; guide left smoothly within 160 units of equipment, retaining forward travel only if swept collision is clear. Permit departure from a boundary-only contact. No geometry, speed limit or service menu changes. Regression tests include different vehicle widths, both directions, multiple approach offsets and contact departure. CI/manual verification pending.
