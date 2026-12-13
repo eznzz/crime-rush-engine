@@ -34,7 +34,7 @@ const nativeRoadsideLab=roadsideQuery.has('roadLab')&&roadsideQuery.get('roadsid
 const nativeRoadside=roadsideBrowser&&!roadsideQuery.has('integration')&&(!roadsideQuery.has('roadLab')||nativeRoadsideLab);
 const roadsideCandidate=nativeRoadside||roadsideQuery.get('roadsideV2')==='1';
 const roadsideCore=nativeRoadside||(roadsideCandidate&&roadsideQuery.get('roadsideCore')==='1');
-let nativeSelection=null;const nativeAssetPack='hd-v3-candidate';const nativeLayoutCache=new Map();
+let nativeSelection=null;const nativeAssetPack=window.CrimeRushRoadsideCore?.assetPacks.active??'hd-v3-candidate';const nativeLayoutCache=new Map();
 function candidateLayout(site){const S=CrimeRushRoadsideService;const forced=nativeRoadsideLab&&nativeSelection?.world===site.world&&nativeSelection?.asset===site.asset;if(forced)return nativeSelection.layout;const region=worldRoute?.at(site.world)??current?.preset,type=S.chooseType(site,region,seed),key=JSON.stringify([site.id,site.world,site.asset,type,region,seed,worldRoute?.revision?.()??0,nativeRoadside]);if(nativeLayoutCache.has(key))return nativeLayoutCache.get(key);const L=S.layout({...site,complexType:type},nativeRoadside?S.ownerCalibration:null,nativeRoadside);if(nativeLayoutCache.size>=24)nativeLayoutCache.clear();nativeLayoutCache.set(key,L);return L;}
 function roadsideLayoutAt(world){if(!nativeRoadside)return null;if(nativeRoadsideLab&&nativeSelection){const L=nativeSelection.layout;if(world>=L.site.start&&world<=L.site.end)return L;}const site=integrationSites(world,world).find(s=>s.side===1&&s.start<=world&&s.end>=world);return site?candidateLayout(site):null;}
 function roadsideMarkingRanges(from,to){if(!nativeRoadside)return [];const layouts=integrationSites(from,to).filter(s=>s.side===1&&s.end>=from&&s.start<=to).map(candidateLayout);if(nativeRoadsideLab&&nativeSelection)layouts.push(nativeSelection.layout);const ranges=[];for(const L of layouts){const b=L.safetyMarking;if(!b||b.offset-b.halfWidth>-.035||b.offset+b.halfWidth<-.012)continue;const a=b.world-b.halfLength,z=b.world+b.halfLength;if(z>from&&a<to&&!ranges.some(r=>r[0]===a&&r[1]===z))ranges.push([a,z]);}return ranges;}
@@ -51,11 +51,11 @@ function queueCandidateDecor(c,project,distance,W,queue,L){const A=CrimeRushMoto
 function queueServiceCandidate(c,project,distance,W,queue,site){
  if(!roadsideCandidate||!window.CrimeRushRoadsideArt||!window.CrimeRushRoadsideService||site.side!==1)return false;
  const L=candidateLayout(site),Art=CrimeRushRoadsideArt;
- const hd3=nativeRoadside&&nativeAssetPack==='hd-v3-candidate'&&roadsideCore;
+ const hd3=nativeRoadside&&window.CrimeRushRoadsideCore?.isActivePack(nativeAssetPack)&&roadsideCore;
  if(hd3){CrimeRushRoadsideCore.drawGroundDetails(c,L,{distance,project,geometry:routeRoadGeometry,nearDepth:-120});queueCandidateDecor(c,project,distance,W,queue,L);}
  if(!hd3)for(const zone of L.zones){const near=zone.world-zone.halfLength-distance,far=zone.world+zone.halfLength-distance;if(near<0||far>2600)continue;const corners=[[near,-1],[far,-1],[far,1],[near,1]].map(([z,side])=>{const q=project(z),g=routeRoadGeometry(distance+z);return [q.center+q.half*(g.outer+zone.offset+side*zone.halfWidth),q.y];});queue(far,()=>{c.save();c.strokeStyle=zone.id==='fuel-stop'?'#d9b95b':'#e0e0ce';c.lineWidth=2;c.beginPath();corners.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.stroke();c.restore();},0);}
 
- if(roadsideCore&&window.CrimeRushRoadsideCore){CrimeRushRoadsideCore.queueCore(c,queue,L,{distance,project,geometry:routeRoadGeometry,assetPack:nativeRoadside?nativeAssetPack:'hd-v2',nearDepth:nativeRoadside?-120:1,nativeViewport:nativeRoadside,groundDetails:hd3},W);return true;}
+ if(roadsideCore&&window.CrimeRushRoadsideCore){CrimeRushRoadsideCore.queueCore(c,queue,L,{distance,project,geometry:routeRoadGeometry,assetPack:nativeRoadside?nativeAssetPack:CrimeRushRoadsideCore.assetPacks.compatibility,nearDepth:nativeRoadside?-120:1,nativeViewport:nativeRoadside,groundDetails:hd3},W);return true;}
  for(const o of Art.placements(L)){
   const z=o.world-distance;if(z<0||z>=2600)continue;const q=project(z),g=routeRoadGeometry(o.world),a=Art.image(o.id),profile=Art.assets[o.id],h=profile.height*q.q*(o.scale??1),w=h*(a.naturalWidth||a.width)/(a.naturalHeight||a.height),x=q.center+q.half*(g.outer+o.offset),y=q.y-(o.lift||0)*q.q;
   if(x+w/2<0||x-w/2>W)continue;const fade=Math.min(1,(2600-z)/300);
