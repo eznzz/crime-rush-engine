@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "planned-not-applied",
+  "status": "in-progress",
   "policy": "Preserve old IDs and original artwork bytes; destination paths are independent of type. No deletion until consumers and compatibility are proven.",
   "models": [
     {
@@ -16,7 +16,8 @@
     {
       "id": "t1-surfer",
       "from": "vehicles/t1/t1-surfer",
-      "to": "vehicles/models/surfer"
+      "to": "vehicles/models/surfer",
+      "status": "active-copy"
     },
     {
       "id": "t2-pobeditel",
