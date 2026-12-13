@@ -121,3 +121,7 @@ HEAD 1022e9e6 passed all mandatory CI, including extracted ENGINE and LIBRARY. S
 ## E.12 — Neutral LAB entry points and intermediate documentation
 
 Vehicle Lab loads vehicle-workspace.js and vehicle-editor.js, Driving Lab loads vehicle-editor.js. Workspace exposes CrimeRushVehicleWorkspace and the historical alias. Existing database names, DOM IDs, tab identifiers, formats and model IDs are deliberately unchanged. Browser instrumentation targets the canonical workspace. CURRENT and ROADMAP record verified versus pending CI and retain historical sections. Remaining R11/R12 adapters require separate consumer migration. Fresh full CI required.
+
+## E.13A — Machine-readable traffic and T6 profile alignment
+
+TRFC profile lists all nine active native traffic models instead of four historical entries. Bus and truck retain scale 2, others scale 1, police beacon metadata unchanged. T6 declares calibration availability and preliminary test registration; production approval remains false. Registry tests compare exact traffic roster, scale, beacon role and production gates, and T6 capabilities. No renderer, physics, passport or artwork changes. HEAD 512694c6 Unit/Catalog passed; browser was pending when this package began. Remaining R11/R12 adapter retirement requires independent migration. Fresh full CI required.

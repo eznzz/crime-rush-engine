@@ -87,3 +87,18 @@ for(const d of [...U.nativeModels,...U.calibrationModels]){
  assert.deepEqual(d.views,U.typeProfiles.t1.views,d.id);
 }
 console.log('All seven vehicle type profiles share the verified native rendering envelope');
+
+// Metadata must enumerate the actual traffic roster without promoting draft production capability.
+{
+ const p=JSON.parse(fs.readFileSync(path.join(vehicleRoot,'standards/trfc.json'),'utf8'));
+ const actual=[...U.nativeModels,...U.calibrationModels].filter(d=>d.capabilities.traffic);
+ assert.equal(p.models.length,9);assert.equal(new Set(p.models.map(m=>m.id)).size,9);
+ assert.deepEqual(p.models.map(m=>m.id).sort(),actual.map(d=>d.id).sort());
+ for(const m of p.models){const d=U.resolveCalibration(m.id);assert.equal(m.scale,d.trafficScale,m.id);assert.equal(!!m.beacon?.supported,!!d.police,m.id);assert.equal(d.capabilities.production,false,m.id);}
+ assert.equal(p.runtimeIntegration.enabled,false);assert.equal(p.runtimeIntegration.nativeTrafficEnabled,true);
+ const t6=JSON.parse(fs.readFileSync(path.join(vehicleRoot,'standards/t6.json'),'utf8'));
+ assert.equal(t6.calibrationEnabled,U.typeProfiles.t6.calibrationEnabled);
+ assert.equal(t6.runtimeIntegration.enabled,false);
+ const zazik=U.resolveCalibration(t6.referenceVehicle);assert.ok(zazik.capabilities.mission&&zazik.capabilities.vehicleLab);assert.equal(zazik.capabilities.production,false);
+}
+console.log('Complete TRFC roster and T6 calibration/production metadata verified');
