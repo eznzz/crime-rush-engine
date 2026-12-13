@@ -114,3 +114,8 @@ for(const file of ['modules/drive/index.html','scene-lab/index.html','vehicle-la
  assert.doesNotMatch(source,/t1-r11\/side-wheels\.js/,file);
 }
 assert.match(read('crime-rush/vehicle-lab/index.html'),/engine\/vehicles\/vehicle-zip\.js/);
+
+// Native Garage uses neutral entry points; the historical script remains available.
+assert.match(read('crime-rush/modules/garage/index.html'),/engine\/vehicles\/garage-preview\.js/);
+assert.match(read('crime-rush/engine/vehicles/garage-preview.js'),/\['side-wheels\.js','CrimeRushSideWheels'\]/);
+assert.doesNotMatch(read('crime-rush/engine/vehicles/garage-preview.js'),/t1-r11\//);

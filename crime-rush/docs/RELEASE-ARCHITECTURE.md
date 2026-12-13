@@ -81,3 +81,7 @@ Native Vehicle Lab no longer loads the R11 calibration and compositor scripts; S
 ## E.4 — Canonical shared vehicle helper entry points
 
 Wheel raster and vehicle ZIP helpers now have neutral entry points under engine/vehicles/side-wheels.js and engine/vehicles/vehicle-zip.js. Drive, Scene Lab, Vehicle Lab and the CommonJS wheel runtime use these paths. Historical implementations remain byte-identical compatibility copies for old script URLs and unresolved consumers; architecture CI checks equality to prevent drift. This is activation of canonical consumers, not physical retirement of the two historical copies. No wheel algorithm or archive format changes. Prior HEAD cf26ff1b passed full CI, including Schema 6 with no archive errors. Fresh CI required.
+
+## E.5/G.3 — Source archive separation and neutral Garage bootstrap
+
+ENGINE and LIBRARY runtime ZIPs exclude the 32 nested source ZIPs; the separate SOURCES package retains their exact bytes and LICENSE. The release verifier checks membership and SHA256 for all three packages, and extracted ENGINE browser smoke remains mandatory. Repository source ZIPs, registered PNGs and frozen game packaging are unchanged. Garage now uses engine/vehicles/garage-preview.js and the neutral wheel helper; the historical entry remains compatible. Prior HEAD 67971598 passed full CI. Fresh CI is required; archive separation does not prove all optional source materials are unused.

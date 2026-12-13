@@ -14,7 +14,8 @@ def check(target, groups):
     expected = {"index.html", "manifest.webmanifest", "LICENSE"}
     for group in groups:
         expected.update(p.relative_to(ROOT).as_posix() for p in (ROOT/group).rglob("*")
-                        if p.is_file() and "tests" not in p.relative_to(ROOT).parts)
+                        if p.is_file() and "tests" not in p.relative_to(ROOT).parts
+                        and not (group == "crime-rush-library" and p.suffix.lower() == ".zip"))
     with ZipFile(archive) as z:
         names = z.namelist()
         assert len(names) == len(set(names)), "Duplicate ZIP entries"
@@ -34,3 +35,16 @@ def check(target, groups):
     print(f"{target}: {len(names)} entries; CRC, source SHA256, manifest and isolation OK")
 check("engine", ["crime-rush", "crime-rush-library"])
 check("library", ["crime-rush-library"])
+
+# Verify the separate source archive preserves every original source ZIP exactly.
+version = (ROOT/"crime-rush-library"/"VERSION").read_text().strip()
+expected_sources = {p.relative_to(ROOT).as_posix() for p in (ROOT/"crime-rush-library").rglob("*.zip") if p.is_file()}
+assert len(expected_sources) == 32, "Unexpected source ZIP inventory; review packaging policy"
+expected_sources.add("LICENSE")
+with ZipFile(out/f"crime-rush-sources-{version}.zip") as z:
+    names = z.namelist()
+    assert len(names) == len(set(names)) and set(names) == expected_sources
+    assert z.testzip() is None
+    for name in names:
+        assert hashlib.sha256(z.read(name)).digest() == hashlib.sha256((ROOT/name).read_bytes()).digest(), name
+print("sources: 32 original ZIPs preserved byte-for-byte")
