@@ -52,7 +52,7 @@ const r13Definitions=Object.freeze([
  {id:'t1-master-white',title:'Классика 1',owner:null,storageDirectory:'vehicles/models/master-white',alphaPolicy:'canonical',rearNose:'left'},
  {id:'t1-yaichnitsa',title:'Яичница',owner:'schoolboy',storageDirectory:'vehicles/models/yaichnitsa',alphaPolicy:'independent',rearNose:'right'}
 ].map(m=>{const dir=modelDirectory(m)+'/',bodyDirectory=dir+'sprites';return Object.freeze({
- id:m.id,title:m.title,owner:m.owner,family:'vehicle-lab',type:'t1',typeVersion:t1Profile.version,standard:vehicleLabStandard.id,standardVersion:vehicleLabStandard.version,renderer:'t1-r13',status:'experimental',reference:m.alphaPolicy==='canonical',alphaPolicy:m.alphaPolicy,rearNose:m.rearNose,
+ id:m.id,title:m.title,owner:m.owner,storageDirectory:m.storageDirectory,family:'vehicle-lab',type:'t1',typeVersion:t1Profile.version,standard:vehicleLabStandard.id,standardVersion:vehicleLabStandard.version,renderer:'t1-r13',status:'experimental',reference:m.alphaPolicy==='canonical',alphaPolicy:m.alphaPolicy,rearNose:m.rearNose,
  passport:dir+'vehicle.json',artwork:dir+'artwork.json',bodyDirectory,bodyPrefix:'body-',bodyExtension:'webp',canvas,referenceHeight:199,physicsDonor:'yaichnitsa',physicsProfile:m.id,views:r13Views,
  bodyPaths:Object.freeze(Object.fromEntries(r13Views.map(v=>[v,bodyDirectory+'/body-'+v+'.webp']))),
  capabilities:Object.freeze({drivingLab:true,physicsLab:true,artworkReview:true,vehicleLab:true,sceneLab:true,garage:true,mission:true,production:false})

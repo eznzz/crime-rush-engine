@@ -140,7 +140,13 @@ jobs:
           trap 'kill "$server" || true; rm -rf "$release_dir"' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8001/ > /dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:8001/ > /dev/null
-          BASE_URL=http://127.0.0.1:8001 ENGINE_ONLY=1 node crime-rush/tests/browser-smoke.cjs
+          BASE_URL=http://127.0.0.1:8001 ENGINE_ONLY=1 RESOURCE_REQUEST_REPORT=artifacts/extracted-engine-requests.json node crime-rush/tests/browser-smoke.cjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: extracted-engine-dependencies
+          path: artifacts/extracted-engine-requests.json
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v6
         with:
           name: crime-rush-releases

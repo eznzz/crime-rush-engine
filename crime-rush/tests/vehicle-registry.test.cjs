@@ -68,3 +68,22 @@ for(const d of U.listFor('traffic',context)){assert.equal(d.capabilities.sceneLa
 {const ids=["t1-niva","t6-zazik","t5-muniversal","t3-solyanka","t3-shestroyka","t1-surfer","t2-pobeditel","t4-sputnik","t3-vasilek","t5-kosmich","trfc-bychok"];for(const id of ids){const d=U.resolveCalibration(id),p=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));for(const v of d.views)assert.deepEqual(p.views[v].manualArchMask,[],id+' '+v);}}
 
 {const stage=JSON.parse(fs.readFileSync(path.join(vehicleRoot,'trfc/trfc-staging.json'),'utf8'));for(const m of stage.models){const d=U.resolveCalibration(m.id);assert.ok(d);for(const v of m.views){assert.ok(Object.values(d.bodyPaths).includes(v.path),v.path);const b=fs.readFileSync(path.join(lib,v.path));assert.equal(b.length,v.bytes);assert.equal(require('node:crypto').createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),v.gitBlobSHA1);}}}
+
+// All type profiles must share the same rendering envelope; individual calibration stays independent.
+for(const [id,entry] of Object.entries(contract.types)){
+ const p=JSON.parse(fs.readFileSync(path.join(lib,entry.profile),'utf8')),runtime=U.typeProfiles[id];
+ assert.equal(p.id,id);assert.equal(p.standard,contract.id);assert.equal(p.standardVersion,contract.version);assert.equal(p.typeVersion,entry.version);
+ assert.equal(runtime.version,entry.version);assert.equal(runtime.enabled,entry.enabled);
+ assert.equal(runtime.referenceHeight,p.referenceHeight);
+ for(const key of ['width','height','anchorX','anchorY'])assert.equal(runtime.canvas[key],p.canvas[key],id+'/'+key);
+ assert.deepEqual(runtime.views,U.typeProfiles.t1.views,id);
+ if(p.generationArchive)assert.deepEqual(p.generationArchive.files,t1.generationArchive.files,id);
+ if(p.referenceVehicle){const d=U.resolveCalibration(p.referenceVehicle);assert.ok(d,id);assert.equal(d.type,id);}
+}
+for(const key of ['wheelProjection','suspensionProjection','contactProjection','lighting'])assert.deepEqual(U.typeProfiles.t1[key],t1[key],key);
+for(const d of [...U.nativeModels,...U.calibrationModels]){
+ assert.equal(d.storageDirectory,path.posix.dirname(d.passport),d.id);
+ assert.equal(d.renderer,U.typeProfiles[d.type].renderer,d.id);
+ assert.deepEqual(d.views,U.typeProfiles.t1.views,d.id);
+}
+console.log('All seven vehicle type profiles share the verified native rendering envelope');

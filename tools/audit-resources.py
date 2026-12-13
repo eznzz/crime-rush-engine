@@ -6,7 +6,8 @@ import hashlib
 import json
 import re
 import subprocess
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from zipfile import ZipFile, BadZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "crime-rush-library"
@@ -97,6 +98,32 @@ def build():
         key = "roadside/" + asset["file"]
         if key not in manifest or not (LIB/key).is_file() or hashlib.sha256((LIB/key).read_bytes()).hexdigest() != asset["sha256"]:
             canonical_missing.append(key)
+    # Inspect source archives without extracting or changing original bytes.
+    source_archive_inventory = []
+    archive_errors = []
+    for archive in (p for p in library if p.suffix.lower() == ".zip"):
+        record = {"path": rel(archive), "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(), "members": []}
+        source_archive_inventory.append(record)
+        try:
+            with ZipFile(archive) as z:
+                seen = set()
+                total = 0
+                for item in z.infolist():
+                    name = item.filename
+                    total += item.file_size
+                    if item.file_size > 64*1024*1024 or total > 128*1024*1024:
+                        raise ValueError("archive exceeds inspection budget")
+                    safe = PurePosixPath(name.replace(chr(92), "/"))
+                    if safe.is_absolute() or ".." in safe.parts or re.match(r"^[A-Za-z]:", name) or name in seen:
+                        raise ValueError("unsafe or duplicate archive member: "+name)
+                    seen.add(name)
+                    if item.is_dir():
+                        continue
+                    data = z.read(item)
+                    digest = hashlib.sha256(data).hexdigest()
+                    record["members"].append({"name": name, "bytes": len(data), "sha256": digest, "matching_library_visuals": hashes.get(digest, [])})
+        except (BadZipFile, OSError, RuntimeError, ValueError, NotImplementedError) as exc:
+            archive_errors.append({"path": rel(archive), "error": str(exc)})
     dynamic_sites = []
     for src, kind, source in sources:
         if kind not in {"runtime-or-lab", "frozen-consumer", "tooling"}:
@@ -104,7 +131,7 @@ def build():
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
                 dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
-    return {"schema":4,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+    return {"schema":5,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)
@@ -157,8 +184,8 @@ def main():
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({k:v for k,v in report.items() if k not in {"assets", "dynamic_sites_review"}},ensure_ascii=False,indent=2))
-    if args.check and (report.get("frozen_changed") or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["retired_paths"] or report["canonical_missing"] or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
+    print(json.dumps({k:v for k,v in report.items() if k not in {"assets", "dynamic_sites_review", "source_archive_inventory"}},ensure_ascii=False,indent=2))
+    if args.check and (report.get("frozen_changed") or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["archive_errors"] or report["retired_paths"] or report["canonical_missing"] or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
         raise SystemExit(1)
 if __name__=="__main__":
     main()

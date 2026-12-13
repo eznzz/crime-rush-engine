@@ -78,3 +78,17 @@ const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.te
  assert.ok(['planned-not-applied','in-progress','applied'].includes(plan.status));
  console.log('Native vehicle migration plan coverage OK');
 }
+
+// Historical LAB URLs must remain redirects to the canonical workspace, not obsolete scripts.
+for(const [file,id] of [['legacy.html','t1-master-white'],['t1-r12-review.html','t1-master-white'],['t1-r5-artwork.html','t1-yaichnitsa']]){
+ const s=read('crime-rush/vehicle-lab/'+file);
+ assert.ok(s.includes('location.replace("index.html?vehicle='+id+'")'),file);
+ assert.doesNotMatch(s,/<script\b[^>]*\bsrc=/,file);
+ assert.ok(fs.existsSync(path.join(root,'crime-rush/vehicle-lab/index.html')));
+}
+for(const file of ['vehicle-lab/index.html','scene-lab/driving/index.html']){
+ const s=read('crime-rush/'+file);
+ assert.match(s,/engine\/ui\/lab-workspace\.js/,file);
+ assert.match(s,/engine\/ui\/lab-workspace\.css/,file);
+}
+console.log('Historical LAB routes and shared workspace contract OK');
