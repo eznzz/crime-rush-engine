@@ -66,7 +66,7 @@ function drawDriveGrain(variable,atmosphere,optimized=false){
 }
 function landscape(queue){
  window.CrimeRushRoadsideSites?.prepareAccess(distance-2000,distance+FOG_DEPTH+2000);
- c.globalAlpha=1;c.globalCompositeOperation='source-over';const currentSky=CrimeRushAtmosphere.get(),skyCached=nativeSkyCacheEnabled&&!!window.CrimeRushT1R13Drive?.active(),skyPerf=window.CrimeRushPerformance,skyMeasuring=skyPerf?.capturing?.(),skyStart=skyMeasuring?performance.now():0;if(currentSky?.dynamic)CrimeRushSky.draw(c,W,H,hy,currentSky,skyCached);else c.drawImage(driveBackdrop,0,0,W,H);
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';const currentSky=CrimeRushAtmosphere.get(),skyCached=nativeSkyCacheEnabled&&!!window.CrimeRushVehicleRenderer?.active(),skyPerf=window.CrimeRushPerformance,skyMeasuring=skyPerf?.capturing?.(),skyStart=skyMeasuring?performance.now():0;if(currentSky?.dynamic)CrimeRushSky.draw(c,W,H,hy,currentSky,skyCached);else c.drawImage(driveBackdrop,0,0,W,H);
  const skyAtmosphere=CrimeRushAtmosphere.get();if(skyAtmosphere)CrimeRushSky.animate(c,W,H,hy,skyAtmosphere,t,skyCached);if(skyMeasuring)skyPerf.sky(performance.now()-skyStart);
  CrimeRushEnvironment.ground(c,W,H,hy,project,driveRoadDepths,skyAtmosphere,distance);
  if(routeGeometryActive()||sceneryControls.fields.checked)DriveScenery.ground(c,project,distance,depth,W,queue);
@@ -87,11 +87,11 @@ function landscape(queue){
  }
  // Pixel aggregate: retain the same world-space samples and draw order.
  const atmosphere=CrimeRushAtmosphere.get(),perf=window.CrimeRushPerformance,measuring=perf?.capturing?.(),grainStart=measuring?performance.now():0;
- drawDriveGrain(variable,atmosphere,nativeGrainCacheEnabled&&!!window.CrimeRushT1R13Drive?.active());
+ drawDriveGrain(variable,atmosphere,nativeGrainCacheEnabled&&!!window.CrimeRushVehicleRenderer?.active());
  if(measuring)perf.grain(performance.now()-grainStart);
  const vergeStart=measuring?performance.now():0;if(routeGeometryActive()||sceneryControls.grass.checked)DriveScenery.verge(c,project,distance,depth,W,queue,CrimeRushEnvironment.get()==='forest');if(measuring)perf.verge(performance.now()-vergeStart);
  if(variable)CrimeRushMotorwayPreview.wear(c,project,distance,depth,W);if(!variable||routeGeometryActive()&&CrimeRushEnvironment.get()!=='motorway')RoadWear.draw(c,project,distance,depth,W);
- const wetStart=measuring?performance.now():0;if(atmosphere)CrimeRushAtmosphereDraw.wetRoad(c,project,atmosphere,depth,distance,nativeWetCacheEnabled&&!!window.CrimeRushT1R13Drive?.active());if(measuring)perf.wet(performance.now()-wetStart);
+ const wetStart=measuring?performance.now():0;if(atmosphere)CrimeRushAtmosphereDraw.wetRoad(c,project,atmosphere,depth,distance,nativeWetCacheEnabled&&!!window.CrimeRushVehicleRenderer?.active());if(measuring)perf.wet(performance.now()-wetStart);
  // Junction markings remain above both road surfaces.
  const junctions=DriveCrossroads.visible(distance,FOG_DEPTH);
  function ordinaryLine(a,b,l,r,color,seed,dashed=false){

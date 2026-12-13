@@ -177,4 +177,6 @@ for(const name of ['stance-rush','final-games'])assert.ok(!fs.existsSync(path.jo
 for(const file of ['modules/drive/adapter.js','modules/drive/road-preview-runtime.js','scene-lab/driving/editor.js','scene-lab/roadside/editor.js']){const source=read('crime-rush/'+file);assert.match(source,/CrimeRushVehicleRenderer/);assert.doesNotMatch(source,/\bCrimeRushT1R13Drive\b/,file);}
 
 // E.16–E.19: no historical runtime globals anywhere in active production JS/HTML.
-for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path.join(root,dir)).filter(f=>/\.(js|html)$/.test(f)&&!f.includes('/tests/'))){assert.doesNotMatch(fs.readFileSync(file,'utf8'),/\b(?:CrimeRushT1R13Drive|CrimeRushR13Workspace|T1Zip)\b/,file);}
+const retiredRuntimeConsumers=[];
+for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path.join(root,dir)).filter(f=>/\.(js|html)$/.test(f)&&!f.includes('/tests/'))){const aliases=[...new Set(fs.readFileSync(file,'utf8').match(/\b(?:CrimeRushT1R13Drive|CrimeRushR13Workspace|T1Zip)\b/g)||[])];if(aliases.length)retiredRuntimeConsumers.push({file:path.relative(root,file),aliases});}
+assert.deepEqual(retiredRuntimeConsumers,[],'All retired runtime consumers: '+JSON.stringify(retiredRuntimeConsumers));
