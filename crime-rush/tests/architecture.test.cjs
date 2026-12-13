@@ -62,3 +62,16 @@ const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.te
  }
  console.log('Character identity, compatibility and pose resource contracts OK');
 }
+
+// Migration plan is checked against the live native catalog, without changing runtime IDs.
+{
+ const plan=JSON.parse(read('crime-rush-library/vehicles/migration-map.json'));
+ const registry=require('../../crime-rush-library/vehicles/catalog.js').unified;
+ const models=[...registry.nativeModels,...registry.calibrationModels];
+ assert.equal(plan.schemaVersion,1);assert.equal(plan.models.length,models.length);
+ assert.equal(new Set(plan.models.map(m=>m.id)).size,models.length);
+ assert.equal(new Set(plan.models.map(m=>m.to)).size,models.length);
+ for(const row of plan.models){const model=registry.resolveCalibration(row.id);assert.ok(model,row.id);assert.match(row.to,/^vehicles\/models\/[a-z0-9]+(?:-[a-z0-9]+)*$/);assert.equal(model.passport,(plan.status==='planned-not-applied'?row.from:row.to)+'/vehicle.json');assert.ok(fs.existsSync(path.join(libraryRoot,model.passport)));}
+ assert.ok(['planned-not-applied','applied'].includes(plan.status));
+ console.log('Native vehicle migration plan coverage OK');
+}
