@@ -216,3 +216,6 @@ Move the native context button into a fixed body overlay for LAB, mission and fr
 
 ## 5E.27 — extended asymmetric safety marking
 Scale length another 35%, preserve at least 30 world units at both ends of the full-width maneuvering segment, extend only the left edge to -.040 while keeping the right edge .362. Default fuel length 365.148, service-only 264.6, width .402. Beveled right corners, flat outline and diagonal hatching. Suppress only the right-hand motorway edge line over the marking's exact longitudinal span, inserting boundary samples to preserve markings outside it. No collision, route, speed or HUD changes. CI/manual verification pending.
+
+## 5E.28 — longer safety marking
+Requested length +40% relative to 5E.27, bounded by existing 30-unit entry/exit gaps; nominal fuel 511.2072, service-only 370.44. Preserve lateral limits -.040/.362 and width .402. Match longitudinal outline stroke to motorway edge marking thickness .023 (formerly .0126). No HUD, collision or speed changes. CI/manual verification pending.
