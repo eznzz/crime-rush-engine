@@ -17,6 +17,7 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - run: node crime-rush/tests/architecture.test.cjs
+      - run: node crime-rush/tests/resource-loader.test.cjs
 
       - name: Resource inventory integrity (read-only)
         run: python3 tools/audit-resources.py --check --baseline 310c4106f363d7503d5140594b2f611fe3b2f417 --output /tmp/resource-audit.json
