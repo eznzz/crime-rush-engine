@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),S=require('../../crime-rush-library/r
 for(const asset of ['motorway-fuel-station','motorway-service-area']){
  const L=S.layout({id:'fixture',asset,world:8000,side:1}),{start,end}=L.site;
  assert.equal(L.offset(start),0);assert.equal(L.offset(end,'service'),0);
- assert.equal(L.offset(L.stop.world,'service'),L.stop.offset);assert.equal(L.offset(8000),.25);assert.equal(L.offset(8000,'service'),.75);assert.equal(L.maneuverWidth,1);
+ assert.equal(L.offset(L.stop.world,'service'),L.stop.offset);assert.equal(L.offset(8000),.25);assert.equal(L.offset(8000,'service'),.795);assert.equal(L.maneuverWidth,1);
  for(let world=L.split+30;world<=L.join-30;world+=2)for(const route of ['through','service'])assert.ok(S.clear(L,world,L.offset(world,route)),asset+' '+route+' '+world);
  for(let world=start;world<=end;world+=2)for(const route of ['through','service'])assert.ok(L.offset(world,route)<=L.width(world)+.22);
  const ready=S.context(L,{...L.stop,speed:0});assert.equal(ready.firstButton,'service-menu');assert.ok(ready.actions.every(x=>x.enabled));assert.ok(ready.canReverse);
@@ -33,7 +33,7 @@ for(const config of Object.values(S.configurations)){
  const L=S.layout({id:'layout-v3',world:8000,side:1,asset:config.hasFuel?'motorway-fuel-station':'motorway-service-area',complexType:config.id});
  for(const z of L.zones){assert.ok(z.offset-z.halfWidth>=0);assert.ok(z.offset+z.halfWidth<=L.maneuverWidth);assert.ok(S.clear(L,z.world,z.offset));}
  if(L.zones.length===2){const [a,b]=L.zones;assert.ok(b.world-a.world>a.halfLength+b.halfLength);assert.equal(a.offset,b.offset);}
- for(let w=L.split+30;w<=L.join-30;w+=2){assert.equal(L.offset(w),.25);assert.equal(L.offset(w,'service'),.75);assert.ok(S.clear(L,w,L.offset(w)));}
+ for(let w=L.split+30;w<=L.join-30;w+=2){assert.equal(L.offset(w),.25);assert.equal(L.offset(w,'service'),.795);assert.ok(S.clear(L,w,L.offset(w)));}
  for(let w=L.site.start;w<L.site.end;w++){assert.ok(Math.abs(L.offset(w+1)-L.offset(w))<=.006);}
 }
 require('./roadside-projection.test.cjs');
@@ -44,4 +44,7 @@ require('./roadside-core-renderer.test.cjs');
 
 require('./roadside-hd-v2.test.cjs');
 
-for(const c of Object.values(S.configurations)){const L=S.layout({id:'right-lane',asset:c.hasFuel?'motorway-fuel-station':'motorway-service-area',world:8000,side:1,complexType:c.id},c.shopType==='big'?S.ownerCalibration:null);for(const z of L.zones){assert.equal(z.offset,.75);assert.equal(z.halfWidth,.225);assert.equal(z.halfLength,52.5);assert.equal(S.context(L,{world:z.world,offset:.25,speed:0}).zone,null);assert.equal(S.context(L,{world:z.world,offset:.75,speed:0}).zone,z.id);}for(const b of L.obstacles){const from={world:b.world-b.halfLength-100,offset:b.offset},to={world:b.world+b.halfLength+100,offset:b.offset};assert.ok(S.collision(L,from,to));assert.ok(S.collision(L,to,from));}assert.equal(S.collision(L,{world:L.split,offset:.25},{world:L.join,offset:.25}),null);}
+for(const c of Object.values(S.configurations)){const L=S.layout({id:'right-lane',asset:c.hasFuel?'motorway-fuel-station':'motorway-service-area',world:8000,side:1,complexType:c.id},c.shopType==='big'?S.ownerCalibration:null);for(const z of L.zones){assert.equal(z.offset,.795);assert.equal(z.halfWidth,.18);assert.equal(z.halfLength,52.5);assert.equal(S.context(L,{world:z.world,offset:.25,speed:0}).zone,null);assert.equal(S.context(L,{world:z.world,offset:.795,speed:0}).zone,z.id);}for(const b of L.obstacles){const from={world:b.world-b.halfLength-100,offset:b.offset},to={world:b.world+b.halfLength+100,offset:b.offset};assert.ok(S.collision(L,from,to));assert.ok(S.collision(L,to,from));}assert.equal(S.collision(L,{world:L.split,offset:.25},{world:L.join,offset:.25}),null);}
+
+for(const c of Object.values(S.configurations)){const L=S.layout({id:'v2',asset:c.hasFuel?'motorway-fuel-station':'motorway-service-area',world:8000,side:1,complexType:c.id},S.ownerCalibration);assert.equal(L.site.end-L.site.start,c.hasFuel?1360:1140);assert.equal(L.split-L.site.start,c.hasFuel?340:300);assert.equal(L.site.end-L.join,L.split-L.site.start);for(const z of L.zones){assert.ok(S.overlapRatio(z,{...z})>=.89);assert.equal(S.context(L,{world:z.world,offset:.70,speed:0}).zone,z.id);assert.equal(S.context(L,{world:z.world,offset:.60,speed:0}).zone,null);assert.equal(S.context(L,{world:z.world,offset:.795,speed:1}).zone,null);}}
+{const C=require('../engine/world/road-curvature.js');let zoom=100;for(let i=0;i<240;i++)zoom=C.stopZoom(zoom,0,.05);assert.ok(Math.abs(zoom-135)<.001);for(let i=0;i<240;i++)zoom=C.stopZoom(zoom,10,.05);assert.ok(Math.abs(zoom-100)<.001);}

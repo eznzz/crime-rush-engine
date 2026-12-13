@@ -5,7 +5,7 @@ const A=typeof module==='object'&&module.exports?require('../presets/motorway-as
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u);};
 const rules=Object.freeze({speedLimit:20,reverseLimit:8,stopSpeed:.5,serviceHalfLength:24,serviceHalfWidth:.16,vehicleHalfWidth:.20,vehicleHalfLength:26});
-const serviceZone=Object.freeze({maneuverWidth:1,throughOffset:.25,serviceOffset:.75,serviceZoneWidth:.45,serviceZoneLength:105});
+const serviceZone=Object.freeze({maneuverWidth:1,throughOffset:.25,serviceOffset:.795,serviceZoneWidth:.36,serviceZoneLength:105,minOverlap:.60});
 const ownerCalibration=Object.freeze({autoCanopy:true,canopyWidth:1.35,canopyLength:310,canopyHeight:280,canopyThickness:60,pumpWidth:.1,pumpLength:18,pumpHeight:110,pumpGapLongitudinal:150,pumpGapLateral:.82,supportWidth:.12,supportLength:6,edgeClearanceLongitudinal:40,edgeClearanceLateral:.18,smallShopHeight:240,bigShopHeight:240,garageHeight:240});
 const architecture=Object.freeze({canopyOffset:1.55,canopyWidth:1.06,canopyLength:120,supportWidth:.12,supportLength:6,pumpOffset:1.21,pumpWidth:.22,pumpLength:24,facadeOffset:2.22,shopDelta:-220,garageDelta:200});
 const calibrationFields=Object.freeze({canopyWidth:[.3,3,.01],canopyLength:[80,500,5],canopyHeight:[100,280,5],canopyThickness:[10,60,2],pumpWidth:[.05,.25,.01],pumpLength:[10,40,1],pumpHeight:[40,120,1],pumpGapLongitudinal:[60,240,5],pumpGapLateral:[.35,1.5,.01],supportWidth:[.02,.15,.01],supportLength:[3,16,1],edgeClearanceLongitudinal:[10,100,5],edgeClearanceLateral:[.03,.8,.01],smallShopHeight:[80,240,5],bigShopHeight:[80,240,5],garageHeight:[80,240,5]});
@@ -62,9 +62,10 @@ function step(L,state,input,dt){
 }
 // Swept axis-aligned vehicle envelope against solid footprints, including reverse travel.
 function collision(L,from,to,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth){if(![from.world,from.offset,to.world,to.offset,halfLength,halfWidth].every(Number.isFinite)||halfLength<0||halfWidth<0)throw Error('Invalid collision envelope');for(const b of L.obstacles){let lo=0,hi=1;for(const [k,h] of [['world',halfLength+b.halfLength],['offset',halfWidth+b.halfWidth]]){const a=from[k]-b[k],d=to[k]-from[k];if(Math.abs(d)<1e-10){if(Math.abs(a)>=h){lo=2;break;}continue;}const x=(-h-a)/d,y=(h-a)/d;lo=Math.max(lo,Math.min(x,y));hi=Math.min(hi,Math.max(x,y));}if(lo<=hi&&hi>=0&&lo<=1)return b.id;}return null;}
+function overlapRatio(zone,{world,offset,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth}){if(![world,offset,halfLength,halfWidth].every(Number.isFinite)||halfLength<=0||halfWidth<=0)return 0;const len=Math.max(0,Math.min(world+halfLength,zone.world+zone.halfLength)-Math.max(world-halfLength,zone.world-zone.halfLength)),wid=Math.max(0,Math.min(offset+halfWidth,zone.offset+zone.halfWidth)-Math.max(offset-halfWidth,zone.offset-zone.halfWidth));return len*wid/(4*halfLength*halfWidth);}
 function context(L,{world,offset,speed,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth}){
  const active=inside(L,world,offset),stopped=Number.isFinite(speed)&&Math.abs(speed)<=1e-6;
- const zone=active&&stopped&&clear(L,world,offset,halfLength,halfWidth)?L.zones.find(z=>Math.abs(world-z.world)+halfLength<=z.halfLength&&Math.abs(offset-z.offset)+halfWidth<=z.halfWidth):null;
+ const zone=active&&stopped&&clear(L,world,offset,halfLength,halfWidth)?L.zones.find(z=>overlapRatio(z,{world,offset,halfLength,halfWidth})+1e-9>=serviceZone.minOverlap):null;
  return Object.freeze({active,zone:zone?.id??null,firstButton:zone?'service-menu':null,canReverse:active&&stopped&&clear(L,world,offset,halfLength,halfWidth),actions:Object.freeze((zone?.actions??[]).map(id=>Object.freeze({id,enabled:true})))});
 }
 function reverseStep(L,state,dt,held){
@@ -76,5 +77,5 @@ function reverseStep(L,state,dt,held){
  if(!clear(L,next,offset))return Object.freeze({world,offset,speed:0,advance:0});
  return Object.freeze({world:next,offset,speed:nextSpeed,advance});
 }
-const api=Object.freeze({rules,serviceZone,ownerCalibration,architecture,calibrationFields,calibrationDefaults,validateCalibration,configurations,weights,chooseType,layout,inside,clear,collision,context,reverseStep,step});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
+const api=Object.freeze({rules,serviceZone,ownerCalibration,architecture,calibrationFields,calibrationDefaults,validateCalibration,configurations,weights,chooseType,layout,inside,clear,collision,overlapRatio,context,reverseStep,step});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
 })(globalThis);

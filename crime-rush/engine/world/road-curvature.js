@@ -26,6 +26,7 @@
  function softFollow(previous,target,dt,moving=true,maxLag=.012,tau=.1){if(!moving||!Number.isFinite(previous))return target;const next=target+(previous-target)*Math.exp(-Math.max(0,dt)/tau);return target+clamp(next-target,-maxLag,maxLag);}
  function speedZoom(kmh,maxKmh,zoom=120){const ratio=clamp(finite(kmh,0)/Math.max(1,finite(maxKmh,140)),0,1);return zoom-(zoom-100)*clamp((ratio-.15)/.85,0,1);}
  function smoothZoom(previous,target,dt){return target+(finite(previous,target)-target)*Math.exp(-Math.max(0,finite(dt,0))/.8);}
+ function stopZoom(previous,kmh,dt,enabled=true){const goal=enabled&&Number.isFinite(kmh)&&Math.abs(kmh)<=.05?135:100;return smoothZoom(previous,goal,Math.min(.1,Math.max(0,finite(dt,0))));}
  function raster(view,width,height,ground,shake=0,time=0){const p=presentation(view),scale=p.mode!=='classic'?p.zoom/100:1,amp=shake*(p.mode!=='classic'?p.shake/100:1),overscan=1+4*amp/Math.min(width,height),s=scale*overscan,dx=amp*(.65*Math.sin(time*53)+.35*Math.sin(time*91)),dy=amp*(.7*Math.sin(time*67)+.3*Math.sin(time*113));return {scale:s,x:width/2*(1-s)+dx,y:ground*(1-s)+dy};}
- const api={defaults,config,sample,follow,followCentered,camera,offset,project,vanishing,roadUnit,period,immersiveDefaults,hybridDefaults,presentation,immersiveFrame,softFollow,speedZoom,smoothZoom,raster};if(typeof module!=='undefined')module.exports=api;else root.CrimeRushRoadCurvature=api;
+ const api={defaults,config,sample,follow,followCentered,camera,offset,project,vanishing,roadUnit,period,immersiveDefaults,hybridDefaults,presentation,immersiveFrame,softFollow,speedZoom,smoothZoom,stopZoom,raster};if(typeof module!=='undefined')module.exports=api;else root.CrimeRushRoadCurvature=api;
 })(typeof window!=='undefined'?window:globalThis);
