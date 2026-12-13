@@ -21,7 +21,7 @@ function corners(b,height=0){const a=b.world-b.length/2,d=b.world+b.length/2,l=b
 // Chamfered ends are projected as quads; collision remains conservative AABB.
 function beveledFaces(b,post=false){const a=b.world-b.length/2,d=b.world+b.length/2,l=b.offset-b.width/2,r=b.offset+b.width/2,ch=Math.min(b.length*.25,post?1:8),cw=Math.min(b.width*.25,post?.009:.035);
  const ring=h=>[[a+ch,l,h],[d-ch,l,h],[d,l+cw,h],[d,r-cw,h],[d-ch,r,h],[a+ch,r,h],[a,r-cw,h],[a,l+cw,h]];
- const top=ring(b.bottom+b.height),out=[[0,1,4,5],[1,2,3,4],[7,0,5,6]].map(ids=>({id:'roof',points:ids.map(i=>top[i]),color:post?'#c5a34d':'#b4b5ab'}));
+ const top=ring(b.bottom+b.height),out=[{id:'roof',points:top,color:post?'#c5a34d':'#b4b5ab'}];
  const bands=post?[[0,.23,'#c5a34d'],[.23,.40,'#41464a'],[.40,.64,'#c5a34d'],[.64,.81,'#41464a'],[.81,1,'#c5a34d']]:[[0,1,'#90928a']];
  for(const [lo,hi,color] of bands){const bottom=ring(b.bottom+b.height*lo),upper=ring(b.bottom+b.height*hi);for(let i=0;i<8;i++){const j=(i+1)%8;out.push({id:i===0?'road':i===4?'outer':i<4?'far':'near',points:[bottom[i],bottom[j],upper[j],upper[i]],color:!post&&i>=4?'#7d817a':color});}}
  return out;}

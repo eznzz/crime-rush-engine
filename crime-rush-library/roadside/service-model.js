@@ -25,15 +25,30 @@ const weights=Object.freeze(Object.fromEntries(Object.entries({motorway:[15,30,2
 function chooseType(site,environment='rural',seed=1){if(site.asset==='motorway-service-area')return 'service-only';if(site.asset!=='motorway-fuel-station')throw Error('Invalid complex asset');let hash=2166136261;for(const c of String(seed)+':'+site.id+':'+site.world){hash=Math.imul(hash^c.charCodeAt(0),16777619);}let roll=(hash>>>0)/4294967296*100;const row=weights[environment]??weights.rural;for(let i=0;i<row.length;i++){if(roll<row[i])return fuelTypes[i];roll-=row[i];}return fuelTypes[3];}
 // Deterministic decorative parcels, with explicit reserved footprints.
 // Reused billboard art is confined to the parcel by the renderer.
-function landscaping(L){const items=[],parcels=[];const fits=b=>[b.world-b.halfLength,b.world,b.world+b.halfLength].every(w=>w>=L.split&&w<=L.join&&b.offset-b.halfWidth>=L.maneuverWidth+.08&&b.offset+b.halfWidth<=L.width(w)-.04);
-const intersects=(a,b)=>Math.abs(a.world-b.world)<a.halfLength+b.halfLength+3&&Math.abs(a.offset-b.offset)<a.halfWidth+b.halfWidth+.025;
-function place(key,w,o,halfLength,halfWidth,height,parcel=false){const b={id:'decor-'+items.length,key,world:w,offset:o,halfLength,halfWidth,height};if(!fits(b)||[...L.obstacles,...L.zones,...items].some(a=>intersects(a,b)))return false;items.push(Object.freeze(b));if(parcel)parcels.push(Object.freeze({...b,halfLength:halfLength+1,halfWidth:halfWidth+.008}));return true;}
-for(const b of [L.buildings.shop,L.buildings.garage].filter(Boolean)){const edge=b.offset-b.width/2;for(const sign of [-1,1]){const w=b.world+sign*(b.length/2-13);place('shrub-flower-02',w,edge-.16,10,.065,42,true);place('bin',w+sign*16,edge-.16,4,.028,28);}
-if(b.id==='garage'){const w=b.world+b.length/2+17;place('motorway-power-cabinet',w,b.offset,10,.09,65,true);place('motorway-utility-box',w,b.offset+.24,7,.065,45);}}
-for(const w of [L.split+24,L.join-24]){place('motorway-lamp-single',w,L.maneuverWidth+.30,8,.06,285);place('shrub-02',w,L.maneuverWidth+.51,12,.10,45,true);}
-for(const p of L.parking){const w=p.world-40;place('motorway-service-parking',w,p.offset,7,.05,60);}
-const perimeter=['shrub-flower-02','flower-02','shrub-02','flower-03','village-blossom-01','town-fence-01'];for(let w=L.split+35,i=0;w<=L.join-35;w+=43,i++){const key=perimeter[i%perimeter.length],big=key==='village-blossom-01',fence=key==='town-fence-01';place(key,w,L.fullWidth-.17,16,.11,big?110:fence?55:key.startsWith('flower')?24:48,!fence&&!big);}
+const decorCatalog=Object.freeze(Object.fromEntries(Object.entries({
+'car-01':[26,.20,105,0],'car-02':[26,.20,105,0],'town-parked-truck-01':[34,.23,125,0],
+'motorway-lamp-single':[5,.045,285,0],'shrub-flower-02':[12,.09,42,1],'flower-02':[10,.08,24,1],'flower-03':[10,.08,24,1],'shrub-02':[12,.10,48,1],'village-blossom-01':[18,.16,110,1],'town-fence-01':[16,.09,55,0],'bin':[4,.035,28,0],'motorway-power-cabinet':[10,.09,65,1],'motorway-utility-box':[7,.065,45,0],'motorway-service-parking':[7,.05,60,0]
+}).map(([key,v])=>[key,Object.freeze(v)])));
+const decorIntersects=(a,b)=>Math.abs(a.world-b.world)<a.halfLength+b.halfLength+3&&Math.abs(a.offset-b.offset)<a.halfWidth+b.halfWidth+.025;
+function decorate(L,entries){if(!Array.isArray(entries)||entries.length>80)throw Error('Invalid decor list');const items=[],parcels=[],fixed=L.obstacles.filter(b=>!b.id.startsWith('decor-')&&!b.id.startsWith('parking-'));
+for(const [i,e] of entries.entries()){if(!e||!Object.hasOwn(decorCatalog,e.key)||!Number.isFinite(e.delta)||!Number.isFinite(e.offset)||!Number.isFinite(e.scale??1)||(e.scale??1)<.6||(e.scale??1)>1.4)throw Error('Invalid decor item '+i);const [l,w,h,parcel]=decorCatalog[e.key],scale=e.scale??1,car=/^(car-|town-parked-truck)/.test(e.key),b={id:'decor-'+i,key:e.key,delta:e.delta,world:L.site.world+e.delta,offset:e.offset,scale,mirror:!!e.mirror,halfLength:l*scale,halfWidth:w*scale,height:h*scale,car};
+const margin=parcel?.025:0;if(![b.world-b.halfLength-3,b.world,b.world+b.halfLength+3].every(z=>z>=L.split&&z<=L.join&&b.offset-b.halfWidth-margin>=L.maneuverWidth+.12&&b.offset+b.halfWidth+margin<=L.width(z)-.04)||[...fixed,...L.zones,...items].some(a=>decorIntersects(a,b)))throw Error('Decor collision/outside: '+i+' '+b.key);
+items.push(Object.freeze(b));if(parcel)parcels.push(Object.freeze({...b,halfLength:b.halfLength+1,halfWidth:b.halfWidth+.008}));}
 return Object.freeze({items:Object.freeze(items),parcels:Object.freeze(parcels)});}
+function landscaping(L){const entries=[];function place(key,w,o,scale=1){const e={key,delta:w-L.site.world,offset:o,scale};try{decorate(L,[...entries,e]);entries.push(e);return true;}catch{return false;}}
+const buildings=[L.buildings.shop,L.buildings.garage].filter(Boolean);
+// Cars use broad dedicated parking pockets, not the stop or through lane.
+const carTarget=L.configuration.shopType==='big'?3:buildings.length>1?2:1;
+let count=0;for(const b of buildings){for(const sign of [-1,1]){if(count>=carTarget)break;const w=b.world+sign*(b.length/2+38);if(place(count%2?'car-02':'car-01',w,b.offset))count++;}}
+for(const w of [L.split+40,L.join-40,L.split+110,L.join-110]){if(count>=carTarget)break;if(place(count%2?'car-02':'car-01',w,L.fullWidth-.42))count++;}
+for(const b of buildings){const edge=b.offset-b.width/2;for(const sign of [-1,1]){const w=b.world+sign*(b.length/2-14);place('shrub-flower-02',w,edge-.16);place('bin',w-sign*18,edge-.16);}
+if(b.id==='garage'){place('motorway-power-cabinet',b.world+b.length/2+18,b.offset);place('motorway-utility-box',b.world+b.length/2+18,b.offset+.24);}
+place('motorway-lamp-single',b.world-b.length/2-12,edge-.15);}
+for(const w of [L.split+22,L.join-22])place('motorway-lamp-single',w,L.fullWidth-.24);
+for(const w of [L.split+75,L.join-75]){place('village-blossom-01',w,L.fullWidth-.23);for(const d of [-24,24])place('shrub-flower-02',w+d,L.fullWidth-.23);}
+for(const w of [L.site.world-100,L.site.world,L.site.world+100])place('flower-02',w,L.fullWidth-.16);
+return decorate(L,entries);}
+function withDecor(L,entries){const decor=decorate(L,entries),fixed=L.obstacles.filter(b=>!b.id.startsWith('decor-')&&!b.id.startsWith('parking-'));const parking=decor.items.filter(b=>b.car).map(b=>Object.freeze({world:b.world,offset:b.offset,halfLength:b.halfLength,halfWidth:b.halfWidth}));return Object.freeze({...L,decor,parking:Object.freeze(parking),obstacles:Object.freeze([...fixed,...decor.items])});}
 function layout(site,overrides=null,release=false){
  if(!site||!Number.isFinite(site.world)||site.side!==1||!['motorway-fuel-station','motorway-service-area'].includes(site.asset))throw Error('Invalid service site');
  const configuration=configurations[site.complexType??(site.asset==='motorway-fuel-station'?'fuel-service-big':'service-only')];if(!configuration||configuration.hasFuel!==(site.asset==='motorway-fuel-station'))throw Error('Invalid complex configuration');
@@ -55,7 +70,7 @@ function layout(site,overrides=null,release=false){
  const parking=Object.freeze((configuration.shopType==='big'?[]:fuel?[-200,310]:[-160,160]).map(delta=>Object.freeze({world:site.world+delta,offset:fullWidth-.32})));
  const obstacles=Object.freeze([...(station?[...station.pumps,...station.supports].map(b=>({id:b.primary?'fixed-equipment':b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})):[]),...(station?[...station.islands,...station.bollards].map(b=>({id:b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})):[]),...[buildings.shop,buildings.garage].filter(Boolean).map(b=>({id:b.id,world:b.world,offset:b.offset,halfLength:b.length/2,halfWidth:b.width/2})),...parking.map((s,i)=>({id:'parking-'+i,...s,halfLength:26,halfWidth:.20}))].map(Object.freeze));
  const result={site:Object.freeze(area),configuration,zones,fuel,station,buildings,calibration,release,fullWidth,split,join,stop,parking,obstacles,offset,maneuverWidth,maneuverEdge:world=>maneuverWidth*smooth(Math.min((world-start)/p.taper,(end-world)/p.taper)),width,actions:Object.freeze([...new Set(zones.flatMap(z=>z.actions))])};
-const decor=release?landscaping(result):Object.freeze({items:Object.freeze([]),parcels:Object.freeze([])});return Object.freeze({...result,decor,obstacles:Object.freeze([...obstacles,...decor.items])});
+if(release)return withDecor(result,landscaping(result).items);return Object.freeze({...result,decor:Object.freeze({items:Object.freeze([]),parcels:Object.freeze([])})});
 }
 function inside(L,world,offset){return Number.isFinite(world)&&Number.isFinite(offset)&&world>L.site.start&&world<L.site.end&&offset>0&&offset<=L.maneuverEdge(world);}
 function clear(L,world,offset,halfLength=rules.vehicleHalfLength,halfWidth=rules.vehicleHalfWidth){
@@ -91,5 +106,5 @@ function reverseStep(L,state,dt,held){
  if(!clear(L,next,offset))return Object.freeze({world,offset,speed:0,advance:0});
  return Object.freeze({world:next,offset,speed:nextSpeed,advance});
 }
-const api=Object.freeze({rules,serviceZone,ownerCalibration,architecture,calibrationFields,calibrationDefaults,validateCalibration,configurations,weights,chooseType,layout,landscaping,inside,clear,collision,overlapRatio,context,reverseStep,step});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
+const api=Object.freeze({rules,serviceZone,ownerCalibration,architecture,calibrationFields,calibrationDefaults,validateCalibration,configurations,weights,chooseType,layout,landscaping,decorCatalog,withDecor,inside,clear,collision,overlapRatio,context,reverseStep,step});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideService=api;
 })(globalThis);

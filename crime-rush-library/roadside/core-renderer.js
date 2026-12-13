@@ -30,7 +30,8 @@ function zoneMarkings(z){const out=[],a=z.world-z.halfLength,b=z.world+z.halfLen
  else{gr(-.8,-.4,.8,-.2);glyph([[-.8,-.4],[-.63,-1],[-.42,-.9],[-.30,-.4]]);glyph([[.8,-.4],[.63,-1],[.42,-.9],[.30,-.4]]);gr(-.75,-.2,-.55,.8);gr(.55,-.2,.75,.8);gr(-.55,.6,.55,.8);gr(-.34,.0,-.17,.54);gr(.17,.0,.34,.54);}
  return out;}
 function drawFlat(c,tri,color){c.fillStyle=color;c.beginPath();tri.forEach((v,i)=>i?c.lineTo(v.x,v.y):c.moveTo(v.x,v.y));c.closePath();c.fill();}
-function drawIsland(c,b,frame){const ts=R.faces(b).flatMap(face=>T.mesh(face,frame,3).filter(t=>visible(face.id,t)).map(tri=>({tri,color:face.color,depth:tri.reduce((s,v)=>s+v.z,0)/3})));ts.sort((a,b)=>b.depth-a.depth);for(const t of ts)drawFlat(c,t.tri,t.color);}
+function solidFaces(b,frame){return R.faces(b).flatMap(face=>{const p=R.clipNear(face.points,frame.distance,frame.nearDepth??R.units.nearDepth).map(v=>R.point(v,frame));if(p.length<3)return [];const area=p.reduce((s,v,i)=>{const n=p[(i+1)%p.length];return s+v.x*n.y-v.y*n.x;},0);return area>1e-7?[{p,color:face.color,depth:p.reduce((s,v)=>s+v.z,0)/p.length}]:[];}).sort((a,b)=>b.depth-a.depth);}
+function drawIsland(c,b,frame){for(const f of solidFaces(b,frame))drawFlat(c,f.p,f.color);}
 function drawGroundDetails(c,L,frame){c.save();try{const roof=L.station;if(roof){for(let i=0;i<5;i++){const t=1-i/4;groundPolygon(c,frame,footprint(roof.world,roof.offset,roof.length/2+18*t,roof.width/2+.06*t),'rgba(22,27,32,.031)');}}
  const contact=(b,h=0)=>{for(let i=0;i<3;i++){const t=1-i/2;groundPolygon(c,frame,footprint(b.world,b.offset,b.length/2+5*t,b.width/2+.018*t,h),'rgba(20,25,30,.065)');}};
  for(const b of [...(roof?(roof.islands.length?roof.islands:[...roof.pumps,...roof.supports]):[]),...[L.buildings.shop,L.buildings.garage].filter(Boolean)])contact(b);
@@ -38,9 +39,10 @@ function drawGroundDetails(c,L,frame){c.save();try{const roof=L.station;if(roof)
  for(const b of L.decor?.parcels??[]){groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength+1,b.halfWidth+.008),'rgba(20,25,30,.16)');groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength,b.halfWidth),'#b2b1a6');groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength-1,b.halfWidth-.012),b.key.includes('cabinet')?'#858984':'#6d7950');}
  for(const z of L.zones){for(const m of zoneMarkings(z))groundPolygon(c,frame,m.points,paint); // small worn chips, confined to corner paint
  for(const s of [-1,1]){const w=z.world+s*(z.halfLength-12),o=z.offset+s*(z.halfWidth-.012);groundPolygon(c,frame,footprint(w,o,.8,.006),'rgba(74,79,82,.24)');}}
- for(const p of L.parking){const a=p.world-29,b=p.world+29,l=p.offset-.22,r=p.offset+.22;if([a,b].every(w=>L.width(w)>=r)){for(const [x,y,u,v] of [[a,b,l,l+.023],[a,b,r-.023,r],[a,a+4,l,r],[b-4,b,l,r]])groundPolygon(c,frame,[[x,u,0],[y,u,0],[y,v,0],[x,v,0]],paint);}}
+ for(const p of L.parking){const a=p.world-(p.halfLength??26)-3,b=p.world+(p.halfLength??26)+3,l=p.offset-(p.halfWidth??.20)-.02,r=p.offset+(p.halfWidth??.20)+.02;if([a,b].every(w=>L.width(w)>=r)){for(const [x,y,u,v] of [[a,b,l,l+.023],[a,b,r-.023,r],[a,a+4,l,r],[b-4,b,l,r]])groundPolygon(c,frame,[[x,u,0],[y,u,0],[y,v,0],[x,v,0]],paint);}}
 }finally{c.restore();}}
 function queueCore(c,queue,L,frame,W){const plan=R.plan(L),near=frame.nearDepth??R.units.nearDepth;for(const b of plan.objects){if(b.id==='pylon'&&(!L.release||frame.assetPack!=='hd-v3-candidate')||frame.groundDetails&&b.id.startsWith('island-'))continue;if(b.world+b.length/2<frame.distance+near||b.world-b.length/2>2600+frame.distance)continue;
+ if(/^(island-|foundation-|bollard-)/.test(b.id)){for(const f of solidFaces(b,frame))queue(f.depth,()=>drawFlat(c,f.p,f.color),2);continue;}
  // Pump uses the same face projection as every other core object.
  // Geometry-only fallback stays visible if candidate WebP is not uploaded.
  for(const face of R.faces(b)){if(face.id==='underside'&&b.bottom===0)continue;const ts=T.mesh(face,frame,b.id.startsWith('bollard-')?1:4).filter(t=>visible(face.id,t)&&(frame.nativeViewport||!(t.every(v=>v.x<0)||t.every(v=>v.x>W))));if(!ts.length)continue;const file=frame.assetPack==='hd-v3-candidate'?candidateFileFor(b,face.id,L):fileFor(b,face.id),raw=texture(file),im=frame.assetPack==='hd-v3-candidate'&&b.id.startsWith('pump')?numberedTexture(raw,face.id,pumpNumber(b,L)):raw,color=face.color??shade(b,face.id);
