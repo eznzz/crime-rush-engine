@@ -19,7 +19,7 @@ await page.waitForFunction(()=>window.CrimeRushDrivingLab?.mission?.()&&document
 await page.evaluate(()=>{paused=true;driveVelocity=CrimeRushSpeed.toPhysicsSpeed(20);CrimeRushFuel.tick(100000,115);keys.ArrowUp=true;paused=false;});
 await page.waitForFunction(()=>gameOver&&driveVelocity===0,{},{timeout:20000});assert.equal(await page.evaluate(()=>CrimeRushFuel.empty()),true);assert.deepEqual(renderErrors,[],'Beta fuel exhaustion rendering errors');console.log('Beta garage/departure, six rendered environments, gameplay and success/failure paths OK');
 await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/scene-lab/roadside/');
-await page.waitForFunction(()=>!document.querySelector('#controls').disabled&&document.getElementById('status').textContent.includes('Готово'),{},{timeout:180000});
+await page.waitForFunction(()=>{const s=document.getElementById('status').textContent;return s.startsWith('Ошибка:')||(!document.querySelector('#controls').disabled&&s.includes('Готово'));},{},{timeout:180000});assert.ok((await page.locator('#status').textContent()).includes('Готово'),JSON.stringify(await page.evaluate(()=>({status:document.getElementById('status').textContent,initialization:document.getElementById('scene').contentWindow.CrimeRushDriveInitialization,details:document.getElementById('details').textContent}))));
 assert.equal(await page.locator('#surface').count(),0);
 const roadside=page.frames().find(f=>f.url().includes('roadsideScene=1'));assert.ok(roadside);
 const readRoadside=()=>page.evaluate(()=>JSON.parse(document.getElementById('details').textContent));

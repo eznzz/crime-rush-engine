@@ -18,7 +18,7 @@ for(let row=0;row<rows;row++)for(const side of [-1,1])supports.push(Object.freez
 const islands=[],bollards=[];const foundationHeight=release?8:0;
 if(release)for(let row=0;row<rows;row++){const axis=first+row*cross,protectionWidth=.035,postLength=4,postGap=6;islands.push(Object.freeze({id:'island-'+row,world:center,offset:axis,length:step+pumpLength+36,width:Math.max(pumpWidth,supportWidth)+.08,height:foundationHeight}));for(const pump of pumps.filter(b=>b.offset===axis))for(const side of [-1,1])bollards.push(Object.freeze({id:'bollard-'+pump.number+'-'+side,world:pump.world+side*(pump.length/2+postGap),offset:axis,length:postLength,width:protectionWidth,height:30}));}
 return Object.freeze({world:center,offset,length,width,foundationHeight,islands:Object.freeze(islands),bollards:Object.freeze(bollards),canopyHeight:p?.canopyHeight??180,canopyThickness:p?.canopyThickness??20,pumpHeight:p?.pumpHeight??72,pumps:Object.freeze(pumps),supports:Object.freeze(supports)});}
-function buildingGeometry(c,w,station,p=null,release=false){const big=c.shopType==='big',facade=station?station.offset+station.width/2+.4:2.22,length=big?176:108,width=big?1.18:.88;const shop=station?Object.freeze({id:big?'shop-big':'shop-small',world:station.world,offset:facade+width/2,length,width,height:big?(p?.bigShopHeight??150):(p?.smallShopHeight??120)}):null;const garage=c.hasService?Object.freeze({id:'garage',world:shop?shop.world+shop.length/2+(release?(big?120:140):60)+82:w,offset:facade+.59,length:shop?164:200,width:1.18,height:p?.garageHeight??150}):null;return Object.freeze({facade,shop,garage});}
+function buildingGeometry(c,w,station,p=null,release=false){const big=c.shopType==='big',facade=station?station.offset+station.width/2+.4:2.22,length=big?176:108,width=big?1.18:.88;const shop=station?Object.freeze({id:big?'shop-big':'shop-small',world:station.world,offset:facade+width/2,length,width,height:big?(p?.bigShopHeight??150):(p?.smallShopHeight??120)}):null;const garage=c.hasService?Object.freeze({id:'garage',world:shop?shop.world+shop.length/2+(release?(big?110:140):60)+82:w,offset:facade+.59,length:shop?164:200,width:1.18,height:p?.garageHeight??150}):null;return Object.freeze({facade,shop,garage});}
 const configurations=Object.freeze(Object.fromEntries([['fuel-small',true,false,'small'],['fuel-big',true,false,'big'],['fuel-service-small',true,true,'small'],['fuel-service-big',true,true,'big'],['service-only',false,true,'none']].map(([id,hasFuel,hasService,shopType])=>[id,Object.freeze({id,hasFuel,hasService,shopType})])));
 const fuelTypes=Object.freeze(Object.keys(configurations).filter(id=>configurations[id].hasFuel));
 const weights=Object.freeze(Object.fromEntries(Object.entries({motorway:[15,30,20,35],town:[20,35,15,30],industrial:[20,10,40,30],village:[70,10,15,5],rural:[55,15,20,10],forest:[80,5,15,0]}).map(([k,v])=>[k,Object.freeze(v)])));
@@ -44,9 +44,9 @@ function gardensFor(L){
  const out=[],big=L.configuration.shopType==='big',g=L.buildings.garage;
  for(const sign of [-1,1]){
   const edge=s.world+sign*s.length/2,available=sign>0&&g?g.world-g.length/2-edge:big?190:210;
-  let length=available-16,width=s.width,offset=s.offset;
+  const clearance=sign>0&&g?4:8;let length=available-2*clearance,width=s.width,offset=s.offset;
   // Grow along the building axis, not into the player corridor.
-  while(length>=32){const world=edge+sign*(8+length/2),b={id:'garden-'+(sign<0?'before':'after'),world,offset,length,width,height:8,halfLength:length/2,halfWidth:width/2};if([world-length/2,world+length/2].every(w=>w>=L.site.start&&w<=L.site.end&&offset+width/2<=L.width(w)-.04)&&offset-width/2>=L.maneuverWidth+.12){out.push(Object.freeze(b));break;}length-=8;}
+  while(length>=32){const world=edge+sign*(clearance+length/2),b={id:'garden-'+(sign<0?'before':'after'),world,offset,length,width,height:8,halfLength:length/2,halfWidth:width/2};if([world-length/2,world+length/2].every(w=>w>=L.site.start&&w<=L.site.end&&offset+width/2<=L.width(w)-.04)&&offset-width/2>=L.maneuverWidth+.12){out.push(Object.freeze(b));break;}length-=8;}
  }
  return Object.freeze(out);
 }
