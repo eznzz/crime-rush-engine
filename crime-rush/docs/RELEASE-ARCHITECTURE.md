@@ -37,3 +37,7 @@ Core renderer exports active and compatibility pack IDs and a shared active-pack
 ## D.3–D.5 — Shared sprite identity
 
 LIBRARY exposes CrimeRushSpriteIdentity for canonical and historical IDs using the existing live sprite registry. Garage persisted selections and ENGINE sprite labels consume the shared resolver. Catalog tests preserve 15 characters, their three pose roles, manifest registration and historical aliases. Unknown IDs do not become inherited object properties. This checkpoint does not change character artwork, pose calibration, cache tokens, native mission selection semantics or frozen consumers. Full CI is required on the exact new HEAD.
+
+## A/D.6–D.7 — Resource loader behavior
+
+ENGINE SpriteLibrary retains its existing public API, per-store in-flight deduplication and fallback URLs. Invalid catalog entries and zero-width decoded images are rejected; successful images are published as own properties. Dedicated behavioral tests exercise concurrent requests, fallback, retry, cached reuse and invalid keys in Catalog CI. This is loader hardening, not yet a shared loader migration for Roadside and native vehicle consumers. No asset paths or frozen files changed. Exact HEAD CI is required.
