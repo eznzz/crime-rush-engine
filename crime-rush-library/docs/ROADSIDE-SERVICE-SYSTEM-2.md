@@ -183,3 +183,6 @@ Native single shared passage: maneuver width 1.12, through reference .66, servic
 
 ## 5E.16 — curb guidance
 Before either end of the edge island, guide a threatened vehicle toward the nearest side with a bounded lateral shift proportional to travel. Keep longitudinal movement when the swept footprint is free; if blocked, allow lateral clearance without advancing into the obstacle. Steering collision retains the previous safe lateral pose. No teleport through the curb, no bounce. Other solid objects retain normal collision. Native LAB and missions share the helper. Unit tests cover approach from both longitudinal directions and multiple lateral offsets; actual driving and CI pending.
+
+## 5E.17 — Service Only advance sign
+Use existing motorway-service-zone panel mounted on a single post, on the same shoulder anchor as motorway-sign-fuel. Place exactly 500 world units before Service Only access start (not building center), width 1.5 times rendered fuel sign, preserve panel proportions and mounted artwork aspect ratio. Reserve sign space and suppress legacy rest sign in native Roadside. Fuel signs unchanged. CI and visual acceptance pending.
