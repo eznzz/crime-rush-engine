@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "status": "planned-not-applied",
+  "policy": "Preserve old IDs and original artwork bytes; destination paths are independent of type. No deletion until consumers and compatibility are proven.",
+  "models": [
+    {
+      "id": "t1-master-white",
+      "from": "vehicles/t1/t1-master-white",
+      "to": "vehicles/models/master-white"
+    },
+    {
+      "id": "t1-yaichnitsa",
+      "from": "vehicles/t1/t1-yaichnitsa",
+      "to": "vehicles/models/yaichnitsa"
+    },
+    {
+      "id": "t1-surfer",
+      "from": "vehicles/t1/t1-surfer",
+      "to": "vehicles/models/surfer"
+    },
+    {
+      "id": "t2-pobeditel",
+      "from": "vehicles/t2/t2-pobeditel",
+      "to": "vehicles/models/pobeditel"
+    },
+    {
+      "id": "t3-vasilek",
+      "from": "vehicles/t3/t3-vasilek",
+      "to": "vehicles/models/vasilek"
+    },
+    {
+      "id": "t4-sputnik",
+      "from": "vehicles/t4/t4-sputnik",
+      "to": "vehicles/models/sputnik"
+    },
+    {
+      "id": "t5-kosmich",
+      "from": "vehicles/t5/t5-kosmich",
+      "to": "vehicles/models/kosmich"
+    },
+    {
+      "id": "trfc-bus-pazik",
+      "from": "vehicles/trfc/trfc-bus-pazik",
+      "to": "vehicles/models/bus-pazik"
+    },
+    {
+      "id": "trfc-kalinka",
+      "from": "vehicles/trfc/trfc-kalinka",
+      "to": "vehicles/models/kalinka"
+    },
+    {
+      "id": "trfc-police1",
+      "from": "vehicles/trfc/trfc-police1",
+      "to": "vehicles/models/police1"
+    },
+    {
+      "id": "trfc-priora-blue",
+      "from": "vehicles/trfc/trfc-priora-blue",
+      "to": "vehicles/models/priora-blue"
+    },
+    {
+      "id": "trfc-kalinka-1",
+      "from": "vehicles/trfc/trfc-kalinka-1",
+      "to": "vehicles/models/kalinka-1"
+    },
+    {
+      "id": "trfc-kalinka-2",
+      "from": "vehicles/trfc/trfc-kalinka-2",
+      "to": "vehicles/models/kalinka-2"
+    },
+    {
+      "id": "trfc-kalinka-3",
+      "from": "vehicles/trfc/trfc-kalinka-3",
+      "to": "vehicles/models/kalinka-3"
+    },
+    {
+      "id": "trfc-prio",
+      "from": "vehicles/trfc/trfc-prio",
+      "to": "vehicles/models/prio"
+    },
+    {
+      "id": "t1-niva",
+      "from": "vehicles/t1/t1-niva",
+      "to": "vehicles/models/niva"
+    },
+    {
+      "id": "t3-shestroyka",
+      "from": "vehicles/t3/t3-shestroyka",
+      "to": "vehicles/models/shestroyka"
+    },
+    {
+      "id": "t5-muniversal",
+      "from": "vehicles/t5/t5-muniversal",
+      "to": "vehicles/models/muniversal"
+    },
+    {
+      "id": "t6-zazik",
+      "from": "vehicles/t6/t6-zazik",
+      "to": "vehicles/models/zazik"
+    },
+    {
+      "id": "trfc-bychok",
+      "from": "vehicles/trfc/trfc-bychok",
+      "to": "vehicles/models/bychok"
+    },
+    {
+      "id": "t3-solyanka",
+      "from": "vehicles/t3/t3-solyanka",
+      "to": "vehicles/models/solyanka"
+    }
+  ]
+}
