@@ -198,3 +198,6 @@ Observe explicit steering input up to 400 units before the island. Persist the s
 
 ## 5E.21 — pump equipment corridor
 Compute safe lateral edge from actual solid pump/support/island/bollard footprints plus the current vehicle envelope. Prevent steering farther into equipment within 120 units; guide left smoothly within 160 units of equipment, retaining forward travel only if swept collision is clear. Permit departure from a boundary-only contact. No geometry, speed limit or service menu changes. Regression tests include different vehicle widths, both directions, multiple approach offsets and contact departure. CI/manual verification pending.
+
+## 5E.22 — unified native route
+Use a single nominal lateral center .750 for through travel and service stops in all five native configurations. Preserve the existing tapered access and 1.12 maneuver width. Legacy through/service identifiers are aliases for native layouts; historical non-native layouts retain their original routes. Equipment guidance aims at .750 or a narrower safe bound calculated from the actual vehicle envelope. Marking retains the approved +.065 visual offset; dimensions and geometry unchanged. Regression checks cover matching route aliases, clearance at three vehicle widths, swept passage, and stopped-only interaction. CI/manual verification pending.
