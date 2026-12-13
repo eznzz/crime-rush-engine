@@ -69,8 +69,9 @@ function fencesFor(L){
 }
 function parkingFor(L){
  const fixed=L.obstacles.filter(b=>!b.id.startsWith('parking-')&&!b.id.startsWith('decor-')),spots=[],groups=[];
+ const approach=L.station?{world:L.station.world-L.station.length/2-24,offset:(1+L.fullWidth)/2,halfLength:24,halfWidth:(L.fullWidth-1)/2}:null;if(approach)fixed.push(approach);
  const fits=b=>[b.world-b.halfLength,b.world+b.halfLength].every(w=>w>=L.site.start&&w<=L.site.end&&b.offset+b.halfWidth<=L.width(w)-.05)&&b.offset-b.halfWidth>=L.maneuverWidth+.18&&![...fixed,...L.zones,...spots].some(a=>decorIntersects(a,b));
- function row(world,offset,n,truck=false,direction=1){const group=[];for(let i=0;i<n;i++){const b={world:world+direction*i*(truck?84:64),offset,halfLength:truck?39:29,halfWidth:truck?.30:.24,truck};if(!fits(b))break;group.push(b);spots.push(b);}if(group.length)groups.push(Object.freeze(group.map(Object.freeze)));}
+ function row(world,offset,n,truck=false,direction=1){if(approach&&world< L.station.world&&world+ (truck?39:29)>approach.world-approach.halfLength-3)world=approach.world-approach.halfLength-(truck?39:29)-4;const group=[];for(let i=0;i<n;i++){const b={world:world+direction*i*(truck?84:64),offset,halfLength:truck?39:29,halfWidth:truck?.30:.24,truck};if(!fits(b))break;group.push(b);spots.push(b);}if(group.length)groups.push(Object.freeze(group.map(Object.freeze)));}
  const c=L.site.world,s=L.buildings.shop,g=L.buildings.garage,big=L.configuration.shopType==='big';
  if(!s){
   for(const sign of [-1,1]){row(c+sign*148,1.56,2,true,sign);row(c+sign*148,2.0,1,false,sign);if(!spots.some(p=>!p.truck&&Math.sign(p.world-c)===sign))row(c+sign*320,1.56,1,false,sign);}
@@ -80,7 +81,7 @@ function parkingFor(L){
  }else{
   // Limited passenger bays inside the pocket, with planting on the building axis.
   for(const sign of [-1,1]){const p=sign<0?L.territory.near:L.territory.far;row((sign<0?p.end:p.start)+sign*36,1.44,2,false,sign);}
-  if(L.configuration.hasService){const edge=L.territory.near.end;row(edge-164,1.44,2,false,-1);}
+  if(L.configuration.hasService){const edge=L.territory.near.end;row(edge-212,1.44,2,false,-1);}
  }
  return Object.freeze({spots:Object.freeze(spots.map(Object.freeze)),groups:Object.freeze(groups)});
 }
@@ -92,12 +93,12 @@ function landscaping(L){
  else{const cap=({ 'fuel-small':3,'fuel-big':5,'fuel-service-small':4,'fuel-service-big':6})[L.configuration.id];const sides=[marked.filter(p=>side(p)<0),marked.filter(p=>side(p)>0)];while(occupied.length<cap&&sides.some(a=>a.length)){for(const a of sides){if(a.length&&occupied.length<cap){const i=Math.floor((a.length-1)/2);occupied.push(a.splice(i,1)[0]);}}}}
  for(const [i,p] of occupied.entries())if(!place(p.truck?'town-parked-truck-01':i%2?'car-02':'car-01',p.world,p.offset))throw Error('Occupied parking placement '+i);
  if(shop){
-  const big=L.configuration.shopType==='big',front=shop.offset-shop.width/2-.16;
-  const deltas=big?[-75,-50,-25,25,50,75]:[-38,-13,38];
+  const big=L.configuration.shopType==='big',front=shop.offset-shop.width/2-.13;
+  const deltas=big?[-78,-56,-34,34,56,78]:[-46,-24,46];
   for(const delta of deltas)if(!place('cafe-table',shop.world+delta,front))throw Error('Terrace placement '+L.configuration.id+' '+delta);
  }
  for(let w=L.site.start+80,i=0;w<=L.site.end-80;w+=88,i++){const edge=Math.max(...[-24,0,24].map(d=>L.width(w+d)));if(edge<1.4)continue;const green=['shrub-flower-02','village-blossom-01','shrub-02','flower-03'][i%4];place(green,w,edge+.36);}
- for(const w of [L.split+20,L.join-20])place('motorway-lamp-single',w,L.fullWidth+.22,1,true);
+ 
  return decorate(L,entries);
 }
 function withDecor(L,entries){const decor=decorate(L,entries),fixed=L.obstacles.filter(b=>!b.id.startsWith('decor-')&&!b.id.startsWith('parking-'));const parking=L.parkingSpots??Object.freeze([]);return Object.freeze({...L,decor,parking:Object.freeze(parking),obstacles:Object.freeze([...fixed,...decor.items])});}
