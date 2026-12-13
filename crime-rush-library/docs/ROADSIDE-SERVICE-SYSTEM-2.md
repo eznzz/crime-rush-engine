@@ -84,3 +84,6 @@ Sandbox Roadside HD entry now targets native scene lab; old standalone preview i
 
 ## 5E.5D.3B.3B — owner approval
 Service Zone V2: width .36, center .795, length 105, minimum footprint overlap .60 at full stop; collision envelope and apron containment remain independent. Symmetric fuel transitions 340 / total 1360; service transitions 300 / total 1140. Shared motorway profiles synchronize fuel access and rail gaps. Native R13 Drive stop zoom +35%, uniform raster, no HUD or physics changes; experimental Service Zoom takes max, not multiplication with stop zoom. Owner Auto default in Native LAB. Old standalone preview deleted. Live service activation adapter and browser/mobile validation pending.
+
+## 5E.5D.3B.4 — Dynamic Stop Zoom
+Owner visual acceptance: navigation, reference preset, zones, transit, collisions and symmetric entry/exit confirmed. Camera refinement requested: speed-dependent smoothstep target 135% at <=1 km/h, 100% at >=20 km/h, symmetric for reverse; time constants 2.2 s in / 2.6 s out, maximum 12 percentage points per second. These tuning values are candidates for owner visual acceptance. No architecture, physics, HUD or Legacy changes. Native R13 scope unchanged.
