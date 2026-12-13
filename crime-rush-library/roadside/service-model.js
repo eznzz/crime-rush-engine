@@ -72,11 +72,11 @@ function parkingFor(L){
  const fixed=L.obstacles.filter(b=>!b.id.startsWith('parking-')&&!b.id.startsWith('decor-')),spots=[],groups=[];
  const approach=L.station?{world:L.station.world-L.station.length/2-24,offset:(1+L.fullWidth)/2,halfLength:24,halfWidth:(L.fullWidth-1)/2}:null;if(approach)fixed.push(approach);if(L.foodZone)fixed.push(L.foodZone);
  const fits=b=>[b.world-b.halfLength,b.world+b.halfLength].every(w=>w>=L.site.start&&w<=L.site.end&&b.offset+b.halfWidth<=L.width(w)-.05)&&b.offset-b.halfWidth>=L.maneuverWidth+.18&&![...fixed,...L.zones,...spots].some(a=>decorIntersects(a,b));
- function row(world,offset,n,truck=false,direction=1){if(approach&&world< L.station.world&&world+ (truck?39:29)>approach.world-approach.halfLength-3)world=approach.world-approach.halfLength-(truck?39:29)-4;const group=[];for(let i=0;i<n;i++){const b={world:world+direction*i*(truck?84:64),offset,halfLength:truck?39:29,halfWidth:truck?.30:.24,truck};if(!fits(b))break;group.push(b);spots.push(b);}if(group.length)groups.push(Object.freeze(group.map(Object.freeze)));}
+ function row(world,offset,n,truck=false,direction=1){offset=Math.max(offset,L.maneuverWidth+.18+(truck?.30:.24)+.01);if(approach&&world< L.station.world&&world+ (truck?39:29)>approach.world-approach.halfLength-3)world=approach.world-approach.halfLength-(truck?39:29)-4;const group=[];for(let i=0;i<n;i++){const b={world:world+direction*i*(truck?84:64),offset,halfLength:truck?39:29,halfWidth:truck?.30:.24,truck};if(!fits(b))break;group.push(b);spots.push(b);}if(group.length)groups.push(Object.freeze(group.map(Object.freeze)));}
  const c=L.site.world,s=L.buildings.shop,g=L.buildings.garage,big=L.configuration.shopType==='big';
  if(!s){
   for(const sign of [-1,1]){row(c+sign*148,1.56,2,true,sign);row(c+sign*148,2.0,1,false,sign);if(!spots.some(p=>!p.truck&&Math.sign(p.world-c)===sign))row(c+sign*320,1.56,1,false,sign);}
-  const frontage={world:g.world,offset:1.55,halfLength:29,halfWidth:.24,truck:false,unmarked:true};if(fits(frontage))spots.push(frontage);
+  const frontage={world:g.world,offset:Math.max(1.55,L.maneuverWidth+.43),halfLength:29,halfWidth:.24,truck:false,unmarked:true};if(fits(frontage))spots.push(frontage);
  }else if(big){
   for(const sign of [-1,1]){const p=sign<0?L.territory.near:L.territory.far,edge=sign<0?p.end:p.start;for(const o of [1.50,2.10,2.70,3.30].filter(o=>o+.29<=L.fullWidth))row(edge+sign*36,o,4,false,sign);}
  }else{
