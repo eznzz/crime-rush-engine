@@ -91,7 +91,7 @@ window.SpriteLibrary = (()=>{
   return {name:angle?'rear-'+String(angle).padStart(2,'0'):'rear',flip:angle>0&&steer<0};
  }
  // 204 is the established road projection calibration, not a donor image dimension.
- function driveReferenceHeight(images){return window.CrimeRushT1R13Drive?.active()||vehicleLabPreview?204:activeDrive?.modern?204:images.rear.height;}
+ function driveReferenceHeight(images){return window.CrimeRushVehicleRenderer?.active()||vehicleLabPreview?204:activeDrive?.modern?204:images.rear.height;}
  // Calibrate independently drawn M412 and Sputnik once using the straight rear view of the VAZ.
  // Keep one source-pixel scale for every angle, preserving natural perspective.
  const normalizedCars=new Set(['yaichnitsa','sputnik','pobeditel','vasilek']);
