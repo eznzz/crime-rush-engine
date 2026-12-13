@@ -125,6 +125,7 @@ jobs:
           path: artifacts/
           if-no-files-found: warn
       - run: python3 tools/build-release.py all
+      - run: python3 tools/verify-release.py dist
       - uses: actions/upload-artifact@v6
         with:
           name: crime-rush-releases

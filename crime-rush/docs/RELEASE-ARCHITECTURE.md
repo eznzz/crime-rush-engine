@@ -53,3 +53,7 @@ All 21 native models now resolve through vehicles/models/<stable-name>/. Origina
 ## D.9 — Canonical Roadside textures
 
 The active renderer resolves 32 original WebP resources from roadside/assets/, with a stable roadside/manifest.json and SHA256 checks. Historical candidateFileFor and HD packs remain available for compatibility. Source PNG, ZIP and reference assets remain in the historical pack. No geometry, transactions, physics, or visual calibration changes. Cleanup requires consumer proof and exact HEAD CI.
+
+## G.1 — Release archive integrity and mixed-cache compatibility
+
+ENGINE and LIBRARY archive CI verifies exact source membership, duplicate-free safe ZIP paths, CRC, source SHA256 parity and resource manifest closure. Frozen game builder is unchanged. This check is not yet a browser launch of an extracted ZIP. Roadside environment tolerates the historical renderer API during mixed-cache loading; active asset pack and geometry remain unchanged. Baseline HEAD 7a60fd3b passed Unit, Catalog and full Browser/Release CI; the new HEAD requires fresh verification. Vehicle cleanup stands at 19/21 models; remaining historical paths are retained pending consumer proof.
