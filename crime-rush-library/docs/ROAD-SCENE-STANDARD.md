@@ -1,5 +1,17 @@
 # ROAD SCENE standard v1
 
+## Active Roadside contract — 13.12.2026
+
+Roadside is part of native Drive environment runtime, not an additional serialized ROAD SCENE section. Shared layout and native service context apply to both the mission and Roadside Driving LAB. See [Roadside design](ROADSIDE-SERVICE-SYSTEM-2.md). Historical Phase 1 constraints below are not current implementation status.
+
+---
+
+## Earlier standard and historical record
+
+The active Roadside contract supersedes inconsistent historical implementation statements below.
+
+# ROAD SCENE standard v1
+
 ROAD SCENE is a portable JSON composition of five independent sections: road, environment, atmosphere, traffic, events. Presets live in LIBRARY; validation and translation to existing drive controls live in ENGINE. No runtime activation in Phase 1.
 
 | Section | Contract |

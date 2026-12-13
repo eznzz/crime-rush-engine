@@ -27,7 +27,7 @@ window.RoadObstacles=(()=>{
   if(key!==signature){cache.clear();signature=key;}
   const random=(i,c)=>E.hash(seed,i,c),worldAt=i=>i*SLOT+random(i,8)*100;
   const raw=i=>{if(i<1)return null;const world=worldAt(i),environment=env(world);
-   if(DriveCrossroads.blocked(world,200)||window.CrimeRushFuelPickups?.protectedAt(world))return null;
+   if(DriveCrossroads.blocked(world,200)||window.CrimeRushRoadsideSites?.protectedAt(world))return null;
    if(route?.segments().some((s,j)=>j&&Math.abs(s.world-world)<650))return null;
    const g=typeof routeRoadGeometry==='function'?routeRoadGeometry(world):null;
    if(environment==='motorway'&&g&&(g.level<.95||g.transition))return null;
