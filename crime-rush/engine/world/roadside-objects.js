@@ -81,7 +81,7 @@ window.RoadsideObjects=(()=>{
   const spans=[];
   for(let i=Math.floor((distance+depth)/step);i>=Math.floor(distance/step);i--){
    const start=i*step-distance,end=start+step,from=Math.max(0,start),to=Math.min(depth,end);
-   if(to>from&&!DriveCrossroads.blocked(distance+start,60)&&!DriveCrossroads.blocked(distance+end,60))spans.push({start,end,from,to});
+   if(to>from&&!DriveCrossroads.blocked(distance+start,60)&&!DriveCrossroads.blocked(distance+end,60)&&!window.CrimeRushEnvironment?.siteSpanBlocked?.(distance+start,distance+end,1,.33,.15))spans.push({start,end,from,to});
   }
   return spans;
  }
@@ -92,7 +92,7 @@ window.RoadsideObjects=(()=>{
   const poleArt=hdPole,poleWidth=POLE_HEIGHT*hdPole.naturalWidth/hdPole.naturalHeight;
   const insulators=[[34/232-.5,35/475],[73/232-.5,39/475],[205/232-.5,32/475]];
   const points=[];
-  for(let i=first;i<=last;i++){const z=i*step-distance;if(z<0||z>depth||window.CrimeRushEnvironment?.layerAt?.('power',i*step,true)===false||DriveCrossroads.blocked(i*step,60))continue;const p=anchor(project,z,side,lane);points.push(p)}
+  for(let i=first;i<=last;i++){const z=i*step-distance;if(z<0||z>depth||window.CrimeRushEnvironment?.layerAt?.('power',i*step,true)===false||DriveCrossroads.blocked(i*step,60)||window.CrimeRushEnvironment?.siteSpanBlocked?.(i*step-50,i*step+50,side,lane-1,.15))continue;const p=anchor(project,z,side,lane);points.push(p)}
   // Keep the section of every span intersecting the visible depth, even if its pole is outside it.
   for(const span of wireSpans(distance,depth,step)){
    for(const [u,v] of insulators){
@@ -141,7 +141,7 @@ window.RoadsideObjects=(()=>{
    const world=i*step,z=world-distance;if(z<0||z>depth)continue;
    const aPlot=fieldPlot(world,side),bPlot=fieldPlot(world+step,side);
    if(window.CrimeRushEnvironment?.layerAt?.('fence',world,true)===false||window.CrimeRushEnvironment?.layerAt?.('fields',world,true)===false||!aPlot.active||hash(aPlot.n+81)<.28)continue;
-   const lane=1.45,p=anchor(project,z,side,lane);
+   const lane=1.45;if(window.CrimeRushEnvironment?.siteSpanBlocked?.(world,world+step,side,lane-1,.10))continue;const p=anchor(project,z,side,lane);
    if(window.CrimeRushEnvironment?.layerAt?.('fence',world+step,true)!==false&&bPlot.active&&aPlot.n===bPlot.n&&z+step<=depth&&!DriveCrossroads.intersects(world,world+step,90)){
     const q=anchor(project,z+step,side,lane);
     for(const h of [11,25])for(let j=0;j<6;j++){
