@@ -61,6 +61,11 @@ def review_legacy_vehicle_dependencies(sources, import_edges, root):
                 report[target][scope].append({"source": src, "kind": kind, "line": number, "matches": matches})
     errors = []
     for target, row in report.items():
+        if row["exists"]:
+            errors.append({"path": target, "reason": "retired legacy implementation reintroduced"})
+        frozen_target = "final-games/stance-rush/" + target
+        if not (root/frozen_target).is_file():
+            errors.append({"path": frozen_target, "reason": "missing frozen legacy implementation"})
         if not row["exists"]:
             for edge in row["resolved_consumers"]:
                 errors.append({"path": target, "source": edge["source"], "reason": "retired legacy resolved import"})

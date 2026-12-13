@@ -105,7 +105,7 @@ console.log('Historical LAB routes and shared workspace contract OK');
 }
 
 // Retired implementation copies must not reappear in the active ENGINE.
-const retiredVehicleModules=['t1-r11/side-wheels.js','t1-r11/zip.js','t1-r11/garage-preview.js','t1-r13/drive-preview.js'];
+const retiredVehicleModules=['t1-r11/side-wheels.js','t1-r11/zip.js','t1-r11/garage-preview.js','t1-r13/drive-preview.js',...['adapter','calibration','drive-preview','render'].map(name=>'t1-r11/'+name+'.js'),'t1-r12/'+'review.js'];
 for(const name of retiredVehicleModules){
  assert.ok(!fs.existsSync(path.join(root,'crime-rush/engine/vehicles',name)),name);
  assert.ok(fs.existsSync(path.join(root,'final-games/stance-rush/crime-rush/engine/vehicles',name)),'Frozen copy missing: '+name);
@@ -123,7 +123,7 @@ assert.match(read('crime-rush/engine/vehicles/garage-preview.js'),/\['renderer\.
 const canonicalRenderer=read('crime-rush/engine/vehicles/renderer.js');
 assert.match(canonicalRenderer,/root\.CrimeRushVehicleRenderer=api;root\.CrimeRushT1R13Drive=api;/);
 assert.equal(typeof require('../engine/vehicles/renderer.js').createInstance,'function');
-console.log('Four historical implementation copies retired; canonical entry points and frozen copies verified');
+console.log('Nine historical implementation copies retired; canonical entry points and frozen copies verified');
 
 // LIBRARY's catalogue must bootstrap without ENGINE files.
 for(const [local,engine] of [['interaction.css','ui/interaction.css'],['touch-guard.js','input/touch-guard.js']]){
