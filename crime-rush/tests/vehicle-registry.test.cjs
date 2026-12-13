@@ -18,12 +18,13 @@ assert.equal(U.resolve('traffic-01',context),null,'traffic must not enter person
 
 // Stable resource structure: human docs in docs/, current machine profiles only.
 const vehicleRoot=path.join(lib,'vehicles'),standardsRoot=path.join(vehicleRoot,'standards');
-assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),['README.md','catalog.js','physics','standards','t1','t2','t3','t4','t5','t6','trfc']);
+const modelDirectories=new Set([...U.nativeModels,...U.calibrationModels].map(d=>path.relative(vehicleRoot,path.dirname(path.join(lib,d.passport))).split(path.sep)[0]));
+assert.deepEqual(fs.readdirSync(vehicleRoot).sort(),['README.md','catalog.js','migration-map.json','physics','standards',...modelDirectories].sort());
 assert.deepEqual(fs.readdirSync(standardsRoot).sort(),['t1.json','t2.json','t3.json','t4.json','t5.json','t6.json','trfc.json','vehicle-lab-standard.json']);
 for(const name of ['VEHICLE-STANDARD.md','VEHICLE-T1-STANDARD.md'])assert.ok(fs.existsSync(path.join(lib,'docs',name)),name);
 assert.ok(!s.CrimeRushResourceManifest.some(p=>p.startsWith('vehicles/t1-sg-')));
 for(const d of U.nativeModels){const dir=path.dirname(path.join(lib,d.passport));assert.deepEqual(fs.readdirSync(dir).sort(),['artwork.json','sprites','vehicle.json']);assert.deepEqual(fs.readdirSync(path.join(dir,'sprites')).sort(),t1.generationArchive.files.slice().sort());}
-console.log('Current VLS structure: only two canonical T1 models, five original frames each; historical standards excluded');
+console.log('Current VLS structure: catalog-derived model roots, five original frames each; historical standards excluded');
 
 // Calibration-only models are never exposed to gameplay until approval.
 const R=require('../engine/vehicles/t1-r13/drive-preview.js'),crypto=require('node:crypto');
@@ -33,13 +34,14 @@ console.log('Independent calibration drafts: exact blob pins, passports, masks, 
 
 for(const d of U.calibrationModels){assert.equal(U.resolveRenderable(d.id),d.labOnly?null:d);assert.equal(d.capabilities.traffic,!d.labOnly);assert.equal(U.resolve(d.id),null);}
 
-assert.equal(JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t2/t2-pobeditel/vehicle.json'))).engineTone,'deep-bass');assert.equal(JSON.parse(fs.readFileSync(path.join(lib,'vehicles/t4/t4-sputnik/vehicle.json'))).engineTone,'bass');
+const readPassport=id=>{const d=U.resolveCalibration(id);assert.ok(d,id);return JSON.parse(fs.readFileSync(path.join(lib,d.passport)));};
+assert.equal(readPassport('t2-pobeditel').engineTone,'deep-bass');assert.equal(readPassport('t4-sputnik').engineTone,'bass');
 
 // Priora color variants retain identical mechanical and visual calibration, not identity or artwork paths.
-{const read=id=>JSON.parse(fs.readFileSync(path.join(lib,'vehicles/trfc',id,'vehicle.json')));const settings=id=>{const {id:identity,title,manifest,directory,...config}=read(id);return config;};assert.deepEqual(settings('trfc-priora-blue'),settings('trfc-prio'));}
+{const read=readPassport;const settings=id=>{const {id:identity,title,manifest,directory,...config}=read(id);return config;};assert.deepEqual(settings('trfc-priora-blue'),settings('trfc-prio'));}
 
 // Both civilian Priora variants inherit police wheel geometry, without changing plates or lights.
-{const read=id=>JSON.parse(fs.readFileSync(path.join(lib,'vehicles/trfc',id,'vehicle.json'))),donor=read('trfc-police1');for(const id of ['trfc-prio','trfc-priora-blue']){const car=read(id);assert.deepEqual(car.wheels,donor.wheels);for(const view of Object.keys(donor.views))for(const k of ['wheels','brakes','manualArchMask','outwardOffsetMm'])assert.deepEqual(car.views[view][k],donor.views[view][k],id+' '+view+' '+k);}}
+{const read=readPassport,donor=read('trfc-police1');for(const id of ['trfc-prio','trfc-priora-blue']){const car=read(id);assert.deepEqual(car.wheels,donor.wheels);for(const view of Object.keys(donor.views))for(const k of ['wheels','brakes','manualArchMask','outwardOffsetMm'])assert.deepEqual(car.views[view][k],donor.views[view][k],id+' '+view+' '+k);}}
 
 // Owner-approved wheel-specific arch polygons for Surfer.
 
@@ -55,7 +57,7 @@ assert.deepEqual(U.listFor('vehicleLab',context).map(d=>d.id).sort(),U.nativeMod
 assert.deepEqual(U.listFor('traffic',context).map(d=>d.id).sort(),['trfc-police1',...U.calibrationModels.map(d=>d.id)].sort());
 
 // Wheel geometry must not overwrite independently calibrated brake-light regions.
-for(const id of ['t1/t1-niva','t5/t5-muniversal','t6/t6-zazik','trfc/trfc-bychok']){const car=JSON.parse(fs.readFileSync(path.join(lib,'vehicles',id,'vehicle.json')));for(const v of Object.values(car.views))assert.deepEqual(v.brakes,[],id);}
+for(const id of ['t1-niva','t5-muniversal','t6-zazik','trfc-bychok']){const car=readPassport(id);for(const v of Object.values(car.views))assert.deepEqual(v.brakes,[],id);}
 
 for(const d of U.listFor('traffic',context)){assert.equal(d.capabilities.sceneLab,true,d.id);for(const cap of ['drivingLab','physicsLab','vehicleLab','garage','mission'])assert.equal(d.capabilities[cap],false,d.id+' '+cap);}
 
