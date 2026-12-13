@@ -54,6 +54,32 @@ def build():
         elif dynamic: status="dynamic-resolution-review"
         else: status="manual-review"
         rows.append({"path":path,"bytes":p.stat().st_size,"sha256":digest,"manifest":key in manifest,"status":status,"filename_ambiguous":byname[p.name]>1,"references":dict(evidence)})
+    # Directory-level references also catch consumers which append filenames dynamically.
+    migration = json.loads((LIB/"vehicles/migration-map.json").read_text(encoding="utf-8"))
+    cleanup_candidates = []
+    for model in migration["models"]:
+        if model.get("status") != "active-copy":
+            continue
+        old, new = model["from"], model["to"]
+        old_dir, new_dir = LIB/old, LIB/new
+        blockers = []
+        for src, kind, source in sources:
+            if kind == "documentation" or src == "crime-rush-library/vehicles/migration-map.json" or src.startswith("crime-rush-library/"+old+"/"):
+                continue
+            if old in source or model["id"] in source and re.search(r"vehicles[/\\\\](?:t[1-6]|trfc)|vehicles.{0,30}(?:type|trfc)", source):
+                blockers.append({"source":src,"kind":kind})
+        old_files = files(old_dir)
+        differences = []
+        for p in old_files:
+            target = new_dir/p.relative_to(old_dir)
+            if not target.is_file():
+                differences.append(rel(p))
+            elif p.name == "vehicle.json":
+                if json.loads(p.read_text(encoding="utf-8").replace(old,new)) != json.loads(target.read_text(encoding="utf-8")):
+                    differences.append(rel(p))
+            elif p.read_bytes() != target.read_bytes():
+                differences.append(rel(p))
+        cleanup_candidates.append({"id":model["id"],"old":old,"new":new,"files":len(old_files),"bytes":sum(p.stat().st_size for p in old_files),"differences":differences,"literal_or_dynamic_review":blockers,"status":"review-required"})
     dynamic_sites = []
     for src, kind, source in sources:
         if kind not in {"runtime-or-lab", "frozen-consumer", "tooling"}:
@@ -61,7 +87,7 @@ def build():
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
                 dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
-    return {"schema":2,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+    return {"schema":3,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)
