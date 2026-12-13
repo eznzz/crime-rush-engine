@@ -17,3 +17,11 @@ Frozen paths stance-rush/ and final-games/stance-rush/ must not be modified. Thi
 ### D — first presentation cleanup
 
 Roadside navigation and LAB heading use Roadside Experience; version/type labels removed from the Roadside introduction and Scene Lab subtitle. Internal compatibility identifiers and URLs are unchanged. This is a presentation-only migration, not completion of D or A–F. Existing tests updated only if they assert changed display strings. CI pending.
+
+## A.2 / parallel migration and test contract
+
+Repository-wide static inventory now includes final-games, SVG, shell and TypeScript consumers; schema 2 reports potential dynamic loading sites by source and line. These are review leads, not resolved runtime edges. CI compares the two frozen trees against baseline MAIN and publishes resource-audit.json. Browser request coverage, source archive internals, shared asset baseline hashes and resolver-level dependency proof remain open.
+
+Run A–H as coordinated workstreams, with destructive operations gated by dependency proof. C/D define canonical stable IDs and paths before B/E retire superseded consumers. Keep compatibility fixtures for old IDs, URLs, persisted settings and public exports; use catalog-derived cases for current models and assert independent behavioral invariants (roles, calibration, original asset hashes, collisions, service transactions). Do not replace assertions with implementation-derived expectations that can pass when behavior regresses. Test private variable renames through public behavior, not source-text spelling. Existing coverage remains mandatory; no weakening of functional gates.
+
+First test corrections: touch-guard cache token is no longer fixed; resource manifest entries must be unique, confined to LIBRARY and regular files; sandbox navigation checks route identity and accessible labels rather than display wording. CI for the updated HEAD is required. No runtime, asset deletion, T1 directory migration, standalone packaging or final acceptance is claimed by this checkpoint.
