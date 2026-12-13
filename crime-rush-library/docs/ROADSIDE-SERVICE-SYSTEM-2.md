@@ -204,3 +204,6 @@ Use a single nominal lateral center .750 for through travel and service stops in
 
 ## 5E.23 — restore native service speed limit at 25 km/h
 Supersedes 5E.20's removal of the native cap. Apply 25 km/h to the facility-side maneuvering corridor in all five native configurations, beyond the outer edge of the planted separator. Main road and road-side shoulder remain unaffected. Legacy model cap remains 20 km/h. Unified .750 route, geometry and collision guidance unchanged. CI/manual verification pending.
+
+## 5E.24 — painted safety island and two nominal routes
+Remove the raised edge island, lamp and grass, all island/equipment automatic steering and intent state. Replace with white diagonal hatching and outline at road surface, no collision footprint. Restore native through center .350 and service center .795 within existing 1.12 corridor; .350 chosen to maintain 0.30 half-width clearance without the physical separator. Keep solid pump/support/building collisions and 25 km/h facility cap beyond .23 (road-side shoulder unaffected). Preserve legacy routes and service menu. Replace superseded island/auto-guidance tests with crossing, both routes, service and speed regressions. CI and manual acceptance pending.
