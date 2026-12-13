@@ -25,12 +25,13 @@ window.SpriteLibrary = (()=>{
  async function loadAssets(assets,images,keys=Object.keys(assets),priority='auto'){
   let pending=pendingByStore.get(images);if(!pending){pending=new Map();pendingByStore.set(images,pending);}
   const list=[...new Set(keys)],results=[];let cursor=0;async function worker(){while(cursor<list.length){const key=list[cursor++];results.push(await loadOne(key));}}function loadOne(key){
-   if(images[key]?.naturalWidth)return Promise.resolve(null);
+   if(Object.hasOwn(images,key)&&images[key]?.naturalWidth)return Promise.resolve(null);
    if(pending.has(key))return pending.get(key);
-   const urls=assets[key];if(!urls?.length)return Promise.resolve(key+': отсутствует в каталоге');
+   const urls=Object.hasOwn(assets,key)?assets[key]:null;if(!Array.isArray(urls)||!urls.length)return Promise.resolve(key+': отсутствует в каталоге');
    const task=new Promise(resolve=>{const img=new Image();let i=0;img.fetchPriority=priority;img.decoding='async';
-    img.onload=()=>{images[key]=img;resolve(null);};
-    img.onerror=()=>{if(++i<urls.length)img.src=urls[i];else resolve(key+': '+urls.join(' | '));};
+    const next=()=>{if(++i<urls.length)img.src=urls[i];else resolve(key+': '+urls.join(' | '));};
+    img.onload=()=>{if(!img.naturalWidth){next();return;}Object.defineProperty(images,key,{value:img,writable:true,enumerable:true,configurable:true});resolve(null);};
+    img.onerror=next;
     img.src=urls[0];
    }).finally(()=>pending.delete(key));pending.set(key,task);return task;
   }await Promise.all(Array.from({length:Math.min(4,list.length)},worker));const missing=results.filter(Boolean);if(missing.length)throw Error('Не удалось загрузить спрайты: '+missing.join(', '));
