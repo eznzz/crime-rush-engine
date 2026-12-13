@@ -1,0 +1,50 @@
+# Roadside Native Integration — 2.13 C
+Date: 2026-12-13. Owner direction; implementation and acceptance pending.
+Base: PR #308 HEAD 655be0919ff66c2b02ae6777c9297738ed6e1c22 (full pre-merge CI PASS). #308 is not merged at the time of this contract. Do not equate its test pass with owner visual acceptance.
+
+## 1. Scope and invariants
+Roadside HD v3 becomes the mandatory native ENGINE 2.0 service system, not an opt-in variant. Remove obsolete active station rendering, automatic roadside fuel canister collection, traffic-dropped and service-site repair kits. Retain the fuel and condition state models, health medkits, unrelated road events, fixed player pump, partial refuel and half-step repair. Shop remains a placeholder until economy is specified. Do not modify frozen stance-rush/ or final-games/stance-rush/. Preserve historical documentation and source art in history/archive rather than rewriting history; remove obsolete active instructions, controls, runtime dependencies and unused registrations after an audited reference check.
+
+## 2. Dependency audit and module ownership
+Current source evidence: engine/gameplay/fuel-pickups.js owns sites, serviceSites, prepareAccess, accessAt, signs, signReservedAt, reservedAt, protectedAt in addition to collection/rendering. engine/gameplay/repair-kits.js owns observe, serviceItems, tick, draw and shares the medkit probability roll. engine/world/environment.js owns candidateLayout, rendering, serviceEdge, exclusion, selection, zoom and collision. engine/gameplay/roadside-live.js independently reconstructs live layout with different calibration/release inputs. Native Scene Lab and ordinary mission have different clocks. LIBRARY roadside/service-model.js contains shared geometry and contextual rules; projection-standard.js, core-renderer.js, texture-projection.js and service-art.js contain projection/render/art contracts.
+
+Target responsibilities (proposed paths; confirm actual dependency graph before moves):
+- ENGINE roadside/sites: deterministic generation, stable site IDs, region eligibility, range queries, signs and reservation, spatial index. Extract non-pickup responsibilities before deleting fuel-pickups.
+- ENGINE roadside/runtime: authoritative immutable layout instance per site/revision, access width, context, collision, service transaction boundary and lifecycle. One shared layout for rendering, physics and interaction. No UI or Canvas in generation/domain logic.
+- LIBRARY roadside: pure geometry and configuration, resource manifests, materials, model and projection contract. Existing shared files may be retained or moved only after imports/tests are migrated.
+- ENGINE renderer adapter: consume layout, projection and art; no second geometry calculation or gameplay mutation.
+- ENGINE gameplay fuel/vehicle-condition: own resource values; service transactions clamp to capacity and validate context at commit. Remove old pickup-driven bonuses from active gameplay unless owner explicitly retains them as another mechanic. Medkits remain independent.
+- ENGINE UI: context prompt and modal; consume context and submit validated commands; modal input guard and cleanup.
+- LAB: same runtime, generation override through a documented test adapter; no separate physics or renderer; no mutation of production generation settings.
+Dependency direction: world/route -> site index -> shared geometry -> authoritative runtime layout -> renderer, collision, UI; service command -> resource models. Avoid circular imports, global duplicate registries and redundant per-frame layout construction. Audit callers in loop, renderer, systems reset, road geometry, mission bridge, input, editor and tests before removal.
+
+## 3. Territory specification
+Define near pocket / buildings / far pocket along increasing world coordinate. Derive maximum lateral paved depth from outermost structural building edge (small safety/curb tolerance only); do not retain arbitrary paved space behind buildings. Keep approved through corridor 1.00, service center .795, 105-long stop envelope, overlap >= .60, independent ingress/egress and collision envelope. Any change to these rules is separately approved. Resize longitudinal allocation as needed; validate actual route and full service zone before accepting the layout. No clipping, silent placement failures, or overlap between parking, gardens, terraces and buildings. Fence follows continuous non-road-facing boundary, connected projected rails; openings only for required access, never across road-facing maneuver corridor. No isolated fence sprites. Garden fencing is closed around each island.
+
+| Type | Near pocket | Buildings | Far pocket | Terrace |
+|---|---|---|---|---|
+| fuel-small | Large contiguous planted island | Fixed pump, canopy, shop, clear entrance | Large contiguous planted island | 3 umbrella tables |
+| fuel-service-small | Large planted island | Shop and repair building, distinct active zones | Large planted island | 3 umbrella tables |
+| fuel-big | Large marked passenger parking | Canopy and shop | Large marked passenger parking | 6 umbrella tables |
+| fuel-service-big | Large marked parking | Canopy, shop, separate repair | Large marked parking, truck bays as space permits | 6 umbrella tables |
+| service-only | Large planted area plus organized truck/passenger bays | Repair building; one unmarked frontage car outside active repair zone | Large planted area plus organized truck/passenger bays | None |
+
+Service-only combines new large planting requirement with previously specified groups of trucks on both sides: reserve organized truck bays first, then fill remaining non-driving pocket area with contiguous planted zones. If space is insufficient, grow longitudinally or present an explicit layout trade-off; do not silently drop either requirement. Small shop gardens sit on the shop axis, on concrete bases, with trees, flowering shrubs and flowers; no planting directly at entrance. Big stations use remaining space for structured planting, lighting, bins, utility objects and terrace seating, never random obstruction. Parking markings independent from cars; no individual car outlines, no marked frontage stall at repair building. All counts validated for occupied spots as well as planned spots. Use real projected screenshots for visual acceptance; generated concepts are not runtime evidence.
+
+## 4. Native Roadside LAB
+After native integration, replace calibration-first default with drive-first test workflow:
+- Spawn selected real vehicle 2000 world units before site center, on the ordinary driving lane, stationary and ready for manual control. Display actual distance to site and reset to same deterministic site/seed/vehicle/initial pose. Preserve native drive controls including reverse when implemented.
+- Settings dialog: choose the five types or normal seeded generation, seed and vehicle; regenerate only via explicit apply; no production global override.
+- Restart resets runtime/input/modal, vehicle resources and initial pose; PNG exports actual canvas. No nonfunctional decor placement editor.
+- Keep diagnostic geometry and direct zone seek only in clearly marked optional developer tools; existing browser automation may use them but acceptance must also drive the real approach, stop, service and exit without teleporting.
+- Desktop and mobile landscape interaction, orientation guard, keyboard and touch, modal freeze and resume, deterministic replay.
+
+## 5. Delivery gates
+1. Architecture inventory and contract: map every existing caller, public API, asset manifest and test; document ownership/dependencies and old/new behavioral differences.
+2. Native core: extract sites and reservations, unify layout/cache, make HD v3 native default, connect ordinary live collision/context/transactions and reverse; remove old active fallback and pickup generation only once replacement paths are tested. Keep default game balance/mission duration under review; no automatic health changes.
+3. Territory: implement near/building/far layout with bounded depth, connected fence, exact occupancy and terrace counts, green coverage, all service envelopes; test all five types across seeds and curves.
+4. Drive-first LAB: 2000-unit spawn, manual ingress/egress, settings, restart, PNG; browser test actual physical journey and no pickup spawning.
+5. Documentation: refresh ROADMAP.md, current.md, README, Roadside design contract, final acceptance, Lab and mission docs and relevant manifests. Distinguish current behavior from historical records; remove obsolete active opt-in URLs/flags only when no caller requires them.
+6. Full CI: Unit, Catalog, Browser/Release, exact post-merge MAIN; owner visual approval of all five configurations; physical iOS/Android and 360-second mission runs before Stable. Assert no road canisters or repair kits, no old station render, medkit behavior unchanged, no duplicate generation, context and collision use same layout, no blocked ingress/egress, real service changes resource only when valid. No test weakening.
+
+This contract is planning only. No runtime switch, asset deletion, visual acceptance or release is implied by its addition.
