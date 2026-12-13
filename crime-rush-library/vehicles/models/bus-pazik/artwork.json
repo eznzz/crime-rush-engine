@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "trfc-bus-pazik",
+  "title": "Пазик",
+  "type": "trfc",
+  "typeVersion": 1,
+  "standard": "vehicle-lab-standard",
+  "standardVersion": 1,
+  "status": "calibration-draft-owner-uploaded",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240
+  },
+  "bodyDirectory": "sprites",
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp"
+    ],
+    "count": 5
+  },
+  "views": [
+    {
+      "id": "side-90",
+      "file": "body-side-90.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 92644,
+      "gitBlobSHA1": "7172886d287b8476fd51389b1e8b43fd51322007",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "front-00",
+      "file": "body-front-00.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 44190,
+      "gitBlobSHA1": "911d6ad6bac7f7c3744c98bdec38b588356d7125",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "front-turn-01",
+      "file": "body-front-turn-01.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 70070,
+      "gitBlobSHA1": "b41e57f85779f3b9841b2e7a2b888bd5d3626799",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "rear-00",
+      "file": "body-rear-00.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 38876,
+      "gitBlobSHA1": "08928cd4ef4c5c2d3b7ff880d64d420fd4376f60",
+      "format": "WebP Lossless"
+    },
+    {
+      "id": "rear-turn-01",
+      "file": "body-rear-turn-01.webp",
+      "width": 600,
+      "height": 256,
+      "bytes": 68760,
+      "gitBlobSHA1": "c549c82dfd1bc3a3c87490f5ffd30c34d471289d",
+      "format": "WebP Lossless"
+    }
+  ],
+  "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
+  "sourceCommit": "a8719e9062c1a8430cf63afe16f3fb0da98d66c6"
+}

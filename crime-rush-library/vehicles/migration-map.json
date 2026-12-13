@@ -42,27 +42,32 @@
     {
       "id": "t5-kosmich",
       "from": "vehicles/t5/t5-kosmich",
-      "to": "vehicles/models/kosmich"
+      "to": "vehicles/models/kosmich",
+      "status": "active-copy"
     },
     {
       "id": "trfc-bus-pazik",
       "from": "vehicles/trfc/trfc-bus-pazik",
-      "to": "vehicles/models/bus-pazik"
+      "to": "vehicles/models/bus-pazik",
+      "status": "active-copy"
     },
     {
       "id": "trfc-kalinka",
       "from": "vehicles/trfc/trfc-kalinka",
-      "to": "vehicles/models/kalinka"
+      "to": "vehicles/models/kalinka",
+      "status": "active-copy"
     },
     {
       "id": "trfc-police1",
       "from": "vehicles/trfc/trfc-police1",
-      "to": "vehicles/models/police1"
+      "to": "vehicles/models/police1",
+      "status": "active-copy"
     },
     {
       "id": "trfc-priora-blue",
       "from": "vehicles/trfc/trfc-priora-blue",
-      "to": "vehicles/models/priora-blue"
+      "to": "vehicles/models/priora-blue",
+      "status": "active-copy"
     },
     {
       "id": "trfc-kalinka-1",
