@@ -168,3 +168,6 @@ Pylon foundation reduced from 64 to 32. Standard fuel advance sign is 800 world 
 
 ## 5E.12 — owner approved
 All five types receive paired planting islands. Remove food zones and tables, hide parking paint except Service Only. Keep original stop markings with orange accents only. Native fuel stop spans both longitudinal pumps, invisible envelope remains centered laterally with +20% size; visible marking moves outward .025. Add low shoulder-edge island with 1–2 streetlight-01 sprites and low planting; keep nominal transit envelope clear. First implementation locates narrow island at road/shoulder edge rather than blocking the lane. CI and actual visual/drive review pending.
+
+## 5E.13 — owner visual corrections
+Move edge island to .26 (inner edge .23, beyond .22 motorway shoulder). Native through path center .50, fixed service center .795 unchanged; island participates in swept collision even below .75. Visible marking offset +.065 instead of +.025; activation unchanged. Suppress procedural body vibration and rendered suspension bounce/roll while vehicle center is on the paved native apron, preserve wheels and normal road behavior. Manual clearance and lighting review and CI pending.
