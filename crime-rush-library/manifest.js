@@ -364,61 +364,61 @@ window.CrimeRushResourceManifest=Object.freeze([
   "vehicles/models/surfer/sprites/body-rear-turn-01.webp",
   "vehicles/models/surfer/sprites/body-side-90.webp",
   "vehicles/models/surfer/vehicle.json",
-  "vehicles/t2/t2-pobeditel/artwork.json",
+  
   "vehicles/models/pobeditel/artwork.json",
-  "vehicles/t2/t2-pobeditel/sprites/body-front-00.webp",
+  
   "vehicles/models/pobeditel/sprites/body-front-00.webp",
-  "vehicles/t2/t2-pobeditel/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/pobeditel/sprites/body-front-turn-01.webp",
-  "vehicles/t2/t2-pobeditel/sprites/body-rear-00.webp",
+  
   "vehicles/models/pobeditel/sprites/body-rear-00.webp",
-  "vehicles/t2/t2-pobeditel/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/pobeditel/sprites/body-rear-turn-01.webp",
-  "vehicles/t2/t2-pobeditel/sprites/body-side-90.webp",
+  
   "vehicles/models/pobeditel/sprites/body-side-90.webp",
-  "vehicles/t2/t2-pobeditel/vehicle.json",
+  
   "vehicles/models/pobeditel/vehicle.json",
-  "vehicles/t3/t3-vasilek/artwork.json",
+  
   "vehicles/models/vasilek/artwork.json",
-  "vehicles/t3/t3-vasilek/sprites/body-front-00.webp",
+  
   "vehicles/models/vasilek/sprites/body-front-00.webp",
-  "vehicles/t3/t3-vasilek/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/vasilek/sprites/body-front-turn-01.webp",
-  "vehicles/t3/t3-vasilek/sprites/body-rear-00.webp",
+  
   "vehicles/models/vasilek/sprites/body-rear-00.webp",
-  "vehicles/t3/t3-vasilek/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/vasilek/sprites/body-rear-turn-01.webp",
-  "vehicles/t3/t3-vasilek/sprites/body-side-90.webp",
+  
   "vehicles/models/vasilek/sprites/body-side-90.webp",
-  "vehicles/t3/t3-vasilek/vehicle.json",
+  
   "vehicles/models/vasilek/vehicle.json",
-  "vehicles/t4/t4-sputnik/artwork.json",
+  
   "vehicles/models/sputnik/artwork.json",
-  "vehicles/t4/t4-sputnik/sprites/body-front-00.webp",
+  
   "vehicles/models/sputnik/sprites/body-front-00.webp",
-  "vehicles/t4/t4-sputnik/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/sputnik/sprites/body-front-turn-01.webp",
-  "vehicles/t4/t4-sputnik/sprites/body-rear-00.webp",
+  
   "vehicles/models/sputnik/sprites/body-rear-00.webp",
-  "vehicles/t4/t4-sputnik/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/sputnik/sprites/body-rear-turn-01.webp",
-  "vehicles/t4/t4-sputnik/sprites/body-side-90.webp",
+  
   "vehicles/models/sputnik/sprites/body-side-90.webp",
-  "vehicles/t4/t4-sputnik/vehicle.json",
+  
   "vehicles/models/sputnik/vehicle.json",
-  "vehicles/t5/t5-kosmich/artwork.json",
+  
   "vehicles/models/kosmich/artwork.json",
-  "vehicles/t5/t5-kosmich/sprites/body-front-00.webp",
+  
   "vehicles/models/kosmich/sprites/body-front-00.webp",
-  "vehicles/t5/t5-kosmich/sprites/body-front-turn-01.webp",
+  
   "vehicles/models/kosmich/sprites/body-front-turn-01.webp",
-  "vehicles/t5/t5-kosmich/sprites/body-rear-00.webp",
+  
   "vehicles/models/kosmich/sprites/body-rear-00.webp",
-  "vehicles/t5/t5-kosmich/sprites/body-rear-turn-01.webp",
+  
   "vehicles/models/kosmich/sprites/body-rear-turn-01.webp",
-  "vehicles/t5/t5-kosmich/sprites/body-side-90.webp",
+  
   "vehicles/models/kosmich/sprites/body-side-90.webp",
-  "vehicles/t5/t5-kosmich/vehicle.json",
+  
   "vehicles/models/kosmich/vehicle.json",
   "vehicles/standards/trfc.json",
   "vehicles/trfc/trfc-staging.json",

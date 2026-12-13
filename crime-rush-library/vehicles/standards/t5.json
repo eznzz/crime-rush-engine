@@ -68,7 +68,7 @@
   },
   "referenceArtwork": {
     "sourceCommit": "b5caeb262bcc7ce5c0f17022e5137d24856bc039",
-    "proposedDirectory": "vehicles/t5/t5-kosmich/sprites",
+    "proposedDirectory": "vehicles/models/kosmich/sprites",
     "sourceStatus": "Pinned owner-uploaded Git blobs; browser decode and visual calibration pending",
     "views": [
       {

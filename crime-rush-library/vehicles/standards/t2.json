@@ -60,7 +60,7 @@
   },
   "referenceArtwork": {
     "sourceCommit": "b5caeb262bcc7ce5c0f17022e5137d24856bc039",
-    "proposedDirectory": "vehicles/t2/t2-pobeditel/sprites",
+    "proposedDirectory": "vehicles/models/pobeditel/sprites",
     "sourceStatus": "Pinned owner-uploaded Git blobs; browser decode and visual calibration pending",
     "views": [
       {

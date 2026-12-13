@@ -25,25 +25,25 @@
       "id": "t2-pobeditel",
       "from": "vehicles/t2/t2-pobeditel",
       "to": "vehicles/models/pobeditel",
-      "status": "active-copy"
+      "status": "cleaned"
     },
     {
       "id": "t3-vasilek",
       "from": "vehicles/t3/t3-vasilek",
       "to": "vehicles/models/vasilek",
-      "status": "active-copy"
+      "status": "cleaned"
     },
     {
       "id": "t4-sputnik",
       "from": "vehicles/t4/t4-sputnik",
       "to": "vehicles/models/sputnik",
-      "status": "active-copy"
+      "status": "cleaned"
     },
     {
       "id": "t5-kosmich",
       "from": "vehicles/t5/t5-kosmich",
       "to": "vehicles/models/kosmich",
-      "status": "active-copy"
+      "status": "cleaned"
     },
     {
       "id": "trfc-bus-pazik",
