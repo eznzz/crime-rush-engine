@@ -62,7 +62,8 @@ const independentModels=Object.freeze([{"id":"t1-surfer","title":"Сёрфер",
 const nativeModels=Object.freeze([...r13Definitions,...independentModels.filter(d=>!d.trafficOnly&&!d.labOnly)]);
 const calibrationModels=Object.freeze(independentModels.filter(d=>d.trafficOnly||d.labOnly));
 function resolveCalibration(id){id=canonicalId(id);return nativeById.get(id)||calibrationModels.find(d=>d.id===id)||null;}
-const canonicalId=id=>({'t1-master-white-r13':'t1-master-white','t1-yaichnitsa-r5':'t1-yaichnitsa'})[id]??id;
+const compatibilityAliases=Object.freeze(Object.assign(Object.create(null),{'t1-master-white-r13':'t1-master-white','t1-yaichnitsa-r5':'t1-yaichnitsa'}));
+const canonicalId=id=>typeof id==='string'&&Object.hasOwn(compatibilityAliases,id)?compatibilityAliases[id]:id;
 const nativeById=new Map(nativeModels.map(d=>[d.id,d]));
 function legacyModels(spriteCatalog=root.SPRITE_CATALOG,spriteRegistry=root.CrimeRushSpriteRegistry,pairs=root.CrimeRushRacePairs){
  const cars=spriteCatalog?.vehicles||{},people=Array.isArray(pairs)?pairs:(spriteRegistry?.pairs||[]).map(p=>({man:p.character,car:p.vehicle}));
@@ -76,7 +77,7 @@ function resolve(id,context={}){return nativeById.get(canonicalId(id))||legacyMo
 // Traffic remains outside the personal roster, but can use the common rendering API.
 function resolveRenderable(id,context={}){
  const d=resolve(id,context);if(d)return d;
- const traffic=calibrationModels.find(d=>d.id===id&&d.trafficOnly);if(traffic)return traffic;
+ const traffic=calibrationModels.find(d=>d.id===canonicalId(id)&&d.trafficOnly);if(traffic)return traffic;
  const cars=(context.catalog??root.SPRITE_CATALOG)?.vehicles;
  const v=typeof id==='string'&&id.startsWith('traffic-')&&cars&&Object.hasOwn(cars,id)?cars[id]:null;
  if(!v?.front||!v?.rear)return null;
@@ -85,7 +86,7 @@ function resolveRenderable(id,context={}){
 function listFor(capability,context={}){return [...all(context),...calibrationModels].filter(d=>d.capabilities[capability]===true);}
 function friendModels(playerId){return nativeModels.filter(d=>d.id!==canonicalId(playerId)&&d.capabilities.mission&&!d.trafficOnly);}
 function listByFamily(family,context={}){return all(context).filter(d=>d.family===family);}
-const unified=Object.freeze({vehicleLabStandard,typeProfiles,acceptsPassportEnvelope,standards,nativeModels,calibrationModels,resolveCalibration,all,resolve,resolveRenderable,listFor,listByFamily,friendModels,legacyModels,canonicalId});
+const unified=Object.freeze({vehicleLabStandard,typeProfiles,acceptsPassportEnvelope,standards,nativeModels,calibrationModels,resolveCalibration,all,resolve,resolveRenderable,listFor,listByFamily,friendModels,legacyModels,canonicalId,compatibilityAliases});
 const api=Object.freeze({get:id=>nativeById.get(canonicalId(id))??null,list:()=>nativeModels.slice(),has:id=>nativeById.has(canonicalId(id)),bodyPath(id,view){const d=nativeById.get(canonicalId(id));if(!d?.bodyPaths[view])throw Error('Unknown T1 view');return d.bodyPaths[view];},createRegistry,definitionFor,types,defaultId,standard:vehicleLabStandard.id,views:r13Views,unified});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else {root.CrimeRushNativeVehicles=api;root.CrimeRushVehicleRegistry=unified;}
 })(globalThis);
