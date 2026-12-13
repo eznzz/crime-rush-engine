@@ -29,17 +29,17 @@ for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-bi
  await page.waitForFunction(type=>{try{return JSON.parse(document.getElementById('details').textContent).configuration===type&&!document.getElementById('status').textContent.includes('Ошибка');}catch(e){return false;}},type,{timeout:30000});
  const info=await readRoadside();const expected=type==='service-only'?0:type.endsWith('big')?2:1;
  assert.equal(info.station?.islands.length??0,expected);assert.equal(info.station?.bollards.length??0,expected*4);
- assert.equal(info.station?.pumps.length??0,expected*2);assert.equal(info.zones.length,type.startsWith('fuel-service-')?2:1);assert.ok(info.decor.items.length>=3);assert.ok(info.decor.items.some(b=>b.car));assert.equal(info.gardens.length,2);assert.ok(info.parking.length>0);assert.ok(info.decor.items.some(b=>b.ground==='green'));assert.ok(!info.decor.items.some(b=>b.key==='motorway-lamp-single'));assert.equal(await page.locator('#position option[value="service"]').isDisabled(),info.zones.length<2);
+ assert.equal(info.station?.pumps.length??0,expected*2);assert.equal(info.zones.length,1);assert.ok(info.decor.items.length>=3);assert.ok(info.decor.items.some(b=>b.car));assert.equal(info.gardens.length,2);assert.ok(info.parking.length>0);assert.ok(info.decor.items.some(b=>b.ground==='green'));assert.ok(!info.decor.items.some(b=>b.key==='motorway-lamp-single'));assert.equal(await page.locator('#position option[value="service"]').isDisabled(),info.zones.length<2);
  await page.selectOption('#position','fuel');
  await page.waitForFunction(()=>{try{return JSON.parse(document.getElementById('details').textContent).position==='fuel';}catch(e){return false;}},{},{timeout:30000});
  assert.equal(await roadside.evaluate(()=>{prepareRoadFrame();return racing(0);}),true,'Roadside RC render '+type);
- for(const position of type.startsWith('fuel-service-')?['fuel','service']:['fuel']){
+ for(const repair of type.startsWith('fuel-service-')?[false,true]:[type==='service-only']){const position='fuel';
   await page.selectOption('#position',position);
   await page.waitForFunction(p=>JSON.parse(document.getElementById('details').textContent).position===p,position);
   const pose=await roadside.evaluate(()=>CrimeRushRoadsideLive.snapshot());
   console.log('Roadside interaction pose',type,position,JSON.stringify(pose));
   assert.ok(pose?.context.firstButton,JSON.stringify(pose));
-  const repair=type==='service-only'||position==='service';
+
   assert.ok(pose.context.actions.some(a=>a.id===(repair?'repair':'refuel')&&a.enabled));
   // Scroll the actual parent document, not the non-scrollable embedded Drive.
   const scene=page.locator('#scene');
@@ -56,8 +56,10 @@ for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-bi
   await prompt.click();
   await roadside.locator('#roadsideDialog').waitFor({state:'visible'});
   assert.equal(await roadside.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),true);
+  for(const name of ['ЗАПРАВКА','АВТОСЕРВИС','МАГАЗИН'])assert.equal(await roadside.getByRole('button',{name,exact:true}).count(),1);
+  const unavailable=type==='service-only'?['ЗАПРАВКА','МАГАЗИН']:type.startsWith('fuel-service-')?[]:['АВТОСЕРВИС'];for(const name of unavailable){const resources=await roadside.evaluate(()=>[CrimeRushFuel.get(),CrimeRushVehicleCondition.get()]);await roadside.getByRole('button',{name,exact:true}).click();assert.ok((await roadside.locator('#roadsideActions').innerText()).includes('отсутствует'));assert.equal(await roadside.locator('#roadsideAmount').count(),0);assert.deepEqual(await roadside.evaluate(()=>[CrimeRushFuel.get(),CrimeRushVehicleCondition.get()]),resources);await roadside.getByRole('button',{name:'Назад',exact:true}).click();}
   const before=await roadside.evaluate(repair=>{if(repair){CrimeRushVehicleCondition.set(3);return CrimeRushVehicleCondition.get();}CrimeRushFuel.reset();CrimeRushFuel.tick(100,0);return CrimeRushFuel.get();},repair);
-  await roadside.getByRole('button',{name:repair?'СЕРВИС':'ЗАПРАВКА',exact:true}).click();
+  await roadside.getByRole('button',{name:repair?'АВТОСЕРВИС':'ЗАПРАВКА',exact:true}).click();
   await roadside.locator('#roadsideAmount').waitFor({state:'visible'});
   await roadside.locator('#roadsideAmount').evaluate((el,n)=>{el.value=String(n);el.dispatchEvent(new Event('input',{bubbles:true}));},repair?.5:2);
   await roadside.getByRole('button',{name:repair?'Починить':'Заправить',exact:true}).click();
