@@ -103,3 +103,5 @@ Any tracked-file deletion or rename triggers full browser/release CI even in a d
 
 ## 5E.6C.2 polish
 Native HD v3 removes the UV diagnostic UI and generated test texture path. Internal texture coordinates retained. One fuel zone at first pump; second zone beyond canopy (shop-only where no garage). Central stencils reduced to 40% of prior dimensions. Shop foundation exactly 5% of pump island height; pylon has independent full-height foundation, moved further before entry, outside carriageway. Candidate clip bleed addresses raster seams; visual proof pending. Shoulder color blends across taper. Approved asset bytes untouched. Separate approved repair/fuel sprites, red stripe alignment and expanded decor still pending.
+
+Owner correction: native RC fuel-only complexes have exactly one stop zone (refuel/shop); no second shop-only zone, no corresponding marking or editor destination. Combined complexes retain separate repair stop beyond canopy; service-only retains its single repair stop. Non-native historical fallback remains unchanged pending migration.
