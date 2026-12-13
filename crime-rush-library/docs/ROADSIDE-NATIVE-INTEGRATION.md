@@ -48,3 +48,6 @@ After native integration, replace calibration-first default with drive-first tes
 6. Full CI: Unit, Catalog, Browser/Release, exact post-merge MAIN; owner visual approval of all five configurations; physical iOS/Android and 360-second mission runs before Stable. Assert no road canisters or repair kits, no old station render, medkit behavior unchanged, no duplicate generation, context and collision use same layout, no blocked ingress/egress, real service changes resource only when valid. No test weakening.
 
 This contract is planning only. No runtime switch, asset deletion, visual acceptance or release is implied by its addition.
+
+## Implementation checkpoint — 5E.9A / extraction
+Owner approved implementation. Site discovery, signs, access and reservation extracted into ENGINE `engine/roadside/sites.js`. Primary environment, interaction and reset callers use the new API. Old pickup files are transitional inert adapters pending complete caller audit. Core loop and renderer no longer collect or render canisters/repair kits. Medkits unchanged. Native default, authoritative live geometry/collision and new territory/LAB remain pending; this intermediate branch is not a release candidate because ordinary gameplay replenishment is not yet fully integrated. CI pending.

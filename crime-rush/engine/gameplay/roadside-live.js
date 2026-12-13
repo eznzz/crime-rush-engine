@@ -12,7 +12,7 @@ if(lab){
  document.head.append(style);
 }
 function sample(){if(!window.CrimeRushDrivingLab?.active()||(!lab&&!window.CrimeRushMissionBridge?.nativeVehicle()))return null;const pp=playerTrafficPosition(),z=pp.z,p=project(z),world=distance+z,g=routeRoadGeometry(world),lane=window.CrimeRushDrivingLab.physicalPlayerLane?.(z)??(W/2+x*450-p.center)/p.half,E=CrimeRushEnvironment,A=CrimeRushMotorwayAssets;
-let L=lab?E.roadsideSelectedLayout():null;if(!L&&!lab){const fuel=window.CrimeRushFuelPickups?.accessAt(world,1),rest=E.routeAt(world)==='motorway'?A.accessAt(world,1,E.seed()):null,site=fuel||(rest?.asset==='motorway-service-area'?rest:null);if(site)L=S.layout({...site,complexType:S.chooseType(site,E.routeAt(site.world),E.seed())});}if(!L)return null;
+let L=lab?E.roadsideSelectedLayout():null;if(!L&&!lab){const fuel=window.CrimeRushRoadsideSites?.accessAt(world,1),rest=E.routeAt(world)==='motorway'?A.accessAt(world,1,E.seed()):null,site=fuel||(rest?.asset==='motorway-service-area'?rest:null);if(site)L=S.layout({...site,complexType:S.chooseType(site,E.routeAt(site.world),E.seed())});}if(!L)return null;
 const pose=lab?window.CrimeRushDrivingLab.roadsidePose?.():null;const state=pose??{world,offset:lane-g.outer,speed:CrimeRushSpeed.toDisplaySpeed(driveVelocity),halfLength:S.rules.vehicleHalfLength,halfWidth:S.rules.vehicleHalfWidth};const context=S.context(L,state);return {L,...state,context};}
 const valid=v=>!!v?.context.firstButton&&(lab||(!gameOver&&!paused))&&!window.CrimeRushOrientation?.blocked()&&!document.getElementById('settingsDialog')?.open;
 function limit(){const v=sample();return v?.context.active?S.rules.speedLimit:Infinity;}
