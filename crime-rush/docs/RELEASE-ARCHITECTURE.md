@@ -101,3 +101,7 @@ Verified HEAD 2eb41763 passed Unit, Catalog and full Browser/Release, including 
 ## E.8 — Compatibility module retirement evidence
 
 HEAD d8f545b9 passed all mandatory CI, including canonical renderer behavior tests. Historical Garage now dynamically loads the canonical Renderer, removing its remaining R13 file dependency. Schema 7 reports resolved consumers and literal review leads for four compatibility copies (wheel, ZIP, Garage and Renderer), separating resolved targets from ambiguous frozen references. No physical deletion until these results and dynamic consumers have been reviewed. Raw historical URLs remain supported in this checkpoint. Fresh full CI required.
+
+## E.9 — Physical retirement of four duplicate implementations
+
+HEAD 2bc05c28 passed full CI. Schema 7 identified active Mission imports of historical wheels and renderer, plus test imports in vehicle-lab-r13-browser and simple-traffic and historical Garage test fixtures. These consumers now use canonical paths. Removed four active ENGINE copies: R11 side-wheels, ZIP, Garage Preview and R13 drive-preview. Frozen final-games snapshot contains its own copies and remains unchanged. Browser global aliases remain, but old raw active ENGINE script URLs are retired; stale cached HTML must reload. R11 calibration, render and other adapters remain pending independent audit. Schema 8 gates resolved references to retired modules and active runtime literals. Full fresh CI required before acceptance.

@@ -104,36 +104,23 @@ console.log('Historical LAB routes and shared workspace contract OK');
  assert.equal(typeof context.CrimeRushVehicleZip.pack,'function');
 }
 
-// Shared helpers have canonical entry points. Keep historical browser implementations byte-identical until all external consumers are retired.
-for(const [old,current] of [['t1-r11/side-wheels.js','side-wheels.js'],['t1-r11/zip.js','vehicle-zip.js']]){
- assert.equal(read('crime-rush/engine/vehicles/'+old),read('crime-rush/engine/vehicles/'+current),'Compatibility copy drift: '+old);
+// Retired implementation copies must not reappear in the active ENGINE.
+const retiredVehicleModules=['t1-r11/side-wheels.js','t1-r11/zip.js','t1-r11/garage-preview.js','t1-r13/drive-preview.js'];
+for(const name of retiredVehicleModules){
+ assert.ok(!fs.existsSync(path.join(root,'crime-rush/engine/vehicles',name)),name);
+ assert.ok(fs.existsSync(path.join(root,'final-games/stance-rush/crime-rush/engine/vehicles',name)),'Frozen copy missing: '+name);
 }
-for(const file of ['modules/drive/index.html','scene-lab/index.html','vehicle-lab/index.html']){
+for(const file of ['modules/drive/index.html','scene-lab/index.html','vehicle-lab/index.html','mission.html']){
  const source=read('crime-rush/'+file);
  assert.match(source,/engine\/vehicles\/side-wheels\.js/,file);
- assert.doesNotMatch(source,/t1-r11\/side-wheels\.js/,file);
+ assert.match(source,/engine\/vehicles\/renderer\.js/,file);
+ for(const name of retiredVehicleModules)assert.ok(!source.includes(name),file+' -> '+name);
 }
 assert.match(read('crime-rush/vehicle-lab/index.html'),/engine\/vehicles\/vehicle-zip\.js/);
-
-// Native Garage uses neutral entry points; the historical script remains available.
 assert.match(read('crime-rush/modules/garage/index.html'),/engine\/vehicles\/garage-preview\.js/);
 assert.match(read('crime-rush/engine/vehicles/garage-preview.js'),/\['side-wheels\.js','CrimeRushSideWheels'\]/);
-assert.doesNotMatch(read('crime-rush/engine/vehicles/garage-preview.js'),/t1-r11\//);
-
-// Canonical renderer and historical entry point must differ only in relative CommonJS imports.
-{
- const old=read('crime-rush/engine/vehicles/t1-r13/drive-preview.js');
- const canonical=read('crime-rush/engine/vehicles/renderer.js');
- assert.equal(canonical,old.replace("require('../../../../crime-rush-library/vehicles/catalog.js')","require('../../../crime-rush-library/vehicles/catalog.js')").replace(/require\('\.\.\/([a-z][a-z-]+\.js)'\)/g,"require('./$1')"));
- for(const file of ['modules/drive/index.html','scene-lab/index.html','vehicle-lab/index.html']){
-  const source=read('crime-rush/'+file);assert.match(source,/engine\/vehicles\/renderer\.js/,file);assert.doesNotMatch(source,/t1-r13\/drive-preview\.js/,file);
- }
- const context=vm.createContext({}); // Runtime behavior remains covered by the native browser suites.
- assert.match(canonical,/root\.CrimeRushVehicleRenderer=api;root\.CrimeRushT1R13Drive=api;/);
- const R=require('../engine/vehicles/renderer.js'),L=require('../engine/vehicles/t1-r13/drive-preview.js');
- assert.deepEqual(Object.keys(R).sort(),Object.keys(L).sort());assert.equal(typeof R.createInstance,'function');
-}
-
-// Compatibility Garage must not dynamically load a second native renderer.
-assert.match(read('crime-rush/engine/vehicles/t1-r11/garage-preview.js'),/\['renderer\.js','CrimeRushVehicleRenderer'\]/);
-assert.doesNotMatch(read('crime-rush/engine/vehicles/t1-r11/garage-preview.js'),/t1-r13\/drive-preview\.js/);
+assert.match(read('crime-rush/engine/vehicles/garage-preview.js'),/\['renderer\.js','CrimeRushVehicleRenderer'\]/);
+const canonicalRenderer=read('crime-rush/engine/vehicles/renderer.js');
+assert.match(canonicalRenderer,/root\.CrimeRushVehicleRenderer=api;root\.CrimeRushT1R13Drive=api;/);
+assert.equal(typeof require('../engine/vehicles/renderer.js').createInstance,'function');
+console.log('Four historical implementation copies retired; canonical entry points and frozen copies verified');
