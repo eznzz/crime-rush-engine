@@ -100,6 +100,17 @@ def build():
         fragments = [n for n, line in enumerate(source.splitlines(), 1) if identity_fragments.search(line)]
         if exact or fragments:
             identity_paths.append({"source": src, "kind": kind, "exact_lines": exact, "fragment_lines": fragments})
+    # Inventory all typed model identities and old type/standard consumers.
+    typed_id_review = []
+    typed_id_pattern = re.compile(r"(?<![\w-])(?:t[1-6]|trfc)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\w-])")
+    type_contract_pattern = re.compile(r"""typeProfiles|typeVersion|acceptsPassportEnvelope|vehicle-lab-standard|T1-SG-1\.8|["'](?:t[1-6]|trfc)["']""")
+    for src, kind, source in sources + [(rel(LIB/"manifest.js"), "runtime-or-lab", (LIB/"manifest.js").read_text(encoding="utf-8"))]:
+        if kind == "frozen-consumer":
+            continue
+        hits = sorted(set(typed_id_pattern.findall(source)))
+        contract = [n for n, line in enumerate(source.splitlines(), 1) if type_contract_pattern.search(line)]
+        if hits or contract:
+            typed_id_review.append({"source": src, "kind": kind, "ids": hits, "type_contract_lines": contract})
     byname=collections.Counter(p.name for p in assets)
     rows=[]
     hashes=collections.defaultdict(list)
@@ -304,7 +315,7 @@ def build():
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
                 dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
-    return {"schema":10,"vehicle_identity_path_review":identity_paths,"legacy_vehicle_dependencies":legacy_vehicle_dependencies,"retired_lab_editors":retired_lab_editors,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+    return {"schema":10,"vehicle_identity_path_review":identity_paths,"typed_id_review":typed_id_review,"legacy_vehicle_dependencies":legacy_vehicle_dependencies,"retired_lab_editors":retired_lab_editors,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)
