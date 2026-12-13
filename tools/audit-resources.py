@@ -17,6 +17,59 @@ def rel(p):
     return p.relative_to(ROOT).as_posix()
 def files(base):
     return sorted(p for p in base.rglob("*") if p.is_file() and not any(x in {".git", "node_modules", "__pycache__", "dist"} for x in p.relative_to(base).parts))
+
+LEGACY_VEHICLE_PREFIX = "crime-rush/engine/vehicles/"
+LEGACY_VEHICLE_APIS = {
+    "t1-r11/adapter.js": "CrimeRushT1R11",
+    "t1-r11/calibration.js": "T1Calibration",
+    "t1-r11/drive-preview.js": "CrimeRushT1DrivePreview",
+    "t1-r11/render.js": "T1CalibratedRenderer",
+    "t1-r12/review.js": "CrimeRushT1R12Review",
+}
+
+
+def review_legacy_vehicle_dependencies(sources, import_edges, root):
+    """Separate exact path/API evidence from ambiguous directory markers."""
+    candidates = {LEGACY_VEHICLE_PREFIX + name for name in LEGACY_VEHICLE_APIS}
+    report = {}
+    patterns = {}
+    for name, api in LEGACY_VEHICLE_APIS.items():
+        target = LEGACY_VEHICLE_PREFIX + name
+        patterns[target] = re.compile(re.escape(name) + r"(?![\w.-])|(?<![\w$])" + re.escape(api) + r"(?![\w$])")
+        report[target] = {"exists": (root/target).is_file(), "api": api,
+                          "resolved_consumers": [edge for edge in import_edges if edge["target"] == target],
+                          "internal": [], "external": [], "frozen": [], "negative_tests": []}
+    directory_review = []
+    for src, kind, source in sources:
+        if kind == "documentation":
+            continue
+        for number, line in enumerate(source.splitlines(), 1):
+            normalized = line.replace(r"\/", "/")
+            markers = sorted(set(re.findall(r"t1-r(?:11|12)?\b", normalized, re.I)))
+            if markers:
+                directory_review.append({"source": src, "kind": kind, "line": number, "markers": markers})
+            for target, pattern in patterns.items():
+                matches = sorted(set(pattern.findall(normalized)))
+                if not matches:
+                    continue
+                scope = "internal" if src in candidates else "frozen" if kind == "frozen-consumer" else "external"
+                # The existing architecture assertion expressly prohibits this API.
+                if (src == "crime-rush/tests/architecture.test.cjs"
+                        and matches == ["CrimeRushT1DrivePreview"]
+                        and "assert.doesNotMatch(s,/CrimeRushT1DrivePreview|CrimeRushT1R13Drive/)" in line):
+                    scope = "negative_tests"
+                report[target][scope].append({"source": src, "kind": kind, "line": number, "matches": matches})
+    errors = []
+    for target, row in report.items():
+        if not row["exists"]:
+            for edge in row["resolved_consumers"]:
+                errors.append({"path": target, "source": edge["source"], "reason": "retired legacy resolved import"})
+            for hit in row["external"] + row["internal"]:
+                errors.append({"path": target, "source": hit["source"], "line": hit["line"], "reason": "retired legacy path or API"})
+    return {"modules": report, "directory_marker_review": directory_review,
+            "policy": "Exact evidence and directory markers require review; absence of matches is not proof against arbitrary dynamic URLs."}, errors
+
+
 def build():
     library = files(LIB)
     assets = [p for p in library if p.suffix.lower() in VISUAL]
@@ -223,6 +276,10 @@ def build():
                 continue
             if relative in source or (src.startswith("crime-rush/vehicle-lab/") and re.search(r"""['"](?:\./)?""" + re.escape(basename) + r"""(?:[?#][^'"]*)?['"]""", source)):
                 module_retirement_errors.append({"path": target, "source": src, "reason": "retired editor literal"})
+    legacy_vehicle_dependencies, legacy_vehicle_errors = review_legacy_vehicle_dependencies(
+        sources + [(rel(LIB/"manifest.js"), "runtime-or-lab", (LIB/"manifest.js").read_text(encoding="utf-8"))],
+        import_edges, ROOT)
+    module_retirement_errors.extend(legacy_vehicle_errors)
     dynamic_sites = []
     for src, kind, source in sources:
         if kind not in {"runtime-or-lab", "frozen-consumer", "tooling"}:
@@ -230,7 +287,7 @@ def build():
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
                 dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
-    return {"schema":10,"retired_lab_editors":retired_lab_editors,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+    return {"schema":10,"legacy_vehicle_dependencies":legacy_vehicle_dependencies,"retired_lab_editors":retired_lab_editors,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)
