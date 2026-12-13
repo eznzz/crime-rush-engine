@@ -18,4 +18,26 @@ await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/mod
 await page.waitForFunction(()=>window.CrimeRushDrivingLab?.mission?.()&&document.querySelector('#failrunLoading')?.hidden,{},{timeout:120000});
 await page.evaluate(()=>{paused=true;driveVelocity=CrimeRushSpeed.toPhysicsSpeed(20);CrimeRushFuel.tick(100000,115);keys.ArrowUp=true;paused=false;});
 await page.waitForFunction(()=>gameOver&&driveVelocity===0,{},{timeout:20000});assert.equal(await page.evaluate(()=>CrimeRushFuel.empty()),true);assert.deepEqual(renderErrors,[],'Beta fuel exhaustion rendering errors');console.log('Beta garage/departure, six rendered environments, gameplay and success/failure paths OK');
+await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/scene-lab/roadside/');
+await page.waitForFunction(()=>!document.querySelector('#controls').disabled&&document.getElementById('status').textContent.includes('Готово'),{},{timeout:180000});
+assert.equal(await page.locator('#surface').inputValue(),'candidate');
+assert.equal(await page.locator('#surface option[value="art"]').count(),0);
+const roadside=page.frames().find(f=>f.url().includes('roadsideScene=1'));assert.ok(roadside);
+const readRoadside=()=>page.evaluate(()=>JSON.parse(document.getElementById('details').textContent));
+for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-big','service-only']){
+ await page.selectOption('#type',type);
+ await page.waitForFunction(type=>{try{return JSON.parse(document.getElementById('details').textContent).configuration===type&&!document.getElementById('status').textContent.includes('Ошибка');}catch(e){return false;}},type,{timeout:30000});
+ const info=await readRoadside();const expected=type==='service-only'?0:type.endsWith('big')?2:1;
+ assert.equal(info.station?.islands.length??0,expected);assert.equal(info.station?.bollards.length??0,expected*4);
+ assert.equal(info.station?.pumps.length??0,expected*2);
+ await page.selectOption('#position','fuel');
+ await page.waitForFunction(()=>{try{return JSON.parse(document.getElementById('details').textContent).position==='fuel';}catch(e){return false;}},{},{timeout:30000});
+ assert.equal(await roadside.evaluate(()=>{prepareRoadFrame();return racing(0);}),true,'Roadside RC render '+type);
+}
+await page.selectOption('#type','fuel-service-big');await page.selectOption('#position','approach');await page.fill('#distance','1000');await page.click('#apply');
+await roadside.waitForFunction(()=>Object.entries(CrimeRushRoadsideCore.status()).some(([k,v])=>k.endsWith('/price-pylon.webp')&&v==='loaded'),{},{timeout:30000});
+assert.equal(await roadside.evaluate(()=>{prepareRoadFrame();return racing(0);}),true);
+assert.deepEqual(renderErrors,[],'Roadside RC rendering errors');
+console.log('Native Roadside RC: five configurations, island/post counts, actual render, pylon texture OK');
+
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

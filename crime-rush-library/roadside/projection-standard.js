@@ -12,7 +12,7 @@ function plan(L){
   for(const b of station.pumps)objects.push(box(b.id,b.world,b.offset,b.length,b.width,station.pumpHeight,station.foundationHeight));
   for(const b of station.bollards)objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height,station.foundationHeight));
   const b=L.buildings.shop;objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height));
-  objects.push(box('pylon',L.site.start-65,.75,12,.20,250));
+  objects.push(box('pylon',L.site.start-65,L.release?1.05:.75,12,.20,250));
  }
  if(c.hasService){const b=L.buildings.garage;objects.push(box(b.id,b.world,b.offset,b.length,b.width,b.height));}
  return Object.freeze({configuration:c,objects:Object.freeze(objects),zones:L.zones,parking:L.parking,site:L.site});
