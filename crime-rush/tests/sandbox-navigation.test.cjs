@@ -5,6 +5,6 @@ assert.ok(entries.some(e=>e.href==='../vehicle-lab/'));assert.ok(!entries.some(e
 
 assert.ok(!read('crime-rush/sandbox/index.html').includes('Vehicle Lab Standard ·'));assert.match(read('crime-rush/sandbox/index.html'),/Игровые модули/);
 
-assert.match(read("crime-rush/sandbox/index.html"),/href="\.\.\/scene-lab\/roadside\/" aria-label="ROADSIDE HD 2\.0"/);assert.ok(!read("crime-rush/sandbox/index.html").includes("../roadside-preview/core.html"));assert.ok(fs.existsSync(path.join(root,"crime-rush/scene-lab/roadside/index.html")));
+assert.match(read("crime-rush/sandbox/index.html"),/href="\.\.\/scene-lab\/roadside\/" aria-label="ROADSIDE EXPERIENCE"/);assert.ok(!read("crime-rush/sandbox/index.html").includes("../roadside-preview/core.html"));assert.ok(fs.existsSync(path.join(root,"crime-rush/scene-lab/roadside/index.html")));
 
 assert.ok(!fs.existsSync(path.join(root,"crime-rush/roadside-preview")),"obsolete standalone Roadside preview must not be shipped");
