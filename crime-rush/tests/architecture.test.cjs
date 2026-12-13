@@ -21,3 +21,24 @@ const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.te
  for(const id of ['constructor','__proto__','toString','unknown-vehicle']){assert.equal(registry.canonicalId(id),id);assert.equal(registry.resolveCalibration(id),null);}
  console.log('Native catalog dynamic resource and compatibility contracts OK');
 }
+
+// Resolve Roadside texture roles through the renderer's public contract.
+{
+ const core=require('../../crime-rush-library/roadside/core-renderer.js');
+ assert.ok(core.isActivePack(core.assetPacks.active));
+ assert.ok(!core.isActivePack(core.assetPacks.compatibility));
+ assert.ok(!core.isActivePack('unknown-pack'));
+ const lib=path.join(root,'crime-rush-library'),manifest=new Set(ctx.CrimeRushResourceManifest);
+ let checked=0;
+ for(const shopType of ['small','big'])for(const id of ['canopy','pylon','pump-1','support-1','shop-'+shopType,'garage'])for(const face of ['road','outer','near','far','roof','underside']){
+  const file=core.candidateFileFor({id},face,{configuration:{shopType}});
+  if(file===null)continue;
+  const resolved=path.resolve(lib,'roadside','hd-v2',file),relative=path.relative(lib,resolved).split(path.sep).join('/');
+  assert.ok(resolved.startsWith(lib+path.sep),file);
+  assert.ok(fs.statSync(resolved).isFile(),file);
+  assert.ok(manifest.has(relative),'Unregistered Roadside texture: '+relative);
+  checked++;
+ }
+ assert.ok(checked>=40,'Roadside texture coverage unexpectedly reduced');
+ console.log('Roadside active texture resolution OK: '+checked+' role mappings');
+}
