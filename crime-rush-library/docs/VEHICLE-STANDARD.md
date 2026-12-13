@@ -4,7 +4,7 @@ The only current procedural vehicle production standard is Vehicle Lab Standard 
 
 ## Resource families
 
-- **Vehicle Lab:** procedural vehicles, independent runtime instances, one permanent model ID. T1 v1 is the first enabled type; T2/T3 are reserved, not implemented. See [T1 standard](VEHICLE-T1-STANDARD.md).
+- **Vehicle Lab:** procedural vehicles, independent runtime instances, one permanent model ID. T1 v1 is the enabled baseline; T2–T6 and TRFC have calibration-enabled profiles and catalog-controlled test capabilities, not production approval. See [T1 standard](VEHICLE-T1-STANDARD.md).
 - **Legacy:** existing precomposed sprite vehicles, traffic and the five STANCE RUSH character pairs. Compatibility only; do not convert these assets to VLS or apply their old nominal angle set to T1. Preserve the approved images, camera, ground anchor, wheel appearance and existing lookup/mirroring behavior. Existing five-frame sets and other catalogued nominal-angle sets remain supported. Resources are in `../assets/sprites/vehicles/`.
 
 ## Current Vehicle Lab contract
@@ -17,8 +17,8 @@ Machine-readable contract: [vehicle-lab-standard.json](../vehicles/standards/veh
 
 ## Directory policy
 
-All human-readable resource standards are in `docs/`. Machine-readable profiles stay in `vehicles/standards/`; physical parameters in `vehicles/physics/`; current models in `vehicles/<type>/<id>/`. Historical specifications, discarded implementations and revisions belong in Git history, not in the current library or release archives.
+All human-readable resource standards are in `docs/`. Machine-readable profiles stay in `vehicles/standards/`; physical parameters in `vehicles/physics/`; current native models in `vehicles/models/<stable-name>/`, independent of model type. Historical specifications, discarded implementations and revisions belong in Git history, not in the current library or release archives.
 
 ## Staged fleet expansion
 
-T1 Niva, T3 Shestroyka, T5 M-universal, T6 Zazik and TRFC Bychok are calibration-only candidates. Each uses its canonical type/id directory, five original WebP frames, a model passport and Git blob artwork pins. T6 has a draft machine profile. Donor wheel/plate values are provisional, not approved geometry. Missing arch and optical masks must be calibrated independently before enabling gameplay or traffic. Lab loading is permitted independently of gameplay capability flags. Do not copy donor mask polygons as certified geometry.
+T1 Niva, T3 Shestroyka, T5 M-universal, T6 Zazik and TRFC Bychok remain calibration-draft candidates with catalog-controlled test integration. Each uses its canonical model directory, five original WebP frames, a model passport and Git blob artwork pins. T6 has a calibration-enabled machine profile; production integration is not approved. Donor wheel/plate values are provisional, not approved geometry. Missing arch and optical masks require independent calibration and owner acceptance before production approval. Lab loading is permitted independently of gameplay capability flags. Do not copy donor mask polygons as certified geometry.

@@ -4,7 +4,7 @@
 
 **ENGINE 2.0 RC — не Stable.** Последний наблюдавшийся MAIN: `310c4106f363d7503d5140594b2f611fe3b2f417` (PR [#318](https://github.com/eznzz/crime-rush-engine/pull/318), Roadside 5E.28). Все три обязательные pre-merge проверки #318 прошли: [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606280), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606340), [Browser & Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49113606295). Отдельная проверка точного post-merge MAIN и публикация Pages не подтверждены этим срезом. VERSION: ENGINE alpha.32, LIBRARY alpha.29; релизный тег не создан.
 
-Владелец утвердил этап **2.16 — Release Architecture & Cleanup**. ENGINE 2.0 RC (not Stable). Draft [PR #319](https://github.com/eznzz/crime-rush-engine/pull/319), base MAIN `310c4106f363d7503d5140594b2f611fe3b2f417`. Полная контрольная точка `7722a57c` (расширенный аудит E.13C): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156255101), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156255069), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156255134). Реализация удаления E.13C требует собственного полного CI. VERSION unchanged: ENGINE alpha.32, LIBRARY alpha.29. Stable, публикация и ручная приёмка отдельно.
+Владелец утвердил этап **2.16 — Release Architecture & Cleanup**. ENGINE 2.0 RC (not Stable). Draft [PR #319](https://github.com/eznzz/crime-rush-engine/pull/319), base MAIN `310c4106f363d7503d5140594b2f611fe3b2f417`. Полная контрольная точка `f3f29c9c` (E.13C): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790860), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790931), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790852). E.14/F требует собственного полного CI. VERSION unchanged: ENGINE alpha.32, LIBRARY alpha.29. Stable, публикация и ручная приёмка отдельно.
 
 ### Активная архитектура Roadside — 2.13 C / 5E.28
 
@@ -23,7 +23,7 @@
 
 - Канонические `engine/vehicles/renderer.js` и `runtime.js`; нейтральные `vehicle-lab/vehicle-workspace.js`, `vehicle-lab/vehicle-editor.js` и `scene-lab/driving/vehicle-editor.js`. Совместимые глобальные aliases и локальные данные сохраняются.
 - TRFC профиль содержит все девять моделей: Пазик и Бычок 2×, остальные 1×; полицейский маячок сохранён. T6 отражает доступность калибровки и тестовой интеграции, production approval не включён.
-- E.13B отключает по три R11 script imports в Mission и Scene LAB; дорожный Renderer и Driving LAB используют CrimeRushVehicleRenderer вместо исторических preview API. Тест выезда проверяет обе оси всех 12 индивидуальных Mission паспортов. E.13C удаляет пять отключённых реализаций R11/R12; новый CI ещё не подтверждён.
+- E.13B отключает по три R11 script imports в Mission и Scene LAB; дорожный Renderer и Driving LAB используют CrimeRushVehicleRenderer вместо исторических preview API. Тест выезда проверяет обе оси всех 12 индивидуальных Mission паспортов. E.13C удалил пять отключённых реализаций R11/R12; полный CI PASS. E.14 переводит внутренние Runtime, Workspace, Vehicle Editor и Driving LAB на канонические API, сохраняя экспортируемые aliases и локальные данные.
 
 ### 2.16 — этапы и оставшиеся gates
 
@@ -33,15 +33,15 @@
 | B | Cleanup | 179 ресурсных и 14 программных файлов удалены; оригиналы и frozen защищены |
 | C | Единый транспорт | 21/21 canonical storage, VLS, 12 personal / 9 traffic; TRFC 9/9 и T6 согласованы; индивидуальная визуальная приёмка отдельно |
 | D | Постоянные имена | Canonical models, Roadside assets, renderer.js; E.12 нейтральные имена активных LAB редакторов внедрены; старые ID, локальные ключи и API совместимости сохраняются |
-| E | Legacy | E.13C удаление пяти R11/R12 реализовано; полный CI нового кандидата открыт |
-| F | Документация | CURRENT/ROADMAP обновлены этим срезом; README и стандарты требуют финальной сверки |
+| E | Legacy | E.13C PASS; E.14 канонические внутренние API реализованы, новый CI открыт |
+| F | Документация | CURRENT/ROADMAP, README, Release Architecture, Vehicle Standard и LAB Standard обновлены; остальные стандарты требуют итоговой сверки |
 | G | Автономные сборки | ENGINE/LIBRARY/SOURCES CRC, SHA256, состав и manifest PASS; extracted ENGINE и LIBRARY browser smoke PASS на предыдущих проверках; frozen builder неизменен |
-| H | Финальная приёмка | Полный CI 7722a57c PASS; удаление E.13C требует fresh CI; физические устройства, 360 секунд, owner visual, exact MAIN/Pages открыты |
+| H | Финальная приёмка | Полный CI f3f29c9c PASS; E.14/F требует fresh CI; физические устройства, 360 секунд, owner visual, exact MAIN/Pages открыты |
 
 ### Пять оставшихся пакетов до завершения 2.16
 
-1. **E.13C — Final Legacy Cleanup.** Реализация удаления пяти отключённых модулей выполнена после зелёного CI расширенного аудита. Gate: полный CI нового кандидата, отсутствие запрещённых ссылок и сохранность frozen-копий.
-2. **E.14 — Final Architecture Unification.** Перевести оставшиеся внутренние обращения на канонические API, сверить LAB с Vehicle Renderer/Runtime, устранить подтверждённые дубликаты без изменения поведения. Сохранить необходимые aliases, ID, форматы и IndexedDB. HD v1/v2, остаточные pickups и прочие ресурсы — отдельная проверка заменяемости; не удалять ради счётчика.
+1. **E.13C — Final Legacy Cleanup.** Закрыт: пять отключённых модулей удалены, полный CI f3f29c9c PASS, frozen-копии защищены.
+2. **E.14 — Final Architecture Unification.** Канонические внутренние обращения Runtime, Workspace и двух редакторов реализованы; требуется полный CI и окончательная проверка остальных потребителей. Сохранить необходимые aliases, ID, форматы и IndexedDB. HD v1/v2, остаточные pickups и прочие ресурсы — отдельная проверка заменяемости; не удалять ради счётчика.
 3. **F — Documentation Finalization.** Сверить CURRENT, ROADMAP, README, RELEASE-ARCHITECTURE, транспортные стандарты и LAB-документацию с фактическим кодом и проверенными результатами. Не выдавать calibration-draft за production.
 4. **G/H — Full Release Regression.** Полный CI точного кандидата, аудит оригинальных байтов и frozen-деревьев, проверка ZIP CRC/SHA256/состава, автономный запуск извлечённых ENGINE и LIBRARY, сохранность 32 ZIP SOURCES. Не сокращать обязательное покрытие.
 5. **H — Final Acceptance.** Явная приёмка владельца, физические iOS/Android, полные ручные 360-секундные миссии и Roadside-сценарии. После разрешения на merge — проверка точного MAIN и Pages. Stable, тег и публикация только после выполнения соответствующих gates и отдельного согласования.

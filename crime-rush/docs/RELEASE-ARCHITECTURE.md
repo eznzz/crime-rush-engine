@@ -2,6 +2,12 @@
 
 Status: RC. Baseline MAIN `310c4106f363d7503d5140594b2f611fe3b2f417` (5E.28 merged). Owner approved the cleanup direction; publication and Stable remain separate gates.
 
+## Active checkpoint — E.14 / F
+
+E.13C `f3f29c9c`: full [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790860), [Catalog / Schema 10](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790931) and [Browser / Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49156790852) PASS. 179 transition resource files and 14 disconnected program files retired. All 21 native models and 32 active Roadside textures use canonical storage. Five R11/R12 implementations removed; historical HTML redirects, catalog metadata and frozen copies remain. Schema 10 protects against reintroduction and exact dependency regressions.
+
+E.14 internal Runtime, Vehicle Workspace, Vehicle Editor and Driving LAB now consume canonical Renderer/Workspace/VehicleZip exports. Public aliases remain identical at their owners; existing IDs, IndexedDB and import formats remain unchanged. No production approval is inferred from test capabilities. HD v1/v2, remaining pickups and shared/frozen resources require independent consumer proof. New candidate requires full CI; local/physical acceptance and exact MAIN/Pages remain open. Earlier checkpoints below are historical.
+
 ## A — Resource inventory
 
 Baseline tree: 708 library files, 562 visual files, 98,140,045 bytes of library content (Git tree size), 21 native vehicle passports, 32 ZIP source archives. Roadside historical packs: HD v1 10 files / 2,644,182 bytes; HD v2 18 / 2,089,204; HD v3 104 / 13,426,723. The prior manifest check found 616 resource paths, zero missing and one unlisted visual (failrun-garage-720p.webp). These are inventory counts, not proven unused assets. Exact duplicate example: HD v1/v2 fuel-support-hd.webp.

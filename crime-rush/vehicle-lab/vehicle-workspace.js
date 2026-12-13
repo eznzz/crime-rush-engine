@@ -1,6 +1,6 @@
 /* Vehicle Workspace: preserve existing local records and database identity. */
 (function(root){'use strict';
-const U=root.CrimeRushVehicleRegistry,R=root.CrimeRushVehicleRenderer??root.CrimeRushT1R13Drive,Z=root.CrimeRushVehicleZip??root.T1Zip,standard=U.typeProfiles.t1,ids=standard.views,lib=new URL('../../crime-rush-library/',location.href),copy=x=>JSON.parse(JSON.stringify(x)),filename=id=>'body-'+id+'.webp';
+const U=root.CrimeRushVehicleRegistry,R=root.CrimeRushVehicleRenderer,Z=root.CrimeRushVehicleZip,standard=U.typeProfiles.t1,ids=standard.views,lib=new URL('../../crime-rush-library/',location.href),copy=x=>JSON.parse(JSON.stringify(x)),filename=id=>'body-'+id+'.webp';
 const require=(ok,m)=>{if(!ok)throw Error(m);};
 async function sha(b){require(!!crypto.subtle,'Для проверки SHA-256 нужен HTTPS или localhost');return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('');}
 async function gitSha(b){const prefix=new TextEncoder().encode('blob '+b.length+'\0'),data=new Uint8Array(prefix.length+b.length);data.set(prefix);data.set(b,prefix.length);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',data)),n=>n.toString(16).padStart(2,'0')).join('');}

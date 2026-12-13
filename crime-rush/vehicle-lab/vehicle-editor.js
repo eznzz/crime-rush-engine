@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id),W=window.CrimeRushVehicleWorkspace??window.CrimeRushR13Workspace,U=CrimeRushVehicleRegistry,R=window.CrimeRushVehicleRenderer??window.CrimeRushT1R13Drive,S=CrimeRushWheelRuntime,ref=U.typeProfiles.t1.referenceId,clone=x=>JSON.parse(JSON.stringify(x));
+const $=id=>document.getElementById(id),W=window.CrimeRushVehicleWorkspace,U=CrimeRushVehicleRegistry,R=window.CrimeRushVehicleRenderer,S=CrimeRushWheelRuntime,ref=U.typeProfiles.t1.referenceId,clone=x=>JSON.parse(JSON.stringify(x));
 const suspension=CrimeRushSuspension.createPreview(U.typeProfiles.t1),bench=CrimeRushSuspensionDynamics.create(U.typeProfiles.t1);let trace=[];
 let record=null,active=null,working=null,locals=[],busy=false,initialized=false,speed=0,phase={F:0,R:0},last=0;
 const setOptions=(id,items,value)=>{$(id).replaceChildren(...items.map(([v,t])=>new Option(t,v)));if(value!==undefined)$(id).value=value;};

@@ -156,3 +156,15 @@ for(const file of ['mission.html','scene-lab/index.html']){
 for(const file of ['engine/renderer/renderer.js','modules/drive/driving-lab.js']){
  const s=read('crime-rush/'+file);assert.doesNotMatch(s,/CrimeRushT1DrivePreview|CrimeRushT1R13Drive/);assert.match(s,/CrimeRushVehicleRenderer/);
 }
+
+// E.14: internal consumers use canonical exports; public aliases remain at their owners.
+for(const [file,required] of [
+ ['engine/vehicles/runtime.js',['CrimeRushVehicleRenderer']],
+ ['vehicle-lab/vehicle-workspace.js',['CrimeRushVehicleRenderer','CrimeRushVehicleZip']],
+ ['vehicle-lab/vehicle-editor.js',['CrimeRushVehicleRenderer','CrimeRushVehicleWorkspace']],
+ ['scene-lab/driving/vehicle-editor.js',['CrimeRushVehicleRenderer']]
+]){
+ const source=read('crime-rush/'+file);
+ for(const name of required)assert.ok(source.includes(name),file+' missing '+name);
+ assert.doesNotMatch(source,/\?\?\s*(?:root|window|w)\.(?:CrimeRushT1R13Drive|CrimeRushR13Workspace|T1Zip)\b/,file);
+}
