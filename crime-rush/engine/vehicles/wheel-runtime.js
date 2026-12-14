@@ -147,12 +147,15 @@ const oval=(ctx,x,y,rx,ry,c)=>{if(rx<=0||ry<=0)return;ctx.beginPath();ctx.ellips
 function movingTread(ctx,l,y,b,r,rx,outward,phase,speed,style){
  if(b<2||r<3)return;
  const tau=Math.PI*2,velocity=Math.abs(speed||0),pitch=tau/(style==='T02'?32:36),shift=((phase%pitch)+pitch)%pitch;
- const point=(u,a)=>[l+b*u-outward*rx*Math.cos(a),y+r*Math.sin(a)];
+ // In end-on views keep strokes inside the band without a second clip:
+ // intersecting fractional antialiased clips changes pixels along straight edges.
+ const point=(u,a)=>rx<=.5?[l+Math.min(b-1,Math.max(1,b*u)),y+Math.max(-r+1,Math.min(r-1,r*Math.sin(a)))]:[l+b*u-outward*rx*Math.cos(a),y+r*Math.sin(a)];
  const trace=(u,a,v,z)=>{ctx.beginPath();ctx.moveTo(...point(u,a));ctx.lineTo(...point(v,z));ctx.stroke();};
- ctx.save();ctx.beginPath();ctx.moveTo(...point(0,-Math.PI/2));
+ ctx.save();
+ if(rx>.5){ctx.beginPath();ctx.moveTo(...point(0,-Math.PI/2));
  for(let i=1;i<=16;i++)ctx.lineTo(...point(0,-Math.PI/2+i*Math.PI/16));
  for(let i=16;i>=0;i--)ctx.lineTo(...point(1,-Math.PI/2+i*Math.PI/16));
- ctx.closePath();ctx.clip();
+ ctx.closePath();ctx.clip();}
  ctx.globalAlpha*=velocity>=30?.18:velocity>0?.36:.78;
  ctx.lineWidth=Math.max(.55,Math.min(1.3,b*.045));ctx.strokeStyle='#111416';
  // Circumferential grooves follow the same projected ellipse as the shoulder.
