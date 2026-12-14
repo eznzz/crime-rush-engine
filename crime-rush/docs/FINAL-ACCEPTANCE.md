@@ -1,6 +1,29 @@
 # CRIME RUSH ENGINE 2.0 — финальная приёмка RC
 
-## Active contract — 14.12.2026
+## RC acceptance opened — 14.12.2026
+
+Exact verified runtime: `6c76a2d46da7a28b3aad1474a03325a9676bd8f2`. [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49176971739), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49176971760), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49176971809) (all 10 jobs successful). ENGINE 895 entries, LIBRARY 684 entries: CRC, source SHA256, manifest, isolation and extracted smoke PASS. Audit: 713 library files, 562 visuals, 619 manifest entries; no missing/unlisted visuals, missing original bytes, protected-path changes, retired runtime aliases or retired project paths. [Verified archives](https://github.com/eznzz/crime-rush-engine/actions/runs/49176971809/artifacts/16702966063); [extracted ENGINE requests](https://github.com/eznzz/crime-rush-engine/actions/runs/49176971809/artifacts/16702940891).
+
+Architecture cleanup E.14–E.19 is automated-PASS at this runtime checkpoint. Feature development frozen for acceptance; fix only confirmed defects. The current documentation/UI checklist update does not certify a new SHA until CI reruns. Manual owner acceptance, physical devices, uninterrupted 360-second mission, exact MAIN/Pages checks and release approval remain open. No merge, version change or Stable publication.
+
+### Current manual execution protocol
+
+Extract the verified ENGINE ZIP (contains sibling ENGINE/LIBRARY); run `python3 -m http.server 8000` from its root. Start at `http://localhost:8000/crime-rush/acceptance/`. Use the same extracted package for physical iOS and Android via a trusted local network. Record exact SHA, OS/browser, vehicle, scenario, result and evidence. Do not mark PASS until observed.
+
+| Gate | Required owner evidence | Status |
+|---|---|---|
+| A1 Sandbox | Launch, menus, garage, selection, return | PENDING |
+| A2 Vehicles | 21 models, 105 source views and mirrors, 42 rear plates, 12 personal / 9 traffic, police beacon, Pazik/Bychok 2x, wheels/arches/lighting/exhaust/contacts; 180 mission pair combinations | PENDING |
+| A3 Driving / Scene LAB | Steering, braking, roll, four contact points, weather, motorway, scene import/export and local save/reopen | PENDING |
+| A4 Roadside | All five layouts: approach, stop, service, departure, reverse; pylon/parking/bus stop clearance; medkits; no fuel/repair road pickups | PENDING |
+| A5 Test Mission | Full 360 game seconds without seek/teleport, Classic and Yaichnitsa; garage, traffic, weather, result, repeat/exit | PENDING |
+| A6 Physical mobile | iOS Safari and Android Chrome; landscape, portrait gate, touch, fullscreen, pause/resume, actual mission | PENDING |
+| A7 Owner RC approval | Evidence and explicitly accepted limitations | PENDING |
+| A8 Release | Separate merge authorization, exact MAIN/Pages check, version/tag/publication approval | PENDING |
+
+Shop economy remains a placeholder. No guaranteed 60 FPS claim. Automated accelerated mission tests do not replace full playthrough. If a defect is found, record steps, expected/actual, screenshot/video, console and SHA; rerun applicable CI and repeat affected manual gates after correction.
+
+## Historical checkpoint — identity migration
 
 Automated checkpoint `3aea40f859b33e3b6b807cf84b3187b4c11e1fcb`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488481), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488484), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488476). Both standalone STANCE RUSH projects retired (640 files); their last complete tree is retained in Git at `71eb4e6a38f7ddbe864e843647c8b986d01a8e71`. Only ENGINE, LIBRARY, Sandbox and Test Mission are supported; LAB tools remain development utilities. 21 canonical models (12 vehicles / 9 traffic), `vehicle-standard` v1, no active typeVersion, historical import aliases retained. Manual visual review, physical devices, full 360-second owner playthrough, exact MAIN/Pages checks and release approval remain open. No VERSION change, merge or Stable publication. New commits require fresh CI.
 

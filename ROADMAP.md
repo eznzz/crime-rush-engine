@@ -2,6 +2,15 @@
 
 ## Актуальный контракт — 14.12.2026
 
+## RC acceptance opened — 14.12.2026
+
+Exact verified runtime: `6c76a2d46da7a28b3aad1474a03325a9676bd8f2`. [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49176971739), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49176971760), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49176971809) (all 10 jobs successful). ENGINE 895 entries, LIBRARY 684 entries: CRC, source SHA256, manifest, isolation and extracted smoke PASS. Audit: 713 library files, 562 visuals, 619 manifest entries; no missing/unlisted visuals, missing original bytes, protected-path changes, retired runtime aliases or retired project paths. [Verified archives](https://github.com/eznzz/crime-rush-engine/actions/runs/49176971809/artifacts/16702966063); [extracted ENGINE requests](https://github.com/eznzz/crime-rush-engine/actions/runs/49176971809/artifacts/16702940891).
+
+Architecture cleanup E.14–E.19 is automated-PASS at this runtime checkpoint. Feature development frozen for acceptance; fix only confirmed defects. The current documentation/UI checklist update does not certify a new SHA until CI reruns. Manual owner acceptance, physical devices, uninterrupted 360-second mission, exact MAIN/Pages checks and release approval remain open. No merge, version change or Stable publication.
+
+Acceptance gates A1–A8: [FINAL-ACCEPTANCE](crime-rush/docs/FINAL-ACCEPTANCE.md).
+
+
 ## E.16–E.19 — consolidated cleanup candidate
 
 Prior exact green checkpoint: `6ec6d36195ba681030cf85420392b4db369974eb` ([Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49170276824), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49170276873), [Browser & Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49170276944)). This candidate retires the three obsolete browser globals CrimeRushT1R13Drive, CrimeRushR13Workspace and T1Zip; canonical exports and historical data-import aliases remain. Active JS/HTML architecture tests and resource audit reject reintroduction. Vehicle documentation and visible LAB terminology use Vehicle Standard. The prior audit reported 713 library files, 562 visuals, 618 manifest entries, zero missing manifest/canonical resources, zero archive errors and zero cleanup candidates. The one unlisted garage visual is now registered in the manifest. The identical HD v1/v2 fuel-support assets remain because distinct compatibility pack paths are still supported; 256 dynamic-review and 15 manual-review visuals are not proven unused. No visual or source archive bytes are deleted or altered. Physical-device, visual and owner mission acceptance remain open. Fresh full CI is required; no merge or version change.
