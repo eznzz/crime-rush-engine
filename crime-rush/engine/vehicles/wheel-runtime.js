@@ -140,15 +140,58 @@ function cornerRadius(profile,view,width,radius){const p=profile.straightTireRou
 // the straight edges so fractional wheel coordinates are not antialiased twice.
 // Only the four corner arcs intersect the original painted band.
 function roundedBand(ctx,x,y,w,h,r){const p=2;ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+r,y-p);ctx.lineTo(x+w-r,y-p);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w+p,y+r);ctx.lineTo(x+w+p,y+h-r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+w-r,y+h+p);ctx.lineTo(x+r,y+h+p);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x-p,y+h-r);ctx.lineTo(x-p,y+r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+function treadPoint(near,far,y,rx,r,u,theta){const inward=Math.sign(far-near);return [near+(far-near)*u+inward*rx*Math.cos(theta),y+r*Math.sin(theta)];}
 function createRenderer(profile,opts={}){const renderer=raster.createRenderer(opts);
 const oval=(ctx,x,y,rx,ry,c)=>{if(rx<=0||ry<=0)return;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();};
-function movingTread(ctx,l,y,b,r,phase,speed){if(b<2||r<3)return;const tau=Math.PI*2,velocity=Math.abs(speed||0),shift=((phase/tau*12)%1+1)%1,step=Math.max(4,r*.22),top=y-r,bottom=y+r,inset=Math.min(1,b*.12),width=b-2*inset;ctx.save();ctx.beginPath();ctx.rect(l,top,b,2*r);ctx.clip();ctx.globalAlpha*=velocity>=30?.10:velocity>0?.18:.48;ctx.fillStyle='#111416';for(let p=top+(shift-1)*step;p<bottom;p+=step){ctx.fillRect(l+inset,p,width*.46,1);ctx.fillRect(l+inset+width*.54,p+1,width*.46,1);}if(b>=6){ctx.globalAlpha*=.7;ctx.fillRect(l+b*.48,top+1,1,Math.max(0,2*r-2));}ctx.restore();}
+// Orthographic projection of the camera-facing cylindrical surface.
+// u is axial position; theta is circumferential angle from the visible equator.
+function movingTread(ctx,near,far,y,rx,r,phase,speed){
+ const b=Math.abs(far-near);if(b<2||r<3)return;
+ const half=Math.PI/2,tau=Math.PI*2,velocity=Math.abs(speed||0),pitch=tau/32,shift=((phase%pitch)+pitch)%pitch;
+ const point=(u,t)=>treadPoint(near,far,y,rx,r,u,Math.max(-half,Math.min(half,t)));
+ const trace=(u,t,first=false)=>{const [x,v]=point(u,t);if(first)ctx.moveTo(x,v);else ctx.lineTo(x,v);};
+ // Closed strips follow the ellipse in projection; no texture is painted on the hidden cap.
+ function rib(u0,u1){for(let i=0;i<=12;i++)trace(u0,-half+i*Math.PI/12,i===0);for(let i=12;i>=0;i--)trace(u1,-half+i*Math.PI/12);ctx.closePath();}
+ function notch(u0,u1,t,bend,width){const mid=(u0+u1)/2;trace(u0,t-width/2,true);trace(mid,t+bend-width/2);trace(u1,t-width/2);trace(u1,t+width/2);trace(mid,t+bend+width/2);trace(u0,t+width/2);ctx.closePath();}
+ ctx.save();ctx.globalAlpha*=velocity>=30?.17:velocity>0?.30:.66;ctx.fillStyle='#101315';ctx.beginPath();
+ if(b>=5){for(const u of [.25,.5,.75])rib(u-.022,u+.022);}
+ // Stagger the shoulder blocks and central sipes instead of drawing a flat grid.
+ for(let t=-half-pitch+shift;t<half+pitch;t+=pitch){
+  if(b>=6){notch(.035,.25,t,.035,.038);notch(.25,.5,t+pitch*.45,-.04,.026);notch(.5,.75,t+pitch*.18,.04,.026);notch(.75,.965,t+pitch*.60,-.035,.038);}
+  else notch(.08,.92,t,.035,.04);
+ }
+ ctx.fill();ctx.restore();
+}
 function projectedRim(ctx,o,x,y,rx,r,phase,speed){if(!(rx>.5))return;const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm,size=Math.max(16,Math.min(192,Math.round(r*2))),texture=renderer.texture(o,{size,phase,speedKmh:speed}),crop=size*k;ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx*k,r*k,0,0,Math.PI*2);ctx.clip();ctx.imageSmoothingEnabled=false;ctx.drawImage(texture,(size-crop)/2,(size-crop)/2,crop,crop,x-rx*k,y-r*k,2*rx*k,2*r*k);ctx.restore();}
-function drawProjected(ctx,w,id,phase,speed){const {x,y,radius:r,rx,tread,dir,config:o}=w;if(id===profile.sideView){renderer.draw(ctx,o,{x,y,radius:r,phase:typeof phase==='number'?phase:phase[w.id[0]],speedKmh:speed});return;}const wheelPhase=typeof phase==='number'?phase:(phase[w.id[0]]??0);const ax=x-dir*tread;const reverse=!!w.reverseFace!==!!w.innerFace,visibleX=reverse?ax:x,hiddenX=reverse?x:ax;const l=Math.min(x,ax),b=Math.abs(x-ax);if(reverse)oval(ctx,hiddenX,y,rx,r,'#202326');const corner=cornerRadius(profile,id,b,r);if(corner>0){ctx.save();roundedBand(ctx,l,y-r,b,2*r,corner);ctx.clip();}ctx.fillStyle='#292c2f';ctx.fillRect(l,y-r,b,2*r);if(!reverse)oval(ctx,hiddenX,y,rx,r,'#202326');ctx.fillStyle='#3b3d40';ctx.fillRect(l,y-r*.82,b,Math.max(1,r*.08));ctx.fillStyle='#171a1c';ctx.fillRect(l,y+r*.78,b,r*.13);movingTread(ctx,l,y,b,r,wheelPhase,speed);if(corner>0)ctx.restore();if(rx>.5){ctx.save();try{if(b>0&&dir!==0){const outward=(visibleX-hiddenX)>0?1:-1;ctx.beginPath();ctx.rect(outward>0?visibleX:visibleX-rx-1,y-r-1,rx+1,2*r+2);ctx.clip();}oval(ctx,visibleX,y,rx,r,'#222527');if(w.innerFace){const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;oval(ctx,visibleX,y,rx*k,r*k,'#34383b');oval(ctx,visibleX,y,rx*k*.72,r*k*.72,'#202427');oval(ctx,visibleX,y,rx*k*.25,r*k*.25,'#565d61');return;}const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;if(o.tireStyle==='T02'){oval(ctx,visibleX,y,rx*(k+(1-k)*.65),r*(k+(1-k)*.65),'#e6e6dc');oval(ctx,visibleX,y,rx*(k+(1-k)*.51),r*(k+(1-k)*.51),'#292c2f');}oval(ctx,visibleX,y,rx*k,r*k,o.rimColor);oval(ctx,visibleX,y,rx*k*.72,r*k*.72,'#596268');oval(ctx,visibleX,y,rx*k*.25,r*k*.25,'#9ba3a7');projectedRim(ctx,o,visibleX,y,rx,r,wheelPhase,speed);}finally{ctx.restore();}}}
+function drawProjected(ctx,w,id,phase,speed){
+ const {x,y,radius:r,rx,tread,dir,config:o}=w;
+ const wheelPhase=typeof phase==='number'?phase:(phase[w.id[0]]??0);
+ if(id===profile.sideView){renderer.draw(ctx,o,{x,y,radius:r,phase:wheelPhase,speedKmh:speed});return;}
+ const ax=x-dir*tread,reverse=!!w.reverseFace!==!!w.innerFace,near=reverse?ax:x,far=reverse?x:ax,l=Math.min(x,ax),b=Math.abs(x-ax);
+ // The far end is rubber only. Draw it first, then the barrel, then the
+ // opaque camera-facing cap. Never draw a decorative rim on the hidden end.
+ oval(ctx,far,y,rx,r,'#292c2f');
+ const corner=cornerRadius(profile,id,b,r);
+ if(corner>0){ctx.save();roundedBand(ctx,l,y-r,b,2*r,corner);ctx.clip();}
+ ctx.fillStyle='#292c2f';ctx.fillRect(l,y-r,b,2*r);
+ movingTread(ctx,near,far,y,rx,r,wheelPhase,speed);
+ if(corner>0)ctx.restore();
+ if(rx<=.5)return;
+ ctx.save();try{
+  // Clip to the actual visible end ellipse, not an arbitrary half rectangle.
+  ctx.beginPath();ctx.ellipse(near,y,rx,r,0,0,Math.PI*2);ctx.clip();
+  oval(ctx,near,y,rx,r,'#222527');
+  const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;
+  if(w.innerFace){oval(ctx,near,y,rx*k,r*k,'#34383b');oval(ctx,near,y,rx*k*.72,r*k*.72,'#202427');oval(ctx,near,y,rx*k*.25,r*k*.25,'#565d61');return;}
+  if(o.tireStyle==='T02'){oval(ctx,near,y,rx*(k+(1-k)*.65),r*(k+(1-k)*.65),'#e6e6dc');oval(ctx,near,y,rx*(k+(1-k)*.51),r*(k+(1-k)*.51),'#292c2f');}
+  oval(ctx,near,y,rx*k,r*k,o.rimColor);oval(ctx,near,y,rx*k*.72,r*k*.72,'#596268');oval(ctx,near,y,rx*k*.25,r*k*.25,'#9ba3a7');
+  projectedRim(ctx,o,near,y,rx,r,wheelPhase,speed);
+ }finally{ctx.restore();}
+}
 
 function wheel(g,w,id,phase,speed){const side=id===profile.sideView,outer=w.x+w.dir*w.tread/2;drawProjected(g,{...w,x:side?w.x:outer,radius:w.r,innerFace:!!w.innerFace},id,phase,speed);}
 
 return Object.freeze({draw:wheel,clear:renderer.clear,stats:renderer.stats});
 }
-const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,transferSideArchPixels,solidSideArchPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
+const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,transferSideArchPixels,solidSideArchPixels,advancePhases,cornerRadius,treadPoint,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
 })(globalThis);
