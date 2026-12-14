@@ -50,7 +50,7 @@ const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.te
 {
  const identity=ctx.CrimeRushSpriteIdentity,registry=ctx.CrimeRushSpriteRegistry;
  const manifest=new Set(ctx.CrimeRushResourceManifest);
- assert.equal(Object.keys(registry.characters).length,15);
+ assert.equal(Object.keys(registry.characters).length,17);
  for(const kind of ['characters','vehicles','traffic'])for(const [id,entry] of Object.entries(registry[kind])){
   assert.equal(identity.canonicalId(kind,id),id);
   assert.equal(identity.label(kind,id),entry.label);
