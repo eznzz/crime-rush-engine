@@ -57,7 +57,7 @@ const modelDirectory=m=>m.storageDirectory;
 const nativeOwnership=Object.freeze(Object.fromEntries(Object.entries({"classic":["juls"],"yaichnitsa":["schoolboy"],"surfer":["volodya"],"pobeditel":["governor"],"vasilisa":["alex"],"sputnik":["tosha"],"kosmich":["danzel"],"niva":["oldie"],"kremovaya":["alex-vo"],"kosmich-u":["gorry"],"zazik":["jaffrey"],"solyanka":["muscle-bob"],"police1":["traffic-police","traffic-police-2"]}).map(([id,ids])=>[id,Object.freeze(ids)])));
 const ownerIdsFor=id=>nativeOwnership[id]??Object.freeze([]);
 const r13Definitions=Object.freeze([
- {id:'classic',title:'Классика',owner:'juls',storageDirectory:'vehicles/models/classic',alphaPolicy:'canonical',rearNose:'left'},
+ {id:'classic',title:'Классика',owner:'juls',storageDirectory:'vehicles/models/classic',alphaPolicy:'canonical',rearNose:'right'},
  {id:'yaichnitsa',title:'Яичница',owner:'schoolboy',storageDirectory:'vehicles/models/yaichnitsa',alphaPolicy:'independent',rearNose:'right'}
 ].map(m=>{const dir=modelDirectory(m)+'/',bodyDirectory=dir+'sprites';return Object.freeze({
  id:m.id,title:m.title,owner:ownerIdsFor(m.id)[0]??null,ownerIds:ownerIdsFor(m.id),storageDirectory:m.storageDirectory,family:'vehicle-lab',type:'vehicles',standard:vehicleLabStandard.id,standardVersion:vehicleLabStandard.version,renderer:'t1-r13',status:'experimental',reference:m.alphaPolicy==='canonical',alphaPolicy:m.alphaPolicy,rearNose:m.rearNose,

@@ -373,6 +373,10 @@ def main():
             "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-front-00.webp": (
                 "23439fdcdc085f890beb07a6833e89a4ae44b2f9",
                 "crime-rush-library/vehicles/models/solyanka/sprites/body-front-00.webp",
+                "23439fdcdc085f890beb07a6833e89a4ae44b2f9"),
+            "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-front-turn-01.webp": (
+                "976a68698cd7a0eb6b58df27d6f81e8c2da1e268",
+                "crime-rush-library/vehicles/models/solyanka/sprites/body-front-turn-01.webp",
                 "b6e0647183921814120368eb0b3a5d66dfc0593c"),
             "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-rear-turn-01.webp": (
                 "5c7026cbd2c6b0fd177031b358ef63b8bb88ed5c",

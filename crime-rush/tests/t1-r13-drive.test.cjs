@@ -66,3 +66,5 @@ for(const grounds of [[240,240],[222,222],[230,213.5,230],[235,228.5,235.6],[205
 // Extended wheel calibration bounds must survive full passport validation.
 for(const [x,ground] of [[-100,105],[700,340]]){const c=JSON.parse(JSON.stringify(cfg.models[0])),v=c.views[R.ids[0]];Object.assign(v.wheels[0],{x,ground});R.validateView(v);R.validateConfig(c);}
 for(const [x,ground] of [[-100.001,105],[700.001,340],[0,104.9],[0,340.1]]){const v=JSON.parse(JSON.stringify(cfg.models[0].views[R.ids[0]]));Object.assign(v.wheels[0],{x,ground});assert.throws(()=>R.validateView(v));}
+
+{const classic=cfg.models.find(m=>m.id==='classic');assert.equal(classic.rearNose,'right');assert.equal(R.select(3,classic.rearNose).mirror,false);assert.equal(R.select(-3,classic.rearNose).mirror,true);assert.equal(classic.wheels.front.tireOuterDiameterMm,530);assert.equal(classic.wheels.rear.tireOuterDiameterMm,530);assert.ok(Object.values(classic.views).every(v=>v.manualArchMask?.length===0));const v=JSON.parse(JSON.stringify(classic.views['rear-turn-01']));v.wheels[0].treadFactor=.25;v.wheels[0].innerFace=true;R.validateView(v);}
