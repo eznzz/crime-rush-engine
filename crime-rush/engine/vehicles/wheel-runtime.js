@@ -142,9 +142,36 @@ function cornerRadius(profile,view,width,radius){const p=profile.straightTireRou
 function roundedBand(ctx,x,y,w,h,r){const p=2;ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+r,y-p);ctx.lineTo(x+w-r,y-p);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w+p,y+r);ctx.lineTo(x+w+p,y+h-r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+w-r,y+h+p);ctx.lineTo(x+r,y+h+p);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x-p,y+h-r);ctx.lineTo(x-p,y+r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
 function createRenderer(profile,opts={}){const renderer=raster.createRenderer(opts);
 const oval=(ctx,x,y,rx,ry,c)=>{if(rx<=0||ry<=0)return;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();};
-function movingTread(ctx,l,y,b,r,phase,speed){if(b<2||r<3)return;const tau=Math.PI*2,velocity=Math.abs(speed||0),shift=((phase/tau*12)%1+1)%1,step=Math.max(4,r*.22),top=y-r,bottom=y+r,inset=Math.min(1,b*.12),width=b-2*inset;ctx.save();ctx.beginPath();ctx.rect(l,top,b,2*r);ctx.clip();ctx.globalAlpha*=velocity>=30?.10:velocity>0?.18:.48;ctx.fillStyle='#111416';for(let p=top+(shift-1)*step;p<bottom;p+=step){ctx.fillRect(l+inset,p,width*.46,1);ctx.fillRect(l+inset+width*.54,p+1,width*.46,1);}if(b>=6){ctx.globalAlpha*=.7;ctx.fillRect(l+b*.48,top+1,1,Math.max(0,2*r-2));}ctx.restore();}
+// Project angular coordinates on the visible half of the tire cylinder.
+// The near face is opaque and painted last; the far shoulder curves with yaw.
+function movingTread(ctx,l,y,b,r,rx,outward,phase,speed,style){
+ if(b<2||r<3)return;
+ const tau=Math.PI*2,velocity=Math.abs(speed||0),pitch=tau/(style==='T02'?32:36),shift=((phase%pitch)+pitch)%pitch;
+ // In end-on views keep strokes inside the band without a second clip:
+ // intersecting fractional antialiased clips changes pixels along straight edges.
+ const point=(u,a)=>rx<=.5?[l+Math.min(b-Math.min(2,b/2),Math.max(Math.min(2,b/2),b*u)),y+Math.max(-r+3,Math.min(r-3,r*Math.sin(a)))]:[l+b*u-outward*rx*Math.cos(a),y+r*Math.sin(a)];
+ const trace=(u,a,v,z)=>{ctx.beginPath();ctx.moveTo(...point(u,a));ctx.lineTo(...point(v,z));ctx.stroke();};
+ ctx.save();
+ if(rx>.5){ctx.beginPath();ctx.moveTo(...point(0,-Math.PI/2));
+ for(let i=1;i<=16;i++)ctx.lineTo(...point(0,-Math.PI/2+i*Math.PI/16));
+ for(let i=16;i>=0;i--)ctx.lineTo(...point(1,-Math.PI/2+i*Math.PI/16));
+ ctx.closePath();ctx.clip();}
+ ctx.globalAlpha*=velocity>=30?.18:velocity>0?.36:.78;
+ ctx.lineWidth=Math.max(.55,Math.min(1.3,b*.045));ctx.strokeStyle='#111416';
+ // Circumferential grooves follow the same projected ellipse as the shoulder.
+ for(const u of (style==='T02'?[.25,.5,.75]:[.30,.70])){
+  ctx.beginPath();ctx.moveTo(...point(u,-Math.PI/2));
+  for(let i=1;i<=16;i++)ctx.lineTo(...point(u,-Math.PI/2+i*Math.PI/16));ctx.stroke();
+ }
+ for(let a=-Math.PI/2+shift;a<Math.PI/2;a+=pitch){
+  const z=Math.min(Math.PI/2,a+pitch*.28),m=Math.min(Math.PI/2,a+pitch*.12);
+  trace(.06,a,.29,z);trace(.29,z,.48,m);trace(.52,m,.71,z);trace(.71,z,.94,a);
+  if(r>=15&&velocity<30){ctx.strokeStyle='#46494b';ctx.lineWidth=.55;const h=Math.min(Math.PI/2,a+pitch*.13);trace(.08,h,.27,Math.min(Math.PI/2,z+pitch*.13));trace(.73,Math.min(Math.PI/2,z+pitch*.13),.92,h);ctx.strokeStyle='#111416';ctx.lineWidth=Math.max(.55,Math.min(1.3,b*.045));}
+ }
+ ctx.restore();
+}
 function projectedRim(ctx,o,x,y,rx,r,phase,speed){if(!(rx>.5))return;const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm,size=Math.max(16,Math.min(192,Math.round(r*2))),texture=renderer.texture(o,{size,phase,speedKmh:speed}),crop=size*k;ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx*k,r*k,0,0,Math.PI*2);ctx.clip();ctx.imageSmoothingEnabled=false;ctx.drawImage(texture,(size-crop)/2,(size-crop)/2,crop,crop,x-rx*k,y-r*k,2*rx*k,2*r*k);ctx.restore();}
-function drawProjected(ctx,w,id,phase,speed){const {x,y,radius:r,rx,tread,dir,config:o}=w;if(id===profile.sideView){renderer.draw(ctx,o,{x,y,radius:r,phase:typeof phase==='number'?phase:phase[w.id[0]],speedKmh:speed});return;}const wheelPhase=typeof phase==='number'?phase:(phase[w.id[0]]??0);const ax=x-dir*tread;const reverse=!!w.reverseFace!==!!w.innerFace,visibleX=reverse?ax:x,hiddenX=reverse?x:ax;const l=Math.min(x,ax),b=Math.abs(x-ax);if(reverse)oval(ctx,hiddenX,y,rx,r,'#202326');const corner=cornerRadius(profile,id,b,r);if(corner>0){ctx.save();roundedBand(ctx,l,y-r,b,2*r,corner);ctx.clip();}ctx.fillStyle='#292c2f';ctx.fillRect(l,y-r,b,2*r);if(!reverse)oval(ctx,hiddenX,y,rx,r,'#202326');ctx.fillStyle='#3b3d40';ctx.fillRect(l,y-r*.82,b,Math.max(1,r*.08));ctx.fillStyle='#171a1c';ctx.fillRect(l,y+r*.78,b,r*.13);movingTread(ctx,l,y,b,r,wheelPhase,speed);if(corner>0)ctx.restore();if(rx>.5){ctx.save();try{if(b>0&&dir!==0){const outward=(visibleX-hiddenX)>0?1:-1;ctx.beginPath();ctx.rect(outward>0?visibleX:visibleX-rx-1,y-r-1,rx+1,2*r+2);ctx.clip();}oval(ctx,visibleX,y,rx,r,'#222527');if(w.innerFace){const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;oval(ctx,visibleX,y,rx*k,r*k,'#34383b');oval(ctx,visibleX,y,rx*k*.72,r*k*.72,'#202427');oval(ctx,visibleX,y,rx*k*.25,r*k*.25,'#565d61');return;}const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;if(o.tireStyle==='T02'){oval(ctx,visibleX,y,rx*(k+(1-k)*.65),r*(k+(1-k)*.65),'#e6e6dc');oval(ctx,visibleX,y,rx*(k+(1-k)*.51),r*(k+(1-k)*.51),'#292c2f');}oval(ctx,visibleX,y,rx*k,r*k,o.rimColor);oval(ctx,visibleX,y,rx*k*.72,r*k*.72,'#596268');oval(ctx,visibleX,y,rx*k*.25,r*k*.25,'#9ba3a7');projectedRim(ctx,o,visibleX,y,rx,r,wheelPhase,speed);}finally{ctx.restore();}}}
+function drawProjected(ctx,w,id,phase,speed){const {x,y,radius:r,rx,tread,dir,config:o}=w;if(id===profile.sideView){renderer.draw(ctx,o,{x,y,radius:r,phase:typeof phase==='number'?phase:phase[w.id[0]],speedKmh:speed});return;}const wheelPhase=typeof phase==='number'?phase:(phase[w.id[0]]??0);const ax=x-dir*tread;const reverse=!!w.reverseFace!==!!w.innerFace,visibleX=reverse?ax:x,hiddenX=reverse?x:ax;const l=Math.min(x,ax),b=Math.abs(x-ax);oval(ctx,hiddenX,y,rx,r,'#292c2f');const corner=cornerRadius(profile,id,b,r);if(corner>0){ctx.save();roundedBand(ctx,l,y-r,b,2*r,corner);ctx.clip();}ctx.fillStyle='#292c2f';ctx.fillRect(l,y-r,b,2*r);if(corner>0)ctx.restore();/* Paint details strictly inside the band, independently of the corner clip. */const inset=Math.min(2,b/4);ctx.fillStyle='#3b3d40';ctx.fillRect(l+inset,y-r*.82,b-2*inset,Math.max(1,r*.08));ctx.fillStyle='#171a1c';ctx.fillRect(l+inset,y+r*.78,b-2*inset,r*.13);movingTread(ctx,l,y,b,r,rx,Math.sign(visibleX-hiddenX)||1,wheelPhase,speed,o.tireStyle);if(rx>.5){ctx.save();try{oval(ctx,visibleX,y,rx,r,'#222527');if(w.innerFace){const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;oval(ctx,visibleX,y,rx*k,r*k,'#34383b');oval(ctx,visibleX,y,rx*k*.72,r*k*.72,'#202427');oval(ctx,visibleX,y,rx*k*.25,r*k*.25,'#565d61');return;}const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;if(o.tireStyle==='T02'){oval(ctx,visibleX,y,rx*(k+(1-k)*.65),r*(k+(1-k)*.65),'#e6e6dc');oval(ctx,visibleX,y,rx*(k+(1-k)*.51),r*(k+(1-k)*.51),'#292c2f');}oval(ctx,visibleX,y,rx*k,r*k,o.rimColor);oval(ctx,visibleX,y,rx*k*.72,r*k*.72,'#596268');oval(ctx,visibleX,y,rx*k*.25,r*k*.25,'#9ba3a7');projectedRim(ctx,o,visibleX,y,rx,r,wheelPhase,speed);}finally{ctx.restore();}}}
 
 function wheel(g,w,id,phase,speed){const side=id===profile.sideView,outer=w.x+w.dir*w.tread/2;drawProjected(g,{...w,x:side?w.x:outer,radius:w.r,innerFace:!!w.innerFace},id,phase,speed);}
 
