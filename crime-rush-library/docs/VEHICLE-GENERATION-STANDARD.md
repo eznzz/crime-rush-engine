@@ -1,6 +1,6 @@
 # Crime Rush Engine — Vehicle Generation Standard
 
-**Редакция документа:** 1.0 (утверждено владельцем 14.12.2026)  
+**Редакция документа:** 1.1 (утверждено владельцем 14.12.2026)  
 **Контракт движка:** `vehicle-standard`, `standardVersion: 1`  
 **Назначение:** генерация, экспорт, проверка и интеграция пяти кузовных спрайтов для `vehicles` и `traffic`.
 
@@ -62,6 +62,17 @@ Yaw отсчитывается относительно соответствую
 - Turn-01: торец доминирует; только узкая боковая полоска справа, без выразительного 3/4. При переключении 00/turn-01 отсутствует заметный скачок масштаба, высоты, регистрации, освещения или стиля. Учитывать реальное небольшое смещение видимых деталей при yaw, не переносить их искусственно.
 - Внешний фон и колёсные арки прозрачны; сохранять аккуратную частичную alpha на границах. Не запекать колёса, шины, выхлоп, дым, тени на земле, свечение, световые лучи, номерной текст, окружение, подписи и водяные знаки. Корпуса выключенных фонарей — часть кузова.
 
+### 5.1. Blue Glass Reflection Style (`blue-glass-reflection-v1`)
+
+Единый художественный стиль остекления для всех новых автомобилей `vehicles` и `traffic`, независимо от окраски кузова. Визуальный референс — предоставленные владельцем передний и задний turn-спрайты синей Нивы (только стекло и отражения, не геометрия автомобиля). Это художественное дополнение, не изменение машинного контракта.
+
+- Стекло: холодный серо-голубой оттенок, низкая или умеренная насыщенность, мягкий градиент. Рекомендуемые sRGB ориентиры: тень `#536D80`, тёмный тон `#7797AE`, основной `#91AFC3`, светлый `#AEC5D4`, блик `#E6F3FC`. Это предложенная палитра, не измерение исходных референсов и не требование точного RGB каждого пикселя.
+- На лобовом и заднем стекле — обычно одна или две группы диагональных отражений, направленных снизу слева вверх направо на исходных незеркальных видах. Каждая группа: широкая мягкая светлая полоса и более узкая параллельная полоса; умеренный контраст, без чисто белой непрозрачной заливки. Число и ширина зависят от площади стекла.
+- На боковых и малых стёклах — тот же материал и палитра, более слабые и короткие отражения, адаптированные к форме и проекции. Не копировать полосы механически через стойки и рамки. Сохранить видимые конструктивные детали, дворники, уплотнители и умеренно различимый салон.
+- Согласовать цвет, интенсивность и характер отражений на всех пяти видах; между 00 и turn-01 допустимо небольшое изменение положения отражения вследствие yaw, но не скачок цвета, контраста или направления. При runtime-отражении всей сборки отражается и рисунок стекла; отдельные зеркальные изображения не генерировать.
+- Отражения ограничены внутренней областью стекла. Без свечения, ореолов, bloom, внешних отражённых объектов, чрезмерной зеркальности, чёрной непрозрачной тонировки и прозрачных отверстий вместо стекла. Визуальная полупрозрачность блика достигается смешением RGB, не уменьшением alpha кузова.
+- A: применять стиль по умолчанию ко всем видимым стёклам. B: изменение RGB стекла допустимо только как согласованная поверхностная правка с точным сохранением канонической alpha. C: новые turn обязаны соответствовать неизменным 00; если старое остекление не соответствует новому стилю, не менять его только на turn. Переход существующей модели на новый стиль требует отдельно согласованной ревизии всех затронутых видов. Не изменять опубликованные оригиналы автоматически.
+
 ### Приоритет референсов для turn
 
 1. Прямой вид целевой машины — форма торца, оптика, масштаб, крыша и стекло.
@@ -73,7 +84,7 @@ Yaw отсчитывается относительно соответствую
 
 ## 6. Входные данные и последовательность
 
-Зафиксировать model ID (уникальный lowercase), название, год, тип (`vehicles`/`traffic`), сценарий, окраску/комплектацию, особенности, происхождение референсов и существующие `vehicle.json`/`artwork.json`, если есть. Сохранить исходные файлы и их SHA-256, не перекодировать. Канонические ресурсы: [Master White](https://github.com/eznzz/crime-rush-engine/tree/main/crime-rush-library/vehicles/models/classic), [Yaichnitsa](https://github.com/eznzz/crime-rush-engine/tree/main/crime-rush-library/vehicles/models/yaichnitsa). Не заменять реальные оригиналы сгенерированными аналогами.
+Зафиксировать model ID (уникальный lowercase), название, год, тип (`vehicles`/`traffic`), сценарий, окраску/комплектацию, особенности, происхождение референсов и существующие `vehicle.json`/`artwork.json`, если есть. Зафиксировать стиль остекления, референс и согласованные исключения. Сохранить исходные файлы и их SHA-256, не перекодировать. Канонические ресурсы: [Master White](https://github.com/eznzz/crime-rush-engine/tree/main/crime-rush-library/vehicles/models/classic), [Yaichnitsa](https://github.com/eznzz/crime-rush-engine/tree/main/crime-rush-library/vehicles/models/yaichnitsa). Не заменять реальные оригиналы сгенерированными аналогами.
 
 1. Для A утвердить дизайн и профиль, затем front-00 и rear-00 с единой регистрацией. После этого независимо генерировать front-turn-01 и rear-turn-01, используя утверждённые прямые виды и профиль. Для B использовать все пять канонических оригиналов как фиксированные маски и геометрические референсы. Для C сохранить три прямых/профильных оригинала, генерировать только два turn независимо.
 2. Сохранить сырые рендеры и промпты вне runtime ZIP. Если генератор не выдаёт WebP или нужный размер, это промежуточный результат, не готовый ассет.
@@ -84,12 +95,20 @@ Yaw отсчитывается относительно соответствую
 
 ## 7. Универсальные промпты (EN, copy-ready)
 
-Поля в квадратных скобках заменить конкретными данными. Общий блок передавать вместе с блоком сценария и ровно одним блоком вида при каждой независимой генерации. Архив и конвертацию выполняет отдельный этап, а не текстовый промпт сам по себе.
+Поля в квадратных скобках заменить конкретными данными. Общий блок 7.1 и блок остекления 7.1a передавать вместе с блоком сценария и ровно одним блоком вида при каждой независимой генерации. Архив и конвертацию выполняет отдельный этап, а не текстовый промпт сам по себе.
 
 ### 7.1 Common identity and rendering
 
 ```text
 Create one body-only sprite of [MODEL, YEAR, TRIM, COLOR] for CRIME RUSH ENGINE, native vehicle-standard v1. Vehicle identity: [IDENTITY_DETAILS]. Treat supplied target-vehicle references as the exact design and artwork source. Preserve the same body proportions, roofline, windows, doors, panel seams, handles, mirrors, bumpers, optics, paint, chrome, materials and approved damage patterns across all views. Thin natural contours, restrained highlights and detail matching the supplied artwork. Orthographic target, fixed camera height, no pitch or roll, no perspective distortion, no shear or nonuniform scaling. Intended final canvas 600 x 256 RGBA, transparent exterior, registration anchor (300,240), scale and body baseline matched to the approved model calibration; classic reference height 199 px and reference body bottom Y219 are reference values only. Empty wheel arch openings. No wheels or tires, exhaust pipe, smoke, ground shadow, glow, beams, license plate text, scenery, captions, watermarks or extra objects. Render exactly the requested single view, not a contact sheet. Do not add or redesign vehicle features.
+```
+
+### 7.1a Common glazing and reflections (mandatory default)
+
+```text
+BLUE GLASS REFLECTION STYLE — blue-glass-reflection-v1.
+Use a consistent cool, softly shaded, desaturated blue-gray automotive glazing material across all visible windows and all five vehicle views, regardless of body paint color. Use the supplied blue Niva glazing references for glass color and reflection treatment only, never for vehicle geometry, window shapes or body design. Suggested sRGB palette: shadow #536D80, dark blue-gray #7797AE, base #91AFC3, light #AEC5D4, reflection #E6F3FC. Treat these as color guidance, not flat fills or exact per-pixel targets.
+On the windshield and rear window, paint one or two restrained groups of diagonal pale icy-blue reflections, rising from lower left to upper right in the authored unmirrored views. Each group consists of a broad softly defined band and a narrower parallel highlight. Adapt the spacing, width and length to the actual window shape and projection. On side windows use subtler, shorter reflections with the same cool blue-gray material. Clip all reflections to the glass interior; preserve window seals, pillars, wipers and existing window geometry. Keep interior details faintly readable where appropriate. Match glass hue, gradient, highlight direction and intensity between straight and minimal-turn views; allow only subtle view-dependent displacement. No pure white opaque glare, blacked-out glass, mirror-like scenery, bloom, glow, or highlights spilling onto the body. Paint reflections into RGB; do not punch holes in glass or change alpha to simulate reflections. For canonical recolors preserve every original alpha value exactly and change glazing RGB only if authorized. For turn-only regeneration match the immutable straight-view glazing, even if it predates this style; do not introduce a mismatched new tint. Preserve all other approved vehicle features.
 ```
 
 ### 7.2 Scenario block (choose one)
@@ -198,7 +217,7 @@ for n,(b,a,bbox) in sorted(current.items()):
 print('Structural checks passed; visual and runtime acceptance still required.')
 ```
 
-Скрипт проверяет базовый структурный контракт для lossless наборов; если исторический оригинал не проходит этот тест, не перекодировать его автоматически: проверить утверждённый контейнер и актуальный валидатор. Код приведён как предлагаемая утилита, а не существующий инструмент репозитория.
+Скрипт проверяет базовый структурный контракт для lossless наборов; если исторический оригинал не проходит этот тест, не перекодировать его автоматически: проверить утверждённый контейнер и актуальный валидатор. Действующая вспомогательная утилита репозитория: [`tools/verify_bodies.py`](../../tools/verify_bodies.py).
 
 ## 9. Runtime и интеграция
 
@@ -226,7 +245,7 @@ crime-rush-library/vehicles/models/<id>/
 
 Passport: maxSpeedKmh 80–155 (default 140); personalPlate null или 6 символов A–Z/0–9 только для персонального авто; engineTone classic/bass/deep-bass (default classic). NPC plates генерируются. Звук, физика и эффекты остаются runtime. Проверять все пять видов и оба зеркала, raised/lowered, движение колёс, Scene Lab, Vehicle Lab, garage и mission в применимых текущих инструментах.
 
-Публикация — через reviewed repository changes, каталог/manifest, physics profile и полные проверки. Локальная регистрация/экспорт не публикует GitHub; не предполагать автоматический LIBRARY installer. Сохранить существующие модели, исторические ресурсы и замороженные STANCE RUSH. Упомянутый T1 `tools/verify-t1-r13.py` использовать только после проверки наличия и применимости; обязательны актуальные catalog/unit/browser-release CI и ручная проверка. Исторический PASS не распространяется на новые коммиты.
+Публикация — через reviewed repository changes, каталог/manifest, physics profile и полные проверки. Локальная регистрация/экспорт не публикует GitHub; не предполагать автоматический LIBRARY installer. Сохранить действующие модели и общие ресурсы; вывод Legacy из эксплуатации выполняется отдельной проверяемой миграцией, а не генерацией кузовов. Упомянутый T1 `tools/verify-t1-r13.py` использовать только после проверки наличия и применимости; обязательны актуальные catalog/unit/browser-release CI и ручная проверка. Исторический PASS не распространяется на новые коммиты.
 
 ## 10. Приёмка (отдельные статусы)
 
@@ -235,11 +254,13 @@ Passport: maxSpeedKmh 80–155 (default 140); personalPlate null или 6 сим
 - [ ] Side носом влево; 00 строго прямо; оба turn почти прямо, боковина справа, нет 3/4.
 - [ ] Нет скачков масштаба, высоты и регистрации при переключении.
 - [ ] Нет новых деталей, отсутствовавших в утверждённом дизайне.
+- [ ] Остекление соответствует разделу 5.1: согласованный голубой тон, мягкий градиент, диагональные блики внутри стекла, без скачков 00/turn-01; исключения документированы.
 - [ ] Владелец утвердил весь набор / изменённые виды.
 
 ### Техническая
 - [ ] Ровно пять корректных WebP, 600×256 RGBA; новые файлы lossless.
 - [ ] Прозрачный фон, чистые края и арки; нет запечённых эффектов.
+- [ ] Остекление не содержит новых прозрачных отверстий; для B alpha сохранена точно.
 - [ ] B: точное равенство alpha всех пяти видов; C: три файла побайтно неизменны.
 - [ ] Мастер сохранён без перекодирования, bbox и anchor сверены с калибровкой.
 - [ ] ZIP содержит ровно пять root-файлов, без лишних записей.
@@ -255,10 +276,13 @@ Passport: maxSpeedKmh 80–155 (default 140); personalPlate null или 6 сим
 
 ## 11. Паспорт генерации (рекомендуемый внешний отчёт)
 
-Хранить отдельно от generation ZIP: model ID, тип, сценарий, версия машинного контракта и его Git blob, исходные референсы и SHA-256, промпты, targetYawDeg каждого вида, размеры сырого и финального изображения, bbox, file/alpha SHA-256, сведения о регистрации и калибровке, `visualApproval`, `technicalApproval`, `runtimeApproval`, дата, замечания. Это информационный отчёт, не новая обязательная схема движка.
+Хранить отдельно от generation ZIP: model ID, тип, сценарий, версия машинного контракта и его Git blob, исходные референсы и SHA-256, промпты, targetYawDeg каждого вида, размеры сырого и финального изображения, bbox, file/alpha SHA-256, сведения о регистрации и калибровке, `visualApproval`, `technicalApproval`, `runtimeApproval`, дата, замечания. Дополнительно фиксировать `glassStyle: blue-glass-reflection-v1`, референсы остекления, согласованные отклонения и результат визуальной проверки. Это информационный отчёт, не новая обязательная схема движка.
 
 Исторический художественный пример из OutRun v1.0: потёртый синий ВАЗ-2106 с коричневой задней дверью, пара turn визуально утверждена владельцем 14.12.2026 (по предоставленному документу). Сырые PNG 1920×819 RGBA содержали отдельные низкоальфовые/изолированные пиксели; необходимы очистка, регистрация и экспорт. Физический yaw не измерялся, runtime-тест не проводился. Этот пример — художественный ориентир, не готовый нормативный runtime-ассет.
 
 ## 12. Статус документа
 
-Объединённая редакция подготовлена по трём исходным документам и машинному контракту. Предложенные уточнения: разделение A/B/C, порядок приоритета, независимые этапы приёмки, отдельные промпты всех пяти видов и вспомогательная проверка ZIP. Скрипт является вспомогательной утилитой; проверки импортёра и рендерера и отдельная runtime-приёмка обязательны. Документ утверждён владельцем 14.12.2026 как единый норматив генерации. Утверждение документа не подтверждает готовность какого-либо автомобиля к релизу.
+Объединённая редакция подготовлена по трём исходным документам и машинному контракту. Предложенные уточнения: разделение A/B/C, порядок приоритета, независимые этапы приёмки, отдельные промпты всех пяти видов и вспомогательная проверка ZIP. Скрипт является вспомогательной утилитой; актуальные проверки импортёра, рендерера и отдельная runtime-приёмка обязательны. Редакция 1.1 утверждена владельцем для применения в репозитории. Утверждение документа не подтверждает готовность какого-либо автомобиля к релизу.
+
+
+**История редакций:** 1.1 — добавлены единый стиль голубого остекления (5.1), обязательный общий промпт (7.1a), проверки приёмки и поля внешнего отчёта; машинный контракт остаётся v1.
