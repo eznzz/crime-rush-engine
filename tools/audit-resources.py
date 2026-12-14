@@ -350,6 +350,46 @@ def main():
             by_blob[oid].append(name)
         # Owner-approved exact replacements, not a general exemption for modified artwork.
         approved_replacements = {
+            "crime-rush-library/vehicles/t5/t5-kosmich/sprites/body-side-90.webp": (
+                "910a0651715f01f11e2888bc17c8f0dd98d9291f",
+                "crime-rush-library/vehicles/models/kosmich/sprites/body-side-90.webp",
+                "2ca984bc9cd1e5105d4971b55763918adf66cd47"),
+            "crime-rush-library/vehicles/t5/t5-kosmich/sprites/body-front-00.webp": (
+                "97f40cdc0435209d32f35b6ee51d9e837fdbefd0",
+                "crime-rush-library/vehicles/models/kosmich/sprites/body-front-00.webp",
+                "0934ed97ed5d8db79cd21af37b3708642ef26b8b"),
+            "crime-rush-library/vehicles/t5/t5-kosmich/sprites/body-front-turn-01.webp": (
+                "569aac05a974d2291a8058ec30a13cccbe8d8504",
+                "crime-rush-library/vehicles/models/kosmich/sprites/body-front-turn-01.webp",
+                "d674d50660c6be6e8ab5886d0f9b19a54b2bb11c"),
+            "crime-rush-library/vehicles/t5/t5-kosmich/sprites/body-rear-00.webp": (
+                "4930d0f76ece6b1ed6059c9799f01adadba55633",
+                "crime-rush-library/vehicles/models/kosmich/sprites/body-rear-00.webp",
+                "12471bbdbc847fe03933c0e27e143a1fe003f358"),
+            "crime-rush-library/vehicles/t5/t5-kosmich/sprites/body-rear-turn-01.webp": (
+                "597241221daf1ac91a4579d9f97d35579aa94de2",
+                "crime-rush-library/vehicles/models/kosmich/sprites/body-rear-turn-01.webp",
+                "d5d5f0888d0649ac5d25ff6aa9b006312c4ddc79"),
+            "crime-rush-library/vehicles/t3/t3-vasilek/sprites/body-side-90.webp": (
+                "4c5fb2565b3bf5a28e96b88ef492ab6060f749c3",
+                "crime-rush-library/vehicles/models/vasilisa/sprites/body-side-90.webp",
+                "79d7f42c63ec4fb29333dfadbf25a7e06ba3cb89"),
+            "crime-rush-library/vehicles/t3/t3-vasilek/sprites/body-front-00.webp": (
+                "4d5e20b3ab0e92fa4c028a0a2dc3bd7991e94561",
+                "crime-rush-library/vehicles/models/vasilisa/sprites/body-front-00.webp",
+                "531aa5db7734d404a42a2c2853f08b5bfd852303"),
+            "crime-rush-library/vehicles/t3/t3-vasilek/sprites/body-front-turn-01.webp": (
+                "518dddb8184dd192efdb9b9c191a3e550e66f32b",
+                "crime-rush-library/vehicles/models/vasilisa/sprites/body-front-turn-01.webp",
+                "6d8f9b538d7f4cdd88ee9fb5fe060d365eb00eff"),
+            "crime-rush-library/vehicles/t3/t3-vasilek/sprites/body-rear-00.webp": (
+                "4e95596baec0f00b88e9d6315d95af10ad71a62b",
+                "crime-rush-library/vehicles/models/vasilisa/sprites/body-rear-00.webp",
+                "556c7741d61b6063f7befda1744c87e18bfd50b5"),
+            "crime-rush-library/vehicles/t3/t3-vasilek/sprites/body-rear-turn-01.webp": (
+                "03a82a6d5ac97d2f804b3ec06f5e8bec81b428c7",
+                "crime-rush-library/vehicles/models/vasilisa/sprites/body-rear-turn-01.webp",
+                "cb404a817465537e87c104522757f053d9f2ebe8"),
             "crime-rush-library/vehicles/t2/t2-pobeditel/sprites/body-side-90.webp": (
                 "a7e5728c04ff35a943dc63935efa0107ea72dcbf",
                 "crime-rush-library/vehicles/models/pobeditel/sprites/body-side-90.webp",

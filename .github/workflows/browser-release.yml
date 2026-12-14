@@ -99,6 +99,8 @@ jobs:
       - run: python3 tools/verify-independent-bodies.py surfer
       - run: python3 tools/verify-independent-bodies.py sputnik
       - run: python3 tools/verify-independent-bodies.py pobeditel
+      - run: python3 tools/verify-independent-bodies.py vasilisa
+      - run: python3 tools/verify-independent-bodies.py kosmich
       - run: python3 tools/review-t1-front-lighting.py
       - run: python3 tools/review-t1-rear-lighting.py
       - run: python3 tools/review-t1-side-lighting.py
