@@ -14,3 +14,5 @@ const calls=[],ctx=Object.fromEntries(['save','restore','beginPath','moveTo','li
 assert.ok(T.drawTriangle(ctx,{width:2,height:2},[{u:0,v:0,x:0,y:0},{u:1,v:0,x:4,y:0},{u:0,v:1,x:0,y:4}]));
 assert.equal(calls[0],'save');assert.equal(calls.at(-1),'restore');
 console.log('Roadside texture projection: '+triangles+' triangles; UV clipping and affine vertex mapping OK');
+
+{const tri=[{x:0,y:0},{x:20,y:0},{x:0,y:20}],p=T.expandedTriangle(tri,1);assert.ok(Math.abs(p[0].x+1)<1e-9&&Math.abs(p[0].y+1)<1e-9);assert.ok(Math.abs(p[1].y+1)<1e-9);assert.ok(Math.abs(p[2].x+1)<1e-9);assert.deepEqual(tri,[{x:0,y:0},{x:20,y:0},{x:0,y:20}]);}
