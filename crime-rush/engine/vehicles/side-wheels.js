@@ -57,6 +57,8 @@ function raster(input={},options={}){
  if(!['W03','W10'].includes(o.design)&&q>.13&&q<.30&&Math.abs(sector(u,4))<.10&&Math.abs(q-.23)<.045)c=gray(37+L*15);
  if(q<.10)c=o.design==='W03'?chrome(q,a):o.design==='W10'?c:gray(140+L*60);
  }
+ // A rotating, low-contrast stamped detail on smooth caps; fixed lighting remains in world coordinates.
+ if(r<=rim){const q=r/rim,cap=o.design==='W03'?Math.min(.96,.48*o.retroCapScalePct/100):o.design==='W10'?.61:.25;const t=q/cap;if(t>.15&&t<.90){const envelope=Math.sin(Math.PI*(t-.15)/.75),mark=Math.cos(u+.4)*.72+Math.cos(2*u-1.1)*.28;c=shade(c,1,(o.design==='W03'||o.design==='W10'?24:12)*envelope*mark);}}
  if(speed>=8&&r<=rim){const strength=speed>=30?.12:.05;const neutral=shade(base,.92+L*.32);c=c.map((v,i)=>v*(1-strength)+neutral[i]*strength);}data[idx]=quant(c[0]);data[idx+1]=quant(c[1]);data[idx+2]=quant(c[2]);data[idx+3]=255;
  }
  return {width:size,height:size,data,mode};

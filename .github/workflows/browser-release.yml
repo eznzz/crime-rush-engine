@@ -48,7 +48,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-${{ matrix.browsers }}
+          key: playwright-ubuntu24-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-${{ matrix.browsers }}
       - run: npx playwright install --with-deps ${{ matrix.browsers }}
       - name: Browser suites (report every failure)
         env:
@@ -106,7 +106,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-chromium
+          key: playwright-ubuntu24-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-chromium
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8000 > /tmp/crime-http-engine.log 2>&1 &
