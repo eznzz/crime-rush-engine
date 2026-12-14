@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 parser = argparse.ArgumentParser()
-parser.add_argument("model", choices=("surfer", "sputnik"))
+parser.add_argument("model", choices=("surfer", "sputnik", "pobeditel"))
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1] / "crime-rush-library/vehicles/models" / args.model
 art = json.loads((root / "artwork.json").read_text(encoding="utf-8"))
