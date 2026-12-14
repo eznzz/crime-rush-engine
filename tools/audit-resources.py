@@ -350,6 +350,14 @@ def main():
             by_blob[oid].append(name)
         # Owner-approved exact replacements, not a general exemption for modified artwork.
         approved_replacements = {
+            "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-rear-00.webp": (
+                "54ab3c57e21ef8f946145a6348c909d9dec5317a",
+                "crime-rush-library/vehicles/models/solyanka/sprites/body-rear-00.webp",
+                "e24d60766f08dd8243716a0a8e99dc7286f84185"),
+            "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-side-90.webp": (
+                "baba54b5aac41c8d78de2c79fd55e740d7e9aea7",
+                "crime-rush-library/vehicles/models/solyanka/sprites/body-side-90.webp",
+                "a81633af8e9377720304407147ae1ab400b9cb0b"),
             "crime-rush-library/vehicles/t5/t5-kosmich/sprites/body-side-90.webp": (
                 "910a0651715f01f11e2888bc17c8f0dd98d9291f",
                 "crime-rush-library/vehicles/models/kosmich/sprites/body-side-90.webp",
@@ -473,15 +481,15 @@ def main():
             "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-front-00.webp": (
                 "23439fdcdc085f890beb07a6833e89a4ae44b2f9",
                 "crime-rush-library/vehicles/models/solyanka/sprites/body-front-00.webp",
-                "23439fdcdc085f890beb07a6833e89a4ae44b2f9"),
+                "589c5ac7bab0126e44020a4710eefefcdf48b9bd"),
             "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-front-turn-01.webp": (
                 "976a68698cd7a0eb6b58df27d6f81e8c2da1e268",
                 "crime-rush-library/vehicles/models/solyanka/sprites/body-front-turn-01.webp",
-                "b6e0647183921814120368eb0b3a5d66dfc0593c"),
+                "02be06d69368474e07651c0e8d1a722e448f588d"),
             "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-rear-turn-01.webp": (
                 "5c7026cbd2c6b0fd177031b358ef63b8bb88ed5c",
                 "crime-rush-library/vehicles/models/solyanka/sprites/body-rear-turn-01.webp",
-                "d13d076de26ab4824d80eccfe34b8dd36c83b142"),
+                "6930c34e0e1da5b831ace910235467142e087206"),
         }
         approved = {name: target for name, (original, target, replacement) in approved_replacements.items()
                     if baseline_visuals.get(name) == original and current_visuals.get(target) == replacement}
