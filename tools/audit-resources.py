@@ -350,6 +350,26 @@ def main():
             by_blob[oid].append(name)
         # Owner-approved exact replacements, not a general exemption for modified artwork.
         approved_replacements = {
+            "crime-rush-library/vehicles/t2/t2-pobeditel/sprites/body-side-90.webp": (
+                "a7e5728c04ff35a943dc63935efa0107ea72dcbf",
+                "crime-rush-library/vehicles/models/pobeditel/sprites/body-side-90.webp",
+                "90f02b8ced278593a720efd9750e9cf8f2f4b9e4"),
+            "crime-rush-library/vehicles/t2/t2-pobeditel/sprites/body-front-00.webp": (
+                "6871223a4ea59a282cb991c117721783aa5d3ad1",
+                "crime-rush-library/vehicles/models/pobeditel/sprites/body-front-00.webp",
+                "b431ef72848f258440fbfb727e2e1aeea709dbe3"),
+            "crime-rush-library/vehicles/t2/t2-pobeditel/sprites/body-front-turn-01.webp": (
+                "6b238f0d88cbbec3a87b6185339a7d7cae198b20",
+                "crime-rush-library/vehicles/models/pobeditel/sprites/body-front-turn-01.webp",
+                "125b2abadcbf34f0ca4949a271abbf3cd3a8f1b5"),
+            "crime-rush-library/vehicles/t2/t2-pobeditel/sprites/body-rear-00.webp": (
+                "7117183a2dee164697c07a6308caf9106740cbff",
+                "crime-rush-library/vehicles/models/pobeditel/sprites/body-rear-00.webp",
+                "a93761607026cd62bee59b62255612e08c30d3b7"),
+            "crime-rush-library/vehicles/t2/t2-pobeditel/sprites/body-rear-turn-01.webp": (
+                "39f610b75ba4c9ca54c2594327e4d6d7cff3555d",
+                "crime-rush-library/vehicles/models/pobeditel/sprites/body-rear-turn-01.webp",
+                "2de8582c4efcce1ef5fb036c0c89d3a768a6fd4d"),
             "crime-rush-library/vehicles/t4/t4-sputnik/sprites/body-side-90.webp": (
                 "455b564d828a75ad66dbae18a8607bac2f691650",
                 "crime-rush-library/vehicles/models/sputnik/sprites/body-side-90.webp",
