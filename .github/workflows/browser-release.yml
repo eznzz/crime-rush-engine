@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   plan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       mode: ${{ steps.plan.outputs.mode }}
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -31,7 +31,7 @@ jobs:
         run: node tools/ci-plan.cjs
   shards:
     needs: plan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -85,7 +85,7 @@ jobs:
   release:
     needs: plan
     if: needs.plan.outputs.mode == 'full'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
@@ -167,7 +167,7 @@ jobs:
     name: browser
     needs: [plan, shards, release]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       PLAN: ${{ needs.plan.result }}
       SHARDS: ${{ needs.shards.result }}
