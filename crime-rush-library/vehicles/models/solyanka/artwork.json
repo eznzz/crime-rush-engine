@@ -47,7 +47,7 @@
   },
   "artworkPolicy": {
     "alpha": "Independent published source: exact Git blob integrity; no new derivative imports enabled.",
-    "master": "Exact original bytes are authoritative; preserve VP8X/VP8L/PSAI on side-90. No re-encoding the master.",
+    "master": "Exact original bytes are authoritative; preserve VP8X/VP8L/PSAI on all five views. No re-encoding the master.",
     "optics": "Side front headlamp narrow convex vertical ellipse, silver/cool gray chrome and lens, no red; separate amber repeaters. Rear lens rectangular in edge-on view, red, thin chrome surround, no glow.",
     "style": "White master; thin natural contours; no wheels, exhaust, baked shadows, glow, or external background. No change to geometry, panel seams, or light locations.",
     "runtime": "Independent per-model wheel and lighting calibration required; runtime effects remain separate from body artwork. Artwork acceptance does not certify physical yaw."
@@ -60,8 +60,8 @@
       "format": "WebP",
       "width": 600,
       "height": 256,
-      "bytes": 97988,
-      "gitBlobSHA1": "baba54b5aac41c8d78de2c79fd55e740d7e9aea7"
+      "bytes": 111948,
+      "gitBlobSHA1": "a81633af8e9377720304407147ae1ab400b9cb0b"
     },
     {
       "id": "front-00",
@@ -70,8 +70,8 @@
       "format": "WebP",
       "width": 600,
       "height": 256,
-      "bytes": 56190,
-      "gitBlobSHA1": "23439fdcdc085f890beb07a6833e89a4ae44b2f9"
+      "bytes": 63512,
+      "gitBlobSHA1": "589c5ac7bab0126e44020a4710eefefcdf48b9bd"
     },
     {
       "id": "front-turn-01",
@@ -80,8 +80,8 @@
       "format": "WebP",
       "width": 600,
       "height": 256,
-      "bytes": 59118,
-      "gitBlobSHA1": "b6e0647183921814120368eb0b3a5d66dfc0593c"
+      "bytes": 75760,
+      "gitBlobSHA1": "02be06d69368474e07651c0e8d1a722e448f588d"
     },
     {
       "id": "rear-00",
@@ -90,8 +90,8 @@
       "format": "WebP",
       "width": 600,
       "height": 256,
-      "bytes": 55684,
-      "gitBlobSHA1": "54ab3c57e21ef8f946145a6348c909d9dec5317a"
+      "bytes": 63062,
+      "gitBlobSHA1": "e24d60766f08dd8243716a0a8e99dc7286f84185"
     },
     {
       "id": "rear-turn-01",
@@ -100,10 +100,10 @@
       "format": "WebP",
       "width": 600,
       "height": 256,
-      "bytes": 56692,
-      "gitBlobSHA1": "d13d076de26ab4824d80eccfe34b8dd36c83b142"
+      "bytes": 79588,
+      "gitBlobSHA1": "6930c34e0e1da5b831ace910235467142e087206"
     }
   ],
   "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
-  "sourceCommit": "1206aba20b7108cd496cc889acf94f87116ffc2b"
+  "sourceCommit": "1edf09a5bb5dd91d4e9bb4e0b8d67fa089c6bc6d"
 }
