@@ -1,7 +1,7 @@
 name: Browser and release verification
 on:
   push:
-    branches: [reconstruction/stance-rush, reconstruction/t1-library-paths, main]
+    branches: [main]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
   workflow_dispatch:
@@ -18,12 +18,10 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - name: Verify independent frozen game snapshot
+      - name: Verify retired projects are absent
         run: |
-          set -eu
-          test "$(git rev-parse HEAD:stance-rush)" = 87a835361773bf00b16f2f23b288fff9c2f14c0c
-          test "$(git rev-parse HEAD:final-games/stance-rush)" = b501d156fedb39e96a6085f3880c86f671fbd8a4
-          test "$(git rev-parse HEAD:final-games/stance-rush/stance-rush)" = 87a835361773bf00b16f2f23b288fff9c2f14c0c
+          test ! -e stance-rush
+          test ! -e final-games
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
@@ -113,9 +111,7 @@ jobs:
       - run: |
           python3 -m http.server 8000 > /tmp/crime-http-engine.log 2>&1 &
           server=$!
-          trap 'kill "$server" || true; mv /tmp/stance-rush stance-rush; mv /tmp/final-games final-games' EXIT
-          mv stance-rush /tmp/stance-rush
-          mv final-games /tmp/final-games
+          trap 'kill "$server" || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
           ENGINE_ONLY=1 node crime-rush/tests/browser-smoke.cjs
       - uses: actions/upload-artifact@v6
@@ -125,6 +121,44 @@ jobs:
           path: artifacts/
           if-no-files-found: warn
       - run: python3 tools/build-release.py all
+      - run: python3 tools/verify-release.py dist
+      - name: Smoke test extracted ENGINE archive in isolation
+        run: |
+          set -eu
+          release_dir=$(mktemp -d)
+          archive=$(find dist -maxdepth 1 -name 'crime-rush-engine-*.zip' -print)
+          test -f "$archive"
+          python3 -m zipfile -e "$archive" "$release_dir"
+          test ! -e "$release_dir/stance-rush"
+          test ! -e "$release_dir/final-games"
+          python3 -m http.server 8001 --bind 127.0.0.1 --directory "$release_dir" > /tmp/crime-http-extracted.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true; rm -rf "$release_dir"' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8001/ > /dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8001/ > /dev/null
+          BASE_URL=http://127.0.0.1:8001 ENGINE_ONLY=1 RESOURCE_REQUEST_REPORT=artifacts/extracted-engine-requests.json node crime-rush/tests/browser-smoke.cjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: extracted-engine-dependencies
+          path: artifacts/extracted-engine-requests.json
+          if-no-files-found: warn
+      - name: Smoke test extracted LIBRARY archive in isolation
+        run: |
+          set -eu
+          release_dir=$(mktemp -d)
+          archive=$(find dist -maxdepth 1 -name 'crime-rush-library-*.zip' -print)
+          test -f "$archive"
+          python3 -m zipfile -e "$archive" "$release_dir"
+          test ! -e "$release_dir/crime-rush"
+          test ! -e "$release_dir/stance-rush"
+          test ! -e "$release_dir/final-games"
+          python3 -m http.server 8002 --bind 127.0.0.1 --directory "$release_dir" > /tmp/crime-http-library.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true; rm -rf "$release_dir"' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8002/ > /dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8002/ > /dev/null
+          BASE_URL=http://127.0.0.1:8002 node crime-rush/tests/library-standalone-browser.cjs
       - uses: actions/upload-artifact@v6
         with:
           name: crime-rush-releases

@@ -41,7 +41,7 @@ function plan({draft=false,files=[],forceFull=false,removed=false}={}){
  const selected=new Set(['core']);
  for(const file of files){
   if(/^(?:README|ROADMAP|current)\.md$/.test(file)||/^crime-rush-library\/docs\/[^/]+\.md$/.test(file))continue;
-  if(/^crime-rush-library\/vehicles\/t[1-6]\/[^/]+\/(?:vehicle\.json|artwork\.json|sprites\/body-[^/]+\.webp)$/.test(file)){for(const g of ['labs','mission','world','performance'])selected.add(g);continue;}
+  if(/^crime-rush-library\/vehicles\/(?:models|t[1-6])\/[^/]+\/(?:vehicle\.json|artwork\.json|sprites\/body-[^/]+\.webp)$/.test(file)){for(const g of ['labs','mission','world','performance'])selected.add(g);continue;}
   if(/^crime-rush-library\/vehicles\/trfc\/[^/]+\/(?:vehicle\.json|artwork\.json|sprites\/body-[^/]+\.webp)$/.test(file)){for(const g of ['labs','world','mission','performance'])selected.add(g);continue;}
   if(/^crime-rush-library\/assets\/sprites\/characters\/[^/]+\/(?:front|front-quarter|side)\.webp$/.test(file)){for(const g of ['labs','mission','mobile'])selected.add(g);continue;}
   if(/^crime-rush\/engine\/world\/|^crime-rush-library\/presets\/motorway-assets\.js$/.test(file)){for(const g of ['labs','world','mission','performance'])selected.add(g);continue;}
@@ -52,7 +52,7 @@ function plan({draft=false,files=[],forceFull=false,removed=false}={}){
  }
  return {mode:selected.size===1?'core':'targeted',groups:all.filter(g=>selected.has(g))};
 }
-function matrix(p){return {include:p.groups.flatMap(group=>group==='mission' ? ['t1-master-white','t1-yaichnitsa'].map(model=>({group:'mission-'+model,suites:groups[group].join(' '),functional:p.mode!=='full',model,browsers:'chromium'})) : [{group,suites:groups[group].join(' '),functional:false,model:'all',browsers:['core','mobile'].includes(group)?'chromium webkit':'chromium'}])};}
+function matrix(p){return {include:p.groups.flatMap(group=>group==='mission' ? ['classic','yaichnitsa'].map(model=>({group:'mission-'+model,suites:groups[group].join(' '),functional:p.mode!=='full',model,browsers:'chromium'})) : [{group,suites:groups[group].join(' '),functional:false,model:'all',browsers:['core','mobile'].includes(group)?'chromium webkit':'chromium'}])};}
 if(require.main===module){
  const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')),pr=event.pull_request;
  let files=[],removed=false,forceFull=!pr||!pr.draft||process.env.GITHUB_EVENT_NAME!=='pull_request';

@@ -121,3 +121,19 @@ window.CrimeRushSpriteRegistry={
     }
   }
 };
+
+// Shared identity lookup for current IDs and historical persisted selections.
+// Read the live registry: extended-roster may register compatibility vehicles later.
+window.CrimeRushSpriteIdentity=Object.freeze({
+ canonicalId(kind,id){
+  const registry=window.CrimeRushSpriteRegistry;
+  if(!['characters','vehicles','traffic'].includes(kind)||typeof id!=='string')return null;
+  const entries=registry[kind];
+  if(Object.hasOwn(entries,id))return id;
+  return Object.keys(entries).find(key=>entries[key].legacyId===id)??null;
+ },
+ label(kind,id){
+  const key=this.canonicalId(kind,id);
+  return key===null?id:window.CrimeRushSpriteRegistry[kind][key].label||key;
+ }
+});

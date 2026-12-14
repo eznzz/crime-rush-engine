@@ -6,8 +6,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   const lib=new URL('../../crime-rush-library/',location.href),rows=[],sheets=[],check=(v,msg)=>{if(!v)throw Error(msg);};
   const eq=(a,b)=>a.every((v,i)=>v===b[i]),diff=(a,b)=>{const out=[];for(let i=0;i<a.length;i+=4)if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2]||a[i+3]!==b[i+3])out.push(i/4);return out;};
   const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
-  for(const model of ['t1-master-white','t1-yaichnitsa']){
-   const r=CrimeRushT1R13Drive.createInstance();
+  for(const model of ['classic','yaichnitsa']){
+   const r=CrimeRushVehicleRenderer.createInstance();
    try{
     await r.prepare(model,location.href,{libraryURL:lib});check(r.lightEmissionEnabled(),'standard emission');const dy=r.bodyDisplacement(r.getConfig()),sheet=canvas(1800,50+5*280),g=sheet.getContext('2d');g.fillStyle='#29313b';g.fillRect(0,0,sheet.width,sheet.height);g.font='14px monospace';g.fillStyle='#fff';g.fillText(model+' | OFF / LOW + LEFT / HIGH + HAZARD',12,24);
     const read=(id,opts={})=>new Uint8ClampedArray(r.renderView(id,opts).getContext('2d').getImageData(0,0,600,256).data);
@@ -39,6 +39,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  });
  for(const s of result.sheets)fs.writeFileSync(path.join(out,s.model+'.png'),Buffer.from(s.png,'base64'));fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(result.rows,null,2));assert.equal(result.rows.length,10);
  // Check actual user-facing controls, not just the runtime API.
- await page.click('[data-tab="r13"]');await page.waitForFunction(()=>document.getElementById('r13Status').textContent.startsWith('T1 готов'),{},{timeout:60000});await page.locator('summary').filter({hasText:'Оптика · Unified Lighting'}).click();assert.equal(await page.locator('#r13LightEmission').count(),0);await page.selectOption('#r13LightMode','high');await page.waitForFunction(()=>document.getElementById('r13LightTelemetry').textContent.includes('дальний: вкл')&&document.getElementById('r13LightTelemetry').textContent.includes('маски: стандарт'));
+ await page.click('[data-tab="r13"]');await page.waitForFunction(()=>document.getElementById('r13Status').textContent.startsWith('Автомобиль готов'),{},{timeout:60000});await page.locator('summary').filter({hasText:'Оптика · Unified Lighting'}).click();assert.equal(await page.locator('#r13LightEmission').count(),0);await page.selectOption('#r13LightMode','high');await page.waitForFunction(()=>document.getElementById('r13LightTelemetry').textContent.includes('дальний: вкл')&&document.getElementById('r13LightTelemetry').textContent.includes('маски: стандарт'));
  console.log('Independent emission: 10 views, mandatory standard, local masks, beam intensity, physical mirror, blink, brake and Lab controls OK');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

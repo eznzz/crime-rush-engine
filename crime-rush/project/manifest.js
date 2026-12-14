@@ -9,7 +9,7 @@ window.CrimeRushProject={schemaVersion:1,id:'reference',title:'CRIME RUSH',modul
 ]};
 
 // Separate experimental composition: original reference mission remains unchanged.
-{const source=window.CrimeRushProject.missions.find(m=>m.id==='reference-mission');const beta=JSON.parse(JSON.stringify(source));beta.id='beta-preview';beta.title='STANCE RUSH — Beta Preview';beta.settings={...beta.settings,driveExperience:'beta-preview',route:'beta-six-minute'};beta.stages.find(s=>s.id==='intro').config.text='BETA PREVIEW · Шесть минут в пути. Сохраните автомобиль.';window.CrimeRushProject.missions.push(beta);}
+{const source=window.CrimeRushProject.missions.find(m=>m.id==='reference-mission');const beta=JSON.parse(JSON.stringify(source));beta.id='beta-preview';beta.title='CRIME RUSH — Compatibility Preview';beta.settings={...beta.settings,driveExperience:'beta-preview',route:'beta-six-minute'};beta.stages.find(s=>s.id==='intro').config.text='BETA PREVIEW · Шесть минут в пути. Сохраните автомобиль.';window.CrimeRushProject.missions.push(beta);}
 
 // R11 Vehicle Lab: page, runtime and all nine PNG/WebP bodies deployed.
 window.CrimeRushProject.modules.push({id:'vehicle-lab-t1',kind:'tool',title:'VEHICLE LAB',entry:'vehicle-lab/index.html',enabled:true});
@@ -21,4 +21,4 @@ window.CrimeRushProject.modules.push({id:'vehicle-lab-t1',kind:'tool',title:'VEH
 
 
 // Native vehicle integration mission; keep the original and beta missions unchanged.
-{const list=window.CrimeRushProject.missions,source=list.find(m=>m.id==='reference-mission'),native=JSON.parse(JSON.stringify(source));native.id='t1-native-mission';native.title='T1 / 6 MIN';native.settings={...native.settings,nativeVehicle:'t1-master-white'};native.stages.find(s=>s.id==='intro').config.text='T1 · Шесть минут в пути.';list.splice(list.findIndex(m=>m.id==='beta-preview'),0,native);}
+{const list=window.CrimeRushProject.missions,source=list.find(m=>m.id==='reference-mission'),native=JSON.parse(JSON.stringify(source));native.id='t1-native-mission';native.title='T1 / 6 MIN';native.settings={...native.settings,nativeVehicle:'classic'};native.stages.find(s=>s.id==='intro').config.text='T1 · Шесть минут в пути.';list.splice(list.findIndex(m=>m.id==='beta-preview'),0,native);}

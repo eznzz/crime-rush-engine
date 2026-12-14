@@ -1,14 +1,12 @@
 # CRIME RUSH ENGINE
 
-## Active contract — 13.12.2026
+## Active contract — 14.12.2026
 
-13.12.2026 — ENGINE 2.0 RC, not Stable. Stacked [PR #309](https://github.com/eznzz/crime-rush-engine/pull/309), base #308 open/unmerged; documentation PR #307 also open. MAIN observed `2505993d022cf2aaf4894ccc857f44511bf7884f`. Runtime checkpoint `4c3b319479bdba03dd0388d7472d2987b791da6b`: [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065844), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065788), [Browser & Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49070065789) PASS; targeted road iteration skipped. Documentation commit requires its own CI.
+Automated checkpoint `3aea40f859b33e3b6b807cf84b3187b4c11e1fcb`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488481), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488484), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488476). Both standalone STANCE RUSH projects retired (640 files); their last complete tree is retained in Git at `71eb4e6a38f7ddbe864e843647c8b986d01a8e71`. Only ENGINE, LIBRARY, Sandbox and Test Mission are supported; LAB tools remain development utilities. 21 canonical models (12 vehicles / 9 traffic), `vehicle-standard` v1, no active typeVersion, historical import aliases retained. Manual visual review, physical devices, full 360-second owner playthrough, exact MAIN/Pages checks and release approval remain open. No VERSION change, merge or Stable publication. New commits require fresh CI.
 
-Native Drive uses Roadside HD v3 by default; generation is owned by ENGINE `engine/roadside/sites.js`, shared geometry by LIBRARY `roadside/service-model.js`, cached layout and render integration by `engine/world/environment.js`, service UI and transactions by `engine/gameplay/roadside-live.js`. Native mission and Roadside LAB share release layout/calibration, physics collision and service context. Road canisters and repair kits are no longer loaded, generated or collected by active Drive; medkits remain. Inert historical files and non-native compatibility previews remain pending complete reference audit. Frozen STANCE RUSH unchanged.
+All 21 native models (12 personal, 9 traffic) resolve through `crime-rush-library/vehicles/models/<stable-name>/`; 32 active Roadside WebP textures resolve through `crime-rush-library/roadside/assets/`. Migration map is applied; 179 transition files removed (8,258,084 bytes). Historical IDs remain compatible; old raw asset URLs are not guaranteed. Original visual bytes passed baseline verification. Fourteen disconnected program files have been retired. Canonical Renderer, Runtime, Vehicle Workspace and VehicleZip own active transport integration; public compatibility aliases remain. HD v1/v2, source archives and remaining pickup art are protected pending separate consumer review.
 
-Roadside Driving LAB: `crime-rush/scene-lab/roadside/`. Stationary spawn 2000 world units before selected site; manual motion active, five types or automatic generation, starting seed and vehicle settings, repeatable respawn, distance/speed indicator, pause and canvas PNG. Calibration and direct seek are optional collapsed diagnostics. CI covers real acceleration, movement, respawn, PNG and seven service contexts via diagnostic seeks. It does NOT certify a complete unaided approach/stop/service/exit, reverse, all touch controls or actual-device acceptance.
-
-See [ROADMAP](ROADMAP.md), [CURRENT](current.md).
+See [CURRENT](current.md) for facts, [ROADMAP](ROADMAP.md) for remaining gates, and [Release Architecture](crime-rush/docs/RELEASE-ARCHITECTURE.md). Serve the root over HTTP; ENGINE and LIBRARY remain siblings.
 
 ---
 
@@ -18,7 +16,7 @@ The material below is retained for traceability. It is not an active Roadside in
 
 # CRIME RUSH ENGINE
 
-Development platform: [Engine](crime-rush/), [Library](crime-rush-library/), [Mission Lab](crime-rush/mission-lab/), [Archived STANCE RUSH FINAL](final-games/stance-rush/).
+Development platform: [Engine](crime-rush/), [Library](crime-rush-library/), [Mission Lab](crime-rush/mission-lab/).
 
 ## Current status — 2026-11-29
 
@@ -26,11 +24,11 @@ Development platform: [Engine](crime-rush/), [Library](crime-rush-library/), [Mi
 
 Last fully verified code: `11a742d` ([CI](https://github.com/eznzz/crime-rush-engine/actions/runs/46301450393)). Road grain, sky and wet layer parity verified; measured stage CPU benefits, overall FPS mixed. Verge candidate rejected (no benefit demonstrated, failed nonempty-case test); original scenery restored. Native vehicle layout cache implemented, unit/catalog and native mission PASS. Final matched review (18637b7): 480 draws, five of six mean CPU submission improvements, equal-case aggregate 3.6%; not display FPS. Browser/release failed due to a test requesting an invalid body lowering; fixture corrected, full CI pending. Optimization feature work frozen. No stable 60 FPS claim. Full six-minute playthrough, owner visual acceptance, physical-device validation and final same-SHA release approval remain.
 
-Read the [current consolidated ROADMAP](ROADMAP.md), [performance evidence](crime-rush/docs/PERFORMANCE.md), [engine guide](crime-rush/engine/README.md) and [library guide](crime-rush-library/README.md). Current VERSION files remain ENGINE alpha.32, LIBRARY alpha.29, STANCE RUSH alpha.31; RC is a development status, not a new published version. Independent ENGINE/LIBRARY Stable release only after owner approval.
+Read the [current consolidated ROADMAP](ROADMAP.md), [performance evidence](crime-rush/docs/PERFORMANCE.md), [engine guide](crime-rush/engine/README.md) and [library guide](crime-rush-library/README.md). Current VERSION files remain ENGINE alpha.32, LIBRARY alpha.29; RC is a development status, not a new published version. Independent ENGINE/LIBRARY Stable release only after owner approval.
 
-## Frozen game boundary — STANCE RUSH FINAL (Legacy)
+## Retired projects
 
-Owner decision 2026-11-29: STANCE RUSH is final on Legacy. No ENGINE 2.0 integration, game updates, balance, art, resource or gameplay changes are planned. Do not modify `stance-rush/` or its Legacy behavior/dependencies for ENGINE 2.0 work. ENGINE 2.0, LIBRARY and its reference T1 mission/tools are a separate development target for future games. Existing game regression tests remain read-only acceptance checks. The frozen `stance-rush/` subtree at main `f09ca2f` is `87a835361773bf00b16f2f23b288fff9c2f14c0c`; the working branch matches it. This subtree check is not proof of full shared-dependency equivalence; preserve Legacy behavior and verify regressions before any release.
+Owner approved removal of both STANCE RUSH trees from the active repository. Their original contents remain in Git history at `71eb4e6a38f7ddbe864e843647c8b986d01a8e71`. Only CRIME RUSH ENGINE, LIBRARY, Sandbox and test missions are supported. Shared art and active compatibility paths are preserved.
 
 ## Development principles — simplicity first
 
@@ -40,7 +38,7 @@ CRIME RUSH ENGINE supports a simple pixel-art game using JavaScript and Canvas 2
 - Keep Vehicle, World, Traffic and Lighting stylized and lightweight. Animation V1 only needs a simple authorable clip format and playback capability, not new animation content or an editor.
 - No universal engine rewrite, speculative framework, advanced physics/AI, world streaming, networking or physically realistic lighting as V1 requirements.
 - Add complexity only for a demonstrated gameplay requirement or reproducible defect, with a clear benefit and owner approval for scope expansion.
-- Preserve pixel-art quality, original assets, Legacy compatibility and existing working mechanics. Measure performance, keep tests meaningful, update documentation/roadmap when scope or behavior changes.
+- Preserve pixel-art quality, original assets, active CRIME RUSH compatibility and existing working mechanics. Measure performance, keep tests meaningful, update documentation/roadmap when scope or behavior changes.
 
 The [current minimal ROADMAP](ROADMAP.md) supersedes earlier expanded plans. See also the [engine README](crime-rush/engine/README.md) and [architecture scope](crime-rush/docs/ARCHITECTURE-TARGET.md). Stable releases and merges into main require verified tests and owner approval.
 
@@ -50,6 +48,3 @@ Serve the repository root with `python3 -m http.server 8000`. The engine depends
 
 See [ENGINE 2.0 RC acceptance checklist](crime-rush/docs/FINAL-ACCEPTANCE.md): actual browser screenshot review, repeatable local startup, owner playthrough/physical-device checklist and independent release gates. Final performance feature work frozen. Last corrected CI is in progress at inspection; Stable not approved.
 
-## Independent final game archive
-
-`final-games/stance-rush/` pins the final game and matching engine/library trees from main f09ca2f. It is not an ENGINE 2.0 client or a development menu entry. Engine/library packages exclude it; game builds use only that frozen snapshot and are not part of active ENGINE release CI. The previous root `stance-rush/` is retained temporarily during dependency/test migration and must be removed once the isolated launch and remaining legacy tests are migrated. No game changes are authorized.

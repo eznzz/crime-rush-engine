@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "status": "applied",
+  "policy": "Preserve old IDs and original artwork bytes; destination paths are independent of type. No deletion until consumers and compatibility are proven.",
+  "models": [
+    {
+      "id": "classic",
+      "from": "vehicles/t1/t1-master-white",
+      "to": "vehicles/models/classic",
+      "status": "cleaned"
+    },
+    {
+      "id": "yaichnitsa",
+      "from": "vehicles/t1/t1-yaichnitsa",
+      "to": "vehicles/models/yaichnitsa",
+      "status": "cleaned"
+    },
+    {
+      "id": "surfer",
+      "from": "vehicles/t1/t1-surfer",
+      "to": "vehicles/models/surfer",
+      "status": "cleaned"
+    },
+    {
+      "id": "pobeditel",
+      "from": "vehicles/t2/t2-pobeditel",
+      "to": "vehicles/models/pobeditel",
+      "status": "cleaned"
+    },
+    {
+      "id": "vasilisa",
+      "from": "vehicles/t3/t3-vasilek",
+      "to": "vehicles/models/vasilisa",
+      "status": "cleaned"
+    },
+    {
+      "id": "sputnik",
+      "from": "vehicles/t4/t4-sputnik",
+      "to": "vehicles/models/sputnik",
+      "status": "cleaned"
+    },
+    {
+      "id": "kosmich",
+      "from": "vehicles/t5/t5-kosmich",
+      "to": "vehicles/models/kosmich",
+      "status": "cleaned"
+    },
+    {
+      "id": "bus-pazik",
+      "from": "vehicles/trfc/trfc-bus-pazik",
+      "to": "vehicles/models/bus-pazik",
+      "status": "cleaned"
+    },
+    {
+      "id": "kalinka",
+      "from": "vehicles/trfc/trfc-kalinka",
+      "to": "vehicles/models/kalinka",
+      "status": "cleaned"
+    },
+    {
+      "id": "police1",
+      "from": "vehicles/trfc/trfc-police1",
+      "to": "vehicles/models/police1",
+      "status": "cleaned"
+    },
+    {
+      "id": "priora-blue",
+      "from": "vehicles/trfc/trfc-priora-blue",
+      "to": "vehicles/models/priora-blue",
+      "status": "cleaned"
+    },
+    {
+      "id": "kalinka-1",
+      "from": "vehicles/trfc/trfc-kalinka-1",
+      "to": "vehicles/models/kalinka-1",
+      "status": "cleaned"
+    },
+    {
+      "id": "kalinka-2",
+      "from": "vehicles/trfc/trfc-kalinka-2",
+      "to": "vehicles/models/kalinka-2",
+      "status": "cleaned"
+    },
+    {
+      "id": "kalinka-3",
+      "from": "vehicles/trfc/trfc-kalinka-3",
+      "to": "vehicles/models/kalinka-3",
+      "status": "cleaned"
+    },
+    {
+      "id": "prio",
+      "from": "vehicles/trfc/trfc-prio",
+      "to": "vehicles/models/prio",
+      "status": "cleaned"
+    },
+    {
+      "id": "niva",
+      "from": "vehicles/t1/t1-niva",
+      "to": "vehicles/models/niva",
+      "status": "cleaned"
+    },
+    {
+      "id": "kremovaya",
+      "from": "vehicles/t3/t3-shestroyka",
+      "to": "vehicles/models/kremovaya",
+      "status": "cleaned"
+    },
+    {
+      "id": "kosmich-u",
+      "from": "vehicles/t5/t5-muniversal",
+      "to": "vehicles/models/kosmich-u",
+      "status": "cleaned"
+    },
+    {
+      "id": "zazik",
+      "from": "vehicles/t6/t6-zazik",
+      "to": "vehicles/models/zazik",
+      "status": "cleaned"
+    },
+    {
+      "id": "bychok",
+      "from": "vehicles/trfc/trfc-bychok",
+      "to": "vehicles/models/bychok",
+      "status": "cleaned"
+    },
+    {
+      "id": "solyanka",
+      "from": "vehicles/t3/t3-solyanka",
+      "to": "vehicles/models/solyanka",
+      "status": "cleaned"
+    }
+  ],
+  "identityMigration": {
+    "status": "ci-verified",
+    "policy": "Canonical ID equals model folder and physics key. Preserve original WebP Git blobs; old IDs and standards are import compatibility only.",
+    "owners": {
+      "classic": [
+        "juls"
+      ],
+      "yaichnitsa": [
+        "schoolboy"
+      ],
+      "surfer": [
+        "volodya"
+      ],
+      "pobeditel": [
+        "governor"
+      ],
+      "vasilisa": [
+        "alex"
+      ],
+      "sputnik": [
+        "tosha"
+      ],
+      "kosmich": [
+        "danzel"
+      ],
+      "niva": [
+        "oldie"
+      ],
+      "kremovaya": [
+        "alex-vo"
+      ],
+      "kosmich-u": [
+        "gorry"
+      ],
+      "zazik": [
+        "jaffrey"
+      ],
+      "solyanka": [
+        "muscle-bob"
+      ],
+      "police1": [
+        "traffic-police",
+        "traffic-police-2"
+      ]
+    },
+    "aliases": {
+      "t1-master-white": "classic",
+      "t1-yaichnitsa": "yaichnitsa",
+      "t1-surfer": "surfer",
+      "t2-pobeditel": "pobeditel",
+      "t3-vasilek": "vasilisa",
+      "t4-sputnik": "sputnik",
+      "t5-kosmich": "kosmich",
+      "trfc-bus-pazik": "bus-pazik",
+      "trfc-kalinka": "kalinka",
+      "trfc-police1": "police1",
+      "trfc-priora-blue": "priora-blue",
+      "trfc-kalinka-1": "kalinka-1",
+      "trfc-kalinka-2": "kalinka-2",
+      "trfc-kalinka-3": "kalinka-3",
+      "trfc-prio": "prio",
+      "t1-niva": "niva",
+      "t3-shestroyka": "kremovaya",
+      "t5-muniversal": "kosmich-u",
+      "t6-zazik": "zazik",
+      "trfc-bychok": "bychok",
+      "t3-solyanka": "solyanka",
+      "t1-master-white-r13": "classic",
+      "t1-yaichnitsa-r5": "yaichnitsa",
+      "t1-classic": "classic",
+      "t3-vasilisa": "vasilisa",
+      "t3-kremovaya": "kremovaya",
+      "t5-kosmich-u": "kosmich-u"
+    },
+    "renames": [
+      {
+        "from": "vehicles/models/master-white",
+        "to": "vehicles/models/classic",
+        "title": "Классика"
+      },
+      {
+        "from": "vehicles/models/vasilek",
+        "to": "vehicles/models/vasilisa",
+        "title": "Василиса"
+      },
+      {
+        "from": "vehicles/models/shestroyka",
+        "to": "vehicles/models/kremovaya",
+        "title": "Кремовая"
+      },
+      {
+        "from": "vehicles/models/muniversal",
+        "to": "vehicles/models/kosmich-u",
+        "title": "Космич-У"
+      }
+    ],
+    "verifiedCommit": "3aea40f859b33e3b6b807cf84b3187b4c11e1fcb",
+    "manualAcceptance": "pending"
+  },
+  "targetContract": {
+    "status": "ci-verified",
+    "types": [
+      "vehicles",
+      "traffic"
+    ],
+    "standard": "vehicle-standard",
+    "standardVersion": 1,
+    "policy": "ID equals model folder and physics key; old IDs/types/standards are import compatibility only. Preserve original blobs and all individual calibration values.",
+    "models": [
+      {
+        "legacyId": "t1-master-white",
+        "id": "classic",
+        "type": "vehicles",
+        "directory": "vehicles/models/classic"
+      },
+      {
+        "legacyId": "t1-yaichnitsa",
+        "id": "yaichnitsa",
+        "type": "vehicles",
+        "directory": "vehicles/models/yaichnitsa"
+      },
+      {
+        "legacyId": "t1-surfer",
+        "id": "surfer",
+        "type": "vehicles",
+        "directory": "vehicles/models/surfer"
+      },
+      {
+        "legacyId": "t2-pobeditel",
+        "id": "pobeditel",
+        "type": "vehicles",
+        "directory": "vehicles/models/pobeditel"
+      },
+      {
+        "legacyId": "t3-vasilek",
+        "id": "vasilisa",
+        "type": "vehicles",
+        "directory": "vehicles/models/vasilisa"
+      },
+      {
+        "legacyId": "t4-sputnik",
+        "id": "sputnik",
+        "type": "vehicles",
+        "directory": "vehicles/models/sputnik"
+      },
+      {
+        "legacyId": "t5-kosmich",
+        "id": "kosmich",
+        "type": "vehicles",
+        "directory": "vehicles/models/kosmich"
+      },
+      {
+        "legacyId": "trfc-bus-pazik",
+        "id": "bus-pazik",
+        "type": "traffic",
+        "directory": "vehicles/models/bus-pazik"
+      },
+      {
+        "legacyId": "trfc-kalinka",
+        "id": "kalinka",
+        "type": "traffic",
+        "directory": "vehicles/models/kalinka"
+      },
+      {
+        "legacyId": "trfc-police1",
+        "id": "police1",
+        "type": "traffic",
+        "directory": "vehicles/models/police1"
+      },
+      {
+        "legacyId": "trfc-priora-blue",
+        "id": "priora-blue",
+        "type": "traffic",
+        "directory": "vehicles/models/priora-blue"
+      },
+      {
+        "legacyId": "trfc-kalinka-1",
+        "id": "kalinka-1",
+        "type": "traffic",
+        "directory": "vehicles/models/kalinka-1"
+      },
+      {
+        "legacyId": "trfc-kalinka-2",
+        "id": "kalinka-2",
+        "type": "traffic",
+        "directory": "vehicles/models/kalinka-2"
+      },
+      {
+        "legacyId": "trfc-kalinka-3",
+        "id": "kalinka-3",
+        "type": "traffic",
+        "directory": "vehicles/models/kalinka-3"
+      },
+      {
+        "legacyId": "trfc-prio",
+        "id": "prio",
+        "type": "traffic",
+        "directory": "vehicles/models/prio"
+      },
+      {
+        "legacyId": "t1-niva",
+        "id": "niva",
+        "type": "vehicles",
+        "directory": "vehicles/models/niva"
+      },
+      {
+        "legacyId": "t3-shestroyka",
+        "id": "kremovaya",
+        "type": "vehicles",
+        "directory": "vehicles/models/kremovaya"
+      },
+      {
+        "legacyId": "t5-muniversal",
+        "id": "kosmich-u",
+        "type": "vehicles",
+        "directory": "vehicles/models/kosmich-u"
+      },
+      {
+        "legacyId": "t6-zazik",
+        "id": "zazik",
+        "type": "vehicles",
+        "directory": "vehicles/models/zazik"
+      },
+      {
+        "legacyId": "trfc-bychok",
+        "id": "bychok",
+        "type": "traffic",
+        "directory": "vehicles/models/bychok"
+      },
+      {
+        "legacyId": "t3-solyanka",
+        "id": "solyanka",
+        "type": "vehicles",
+        "directory": "vehicles/models/solyanka"
+      }
+    ],
+    "verifiedCommit": "3aea40f859b33e3b6b807cf84b3187b4c11e1fcb",
+    "manualAcceptance": "pending"
+  }
+}

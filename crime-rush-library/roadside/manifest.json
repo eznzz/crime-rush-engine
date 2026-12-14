@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "roadside",
+  "status": "active-runtime-pack; visual acceptance pending",
+  "sourceManifest": "hd-v3/candidate-manifest.json",
+  "assetDirectory": "assets",
+  "assets": [
+    {
+      "id": "canopy-fascia-long",
+      "file": "assets/canopy-fascia-long.webp",
+      "sha256": "8bfe88115d6041f682435dd72946f936f263a4bafdcc422e858203d594241953",
+      "width": 2142,
+      "height": 274,
+      "kind": "surface"
+    },
+    {
+      "id": "canopy-small-fascia-short",
+      "file": "assets/canopy-small-fascia-short.webp",
+      "sha256": "4636ac0149a8eab1fd7cb3aff5f1b350c0e7ffedc2addec3bb5ea67896f56312",
+      "width": 77,
+      "height": 50,
+      "kind": "surface"
+    },
+    {
+      "id": "canopy-big-fascia-short",
+      "file": "assets/canopy-big-fascia-short.webp",
+      "sha256": "221048e090da1050d9080738c68564c453d2d16ac27ffb9d2494069e1f09a905",
+      "width": 168,
+      "height": 50,
+      "kind": "surface"
+    },
+    {
+      "id": "canopy-ceiling-tile",
+      "file": "assets/canopy-ceiling-tile.webp",
+      "sha256": "b286421f9cff66fe5406638c9e9b0376330cd847312786e3fa9cf0b20945a18e",
+      "width": 53,
+      "height": 55,
+      "kind": "surface"
+    },
+    {
+      "id": "canopy-roof-tile",
+      "file": "assets/canopy-roof-tile.webp",
+      "sha256": "33f35f96cfe1b0382a0981a0ea556db6ccb7b0a3b536e1f815dcdfe84df81a3d",
+      "width": 107,
+      "height": 54,
+      "kind": "surface"
+    },
+    {
+      "id": "fuel-pump-left",
+      "file": "assets/fuel-pump-left.webp",
+      "sha256": "1004c95965cbd26fde6e8be3119f755df5818e804e7a55581cdeac65b63bebf6",
+      "width": 154,
+      "height": 299,
+      "kind": "surface"
+    },
+    {
+      "id": "fuel-pump-right",
+      "file": "assets/fuel-pump-right.webp",
+      "sha256": "414aae84d4e9670ac03090e56eda1e6bdaecced392bc3277a2ebe0557fe6bbf4",
+      "width": 151,
+      "height": 299,
+      "kind": "surface"
+    },
+    {
+      "id": "fuel-pump-front",
+      "file": "assets/fuel-pump-front.webp",
+      "sha256": "9eba11a177a12b3b8656592301872427c4378f646f424cbe6d7c3b8387ec1b2a",
+      "width": 58,
+      "height": 299,
+      "kind": "surface"
+    },
+    {
+      "id": "fuel-pump-back",
+      "file": "assets/fuel-pump-back.webp",
+      "sha256": "19dff7c15fb0e66d4c7da883d4e876e7de3401ef7732d597b5f26b7c9fb9a675",
+      "width": 56,
+      "height": 299,
+      "kind": "surface"
+    },
+    {
+      "id": "support-front",
+      "file": "assets/support-front.webp",
+      "sha256": "978f8d0a49b8a019999033d49c65416053726de887bc9073d80c3d96279a9442",
+      "width": 23,
+      "height": 174,
+      "kind": "surface"
+    },
+    {
+      "id": "support-side",
+      "file": "assets/support-side.webp",
+      "sha256": "d5fab6bf235ceef0e5aafe48601cbf3883adc14e302069a0991fc04e1c756524",
+      "width": 30,
+      "height": 174,
+      "kind": "surface"
+    },
+    {
+      "id": "support-back",
+      "file": "assets/support-back.webp",
+      "sha256": "d239781573ee22b676318e52c7856615e51e546c6f8b8e76e3ac87307e767920",
+      "width": 21,
+      "height": 174,
+      "kind": "surface"
+    },
+    {
+      "id": "shop-small-front",
+      "file": "assets/shop-small-front.webp",
+      "sha256": "dd2bcf3dea9541268aee62be16c55452c9a84821585c0c216186fb069484b21d",
+      "width": 362,
+      "height": 217,
+      "kind": "surface"
+    },
+    {
+      "id": "shop-big-front",
+      "file": "assets/shop-big-front.webp",
+      "sha256": "df76184b95f7335cf9968fec5d8e48067dba68d57d4709700c132e63cd9e22c4",
+      "width": 656,
+      "height": 217,
+      "kind": "surface"
+    },
+    {
+      "id": "garage-front",
+      "file": "assets/garage-front.webp",
+      "sha256": "d0bba8c1b9a3337c7ab7ba05f35e72d804208ce25d66971b0a1ff7ab90963724",
+      "width": 532,
+      "height": 217,
+      "kind": "surface"
+    },
+    {
+      "id": "shop-side",
+      "file": "assets/shop-side.webp",
+      "sha256": "d5e388bffec4d92299cc9a4af25cfc30ea453d870235b6d01efe29d2e8feed2b",
+      "width": 141,
+      "height": 103,
+      "kind": "surface"
+    },
+    {
+      "id": "shop-back",
+      "file": "assets/shop-back.webp",
+      "sha256": "1807f8f38c1adcd555076d0e8aa251ee1baa5c76f43df4a92b509ab9839d634e",
+      "width": 200,
+      "height": 103,
+      "kind": "surface"
+    },
+    {
+      "id": "garage-side",
+      "file": "assets/garage-side.webp",
+      "sha256": "f7e3176150661d05b456eb261ea478d5ef5dcc4e9a09195f19e3d612968c6a64",
+      "width": 139,
+      "height": 103,
+      "kind": "surface"
+    },
+    {
+      "id": "garage-back",
+      "file": "assets/garage-back.webp",
+      "sha256": "63b90d14fc8256ff52d4f69c3f40eda081b3c26c883a701f0e5a8d7bc44e6fbb",
+      "width": 207,
+      "height": 103,
+      "kind": "surface"
+    },
+    {
+      "id": "price-pylon",
+      "file": "assets/price-pylon.webp",
+      "sha256": "4695518a260c7877a7692f347604c7f3a574f20d201e0b3cd67991b3c6fe673e",
+      "width": 152,
+      "height": 386,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "bollard-u",
+      "file": "assets/bollard-u.webp",
+      "sha256": "e7f15b3b84e533d6635b5c1d0379b6685acb24bca217a7a4132272b5c7b4e960",
+      "width": 37,
+      "height": 49,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "bin",
+      "file": "assets/bin.webp",
+      "sha256": "dfed7685bc556d386fc69d3833bf3ac4a4b95c1b731e62aacc684146fbdabb88",
+      "width": 35,
+      "height": 53,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "barrier",
+      "file": "assets/barrier.webp",
+      "sha256": "8abd023f63df7ab57f7445d964a618fce0ae1a73c0bf0b7fc24ee13bd9eff03b",
+      "width": 52,
+      "height": 32,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "air-conditioner",
+      "file": "assets/air-conditioner.webp",
+      "sha256": "27351afad7452158f6285b6af3ceb82a63557beb72c23beeb3aa5ff9545f35a4",
+      "width": 58,
+      "height": 46,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "electrical-box",
+      "file": "assets/electrical-box.webp",
+      "sha256": "24167c18576bd97b5fb88a1f40f144356605005e4f509604e2cc93109ebedf45",
+      "width": 44,
+      "height": 46,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "vent",
+      "file": "assets/vent.webp",
+      "sha256": "087fbe40795eb8cb7e9f343ae9b1fcbcb49cf36cadf921f0cb74a31cfa348db3",
+      "width": 39,
+      "height": 41,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "wall-lamp",
+      "file": "assets/wall-lamp.webp",
+      "sha256": "3a6faf1a8d0423a921984df4a911c86eb6683d16716254b919a3308f1e621f79",
+      "width": 36,
+      "height": 22,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "number-1",
+      "file": "assets/number-1.webp",
+      "sha256": "88c27629db5266d2fbfbe49303c982b4a933aa2796bcbe372a8c721915fda34e",
+      "width": 44,
+      "height": 50,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "number-2",
+      "file": "assets/number-2.webp",
+      "sha256": "e50756fe250700b5ded60895af2ff14ae7c3cb887acd3974f9a7253c271d2465",
+      "width": 45,
+      "height": 50,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "number-3",
+      "file": "assets/number-3.webp",
+      "sha256": "bad99eacb093ba555171be4b913051df8316b6242099eaaf0ffe1883cbb59db5",
+      "width": 44,
+      "height": 50,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "number-4",
+      "file": "assets/number-4.webp",
+      "sha256": "54e9539555dd194e395d341d2730815719a0cbff88791d68d0de490fdb5f22af",
+      "width": 45,
+      "height": 50,
+      "kind": "sprite-candidate"
+    },
+    {
+      "id": "service-icon",
+      "file": "assets/service-icon.webp",
+      "sha256": "e39bacd1ee178f0f5ef42c17c0ecb3c0e97a362f01ff3b70d3502252938d987b",
+      "width": 43,
+      "height": 47,
+      "kind": "sprite-candidate"
+    }
+  ]
+}

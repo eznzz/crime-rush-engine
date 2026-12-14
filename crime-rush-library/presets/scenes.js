@@ -21,7 +21,7 @@ window.CrimeRushScenePresets={
         {
           "id": "car",
           "kind": "vehicles",
-          "sprite": "t2-pobeditel",
+          "sprite": "pobeditel",
           "view": "side-90",
           "x": 494,
           "y": 416,
@@ -150,7 +150,7 @@ window.CrimeRushScenePresets={
         {
           "id": "car",
           "kind": "vehicles",
-          "sprite": "pobeditel",
+          "sprite": "legacy:pobeditel",
           "view": "side",
           "x": 473,
           "y": 362,

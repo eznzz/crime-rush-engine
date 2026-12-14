@@ -1,3 +1,9 @@
+# Roadside HD v3 — historical provenance
+
+The 32 active WebP textures have moved to [`../assets/`](../assets/) and are indexed by [`../manifest.json`](../manifest.json). `candidate-manifest.json` preserves original provenance and SHA256 and resolves to the same canonical files. Do not recreate `webp/`. Source material and remaining historical archives are retained pending dependency review. Runtime activation does not imply final owner visual acceptance.
+
+## Historical staging record (superseded)
+
 # Roadside HD v3 — candidate staging
 Owner-approved art direction. Upload 32 candidate lossless WebP files to `webp/` and `candidate-manifest.json` to this directory. PNG originals and individual archives remain offline. Candidate textures are not runtime-approved: UV completeness, alpha, baked lighting, and native scene validation are pending. Do not overwrite hd-v2 or legacy resources.
 

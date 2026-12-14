@@ -1,5 +1,5 @@
 'use strict';
 // Independent acceptance policy: not derived from runtime capabilities.
-const personal=Object.freeze(['t1-master-white','t1-yaichnitsa','t1-surfer','t2-pobeditel','t3-vasilek','t4-sputnik','t5-kosmich','t1-niva','t3-shestroyka','t5-muniversal','t6-zazik','t3-solyanka']);
-const traffic=Object.freeze(['trfc-police1','trfc-bus-pazik','trfc-kalinka','trfc-priora-blue','trfc-kalinka-1','trfc-kalinka-2','trfc-kalinka-3','trfc-prio','trfc-bychok']);
+const personal=Object.freeze(['classic','yaichnitsa','surfer','pobeditel','vasilisa','sputnik','kosmich','niva','kremovaya','kosmich-u','zazik','solyanka']);
+const traffic=Object.freeze(['police1','bus-pazik','kalinka','priora-blue','kalinka-1','kalinka-2','kalinka-3','prio','bychok']);
 module.exports={personal,traffic,scene:[...personal.slice(0,7),traffic[0],...personal.slice(7),...traffic.slice(1)]};

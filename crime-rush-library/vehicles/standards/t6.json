@@ -5,7 +5,7 @@
   "standard": "vehicle-lab-standard",
   "standardVersion": 1,
   "typeVersion": 1,
-  "status": "draft-generation-profile-not-runtime-registered",
+  "status": "calibration-draft-runtime-test-enabled",
   "referenceHeight": 199,
   "referenceVehicle": "t6-zazik",
   "canvas": {
@@ -43,5 +43,11 @@
     "count": 5,
     "maxBytes": 33554432,
     "encoding": "static WebP Lossless VP8L"
+  },
+  "calibrationEnabled": true,
+  "runtimeIntegration": {
+    "enabled": false,
+    "baseContract": "vehicles/standards/t1.json",
+    "numericCalibration": "Preliminary individual passport; test capabilities in catalog.js do not certify production acceptance."
   }
 }

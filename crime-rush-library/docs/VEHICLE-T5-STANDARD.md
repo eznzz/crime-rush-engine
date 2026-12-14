@@ -1,3 +1,3 @@
 # T5 v1 — Космич
 
-Канонический ID: `t5-kosmich`. [Машинный профиль и промпт](../vehicles/standards/t5.json). [Манифест](../vehicles/t5/t5-kosmich/artwork.json). Индивидуальный паспорт является черновиком для Vehicle Lab, не утверждён для игровых режимов. Оригинальные пять WebP сохранены.
+Канонический ID: `t5-kosmich`. [Машинный профиль и промпт](../vehicles/standards/t5.json). [Манифест](../vehicles/models/kosmich/artwork.json). Индивидуальный паспорт является черновиком для Vehicle Lab, доступен для тестовой интеграции по capabilities каталога, не утверждён для production. Оригинальные пять WebP сохранены.

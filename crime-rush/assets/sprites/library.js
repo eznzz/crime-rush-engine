@@ -3,7 +3,7 @@ window.SpriteLibrary = (()=>{
  const driveQuery=new URLSearchParams(location.search),vehicleLabPreview=driveQuery.get('vehicleLab')==='1'&&driveQuery.has('roadLab')&&driveQuery.has('drivingLab')&&!driveQuery.has('integration');
  const root=new URL('../../../crime-rush-library/',document.currentScript.src);
  const registry=window.CrimeRushSpriteRegistry;
- const displayLabel=(kind,id)=>registry[kind]?.[id]?.label||id;
+ const displayLabel=(kind,id)=>window.CrimeRushSpriteIdentity?.label(kind,id)??registry[kind]?.[id]?.label??id;
  const url=p=>new URL(p.split('/').map(encodeURIComponent).join('/'),root).href;
  const select=(el,items)=>{el.replaceChildren();for(const [id,label] of items){const o=new Option(label,id);el.add(o);}};
  const poses={'man-front':'Спереди','man':'¾ спереди','man-side':'Сбоку'};
@@ -25,12 +25,13 @@ window.SpriteLibrary = (()=>{
  async function loadAssets(assets,images,keys=Object.keys(assets),priority='auto'){
   let pending=pendingByStore.get(images);if(!pending){pending=new Map();pendingByStore.set(images,pending);}
   const list=[...new Set(keys)],results=[];let cursor=0;async function worker(){while(cursor<list.length){const key=list[cursor++];results.push(await loadOne(key));}}function loadOne(key){
-   if(images[key]?.naturalWidth)return Promise.resolve(null);
+   if(Object.hasOwn(images,key)&&images[key]?.naturalWidth)return Promise.resolve(null);
    if(pending.has(key))return pending.get(key);
-   const urls=assets[key];if(!urls?.length)return Promise.resolve(key+': отсутствует в каталоге');
+   const urls=Object.hasOwn(assets,key)?assets[key]:null;if(!Array.isArray(urls)||!urls.length)return Promise.resolve(key+': отсутствует в каталоге');
    const task=new Promise(resolve=>{const img=new Image();let i=0;img.fetchPriority=priority;img.decoding='async';
-    img.onload=()=>{images[key]=img;resolve(null);};
-    img.onerror=()=>{if(++i<urls.length)img.src=urls[i];else resolve(key+': '+urls.join(' | '));};
+    const next=()=>{if(++i<urls.length)img.src=urls[i];else resolve(key+': '+urls.join(' | '));};
+    img.onload=()=>{if(!img.naturalWidth){next();return;}Object.defineProperty(images,key,{value:img,writable:true,enumerable:true,configurable:true});resolve(null);};
+    img.onerror=next;
     img.src=urls[0];
    }).finally(()=>pending.delete(key));pending.set(key,task);return task;
   }await Promise.all(Array.from({length:Math.min(4,list.length)},worker));const missing=results.filter(Boolean);if(missing.length)throw Error('Не удалось загрузить спрайты: '+missing.join(', '));
@@ -90,7 +91,7 @@ window.SpriteLibrary = (()=>{
   return {name:angle?'rear-'+String(angle).padStart(2,'0'):'rear',flip:angle>0&&steer<0};
  }
  // 204 is the established road projection calibration, not a donor image dimension.
- function driveReferenceHeight(images){return window.CrimeRushT1R13Drive?.active()||vehicleLabPreview?204:activeDrive?.modern?204:images.rear.height;}
+ function driveReferenceHeight(images){return window.CrimeRushVehicleRenderer?.active()||vehicleLabPreview?204:activeDrive?.modern?204:images.rear.height;}
  // Calibrate independently drawn M412 and Sputnik once using the straight rear view of the VAZ.
  // Keep one source-pixel scale for every angle, preserving natural perspective.
  const normalizedCars=new Set(['yaichnitsa','sputnik','pobeditel','vasilek']);

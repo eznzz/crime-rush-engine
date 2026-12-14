@@ -10,9 +10,9 @@ function validate(state){
  return state;
 }
 function create(definition,{instanceId=newId()}={}){
- if(definition?.family!=='vehicle-lab'||definition.standard!=='vehicle-lab-standard'||!Number.isSafeInteger(definition.standardVersion)||!Number.isSafeInteger(definition.typeVersion)||typeof definition.id!=='string'||typeof definition.type!=='string'||typeof definition.physicsProfile!=='string')throw Error('Invalid Vehicle Lab definition');
+ if(definition?.family!=='vehicle-lab'||definition.standard!=='vehicle-standard'||!Number.isSafeInteger(definition.standardVersion)||typeof definition.id!=='string'||typeof definition.type!=='string'||typeof definition.physicsProfile!=='string')throw Error('Invalid Vehicle Lab definition');
  if(typeof instanceId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(instanceId))throw Error('Invalid vehicle instance ID');
- const identity=Object.freeze({instanceId,modelId:definition.id,type:definition.type,typeVersion:definition.typeVersion,standard:definition.standard,standardVersion:definition.standardVersion,physicsProfileId:definition.physicsProfile});
+ const identity=Object.freeze({instanceId,modelId:definition.id,type:definition.type,standard:definition.standard,standardVersion:definition.standardVersion,physicsProfileId:definition.physicsProfile});
  let state={worldDistance:null,lane:null,lateralVelocity:0,yawDeg:0,speedKmh:0,braking:false},revision=0,disposed=false;
  function live(){if(disposed)throw Error('Vehicle instance disposed');}
  function snapshot(){live();return {schemaVersion,identity:{...identity},revision,state:{...state}};}

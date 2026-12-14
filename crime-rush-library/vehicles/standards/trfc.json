@@ -6,7 +6,9 @@
   "standardVersion": 1,
   "calibrationEnabled": true,
   "runtimeIntegration": {
-    "enabled": false
+    "enabled": false,
+    "scope": "Production approval only; native traffic runtime and Scene Lab capabilities are governed by catalog.js.",
+    "nativeTrafficEnabled": true
   },
   "role": "traffic-only",
   "canvas": {
@@ -40,6 +42,31 @@
     {
       "id": "trfc-priora-blue",
       "scale": 1,
+      "beacon": null
+    },
+    {
+      "id": "trfc-kalinka-1",
+      "scale": 1,
+      "beacon": null
+    },
+    {
+      "id": "trfc-kalinka-2",
+      "scale": 1,
+      "beacon": null
+    },
+    {
+      "id": "trfc-kalinka-3",
+      "scale": 1,
+      "beacon": null
+    },
+    {
+      "id": "trfc-prio",
+      "scale": 1,
+      "beacon": null
+    },
+    {
+      "id": "trfc-bychok",
+      "scale": 2,
       "beacon": null
     }
   ]

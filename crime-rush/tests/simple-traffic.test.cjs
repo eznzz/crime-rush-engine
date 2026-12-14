@@ -24,23 +24,27 @@ c.reset();assert.deepEqual(c.collisionSnapshot(),{count:0,last:null});assert.thr
 // A moving slower player must be followed, even when the adjacent lane is blocked.
 {const sim=T.create(S.WORLD_PER_KMH),dt=1/60,travel=25*S.WORLD_PER_KMH*dt,player={z:650,lane:.25,halfWidth:.13,stopped:false};for(let i=0;i<600;i++){assert.deepEqual(sim.step(dt,travel,player,{obstacles:[{type:'roadwork',z:650,lane:.75,depth:30}]}),[]);const car=sim.snapshot()[0];assert.ok(car.z<=604+1e-8);}assert.ok(sim.snapshot()[0].speedKmh<=25.1);}
 
-assert.deepEqual(before.map(c=>c.modelId),T.models);assert.equal(before.find(c=>c.modelId==='trfc-bus-pazik').scale,2);assert.equal(before.find(c=>c.modelId==='trfc-police1').beaconEnabled,true);
+assert.deepEqual(before.map(c=>c.modelId),T.models);assert.equal(before.find(c=>c.modelId==='bus-pazik').scale,2);assert.equal(before.find(c=>c.modelId==='police1').beaconEnabled,true);
 
-const R=require('../engine/vehicles/t1-r13/drive-preview.js');assert.equal(R.beaconPhase(false,0),null);assert.equal(R.beaconPhase(true,.25),'red');assert.equal(R.beaconPhase(true,.75),'blue');
+const R=require('../engine/vehicles/renderer.js');assert.equal(R.beaconPhase(false,0),null);assert.equal(R.beaconPhase(true,.25),'red');assert.equal(R.beaconPhase(true,.75),'blue');
 
 // Seeded production traffic: repeatable per seed, varied models/speeds after recycling.
-{const a=T.create(S.WORLD_PER_KMH,{seed:123}),b=T.create(S.WORLD_PER_KMH,{seed:123}),c=T.create(S.WORLD_PER_KMH,{seed:456});assert.deepEqual(a.snapshot(),b.snapshot());assert.notDeepEqual(a.snapshot(),c.snapshot());const seen=new Set();for(let i=0;i<18000;i++){a.step(1/60,120*S.WORLD_PER_KMH/60);if(i%60===0)for(const car of a.snapshot()){seen.add(car.id+':'+car.modelId);assert.equal(Math.sign(car.lane),car.direction);assert.equal(car.scale,['trfc-bus-pazik','trfc-bychok'].includes(car.modelId)?2:1);}}assert.ok(seen.size>4);}
+{const a=T.create(S.WORLD_PER_KMH,{seed:123}),b=T.create(S.WORLD_PER_KMH,{seed:123}),c=T.create(S.WORLD_PER_KMH,{seed:456});assert.deepEqual(a.snapshot(),b.snapshot());assert.notDeepEqual(a.snapshot(),c.snapshot());const seen=new Set();for(let i=0;i<18000;i++){a.step(1/60,120*S.WORLD_PER_KMH/60);if(i%60===0)for(const car of a.snapshot()){seen.add(car.id+':'+car.modelId);assert.equal(Math.sign(car.lane),car.direction);assert.equal(car.scale,['bus-pazik','bychok'].includes(car.modelId)?2:1);}}assert.ok(seen.size>4);}
 
 // Same-direction rear view changes only in the close passing zone, on either side.
 {const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),scope={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../engine/vehicles/traffic.js'),'utf8'),scope);const D=scope.window.DriveTraffic,available=()=>true;for(const lateral of [-1.4,-.5,.5,1.4]){for(const z of [200,450,900,1799])assert.equal(D.rearTurn(z,25,lateral),false);assert.equal(D.rearTurn(65,25,lateral),true);assert.equal(D.rearTurn(25,25,lateral),true);assert.equal(D.rearTurn(25,25,.05),false);assert.equal(D.sameDirectionFrame('traffic-01',lateral,available,false).name,'traffic:traffic-01:rear');assert.equal(D.sameDirectionFrame('traffic-01',lateral,available,true).name,'traffic:traffic-01:rear-06');assert.equal(D.sameDirectionFrame('traffic-01',lateral,available,true).flip,lateral>0);assert.equal(D.sameDirectionFrame('pobeditel',lateral,available,false).name,'drive:pobeditel:rear');}assert.equal(D.rearTurn(NaN,25,.5),false);}
 
 {const sim=T.create(S.WORLD_PER_KMH),player={z:1000,lane:-.25,halfWidth:.13,stopped:true};let horns=0;for(let i=0;i<600;i++)sim.step(1/60,0,player,{obstacles:[{type:'roadwork',z:1000,lane:-.75,depth:30}],onHorn:car=>{assert.equal(car.direction,-1);horns++;}});assert.ok(horns>0);}
 
-{const p={z:100,lane:.25,halfWidth:.13},c={modelId:'trfc-kalinka',z:100,lane:.75,scale:1};assert.equal(T.passingTurn(c,p),true);assert.equal(T.passingTurn({...c,z:150},p),false);assert.equal(T.passingTurn({...c,lane:.3},p),false);assert.equal(T.passingTurn({...c,modelId:'trfc-bus-pazik'},p),false);}
+{const p={z:100,lane:.25,halfWidth:.13},c={modelId:'kalinka',z:100,lane:.75,scale:1};assert.equal(T.passingTurn(c,p),true);assert.equal(T.passingTurn({...c,z:150},p),false);assert.equal(T.passingTurn({...c,lane:.3},p),false);assert.equal(T.passingTurn({...c,modelId:'bus-pazik'},p),false);}
 
 // A bus must not stop for a lethal obstacle wholly in the adjacent lane.
 for(const type of ['horse','roadwork']){const sim=T.create(S.WORLD_PER_KMH);const bus=sim.snapshot()[3];sim.step(1/60,0,null,{obstacles:[{type,z:bus.z-100,lane:-.25,depth:30,width:255}]});assert.equal(sim.snapshot()[3].speedKmh,bus.speedKmh);}
 
-{assert.equal(Object.values(T.spawnWeights).reduce((a,b)=>a+b,0),100);const counts={};for(let i=0;i<1000;i++){const id=T.chooseModel((i+.5)/1000);counts[id]=(counts[id]||0)+1;}for(const id of T.spawnModels)assert.equal(counts[id],T.spawnWeights[id]*10);assert.equal(T.spawnModels.length,9);assert.equal(T.spawnWeights['trfc-kalinka']+T.spawnWeights['trfc-kalinka-1']+T.spawnWeights['trfc-kalinka-2']+T.spawnWeights['trfc-kalinka-3'],40);assert.equal(T.spawnWeights['trfc-priora-blue']+T.spawnWeights['trfc-prio'],45);}
+{assert.equal(Object.values(T.spawnWeights).reduce((a,b)=>a+b,0),100);const counts={};for(let i=0;i<1000;i++){const id=T.chooseModel((i+.5)/1000);counts[id]=(counts[id]||0)+1;}for(const id of T.spawnModels)assert.equal(counts[id],T.spawnWeights[id]*10);assert.equal(T.spawnModels.length,9);assert.equal(T.spawnWeights['kalinka']+T.spawnWeights['kalinka-1']+T.spawnWeights['kalinka-2']+T.spawnWeights['kalinka-3'],40);assert.equal(T.spawnWeights['priora-blue']+T.spawnWeights['prio'],45);}
 
-assert.equal(T.spawnWeights['trfc-bychok'],5);assert.equal(T.passingTurn({modelId:'trfc-bychok',z:100,lane:.75,scale:2},{z:100,lane:.25,halfWidth:.13}),false);
+assert.equal(T.spawnWeights['bychok'],5);assert.equal(T.passingTurn({modelId:'bychok',z:100,lane:.75,scale:2},{z:100,lane:.25,halfWidth:.13}),false);
+
+// Native friend and TRFC rendering share the same close-pass frame contract.
+for(const modelId of ['yaichnitsa','police1']){const a={modelId,z:100,playerZ:100,lateral:.5,rearNose:'right'};assert.deepEqual(T.nativeFrame(a),{nativeId:'rear-turn-01',mirror:true});assert.deepEqual(T.nativeFrame({...a,lateral:-.5}),{nativeId:'rear-turn-01',mirror:false});assert.deepEqual(T.nativeFrame({...a,z:150}),{nativeId:'rear-00',mirror:false});assert.deepEqual(T.nativeFrame({...a,direction:-1,screenRight:true}),{nativeId:'front-turn-01',mirror:true});}
+assert.deepEqual(T.nativeFrame({modelId:'bus-pazik',z:100,playerZ:100,lateral:.5}),{nativeId:'rear-00',mirror:false});

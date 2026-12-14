@@ -49,6 +49,6 @@ async function geometry(page,path,selector,kind){
   }
   console.log(engine.name()+' mobile layout PASS '+path);
  }
- await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=t1-master-white',{waitUntil:'domcontentloaded',timeout:60000});await page.locator('#crimeRushOrientation').waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});await context.close();
+ await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic',{waitUntil:'domcontentloaded',timeout:60000});await page.locator('#crimeRushOrientation').waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});await context.close();
  }finally{await browser.close();}}
 })().catch(e=>{console.error(e);process.exitCode=1});

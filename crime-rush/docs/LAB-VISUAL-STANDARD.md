@@ -4,6 +4,10 @@
 
 Roadside Driving LAB starts stationary 2000 world units before selected site with native manual motion active. Five types or automatic generation, starting seed and vehicle settings, repeatable respawn, distance/speed indicator, pause and canvas PNG. Calibration and direct seek are optional collapsed diagnostics. CI covers real acceleration, movement, respawn, PNG and seven service contexts via diagnostic seeks; complete unaided approach/stop/service/exit and reverse remain unaccepted. Full shared workspace/style unification remains 2.14.
 
+## Active transport integration — E.14
+
+Vehicle LAB uses `vehicle-workspace.js` and `vehicle-editor.js`; Driving LAB uses its own `vehicle-editor.js` over the shared Renderer. Canonical globals: CrimeRushVehicleRenderer, CrimeRushVehicleRuntime, CrimeRushVehicleWorkspace, CrimeRushVehicleZip. Public compatibility aliases, persisted record keys and historical HTML redirects remain. E.13C legacy implementation retirement passed full CI; E.14 changes require fresh CI. This does not complete the separate 2.14 workspace or physical-device acceptance.
+
 ---
 
 ## Earlier standard and historical record

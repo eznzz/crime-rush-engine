@@ -10,8 +10,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
           package-manager-cache: false
       - run: node crime-rush/tests/architecture.test.cjs
+      - run: node crime-rush/tests/resource-loader.test.cjs
+
+      - name: Resource inventory integrity (read-only)
+        run: python3 tools/audit-resources.py --check --baseline 310c4106f363d7503d5140594b2f611fe3b2f417 --output /tmp/resource-audit.json
+
+      - name: Publish resource dependency inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resource-audit
+          path: /tmp/resource-audit.json
+          if-no-files-found: error

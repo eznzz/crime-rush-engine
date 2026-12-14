@@ -1,12 +1,7 @@
 # Vehicle library
 
-Current resources only. See [Vehicle Standard](../docs/VEHICLE-STANDARD.md) and [T1 v1](../docs/VEHICLE-T1-STANDARD.md) for all developer requirements.
+Canonical registry: catalog.js. The native fleet contains 12 vehicles and 9 traffic models under models/<id>/, with a vehicle.json, artwork.json and five original WebP views per model. The canonical ID is also the physics key. Individual calibration and ownership are catalog-controlled; police remains traffic-only.
 
-- `catalog.js`: canonical registry.
-- `physics/`: game-physics profiles.
-- `standards/`: machine-readable VLS and T1 specifications.
-- `t1/t1-master-white/` and `t1/t1-yaichnitsa/`: model passports, artwork integrity metadata and five original body WebP files per model.
+The shared machine contract is standards/vehicle-standard.json. Historical type specifications and staging metadata remain compatibility inputs, not active model types. See [Vehicle Standard](../docs/VEHICLE-STANDARD.md) and migration-map.json for the 21 canonical identities and historical aliases.
 
-Legacy resources remain in `../assets/sprites/vehicles/`. Historical versions are recoverable from Git history; they are not active resource folders. T2–T5 are independent calibration drafts. `trfc/` contains traffic-only source bodies; see [TRFC staging contract](../docs/VEHICLE-TRFC-STANDARD.md). These resources are not yet active traffic.
-
-The five expansion candidates (`t1-niva`, `t3-shestroyka`, `t5-muniversal`, `t6-zazik`, `trfc-bychok`) are registered in Vehicle Lab only. Their original bytes are preserved under canonical `sprites/` paths. Individual wheel, plate, light, dimension and physics acceptance is required before gameplay activation. T6 is a draft type, not a production standard.
+Original shared sprites and archive bytes must be preserved. Automated checkpoint `3aea40f859b33e3b6b807cf84b3187b4c11e1fcb`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488481), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488484), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488476). Both standalone STANCE RUSH projects retired (640 files); their last complete tree is retained in Git at `71eb4e6a38f7ddbe864e843647c8b986d01a8e71`. Only ENGINE, LIBRARY, Sandbox and Test Mission are supported; LAB tools remain development utilities. 21 canonical models (12 vehicles / 9 traffic), `vehicle-standard` v1, no active typeVersion, historical import aliases retained. Manual visual review, physical devices, full 360-second owner playthrough, exact MAIN/Pages checks and release approval remain open. No VERSION change, merge or Stable publication. New commits require fresh CI.

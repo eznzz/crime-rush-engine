@@ -1,0 +1,367 @@
+#!/usr/bin/env python3
+"""Read-only resource dependency inventory; candidates are NOT deletion permissions."""
+import argparse
+import collections
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path, PurePosixPath
+from zipfile import ZipFile, BadZipFile
+
+ROOT = Path(__file__).resolve().parent.parent
+LIB = ROOT / "crime-rush-library"
+VISUAL = {".webp", ".png", ".svg", ".ico", ".jpg", ".jpeg", ".gif", ".avif"}
+TEXT = {".js", ".cjs", ".mjs", ".html", ".css", ".json", ".webmanifest", ".py", ".yml", ".yaml", ".md", ".txt", ".svg", ".sh", ".ts", ".jsx", ".tsx"}
+def rel(p):
+    return p.relative_to(ROOT).as_posix()
+def files(base):
+    return sorted(p for p in base.rglob("*") if p.is_file() and not any(x in {".git", "node_modules", "__pycache__", "dist"} for x in p.relative_to(base).parts))
+
+LEGACY_VEHICLE_PREFIX = "crime-rush/engine/vehicles/"
+LEGACY_VEHICLE_APIS = {
+    "t1-r11/adapter.js": "CrimeRushT1R11",
+    "t1-r11/calibration.js": "T1Calibration",
+    "t1-r11/drive-preview.js": "CrimeRushT1DrivePreview",
+    "t1-r11/render.js": "T1CalibratedRenderer",
+    "t1-r12/review.js": "CrimeRushT1R12Review",
+}
+
+
+def review_legacy_vehicle_dependencies(sources, import_edges, root):
+    """Separate exact path/API evidence from ambiguous directory markers."""
+    candidates = {LEGACY_VEHICLE_PREFIX + name for name in LEGACY_VEHICLE_APIS}
+    report = {}
+    patterns = {}
+    for name, api in LEGACY_VEHICLE_APIS.items():
+        target = LEGACY_VEHICLE_PREFIX + name
+        patterns[target] = re.compile(re.escape(name) + r"(?![\w.-])|(?<![\w$])" + re.escape(api) + r"(?![\w$])")
+        report[target] = {"exists": (root/target).is_file(), "api": api,
+                          "resolved_consumers": [edge for edge in import_edges if edge["target"] == target],
+                          "internal": [], "external": [], "frozen": [], "negative_tests": []}
+    directory_review = []
+    for src, kind, source in sources:
+        if kind == "documentation":
+            continue
+        for number, line in enumerate(source.splitlines(), 1):
+            normalized = line.replace(r"\/", "/")
+            markers = sorted(set(re.findall(r"t1-r(?:11|12)?\b", normalized, re.I)))
+            if markers:
+                directory_review.append({"source": src, "kind": kind, "line": number, "markers": markers})
+            for target, pattern in patterns.items():
+                matches = sorted(set(pattern.findall(normalized)))
+                if not matches:
+                    continue
+                scope = "internal" if src in candidates else "frozen" if kind == "frozen-consumer" else "external"
+                # The existing architecture assertion expressly prohibits this API.
+                if (src == "crime-rush/tests/architecture.test.cjs"
+                        and matches == ["CrimeRushT1DrivePreview"]
+                        and "assert.doesNotMatch(s,/CrimeRushT1DrivePreview|CrimeRushT1R13Drive/)" in line):
+                    scope = "negative_tests"
+                report[target][scope].append({"source": src, "kind": kind, "line": number, "matches": matches})
+    errors = []
+    for target, row in report.items():
+        if row["exists"]:
+            errors.append({"path": target, "reason": "retired legacy implementation reintroduced"})
+        if not row["exists"]:
+            for edge in row["resolved_consumers"]:
+                errors.append({"path": target, "source": edge["source"], "reason": "retired legacy resolved import"})
+            for hit in row["external"] + row["internal"]:
+                errors.append({"path": target, "source": hit["source"], "line": hit["line"], "reason": "retired legacy path or API"})
+    return {"modules": report, "directory_marker_review": directory_review,
+            "policy": "Exact evidence and directory markers require review; absence of matches is not proof against arbitrary dynamic URLs."}, errors
+
+
+def build():
+    library = files(LIB)
+    assets = [p for p in library if p.suffix.lower() in VISUAL]
+    manifest = set(re.findall(r'"([^"]+\.(?:webp|png|svg|ico|json|jpg|jpeg|gif|avif))"', (LIB/"manifest.js").read_text(encoding="utf-8"), re.I))
+    missing = sorted(x for x in manifest if not (LIB/x).is_file())
+    sources = []
+    for base in [ROOT]:
+        for p in files(base):
+            if p.suffix.lower() not in TEXT or p == LIB/"manifest.js" or p.name == "audit-resources.py":
+                continue
+            s = p.read_text(encoding="utf-8", errors="replace")
+            kind = "frozen-consumer" if p.relative_to(ROOT).parts[0] in {"stance-rush", "final-games"} else "test" if "tests" in p.parts else "documentation" if p.suffix in {".md", ".txt"} else "tooling" if p.relative_to(ROOT).parts[0] in {"tools", ".github"} else "runtime-or-lab"
+            sources.append((rel(p),kind,s))
+    # Owner-requested identity migration: inventory old storage paths, including
+    # dynamic directory fragments, without authorizing removal or modifying frozen files.
+    identity_paths = []
+    identity_pattern = re.compile(r"(?:vehicles[/\\\\]models[/\\\\]|models[/\\\\])(?:master-white|vasilek|shestroyka|muniversal)(?![\\w-])")
+    identity_fragments = re.compile(r"(?<![\\w-])(?:master-white|vasilek|shestroyka|muniversal)(?![\\w-])")
+    for src, kind, source in sources + [(rel(LIB/"manifest.js"), "runtime-or-lab", (LIB/"manifest.js").read_text(encoding="utf-8"))]:
+        if kind == "frozen-consumer":
+            continue
+        exact = [n for n, line in enumerate(source.splitlines(), 1) if identity_pattern.search(line)]
+        fragments = [n for n, line in enumerate(source.splitlines(), 1) if identity_fragments.search(line)]
+        if exact or fragments:
+            identity_paths.append({"source": src, "kind": kind, "exact_lines": exact, "fragment_lines": fragments})
+    # Inventory all typed model identities and old type/standard consumers.
+    typed_id_review = []
+    typed_id_pattern = re.compile(r"(?<![\w-])(?:t[1-6]|trfc)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\w-])")
+    type_contract_pattern = re.compile(r"""typeProfiles|typeVersion|acceptsPassportEnvelope|vehicle-lab-standard|T1-SG-1\.8|["'](?:t[1-6]|trfc)["']""")
+    for src, kind, source in sources + [(rel(LIB/"manifest.js"), "runtime-or-lab", (LIB/"manifest.js").read_text(encoding="utf-8"))]:
+        if kind == "frozen-consumer":
+            continue
+        hits = sorted(set(typed_id_pattern.findall(source)))
+        contract = [n for n, line in enumerate(source.splitlines(), 1) if type_contract_pattern.search(line)]
+        if hits or contract:
+            typed_id_review.append({"source": src, "kind": kind, "ids": hits, "type_contract_lines": contract})
+    byname=collections.Counter(p.name for p in assets)
+    rows=[]
+    hashes=collections.defaultdict(list)
+    for p in assets:
+        path=rel(p)
+        key=p.relative_to(LIB).as_posix()
+        digest=hashlib.sha256(p.read_bytes()).hexdigest()
+        hashes[digest].append(path)
+        # Exact relative path, or filename occurrence; the latter is weak evidence,
+        # particularly for shared names such as body-side-90.webp.
+        evidence=collections.defaultdict(list)
+        for src,kind,s in sources:
+            if key in s or path in s:
+                evidence[kind].append(src)
+            elif p.name in s:
+                evidence["filename-only"].append(src)
+        reserved=bool(re.search(r"promenade|waterfront|embankment|quay|naberezh",path,re.I))
+        dynamic=bool(re.search(r"/vehicles/|/assets/sprites/|/roadside/|/assets/webp/|/assets/icons/",path))
+        if reserved: status="protected-waterfront"
+        elif evidence.get("frozen-consumer"): status="protected-shared"
+        elif evidence.get("runtime-or-lab"): status="runtime-reference"
+        elif evidence.get("tooling") or evidence.get("test"): status="tool-or-test-reference"
+        elif dynamic: status="dynamic-resolution-review"
+        else: status="manual-review"
+        rows.append({"path":path,"bytes":p.stat().st_size,"sha256":digest,"manifest":key in manifest,"status":status,"filename_ambiguous":byname[p.name]>1,"references":dict(evidence)})
+    # Directory-level references also catch consumers which append filenames dynamically.
+    migration = json.loads((LIB/"vehicles/migration-map.json").read_text(encoding="utf-8"))
+    cleanup_candidates = []
+    for model in migration["models"]:
+        if model.get("status") != "active-copy":
+            continue
+        old, new = model["from"], model["to"]
+        old_dir, new_dir = LIB/old, LIB/new
+        blockers = []
+        for src, kind, source in sources:
+            if kind == "documentation" or src == "crime-rush-library/vehicles/migration-map.json" or src.startswith("crime-rush-library/"+old+"/"):
+                continue
+            if old in source or model["id"] in source and re.search(r"vehicles[/\\\\](?:t[1-6]|trfc)|vehicles.{0,30}(?:type|trfc)", source):
+                blockers.append({"source":src,"kind":kind})
+        old_files = files(old_dir)
+        differences = []
+        for p in old_files:
+            target = new_dir/p.relative_to(old_dir)
+            if not target.is_file():
+                differences.append(rel(p))
+            elif p.name == "vehicle.json":
+                if json.loads(p.read_text(encoding="utf-8").replace(old,new)) != json.loads(target.read_text(encoding="utf-8")):
+                    differences.append(rel(p))
+            elif p.read_bytes() != target.read_bytes():
+                differences.append(rel(p))
+        cleanup_candidates.append({"id":model["id"],"old":old,"new":new,"files":len(old_files),"bytes":sum(p.stat().st_size for p in old_files),"differences":differences,"literal_or_dynamic_review":blockers,"status":"review-required"})
+    retired_paths = []
+    for model in migration["models"]:
+        if model.get("status") == "cleaned":
+            retired_paths.extend(rel(p) for p in files(LIB/model["from"]))
+    active_roadside = json.loads((LIB/"roadside/manifest.json").read_text(encoding="utf-8"))
+    retired_paths.extend(rel(p) for p in files(LIB/"roadside/hd-v3/webp"))
+    canonical_missing = []
+    for model in migration["models"]:
+        if model.get("status") in {"active-copy", "cleaned"}:
+            for name in ["vehicle.json", "artwork.json", "sprites/body-side-90.webp", "sprites/body-front-00.webp", "sprites/body-front-turn-01.webp", "sprites/body-rear-00.webp", "sprites/body-rear-turn-01.webp"]:
+                key = model["to"] + "/" + name
+                if key not in manifest or not (LIB/key).is_file():
+                    canonical_missing.append(key)
+    for asset in active_roadside["assets"]:
+        key = "roadside/" + asset["file"]
+        if key not in manifest or not (LIB/key).is_file() or hashlib.sha256((LIB/key).read_bytes()).hexdigest() != asset["sha256"]:
+            canonical_missing.append(key)
+    # Inspect source archives without extracting or changing original bytes.
+    source_archive_inventory = []
+    archive_errors = []
+    for archive in (p for p in library if p.suffix.lower() == ".zip"):
+        record = {"path": rel(archive), "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(), "members": []}
+        source_archive_inventory.append(record)
+        try:
+            with ZipFile(archive) as z:
+                seen = set()
+                total = 0
+                for item in z.infolist():
+                    name = item.filename
+                    total += item.file_size
+                    if item.file_size > 64*1024*1024 or total > 128*1024*1024:
+                        raise ValueError("archive exceeds inspection budget")
+                    safe = PurePosixPath(name.replace(chr(92), "/"))
+                    if safe.is_absolute() or ".." in safe.parts or re.match(r"^[A-Za-z]:", name) or name in seen:
+                        raise ValueError("unsafe or duplicate archive member: "+name)
+                    seen.add(name)
+                    if item.is_dir():
+                        continue
+                    data = z.read(item)
+                    digest = hashlib.sha256(data).hexdigest()
+                    record["members"].append({"name": name, "bytes": len(data), "sha256": digest, "matching_library_visuals": hashes.get(digest, [])})
+        except (BadZipFile, OSError, RuntimeError, ValueError, NotImplementedError) as exc:
+            archive_errors.append({"path": rel(archive), "error": str(exc)})
+    # Resolve literal local script/style imports and CommonJS dependencies.
+    # This is an edge inventory, not a proof of unreachability.
+    import_edges = []
+    for src, kind, source in sources:
+        if kind == "documentation":
+            continue
+        suffix = Path(src).suffix.lower()
+        refs = []
+        if suffix == ".html":
+            refs.extend((m.group(1), "html-import") for m in re.finditer(r"""<(?:script|link)\b[^>]*?\b(?:src|href)\s*=\s*["']([^"']+)["']""", source, re.I))
+        if suffix in {".js", ".cjs", ".mjs"}:
+            refs.extend((m.group(1), "commonjs") for m in re.finditer(r"""\brequire\(\s*["'](\.[^"']+)["']\s*\)""", source))
+        for ref, edge_kind in refs:
+            value = re.split(r"[?#]", ref, maxsplit=1)[0]
+            if not value or value.startswith(("/", "//")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", value):
+                continue
+            target = (ROOT / src).parent.joinpath(value).resolve()
+            if not target.is_relative_to(ROOT):
+                continue
+            import_edges.append({"source": src, "kind": kind, "type": edge_kind, "target": rel(target), "exists": target.is_file()})
+    legacy_import_edges = [edge for edge in import_edges if re.search(r"/(?:t1-r11|t1-r12|hd-v1|hd-v2)/", edge["target"])]
+    # Explicit compatibility candidates. Frozen copies are independent only when
+    # their resolved targets stay within their own frozen tree.
+    module_candidates = []
+    for old, new in [
+        ("t1-r11/side-wheels.js", "side-wheels.js"),
+        ("t1-r11/zip.js", "vehicle-zip.js"),
+        ("t1-r11/garage-preview.js", "garage-preview.js"),
+        ("t1-r13/drive-preview.js", "renderer.js"),
+    ]:
+        prefix = "crime-rush/engine/vehicles/"
+        old_path, new_path = prefix + old, prefix + new
+        direct = [edge for edge in import_edges if edge["target"] == old_path]
+        literal = [{"source": src, "kind": kind} for src, kind, source in sources
+                   if old in source and kind != "documentation"
+                   and src != "crime-rush/tests/architecture.test.cjs"]
+        module_candidates.append({"historical": old_path, "canonical": new_path,
+                                  "canonical_exists": (ROOT/new_path).is_file(),
+                                  "historical_exists": (ROOT/old_path).is_file(),
+                                  "resolved_consumers": direct,
+                                  "literal_review": literal,
+                                  "status": "retired" if not (ROOT/old_path).exists() else "review-required"})
+    # Retired paths must not resolve from any active or frozen consumer.
+    # Frozen self-contained references resolve inside their snapshot and are allowed.
+    module_retirement_errors = []
+    for row in module_candidates:
+        if row["status"] != "retired":
+            continue
+        if not row["canonical_exists"]:
+            module_retirement_errors.append({"path": row["canonical"], "reason": "missing replacement"})
+        for edge in row["resolved_consumers"]:
+            module_retirement_errors.append({"path": row["historical"], "source": edge["source"], "reason": "retired resolved import"})
+        for hit in row["literal_review"]:
+            if hit["kind"] not in {"frozen-consumer", "test"}:
+                module_retirement_errors.append({"path": row["historical"], "source": hit["source"], "reason": "retired runtime literal"})
+    # Inventory historical adapters and disconnected editor scripts separately.
+    legacy_adapter_review = []
+    for old in [
+        "engine/vehicles/t1-r11/adapter.js",
+        "engine/vehicles/t1-r11/calibration.js",
+        "engine/vehicles/t1-r11/drive-preview.js",
+        "engine/vehicles/t1-r11/render.js",
+        "engine/vehicles/t1-r12/review.js",
+        "vehicle-lab/workspace.js",
+        "vehicle-lab/calibration-editor.js",
+        "vehicle-lab/manager.js",
+        "vehicle-lab/t1-r12-review.js",
+        "vehicle-lab/t1-r5-artwork.js",
+    ]:
+        target = "crime-rush/" + old
+        # Filename-only review is intentionally conservative and may include unrelated files.
+        name = Path(old).name
+        legacy_adapter_review.append({"path": target,
+            "exists": (ROOT/target).is_file(),
+            "resolved_consumers": [edge for edge in import_edges if edge["target"] == target],
+            "literal_review": [{"source": src, "kind": kind} for src, kind, source in sources
+                if kind not in {"documentation", "frozen-consumer"} and src != target
+                and (old in source or name in source)]})
+    # Retired editor files are exact paths, not generic basenames shared by Driving Lab.
+    retired_lab_editors = [
+        "crime-rush/vehicle-lab/workspace.js",
+        "crime-rush/vehicle-lab/calibration-editor.js",
+        "crime-rush/vehicle-lab/manager.js",
+        "crime-rush/vehicle-lab/t1-r12-review.js",
+        "crime-rush/vehicle-lab/t1-r5-artwork.js",
+    ]
+    for target in retired_lab_editors:
+        if (ROOT/target).exists():
+            module_retirement_errors.append({"path": target, "reason": "retired editor reintroduced"})
+        for edge in import_edges:
+            if edge["target"] == target:
+                module_retirement_errors.append({"path": target, "source": edge["source"], "reason": "retired editor import"})
+        relative = target.removeprefix("crime-rush/")
+        basename = Path(target).name
+        for src, kind, source in sources:
+            if kind in {"documentation", "frozen-consumer", "test"}:
+                continue
+            if relative in source or (src.startswith("crime-rush/vehicle-lab/") and re.search(r"""['"](?:\./)?""" + re.escape(basename) + r"""(?:[?#][^'"]*)?['"]""", source)):
+                module_retirement_errors.append({"path": target, "source": src, "reason": "retired editor literal"})
+    legacy_vehicle_dependencies, legacy_vehicle_errors = review_legacy_vehicle_dependencies(
+        sources + [(rel(LIB/"manifest.js"), "runtime-or-lab", (LIB/"manifest.js").read_text(encoding="utf-8"))],
+        import_edges, ROOT)
+    module_retirement_errors.extend(legacy_vehicle_errors)
+    dynamic_sites = []
+    for src, kind, source in sources:
+        if kind not in {"runtime-or-lab", "frozen-consumer", "tooling"}:
+            continue
+        for number, line in enumerate(source.splitlines(), 1):
+            if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
+                dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
+    return {"schema":10,"vehicle_identity_path_review":identity_paths,"typed_id_review":typed_id_review,"legacy_vehicle_dependencies":legacy_vehicle_dependencies,"retired_lab_editors":retired_lab_editors,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output",type=Path)
+    parser.add_argument("--baseline", help="Git ref for original shared visual byte integrity")
+    parser.add_argument("--check",action="store_true",help="Fail only on missing manifest entries or lost waterfront asset")
+    args=parser.parse_args()
+    report=build()
+    report["retired_runtime_aliases"] = [{"path": rel(p), "alias": alias} for base in (ROOT/"crime-rush", LIB) for p in files(base) if p.suffix in {".js", ".html"} and "tests" not in p.relative_to(base).parts for alias in sorted(set(re.findall(r"\b(?:CrimeRushT1R13Drive|CrimeRushR13Workspace|T1Zip)\b", p.read_text(encoding="utf-8", errors="replace"))))]
+    report["retired_project_paths"] = [name for name in ("stance-rush", "final-games") if (ROOT/name).exists()]
+    if args.baseline:
+        # Protect original visual bytes even when canonical storage paths change.
+        # Git blob hashes include the original byte content, not the filename.
+        raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", args.baseline, "--", "crime-rush-library"], cwd=ROOT)
+        baseline_visuals = {}
+        for record in raw.split(b"\0"):
+            if not record:
+                continue
+            meta, name = record.split(b"\t", 1)
+            mode, kind, oid = meta.decode().split()
+            name = name.decode("utf-8")
+            if kind == "blob" and Path(name).suffix.lower() in VISUAL:
+                baseline_visuals[name] = oid
+        current = subprocess.check_output(["git", "ls-tree", "-r", "-z", "HEAD", "--", "crime-rush-library"], cwd=ROOT)
+        current_visuals = {}
+        for record in current.split(b"\0"):
+            if not record:
+                continue
+            meta, name = record.split(b"\t", 1)
+            mode, kind, oid = meta.decode().split()
+            name = name.decode("utf-8")
+            if kind == "blob" and Path(name).suffix.lower() in VISUAL:
+                current_visuals[name] = oid
+        by_blob = collections.defaultdict(list)
+        for name, oid in current_visuals.items():
+            by_blob[oid].append(name)
+        report["baseline_visual_integrity"] = {
+            "unchanged": sum(current_visuals.get(name) == oid for name, oid in baseline_visuals.items()),
+            "relocated_or_duplicate": [{"baseline": name, "matches": by_blob[oid]} for name, oid in baseline_visuals.items() if current_visuals.get(name) != oid and oid in by_blob],
+            "missing_original_bytes": [name for name, oid in baseline_visuals.items() if oid not in by_blob],
+            "protected_path_changes": [row["path"] for row in report["assets"] if row["status"] in {"protected-shared", "protected-waterfront"} and row["path"] in baseline_visuals and current_visuals.get(row["path"]) != baseline_visuals[row["path"]]]
+        }
+        # Waterfront path identities remain protected, including baseline names
+        # absent from the current inventory.
+        report["baseline_visual_integrity"]["protected_path_changes"] = sorted(set(report["baseline_visual_integrity"]["protected_path_changes"]) | {name for name, oid in baseline_visuals.items() if re.search(r"promenade|waterfront|embankment|quay|naberezh", name, re.I) and current_visuals.get(name) != oid})
+    if args.output:
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({k:v for k,v in report.items() if k not in {"assets", "dynamic_sites_review", "source_archive_inventory", "import_edges", "legacy_import_edges"}},ensure_ascii=False,indent=2))
+    if args.check and (report["retired_project_paths"] or report["retired_runtime_aliases"] or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["module_retirement_errors"] or report["archive_errors"] or report["retired_paths"] or report["canonical_missing"] or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
+        raise SystemExit(1)
+if __name__=="__main__":
+    main()
