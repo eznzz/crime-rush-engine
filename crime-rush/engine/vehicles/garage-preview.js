@@ -1,6 +1,6 @@
 /* Shared native garage preview. Legacy garage and mission selections remain untouched. */
 (function(root){'use strict';
-function requested(search,topLevel){const p=new URLSearchParams(search);return topLevel&&p.get('compat')!=='legacy'&&!p.has('integration')&&p.get('missionPair')!=='1'&&!p.has('mission')||!topLevel&&p.get('mission')==='t1-native-mission'&&p.get('stage')==='select'&&p.get('missionPair')==='1'&&!p.has('integration');}
+function requested(search,topLevel){const p=new URLSearchParams(search);return topLevel&&p.get('missionPair')!=='1'&&!p.has('mission')||!topLevel&&p.get('mission')==='t1-native-mission'&&p.get('stage')==='select'&&p.get('missionPair')==='1'&&!p.has('integration');}
 function widthFor(referenceHeight,scale){return referenceHeight*scale*600/199;}
 function script(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url.href;s.onload=resolve;s.onerror=()=>reject(Error('Не загружен '+url.pathname));document.head.append(s);});}
 async function load(pageURL){const engine=new URL('../../engine/vehicles/',pageURL),lib=new URL('../../../crime-rush-library/',pageURL);
