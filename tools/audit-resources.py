@@ -413,23 +413,23 @@ def main():
             "crime-rush-library/vehicles/t1/t1-master-white/sprites/body-side-90.webp": (
                 "7cecf5018e6b73dcf63d14974d9f788314235f0d",
                 "crime-rush-library/vehicles/models/classic/sprites/body-side-90.webp",
-                "c801c43634a9cde585f408f1b25c663bae3b816e"),
+                "652d8d1e47d4e9c9da3821ea62317399799294e1"),
             "crime-rush-library/vehicles/t1/t1-master-white/sprites/body-front-00.webp": (
                 "c069c3e35f29e1566b3f748b88d1e225035ab6f5",
                 "crime-rush-library/vehicles/models/classic/sprites/body-front-00.webp",
-                "9499ea68f17b68cf01d850a6300b2a3b1e407f1e"),
+                "d8b445554f6316682af5ebb15b91947e2d7b009a"),
             "crime-rush-library/vehicles/t1/t1-master-white/sprites/body-front-turn-01.webp": (
                 "cb5910ca3c427c6c6bc1ba9f6b7d7a3d578956fd",
                 "crime-rush-library/vehicles/models/classic/sprites/body-front-turn-01.webp",
-                "556dac148e41f4dfd945449d4fb72b925b9fdfa6"),
+                "31fed25f1deb607a04461269797361f6649dc22a"),
             "crime-rush-library/vehicles/t1/t1-master-white/sprites/body-rear-00.webp": (
                 "9eae4d44b449d0f4e7fe24049c688453b7c7a2c7",
                 "crime-rush-library/vehicles/models/classic/sprites/body-rear-00.webp",
-                "ff3fbd6e4cd461626305bbb956d4aaf5ed33072f"),
+                "5de733b72d223860c45fc95f9993b2930489c48f"),
             "crime-rush-library/vehicles/t1/t1-master-white/sprites/body-rear-turn-01.webp": (
                 "e794d691ea9bc129d0465f2763007114a21b616e",
                 "crime-rush-library/vehicles/models/classic/sprites/body-rear-turn-01.webp",
-                "db7c5f9cfd9d9e4cbd51e7900b5c42bcf56d6c29"),
+                "6d5867e45f39450202485b805a905e58d7b68896"),
             "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-front-00.webp": (
                 "23439fdcdc085f890beb07a6833e89a4ae44b2f9",
                 "crime-rush-library/vehicles/models/solyanka/sprites/body-front-00.webp",
