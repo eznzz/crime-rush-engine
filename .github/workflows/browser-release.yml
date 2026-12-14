@@ -96,6 +96,7 @@ jobs:
       - run: python3 -m pip install 'Pillow>=11.1,<13'
       - run: python3 tools/verify-t1-yaichnitsa-r5.py
       - run: python3 tools/verify-t1-r13.py
+      - run: python3 tools/verify-surfer.py
       - run: python3 tools/review-t1-front-lighting.py
       - run: python3 tools/review-t1-rear-lighting.py
       - run: python3 tools/review-t1-side-lighting.py
