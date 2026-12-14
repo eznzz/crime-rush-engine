@@ -1,6 +1,16 @@
 // Local reference sprites. Paths are relative to the CRIME RUSH root.
 window.SPRITE_CATALOG={
   "characters": {
+  "fuelman": {
+    "man": "assets/sprites/characters/fuelman/front-quarter.webp",
+    "man-front": "assets/sprites/characters/fuelman/front.webp",
+    "man-side": "assets/sprites/characters/fuelman/side.webp"
+  },
+  "no-face": {
+    "man": "assets/sprites/characters/no-face/front-quarter.webp",
+    "man-front": "assets/sprites/characters/no-face/front.webp",
+    "man-side": "assets/sprites/characters/no-face/side.webp"
+  },
 
   "alex-vo": {
     "man": "assets/sprites/characters/alex-vo/front-quarter.webp",
