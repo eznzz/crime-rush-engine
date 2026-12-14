@@ -1,6 +1,6 @@
 // Context interaction for native missions and the native Roadside Lab.
 (()=>{'use strict';
-const q=new URLSearchParams(location.search),lab=q.has('roadLab')&&q.get('roadsideScene')==='1',enabled=!q.has('integration')&&(lab||!q.has('roadLab'));
+const q=new URLSearchParams(location.search),lab=q.has('roadLab')&&q.get('roadsideScene')==='1',testDrive=q.get('testDrive')==='1'&&q.get('vehicleLab')==='1'&&q.has('roadLab')&&q.has('drivingLab'),enabled=!q.has('integration')&&(lab||testDrive||!q.has('roadLab'));
 const S=window.CrimeRushRoadsideService;if(!enabled||!S)return;
 const button=document.getElementById('roadsideMenu'),dialog=document.getElementById('roadsideDialog'),status=document.getElementById('roadsideStatus'),actions=document.getElementById('roadsideActions'),title=document.getElementById('roadsideTitle');let lastDistance=null,screen='menu';
 // Keep the interactive overlay outside the clipped/transformed dashboard in every drive mode.
@@ -11,7 +11,7 @@ function positionPrompt(){const v=viewport?.getBoundingClientRect(),h=hud?.getBo
 function showPrompt(ok){if(ok){positionPrompt();if(shown)return;clearTimeout(hideTimer);shown=true;button.hidden=false;button.disabled=false;button.removeAttribute('aria-hidden');button.classList.remove('roadside-hiding');button.classList.add('roadside-active');}else{button.disabled=true;button.setAttribute('aria-hidden','true');if(!shown)return;shown=false;button.classList.remove('roadside-active');button.classList.add('roadside-hiding');clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(!shown){button.hidden=true;button.classList.remove('roadside-hiding');}},200);}}
 window.addEventListener('resize',positionPrompt);window.visualViewport?.addEventListener('resize',positionPrompt);
 button.addEventListener('pointerdown',e=>{e.stopPropagation();});button.addEventListener('pointerup',e=>{e.stopPropagation();});
-function sample(){if(!window.CrimeRushDrivingLab?.active()||(!lab&&!window.CrimeRushMissionBridge?.nativeVehicle()))return null;const pp=playerTrafficPosition(),z=pp.z,p=project(z),world=distance+z,g=routeRoadGeometry(world),lane=window.CrimeRushDrivingLab.physicalPlayerLane?.(z)??(W/2+x*450-p.center)/p.half,E=CrimeRushEnvironment,A=CrimeRushMotorwayAssets;
+function sample(){if(!window.CrimeRushDrivingLab?.active()||(!lab&&!testDrive&&!window.CrimeRushMissionBridge?.nativeVehicle()))return null;const pp=playerTrafficPosition(),z=pp.z,p=project(z),world=distance+z,g=routeRoadGeometry(world),lane=window.CrimeRushDrivingLab.physicalPlayerLane?.(z)??(W/2+x*450-p.center)/p.half,E=CrimeRushEnvironment,A=CrimeRushMotorwayAssets;
 const L=lab?E.roadsideSelectedLayout():E.roadsideLayoutAt(world);if(!L)return null;
 const pose=window.CrimeRushDrivingLab.roadsidePose?.()??null;const state=pose??{world,offset:lane-g.outer,speed:CrimeRushSpeed.toDisplaySpeed(driveVelocity),halfLength:S.rules.vehicleHalfLength,halfWidth:S.rules.vehicleHalfWidth};const context=S.context(L,state);return {L,...state,context};}
 const valid=v=>!!v?.context.firstButton&&(lab||(!gameOver&&!paused))&&!window.CrimeRushOrientation?.blocked()&&!document.getElementById('settingsDialog')?.open&&!main?.inert;

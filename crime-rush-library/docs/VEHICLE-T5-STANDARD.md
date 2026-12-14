@@ -1,3 +1,5 @@
-# T5 v1 — Космич
+# Документ заменён единым стандартом
 
-Канонический ID: `t5-kosmich`. [Машинный профиль и промпт](../vehicles/standards/t5.json). [Манифест](../vehicles/models/kosmich/artwork.json). Индивидуальный паспорт является черновиком для Vehicle Lab, доступен для тестовой интеграции по capabilities каталога, не утверждён для production. Оригинальные пять WebP сохранены.
+Действующий норматив: [VEHICLE-GENERATION-STANDARD.md](VEHICLE-GENERATION-STANDARD.md).
+
+[Историческая редакция VEHICLE-T5-STANDARD.md](https://github.com/eznzz/crime-rush-engine/blob/5d4f3f828caa9681037cf40b26f99b5385bac932/crime-rush-library/docs/VEHICLE-T5-STANDARD.md) сохранена в Git для совместимости и истории. Машинные контракты и индивидуальные паспорта не удалены.

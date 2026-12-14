@@ -822,3 +822,7 @@ body>#roadsideMenu.roadside-active{animation:roadside-appear 250ms ease-out both
 @keyframes roadside-pulse{0%,100%{opacity:1}50%{opacity:.68}}
 @media(prefers-reduced-motion:reduce){body>#roadsideMenu,body>#roadsideMenu span{animation:none!important}}
 #roadsideDialog{box-sizing:border-box;width:min(420px,90vw);max-height:85dvh;overflow:auto;background:#202529;color:#eee;border:2px solid #777b76;padding:12px;font:14px/1.4 BeetlePixel,monospace}#roadsideDialog::backdrop{background:#0007}#roadsideDialog header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}#roadsideDialog h2{font:inherit;margin:0}#roadsideDialog button{font:inherit;cursor:pointer}#roadsideClose{flex:none;padding:5px 9px}#roadsideActions{display:flex;flex-direction:column;gap:10px;text-align:center}#roadsideActions input[type=range]{width:100%;margin:0;accent-color:#c3b38b}
+
+/* Stepped pixel triangles, independent of font glyph support. */
+#roadsideMenu .roadside-arrow{display:inline-block;width:.65em;height:.8em;background:currentColor;vertical-align:-.05em;clip-path:polygon(0 0,20% 0,20% 20%,40% 20%,40% 40%,60% 40%,60% 45%,80% 45%,80% 50%,100% 50%,80% 50%,80% 60%,60% 60%,60% 65%,40% 65%,40% 80%,20% 80%,20% 100%,0 100%)}
+#roadsideMenu .roadside-arrow-left{transform:scaleX(-1)}
