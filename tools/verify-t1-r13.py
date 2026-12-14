@@ -23,9 +23,11 @@ def inspect(b):
     require(p==len(b) and "VP8L" in chunks and "VP8 " not in chunks and "ANIM" not in chunks and "ANMF" not in chunks, "Expected static WebP Lossless")
     with Image.open(io.BytesIO(b)) as im:
         require(im.size==(600,256) and im.n_frames==1, "Expected 600x256, one frame")
+        require(im.mode=="RGBA", "Expected RGBA source")
         rgba=im.convert("RGBA")
         alpha=rgba.getchannel("A")
         hist=alpha.histogram()
+        require(hist[0]>0 and sum(hist[1:])>0 and alpha.point(lambda x:255 if x>=128 else 0).getbbox() is not None, "Expected nonempty body and transparent background")
         return rgba.tobytes(),alpha.tobytes(),list(alpha.point(lambda x:255 if x>=128 else 0).getbbox()),{"zero":hist[0],"partial":sum(hist[1:255]),"opaque":hist[255]},chunks
 def verify():
     ap=argparse.ArgumentParser()
@@ -53,7 +55,7 @@ def verify():
                 if not z:
                     require(len(b)==v["bytes"] and sha(b)==v["sha256"] and sha(rgba)==v["rgbaSHA256"] and chunks==v["riffChunks"], n+": master bytes differ")
                     require(hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==v["gitBlobSHA1"] and f"{zlib.crc32(b):08x}"==v["crc32"], n+": Git/CRC mismatch")
-            print(n, "OK")
+            print(n, "OK", "alpha128Bounds", bbox, "alphaSHA256", sha(alpha))
     finally:
         if z:
             z.close()
