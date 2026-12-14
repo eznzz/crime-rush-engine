@@ -31,7 +31,7 @@ function queueCandidateParking(c,project,distance,limit,W,queue,site){if(roadsid
 const roadsideBrowser=typeof URLSearchParams==='function'&&typeof location!=='undefined';
 const roadsideQuery=roadsideBrowser?new URLSearchParams(location.search):{has:()=>false,get:()=>null};
 const nativeRoadsideLab=roadsideQuery.has('roadLab')&&roadsideQuery.get('roadsideScene')==='1';
-const nativeRoadside=roadsideBrowser&&!roadsideQuery.has('integration')&&(!roadsideQuery.has('roadLab')||nativeRoadsideLab);
+const nativeRoadside=roadsideBrowser&&!roadsideQuery.has('integration')&&(!roadsideQuery.has('roadLab')||nativeRoadsideLab||(roadsideQuery.get('testDrive')==='1'&&roadsideQuery.get('vehicleLab')==='1'&&roadsideQuery.has('drivingLab')));
 const roadsideCandidate=nativeRoadside||roadsideQuery.get('roadsideV2')==='1';
 const roadsideCore=nativeRoadside||(roadsideCandidate&&roadsideQuery.get('roadsideCore')==='1');
 let nativeSelection=null;const nativeAssetPack=window.CrimeRushRoadsideCore?.assetPacks?.active??'hd-v3-candidate';const nativeLayoutCache=new Map();
