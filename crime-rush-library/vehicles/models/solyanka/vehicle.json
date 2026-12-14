@@ -32,7 +32,7 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 101.424,
+          "x": 105.539,
           "ground": 240,
           "face": 1,
           "dir": 0,
@@ -41,7 +41,7 @@
         },
         {
           "id": "RL",
-          "x": 450.705,
+          "x": 455.189,
           "ground": 240,
           "face": 1,
           "dir": 0,
@@ -57,7 +57,7 @@
         {
           "id": "FR",
           "x": 198,
-          "ground": 233,
+          "ground": 236,
           "face": 0,
           "dir": -1,
           "depth": 0,
@@ -66,7 +66,7 @@
         {
           "id": "FL",
           "x": 403,
-          "ground": 233,
+          "ground": 236,
           "face": 0,
           "dir": 1,
           "depth": 0,
@@ -81,7 +81,7 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 410,
+          "x": 419.161,
           "ground": 222.6,
           "face": 0.16,
           "dir": 1,
@@ -90,8 +90,8 @@
         },
         {
           "id": "FR",
-          "x": 192,
-          "ground": 233,
+          "x": 182.909,
+          "ground": 235,
           "face": 0.22,
           "dir": 1,
           "depth": 0,
@@ -99,8 +99,8 @@
         },
         {
           "id": "FL",
-          "x": 372,
-          "ground": 233,
+          "x": 358.218,
+          "ground": 235,
           "face": 0.22,
           "dir": 1,
           "depth": 0,
@@ -115,7 +115,7 @@
         {
           "id": "RR",
           "x": 199,
-          "ground": 230.3,
+          "ground": 232,
           "face": 0,
           "dir": -1,
           "depth": 0,
@@ -124,7 +124,7 @@
         {
           "id": "RL",
           "x": 400.84,
-          "ground": 230.3,
+          "ground": 232,
           "face": 0,
           "dir": 1,
           "depth": 0,
@@ -158,27 +158,27 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 419.073,
-          "ground": 218,
-          "face": 0.06,
+          "x": 435,
+          "ground": 215.8,
+          "face": 0.12,
           "dir": 1,
           "depth": -1,
           "referenceRadius": 40
         },
         {
           "id": "RR",
-          "x": 199.457,
-          "ground": 230,
-          "face": 0.16,
+          "x": 178.561,
+          "ground": 232,
+          "face": 0.22,
           "dir": 1,
           "depth": 0,
           "referenceRadius": 44.3
         },
         {
           "id": "RL",
-          "x": 397.112,
-          "ground": 230,
-          "face": 0.1,
+          "x": 380.166,
+          "ground": 232,
+          "face": 0.11,
           "dir": 1,
           "depth": 0,
           "referenceRadius": 44.7
@@ -200,7 +200,7 @@
       ],
       "manualArchMask": [],
       "plateRect": [
-        264,
+        221,
         138,
         51,
         23

@@ -16,13 +16,13 @@
     "front": {
       "rimDiameterInch": 13,
       "tireOuterDiameterMm": 515,
-      "tireWidthMm": 175,
+      "tireWidthMm": 200,
       "outwardOffsetMm": 0
     },
     "rear": {
       "rimDiameterInch": 14,
       "tireOuterDiameterMm": 515,
-      "tireWidthMm": 185,
+      "tireWidthMm": 200,
       "outwardOffsetMm": 0
     }
   },
@@ -32,7 +32,7 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 110,
+          "x": 116.858,
           "ground": 240,
           "face": 1,
           "dir": 0,
@@ -41,7 +41,7 @@
         },
         {
           "id": "RL",
-          "x": 434,
+          "x": 441.869,
           "ground": 240,
           "face": 1,
           "dir": 0,
@@ -56,21 +56,21 @@
       "wheels": [
         {
           "id": "FR",
-          "x": 198,
-          "ground": 240,
+          "x": 204.581,
+          "ground": 232,
           "face": 0,
           "dir": -1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 40
         },
         {
           "id": "FL",
-          "x": 403,
-          "ground": 240,
+          "x": 396.178,
+          "ground": 232,
           "face": 0,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 40
         }
       ],
       "brakes": [],
@@ -81,30 +81,30 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 423,
+          "x": 417,
           "ground": 224,
-          "face": 0.12,
+          "face": 0.16,
           "dir": 1,
           "depth": -1,
-          "referenceRadius": 40
+          "referenceRadius": 37.5
         },
         {
           "id": "FR",
           "x": 186,
-          "ground": 240,
-          "face": 0.15,
+          "ground": 232.1,
+          "face": 0.21,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 40
         },
         {
           "id": "FL",
-          "x": 386.173,
-          "ground": 240,
-          "face": 0.15,
+          "x": 366.431,
+          "ground": 231.6,
+          "face": 0.16,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 40
         }
       ],
       "brakes": [],
@@ -114,21 +114,21 @@
       "wheels": [
         {
           "id": "RR",
-          "x": 199,
+          "x": 205.823,
           "ground": 240,
           "face": 0,
           "dir": -1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 40.7
         },
         {
           "id": "RL",
-          "x": 400.84,
+          "x": 395.971,
           "ground": 240,
           "face": 0,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 40.7
         }
       ],
       "brakes": [
@@ -148,8 +148,8 @@
       "outwardOffsetMm": 0,
       "manualArchMask": [],
       "plateRect": [
-        274,
-        151,
+        278,
+        149,
         52,
         25
       ]
@@ -158,30 +158,30 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 435.065,
-          "ground": 224,
-          "face": 0.12,
+          "x": 427.858,
+          "ground": 222,
+          "face": 0.14,
           "dir": 1,
           "depth": -1,
-          "referenceRadius": 40
+          "referenceRadius": 37
         },
         {
           "id": "RR",
           "x": 190.604,
-          "ground": 240,
+          "ground": 233.2,
           "face": 0.15,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 39.6
         },
         {
           "id": "RL",
-          "x": 397,
-          "ground": 240,
+          "x": 377.681,
+          "ground": 233.5,
           "face": 0.15,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 40
         }
       ],
       "brakes": [
@@ -200,9 +200,9 @@
       ],
       "manualArchMask": [],
       "plateRect": [
-        246,
-        151,
-        51,
+        240,
+        149,
+        49,
         25
       ]
     }

@@ -32,7 +32,7 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 100,
+          "x": 112.51,
           "ground": 240,
           "face": 1,
           "dir": 0,
@@ -41,7 +41,7 @@
         },
         {
           "id": "RL",
-          "x": 445,
+          "x": 449.185,
           "ground": 240,
           "face": 1,
           "dir": 0,
@@ -56,7 +56,7 @@
       "wheels": [
         {
           "id": "FR",
-          "x": 210.16,
+          "x": 199.336,
           "ground": 232,
           "face": 0,
           "dir": -1,
@@ -65,7 +65,7 @@
         },
         {
           "id": "FL",
-          "x": 389,
+          "x": 400.871,
           "ground": 232,
           "face": 0,
           "dir": 1,
@@ -81,18 +81,18 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 410,
+          "x": 423.51,
           "ground": 205,
-          "face": 0.09,
+          "face": 0.12,
           "dir": 1,
           "depth": -1,
           "referenceRadius": 40
         },
         {
           "id": "FR",
-          "x": 210.16,
+          "x": 180.908,
           "ground": 232,
-          "face": 0.15,
+          "face": 0.21,
           "dir": 1,
           "depth": 0,
           "referenceRadius": 47.5
@@ -114,8 +114,8 @@
       "wheels": [
         {
           "id": "RR",
-          "x": 207,
-          "ground": 222,
+          "x": 194.78,
+          "ground": 231.1,
           "face": 0,
           "dir": -1,
           "depth": 0,
@@ -123,8 +123,8 @@
         },
         {
           "id": "RL",
-          "x": 395,
-          "ground": 222,
+          "x": 405.289,
+          "ground": 231.6,
           "face": 0,
           "dir": 1,
           "depth": 0,
@@ -148,8 +148,8 @@
       "outwardOffsetMm": 0,
       "manualArchMask": [],
       "plateRect": [
-        277,
-        150,
+        273,
+        153,
         54,
         25
       ]
@@ -158,8 +158,8 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 415.508,
-          "ground": 206.9,
+          "x": 435,
+          "ground": 204.4,
           "face": 0.09,
           "dir": 1,
           "depth": -1,
@@ -167,8 +167,8 @@
         },
         {
           "id": "RR",
-          "x": 205.271,
-          "ground": 222,
+          "x": 191.468,
+          "ground": 229,
           "face": 0.15,
           "dir": 1,
           "depth": 0,
@@ -176,8 +176,8 @@
         },
         {
           "id": "RL",
-          "x": 389,
-          "ground": 222,
+          "x": 404.322,
+          "ground": 229.5,
           "face": 0.15,
           "dir": 1,
           "depth": 0,
@@ -201,7 +201,7 @@
       "manualArchMask": [],
       "plateRect": [
         248,
-        150,
+        153,
         52,
         25
       ]
