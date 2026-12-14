@@ -13,30 +13,30 @@ function sector(a,n){return mod(a*n/TAU+.5,1)-.5;}
 function raster(input={},options={}){
  const o=normalize(input),size=options.size??96,phase=options.phase??0,speed=Math.abs(options.speedKmh??0);if(!Number.isInteger(size)||size<16||size>192||!Number.isFinite(phase)||!Number.isFinite(speed))throw new RangeError('Invalid render options');
  const data=new Uint8ClampedArray(size*size*4),R=size/2,rim=o.rimDiameterInch*25.4/o.tireOuterDiameterMm,base=hex(o.rimColor),mode=speed>=30?'fast':speed>=8?'rolling':'detail';
- const frame=mode==='fast'?0:Math.floor(mod(phase,TAU)/TAU*24)*TAU/24;
+ const frame=Math.floor(mod(phase,TAU)/TAU*24)*TAU/24;
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
  const dx=(x+.5-R)/R,dy=(y+.5-R)/R,r=Math.hypot(dx,dy);if(r>=1)continue;const a=Math.atan2(dy,dx),u=a-frame,L=-dy*.45-dx*.22,idx=(y*size+x)*4;let c;
- if(r>rim){const t=(r-rim)/(1-rim);let v=26+13*Math.sin(t*Math.PI)+7*L-10*Math.max(0,(t-.83)/.17);if(t>.72&&t<.96){const groove=Math.abs(sector(u+(t-.72)*.035,32));if(groove<.20)v-=mode==='fast'?4:12;else if(groove<.30)v+=4;}if(t<.045)v=18;if(t>.96)v=13;if(o.tireStyle==='T02'&&t>.57&&t<.69)v=216+L*24;c=gray(v);}
+ if(r>rim){const t=(r-rim)/(1-rim);let v=26+13*Math.sin(t*Math.PI)+7*L-10*Math.max(0,(t-.83)/.17);if(t>.72&&t<.96){const groove=Math.abs(sector(u+(t-.72)*.035,32));if(groove<.20)v-=12;else if(groove<.30)v+=4;}if(t<.045)v=18;if(t>.96)v=13;if(o.tireStyle==='T02'&&t>.57&&t<.69)v=216+L*24;c=gray(v);}
  else {const q=r/rim;const light=.92+L*.32;const steel=shade(base,light);c=steel;
  if(q>.95)c=gray(80+L*40);else if(q>.87)c=o.design==='W07'?chrome(q,a):shade(base,1.15+L*.55,12);else if(q>.79)c=o.design==='W07'?chrome(q,a):shade(base,.72+L*.35);
  else if(o.design==='W07'){
   // Polished stepped lip, perimeter bolts and two crossing families of thin spokes.
   if(q>.66)c=chrome(q,a);else if(q>.57){c=gray(102+L*50);if(Math.abs(sector(u,24))<.17&&Math.abs(q-.62)<.036)c=gray(220+L*30);}
-  else if(q>.23){const mesh=Math.min(Math.abs(sector(u+q*1.85,12)),Math.abs(sector(u-q*1.85,12)));c=mode==='fast'?shade(base,.78+L*.2):mode==='rolling'?shade(base,mesh<.22?.95:.56):mesh<.105?shade(base,1.12+L*.3,10):mesh<.17?shade(base,.64):gray(29+L*12);}
+  else if(q>.23){const mesh=Math.min(Math.abs(sector(u+q*1.85,12)),Math.abs(sector(u-q*1.85,12)));c=mesh<.105?shade(base,1.12+L*.3,10):mesh<.17?shade(base,.64):gray(29+L*12);}
   else c=shade(base,1.05+L*.3,10);
  }else if(['W04','W05','W06'].includes(o.design)){
   const n=o.design==='W04'?5:o.design==='W05'?6:12;
   const width=o.design==='W06'?.11:o.design==='W04'?.23:.18;
   const s=Math.abs(sector(u+q*(o.design==='W04'?.12:0),n));
   const edge=width*(.83+q*.25);
-  if(q>.23){if(mode==='fast')c=shade(base,.76+L*.3);else if(mode==='rolling')c=shade(base,s<edge+.1?.96:.52);else if(s<edge)c=shade(base,1.13+L*.4,8);else if(s<edge+.055)c=shade(base,.52+L*.25);else c=gray(25+L*12);}
+  if(q>.23){if(s<edge)c=shade(base,1.13+L*.4,8);else if(s<edge+.055)c=shade(base,.52+L*.25);else c=gray(25+L*12);}
   else c=shade(base,.93+L*.35,8);
  }else if(o.design==='W08'){
   // Five rounded slots in a cast vintage mag wheel; stepped polished lip.
-  if(q>.70)c=chrome(q,a);else if(q>.29){const hole=Math.pow(sector(u,5)/.29,2)+Math.pow((q-.51)/.155,2);c=mode==='fast'?shade(base,.75+L*.25):hole<1?gray(hole>.75?59:22+L*9):shade(base,1.03+L*.35,8);}else c=shade(base,.87+L*.3,9);
+  if(q>.70)c=chrome(q,a);else if(q>.29){const hole=Math.pow(sector(u,5)/.29,2)+Math.pow((q-.51)/.155,2);c=hole<1?gray(hole>.75?59:22+L*9):shade(base,1.03+L*.35,8);}else c=shade(base,.87+L*.3,9);
  }else if(o.design==='W09'){
   // Period turbine: densely spaced swept fins.
-  if(q>.73)c=chrome(q,a);else if(q>.25){const fin=Math.abs(sector(u+q*1.12,18));c=mode==='fast'?shade(base,.83+L*.25):fin<.24?shade(base,1.18+L*.35,10):fin<.33?shade(base,.58+L*.2):gray(25+L*9);}else c=shade(base,.99+L*.35,8);
+  if(q>.73)c=chrome(q,a);else if(q>.25){const fin=Math.abs(sector(u+q*1.12,18));c=fin<.24?shade(base,1.18+L*.35,10):fin<.33?shade(base,.58+L*.2):gray(25+L*9);}else c=shade(base,.99+L*.35,8);
  }else if(o.design==='W10'){
   // Smoothie with a large domed polished center and colored perimeter.
   if(q>.68)c=shade(base,.84+L*.45,9);else if(q>.61)c=chrome(q,a);else c=gray(158+48*Math.sin(a+.65)*q/.61+44*(1-q/.61)+L*20);
@@ -45,10 +45,10 @@ function raster(input={},options={}){
   if(q>.64)c=shade(base,.69+L*.38,8);
   if(q>.73)c=shade(base,1.05+L*.65,10);
   if(q>.82)c=shade(base,.52+L*.3);
-  if(q>.34&&q<.62){const hole=Math.pow(sector(u,8)/.24,2)+Math.pow((q-.48)/.095,2);c=mode==='fast'?shade(base,.70+L*.2):hole<1?gray(hole>.76?48:17+L*8):shade(base,.79+L*.32);}
+  if(q>.34&&q<.62){const hole=Math.pow(sector(u,8)/.24,2)+Math.pow((q-.48)/.095,2);c=hole<1?gray(hole>.76?48:17+L*8):shade(base,.79+L*.32);}
   if(q<.33)c=shade(base,.89+L*.3,7);
  }else{
-  if(q>.43&&q<.70){const hole=Math.pow(sector(u,8)/.25,2)+Math.pow((q-.57)/.12,2);if(mode==='fast')c=shade(base,.78+L*.2);else if(hole<1)c=gray(hole>.77?58:22+L*12);else c=shade(base,light);}
+  if(q>.43&&q<.70){const hole=Math.pow(sector(u,8)/.25,2)+Math.pow((q-.57)/.12,2);if(hole<1)c=gray(hole>.77?58:22+L*12);else c=shade(base,light);}
   if(q<.38)c=shade(base,.82+L*.35,8);
   
  }
@@ -57,10 +57,12 @@ function raster(input={},options={}){
  if(!['W03','W10'].includes(o.design)&&q>.13&&q<.30&&Math.abs(sector(u,4))<.10&&Math.abs(q-.23)<.045)c=gray(37+L*15);
  if(q<.10)c=o.design==='W03'?chrome(q,a):o.design==='W10'?c:gray(140+L*60);
  }
- data[idx]=quant(c[0]);data[idx+1]=quant(c[1]);data[idx+2]=quant(c[2]);data[idx+3]=255;
+ // A rotating, low-contrast stamped detail on smooth caps; fixed lighting remains in world coordinates.
+ if(r<=rim){const q=r/rim,cap=o.design==='W03'?Math.min(.96,.48*o.retroCapScalePct/100):o.design==='W10'?.61:.25;const t=q/cap;if(t>.15&&t<.90){const envelope=Math.sin(Math.PI*(t-.15)/.75),mark=Math.cos(u+.4)*.72+Math.cos(2*u-1.1)*.28;c=shade(c,1,(o.design==='W03'||o.design==='W10'?24:12)*envelope*mark);}}
+ if(speed>=8&&r<=rim){const strength=speed>=30?.12:.05;const neutral=shade(base,.92+L*.32);c=c.map((v,i)=>v*(1-strength)+neutral[i]*strength);}data[idx]=quant(c[0]);data[idx+1]=quant(c[1]);data[idx+2]=quant(c[2]);data[idx+3]=255;
  }
  return {width:size,height:size,data,mode};
 }
-function createRenderer({maxEntries=96,createCanvas=()=>document.createElement('canvas')}={}){if(!Number.isInteger(maxEntries)||maxEntries<1)throw new RangeError('Invalid cache capacity');const cache=new Map();let hits=0,misses=0;function texture(config,opts={}){const o=normalize(config),speed=Math.abs(opts.speedKmh??0),phase=opts.phase??0,size=opts.size??96,mode=speed>=30?2:speed>=8?1:0;if(!Number.isInteger(size)||size<16||size>192||!Number.isFinite(phase)||!Number.isFinite(speed))throw new RangeError('Invalid render options');const k=JSON.stringify([o,size,mode,mode===2?0:Math.floor(mod(phase,TAU)/TAU*24)]);if(cache.has(k)){const c=cache.get(k);cache.delete(k);cache.set(k,c);hits++;return c;}const p=raster(o,{size,phase,speedKmh:speed}),c=createCanvas();c.width=c.height=size;const ctx=c.getContext('2d'),image=ctx.createImageData(size,size);image.data.set(p.data);ctx.putImageData(image,0,0);cache.set(k,c);misses++;while(cache.size>maxEntries)cache.delete(cache.keys().next().value);return c;}return Object.freeze({texture,draw(ctx,config,{x,y,radius,phase=0,speedKmh=0}={}){if(![x,y,radius].every(Number.isFinite)||radius<=0)throw new RangeError('Invalid wheel geometry');const size=clamp(Math.round(radius*2),16,192),tx=texture(config,{size,phase,speedKmh});ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(tx,x-radius,y-radius,radius*2,radius*2);ctx.restore();},clear(){cache.clear();},stats(){return {entries:cache.size,hits,misses,maxEntries};}});}
+function createRenderer({maxEntries=96,createCanvas=()=>document.createElement('canvas')}={}){if(!Number.isInteger(maxEntries)||maxEntries<1)throw new RangeError('Invalid cache capacity');const cache=new Map();let hits=0,misses=0;function texture(config,opts={}){const o=normalize(config),speed=Math.abs(opts.speedKmh??0),phase=opts.phase??0,size=opts.size??96,mode=speed>=30?2:speed>=8?1:0;if(!Number.isInteger(size)||size<16||size>192||!Number.isFinite(phase)||!Number.isFinite(speed))throw new RangeError('Invalid render options');const k=JSON.stringify([o,size,mode,Math.floor(mod(phase,TAU)/TAU*24)]);if(cache.has(k)){const c=cache.get(k);cache.delete(k);cache.set(k,c);hits++;return c;}const p=raster(o,{size,phase,speedKmh:speed}),c=createCanvas();c.width=c.height=size;const ctx=c.getContext('2d'),image=ctx.createImageData(size,size);image.data.set(p.data);ctx.putImageData(image,0,0);cache.set(k,c);misses++;while(cache.size>maxEntries)cache.delete(cache.keys().next().value);return c;}return Object.freeze({texture,draw(ctx,config,{x,y,radius,phase=0,speedKmh=0}={}){if(![x,y,radius].every(Number.isFinite)||radius<=0)throw new RangeError('Invalid wheel geometry');const size=clamp(Math.round(radius*2),16,192),tx=texture(config,{size,phase,speedKmh});ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(tx,x-radius,y-radius,radius*2,radius*2);ctx.restore();},clear(){cache.clear();},stats(){return {entries:cache.size,hits,misses,maxEntries};}});}
 return Object.freeze({version:'1.1.0',DESIGNS,TIRES,defaults,normalize,sidewall,advance,raster,createRenderer});
 });
