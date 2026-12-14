@@ -1,6 +1,8 @@
 const assert=require('node:assert/strict'),P=require('../../crime-rush-library/vehicles/physics/profiles.js'),S=require('../engine/vehicles/speed-experience.js'),M=require('../engine/vehicles/driving-model.js'),U=require('../../crime-rush-library/vehicles/catalog.js').unified;
-const list=P.list();assert.equal(list.length,26);assert.equal(new Set(list.map(p=>p.id)).size,26);assert.equal(P.get('unknown'),null);assert.throws(()=>P.requireProfile('unknown'));
+const list=P.list();assert.equal(list.length,21);assert.equal(new Set(list.map(p=>p.id)).size,21);assert.equal(P.get('unknown'),null);assert.throws(()=>P.requireProfile('unknown'));
 for(const p of list){assert.equal(P.get(p.id),p);assert.deepEqual(p.longitudinal,S.defaults);assert.deepEqual(p.steering,M.defaults);assert.equal(p.maxSpeedKmh,140);assert.equal(P.limit(p.id,15,.8),124);assert.ok(Object.isFrozen(p.longitudinal)&&Object.isFrozen(p.steering));let a=S.reset(),b=S.reset();for(let i=0;i<1200;i++){const input={gas:i<720,brake:i>=900};a=S.step(a,input,1/60,p.longitudinal,P.limit(p.id));b=S.step(b,input,1/60,S.defaults,140);assert.deepEqual(a,b);}}
 for(const d of [...U.nativeModels,...U.calibrationModels]){assert.equal(d.physicsProfile,d.id);assert.ok(P.get(d.physicsProfile));}
-assert.notEqual(P.get('classic').longitudinal,P.get('yaichnitsa').longitudinal);assert.notEqual(P.get('legacy:yaichnitsa').steering,P.get('yaichnitsa').steering);
-console.log('Seven independent physics passports; baseline trajectory equality, profile identity and condition/fuel limits OK');
+assert.notEqual(P.get('classic').longitudinal,P.get('yaichnitsa').longitudinal);for(const id of ['legacy:pobeditel','legacy:yaichnitsa','legacy:m412-01','legacy:sputnik','legacy:vasilek','m412-01','vasilek']){assert.equal(P.get(id),null,id);assert.throws(()=>P.requireProfile(id));}
+console.log('Twenty-one canonical physics passports; baseline trajectory equality, profile identity and condition/fuel limits OK');
+
+assert.deepEqual(list.map(p=>p.id).sort(),[...U.nativeModels,...U.calibrationModels].map(d=>d.id).sort());for(const d of [...U.nativeModels,...U.calibrationModels])assert.ok(P.get(d.physicsDonor),d.id+' donor');
