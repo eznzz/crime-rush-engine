@@ -350,6 +350,26 @@ def main():
             by_blob[oid].append(name)
         # Owner-approved exact replacements, not a general exemption for modified artwork.
         approved_replacements = {
+            "crime-rush-library/vehicles/t4/t4-sputnik/sprites/body-side-90.webp": (
+                "455b564d828a75ad66dbae18a8607bac2f691650",
+                "crime-rush-library/vehicles/models/sputnik/sprites/body-side-90.webp",
+                "deab041e40deaeac8b51120e4c23ffbf7c6b048a"),
+            "crime-rush-library/vehicles/t4/t4-sputnik/sprites/body-front-00.webp": (
+                "96cd2f0393900668c6c26bfdb6cb0e3677082789",
+                "crime-rush-library/vehicles/models/sputnik/sprites/body-front-00.webp",
+                "abe442bad27093da4a296dd88fa0dc96c22cdd87"),
+            "crime-rush-library/vehicles/t4/t4-sputnik/sprites/body-front-turn-01.webp": (
+                "1f226494fd58f8426967a32f11a5e13727e7e532",
+                "crime-rush-library/vehicles/models/sputnik/sprites/body-front-turn-01.webp",
+                "be45a22ad608ee408d503cf04019a97490593aa0"),
+            "crime-rush-library/vehicles/t4/t4-sputnik/sprites/body-rear-00.webp": (
+                "5832022419f599b302bde4d58640f3de92794517",
+                "crime-rush-library/vehicles/models/sputnik/sprites/body-rear-00.webp",
+                "7c41778f9263f6ead1a65de72a5784d00f001bb7"),
+            "crime-rush-library/vehicles/t4/t4-sputnik/sprites/body-rear-turn-01.webp": (
+                "39ded27b659c14f6508fc092d6ef10f4e7d4e717",
+                "crime-rush-library/vehicles/models/sputnik/sprites/body-rear-turn-01.webp",
+                "ea60692a069ad965e4908de73f8cd684c8b91204"),
             "crime-rush-library/vehicles/t1/t1-surfer/sprites/body-side-90.webp": (
                 "6017fa79c1f245717793bd59c9f608a7422afdc9",
                 "crime-rush-library/vehicles/models/surfer/sprites/body-side-90.webp",

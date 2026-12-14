@@ -47,9 +47,9 @@
   },
   "artworkPolicy": {
     "alpha": "Independent published source: exact Git blob integrity; no new derivative imports enabled.",
-    "master": "Exact original bytes are authoritative; preserve VP8X/VP8L/PSAI on side-90. No re-encoding the master.",
+    "master": "Exact owner-uploaded bytes are authoritative; preserve VP8X/VP8L/PSAI on all five current views. No re-encoding.",
     "optics": "Side front headlamp narrow convex vertical ellipse, silver/cool gray chrome and lens, no red; separate amber repeaters. Rear lens rectangular in edge-on view, red, thin chrome surround, no glow.",
-    "style": "White master; thin natural contours; no wheels, exhaust, baked shadows, glow, or external background. No change to geometry, panel seams, or light locations.",
+    "style": "Owner-uploaded independent artwork; visual review against Vehicle Generation Standard 1.1, including glazing, remains pending. No baked runtime effects.",
     "runtime": "Independent per-model wheel and lighting calibration required; runtime effects remain separate from body artwork. Artwork acceptance does not certify physical yaw."
   },
   "views": [
@@ -60,8 +60,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 93246,
-      "gitBlobSHA1": "455b564d828a75ad66dbae18a8607bac2f691650"
+      "bytes": 86656,
+      "gitBlobSHA1": "deab041e40deaeac8b51120e4c23ffbf7c6b048a"
     },
     {
       "id": "front-00",
@@ -70,8 +70,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 53972,
-      "gitBlobSHA1": "96cd2f0393900668c6c26bfdb6cb0e3677082789"
+      "bytes": 52922,
+      "gitBlobSHA1": "abe442bad27093da4a296dd88fa0dc96c22cdd87"
     },
     {
       "id": "front-turn-01",
@@ -80,8 +80,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 66948,
-      "gitBlobSHA1": "1f226494fd58f8426967a32f11a5e13727e7e532"
+      "bytes": 62510,
+      "gitBlobSHA1": "be45a22ad608ee408d503cf04019a97490593aa0"
     },
     {
       "id": "rear-00",
@@ -90,8 +90,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 58960,
-      "gitBlobSHA1": "5832022419f599b302bde4d58640f3de92794517"
+      "bytes": 49210,
+      "gitBlobSHA1": "7c41778f9263f6ead1a65de72a5784d00f001bb7"
     },
     {
       "id": "rear-turn-01",
@@ -100,10 +100,10 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 73496,
-      "gitBlobSHA1": "39ded27b659c14f6508fc092d6ef10f4e7d4e717"
+      "bytes": 62300,
+      "gitBlobSHA1": "ea60692a069ad965e4908de73f8cd684c8b91204"
     }
   ],
   "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
-  "sourceCommit": "7251e5ebd7f25e3639999669a2f0b9fcfd0934ac"
+  "sourceCommit": "0849b269239d5eabf12f05c607a85c500b2178c5"
 }
