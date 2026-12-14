@@ -25,11 +25,14 @@ function affine(triangle,width,height){
  return [...m,a.x-m[0]*sx-m[2]*sy,a.y-m[1]*sx-m[3]*sy];
 }
 // Expand only the raster clip, leaving the affine mapping intact. Face boundaries remain clipped by the caller when applicable.
+// Offset each edge by a screen pixel, rather than moving vertices radially.
+ // Only the clip expands: UV mapping, depth and source image remain unchanged.
+function expandedTriangle(tri,bleed){const area=(tri[1].x-tri[0].x)*(tri[2].y-tri[0].y)-(tri[1].y-tri[0].y)*(tri[2].x-tri[0].x);if(Math.abs(area)<1e-8)return tri;const sign=Math.sign(area),edges=tri.map((a,i)=>{const b=tri[(i+1)%3],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;return {x:sign*dy/len,y:-sign*dx/len};});return tri.map((v,i)=>{const a=edges[(i+2)%3],b=edges[i],den=1+a.x*b.x+a.y*b.y;if(den<1e-6)return v;const dx=(a.x+b.x)*bleed/den,dy=(a.y+b.y)*bleed/den,scale=Math.min(1,4*bleed/(Math.hypot(dx,dy)||1));return {x:v.x+dx*scale,y:v.y+dy*scale};});}
 function drawTriangle(ctx,image,triangle,bleed=0){
  const w=image.naturalWidth||image.width,h=image.naturalHeight||image.height;if(!(w>0&&h>0))return false;
  const m=affine(triangle,w,h);if(!m||!m.every(Number.isFinite))return false;
- ctx.save();try{ctx.beginPath();const cx=triangle.reduce((s,v)=>s+v.x,0)/3,cy=triangle.reduce((s,v)=>s+v.y,0)/3;triangle.forEach((v,i)=>{const d=Math.hypot(v.x-cx,v.y-cy)||1,x=v.x+(v.x-cx)*bleed/d,y=v.y+(v.y-cy)*bleed/d;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();ctx.clip();ctx.transform(...m);ctx.imageSmoothingEnabled=false;ctx.drawImage(image,0,0,w,h);}finally{ctx.restore();}return true;
+ ctx.save();try{ctx.beginPath();const outline=bleed>0?expandedTriangle(triangle,bleed):triangle;outline.forEach((v,i)=>i?ctx.lineTo(v.x,v.y):ctx.moveTo(v.x,v.y));ctx.closePath();ctx.clip();ctx.transform(...m);ctx.imageSmoothingEnabled=false;ctx.drawImage(image,0,0,w,h);}finally{ctx.restore();}return true;
 }
 const canopyRoles=Object.freeze({roof:'roof',underside:'ceiling',road:'fascia-long',outer:'fascia-long',near:'fascia-short',far:'fascia-short'});
-const api=Object.freeze({mesh,affine,drawTriangle,canopyRoles});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideTextureProjection=api;
+const api=Object.freeze({mesh,affine,expandedTriangle,drawTriangle,canopyRoles});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushRoadsideTextureProjection=api;
 })(globalThis);
