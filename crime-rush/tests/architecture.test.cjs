@@ -192,3 +192,11 @@ for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path
 // L.1: Garage only registers character resources; vehicle bodies belong to native runtime.
 assert.match(read('crime-rush/modules/garage/index.html'),/SpriteLibrary\.setupCharacters\(ASSETS,library\)/);
 assert.doesNotMatch(read('crime-rush/assets/sprites/library.js'),/\bstaticSetup\b|defaultGarageVehicle/);
+
+// L.1: retired precomposed vehicle loaders must not return.
+for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path.join(root,dir)).filter(f=>/\.(js|html)$/.test(f)&&!f.includes('/tests/'))){
+ const source=fs.readFileSync(file,'utf8');
+ assert.doesNotMatch(source,/\bSpriteLibrary\s*\.\s*(?:loadRareTraffic|friendModels|readyFriendModels|prefetchDrive|driveFrame|vehicleLabel|staticSetup)\b/,file);
+}
+assert.doesNotMatch(read('crime-rush/assets/sprites/library.js'),/\b(?:driveManifest|rareTrafficKeys|loadRareTraffic|prefetchDrive|driveFrame|readyFriendModels|friendModels)\b/);
+assert.match(read('crime-rush/modules/drive/road-preview-runtime.js'),/CrimeRushVehicleRegistry\.friendModels/);

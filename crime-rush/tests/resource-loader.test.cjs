@@ -9,7 +9,7 @@ async function main(){
  const ctx={window:{SPRITE_CATALOG:{},CrimeRushSpriteRegistry:{}},location:{search:''},document:{currentScript:{src:'https://example.test/crime-rush/assets/sprites/library.js'}},URL,URLSearchParams,Image};
  vm.runInNewContext(source,ctx);
  const loader=ctx.window.SpriteLibrary,images={};
- assert.equal(loader.staticSetup,undefined);
+ for(const name of ['staticSetup','driveSetup','driveSelect','driveInitialize','loadRareTraffic','prefetchDrive','driveFrame','friendModels','readyFriendModels','vehicleLabel'])assert.equal(loader[name],undefined,name);
  const controls={};class Option {constructor(label,value){this.label=label;this.value=value;}}
  ctx.Option=Option;ctx.document.getElementById=id=>{assert.ok(['manChoice','pose'].includes(id),id);return controls[id]??={value:'',options:[],replaceChildren(){this.options=[];this.value='';},add(o){this.options.push(o);if(!this.value)this.value=o.value;},addEventListener(){}};};
  ctx.window.SPRITE_CATALOG.characters={alex:{man:'alex.webp','man-side':'alex-side.webp'}};ctx.window.SPRITE_CATALOG.vehicles={legacy:{side:'legacy.webp'}};ctx.window.CrimeRushSpriteRegistry.defaultCharacter='alex';ctx.window.CrimeRushSpriteRegistry.characters={alex:{label:'Alex'}};
