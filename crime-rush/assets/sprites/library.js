@@ -14,9 +14,6 @@ window.SpriteLibrary = (()=>{
   select(m,Object.keys(library.characters).map(x=>[x,displayLabel('characters',x)]));if(library.characters[registry.defaultCharacter])m.value=registry.defaultCharacter;
   const update=()=>{const old=p.value;select(p,Object.keys(library.characters[m.value].poses).map(x=>[x,poses[x]]));if([...p.options].some(o=>o.value===old))p.value=old;};m.addEventListener('change',update);update();
  }
- const angles=[5,10,15,20,30,40];
- const legacyRoles=['rear','left','leftmini','right','rightmini'];
- const angleRoles=angles.map(a=>'rear-'+String(a).padStart(2,'0'));
  let activeDrive=null;
  // A resource is published only after a successful load. Concurrent requests share
  // one promise; failures remain retryable. Existing images are never replaced mid-frame.
@@ -34,43 +31,6 @@ window.SpriteLibrary = (()=>{
     img.src=urls[0];
    }).finally(()=>pending.delete(key));pending.set(key,task);return task;
   }await Promise.all(Array.from({length:Math.min(4,list.length)},worker));const missing=results.filter(Boolean);if(missing.length)throw Error('Не удалось загрузить спрайты: '+missing.join(', '));
- }
- function driveManifest(){
-  const cars=Object.entries(catalog.vehicles).filter(([id])=>!id.startsWith('traffic-')).map(([id,f])=>({id,f,modern:['rear',...angleRoles.filter(r=>r!=='rear-05')].every(r=>f[r])})).filter(c=>c.modern||legacyRoles.every(r=>c.f[r]));
-  const roles=c=>c.modern?['rear',...angleRoles.filter(r=>c.f[r])]:legacyRoles;
-  const traffic={},personal={};
-  for(const [id,f] of Object.entries(catalog.vehicles))if(id.startsWith('traffic-')&&(f.front||f.rear))for(const role of ['front','front-06','front-15','front-quarter','rear','rear-05','rear-06','rear-10','rear-15','rear-20','rear-30','rear-40'])if(f[role])traffic['traffic:'+id+':'+role]=[url(f[role])];
-  for(const car of cars)for(const r of roles(car))personal['drive:'+car.id+':'+r]=[url(car.f[r])+(['sputnik','vasilek'].includes(car.id)?'?v=28.83':'')];
-  const keys=car=>roles(car).map(r=>'drive:'+car.id+':'+r);
-  const reference='drive:'+registry.referenceVehicle+':rear';
-  return {cars,roles,traffic,personal,keys,reference};
- }
- // Rare NPCs use only straight rear and the smallest available rear angle.
- // Load these after the first frame, not on the critical startup path.
- function rareTrafficKeys(car){const role=['rear-05','rear-10'].find(r=>car.f[r]);return role?['drive:'+car.id+':rear','drive:'+car.id+':'+role]:[];}
- function friendModels(){return driveManifest().cars.filter(car=>car.id!==activeDrive?.id&&rareTrafficKeys(car).length===2).map(car=>car.id);}
- function readyFriendModels(images){return friendModels().filter(id=>images['drive:'+id+':rear']?.naturalWidth&&['rear-05','rear-10'].some(r=>images['drive:'+id+':'+r]?.naturalWidth));}
- async function loadRareTraffic(images,priority='low'){
-  const {cars,personal}=driveManifest();
-  const keys=cars.flatMap(rareTrafficKeys);
-  // Load the full roster concurrently; do not publish a partial friend pool.
-  await loadAssets(personal,images,keys,priority);
-  return readyFriendModels(images);
- }
- // Warm the browser's ordinary HTTP cache from the garage. A new selection
- // supersedes the queue; at most one low-priority image is requested at a time.
- let warmGeneration=0,warmChain=Promise.resolve();const warmed=new Set();
- function prefetchDrive(id){
-  const generation=++warmGeneration,{cars,traffic,personal,keys,reference}=driveManifest(),car=cars.find(c=>c.id===id);
-  if(!car||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return;
-  const obstacles=['./assets/webp/drive/horse-grazing-01.webp?v=28.41','./assets/webp/drive/tractor-red-hd.webp?v=28.50',...['pothole','potholes','tire','cone','warning'].map(k=>'./assets/sources/drive/obstacles/'+k+'.svg?v=28.41')];
-  const urls=[...new Set([...keys(car),reference].flatMap(k=>personal[k]||[]).concat(Object.values(traffic).flat(),obstacles.map(p=>new URL(p.replace(/^\.\//,''),root).href)))];
-  warmChain=warmChain.catch(()=>{}).then(async()=>{for(const src of urls){if(generation!==warmGeneration||document.hidden)return;if(warmed.has(src))continue;await new Promise(resolve=>{const img=new Image();img.fetchPriority='low';img.onload=()=>{warmed.add(src);resolve();};img.onerror=resolve;img.src=src;});}});return warmChain;
- }
- function driveFrame(steer){
-  if(!activeDrive?.modern)return {name:steer<-.68?'left':steer<-.12?'leftmini':steer>.68?'right':steer>.12?'rightmini':'rear',flip:false};
-  const target=Math.min(40,Math.abs(steer)*40), available=[0,...angles.filter(a=>activeDrive?.f?.['rear-'+String(a).padStart(2,'0')])], angle=available.reduce((best,a)=>Math.abs(a-target)<Math.abs(best-target)?a:best,0);
-  return {name:angle?'rear-'+String(angle).padStart(2,'0'):'rear',flip:angle>0&&steer<0};
  }
  // 204 is the established road projection calibration, not a donor image dimension.
  function driveReferenceHeight(images){return window.CrimeRushVehicleRenderer?.active()||vehicleLabPreview?204:activeDrive?.modern?204:images.rear.height;}
@@ -123,5 +83,5 @@ window.SpriteLibrary = (()=>{
   return baseHeight;
  }
 
- return {prepareSilhouette:silhouette,vehicleLabel:id=>displayLabel('vehicles',id),characterGroundOffset,setupCharacters,loadAssets,loadRareTraffic,friendModels,readyFriendModels,prefetchDrive,driveFrame,driveReferenceHeight,drivePlayerHeight,driveGroundOffset,staticCarHeight};
+ return {prepareSilhouette:silhouette,characterGroundOffset,setupCharacters,loadAssets,driveReferenceHeight,drivePlayerHeight,driveGroundOffset,staticCarHeight};
 })();

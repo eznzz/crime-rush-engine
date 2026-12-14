@@ -1,5 +1,7 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+> L.1/L.2 checkpoint: PR #339 and #340 merged after full CI. This candidate removes precomposed drive manifest, rare traffic loader, prefetch queue and obsolete frame-selection API. Native friend traffic remains owned by CrimeRushRoadRuntime. Remaining legacy render/registry branches are not retired yet; full CI required. VERSION and calibration unchanged.
+
 > MAIN `1edf09a5bb5dd91d4e9bb4e0b8d67fa089c6bc6d`: пять новых кузовов Solyanka синхронизированы с artwork.json, точными заменами Resource Audit и общим CI-валидатором. 600 × 256, lossless RGBA, VP8X/VP8L/PSAI по заголовкам; декодирование и браузерная приёмка требуют нового CI. Калибровки, VERSION и Stable не изменены.
 
 > Синхронизация кандидата #338: актуальный MAIN `f6177120251d25d54e0ed50f53e0bea57edb3102` содержит загрузки Vasilisa и Kosmich. В этот кандидат включены оба комплекта метаданных и проверки (10 кузовных файлов), вместе с 21 каноническим профилем физики. PR #337 заменяется этим кандидатом; полный CI нового SHA обязателен. Калибровки и VERSION не менялись.
