@@ -348,10 +348,24 @@ def main():
         by_blob = collections.defaultdict(list)
         for name, oid in current_visuals.items():
             by_blob[oid].append(name)
+        # Owner-approved exact replacements, not a general exemption for modified artwork.
+        approved_replacements = {
+            "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-front-00.webp": (
+                "23439fdcdc085f890beb07a6833e89a4ae44b2f9",
+                "crime-rush-library/vehicles/models/solyanka/sprites/body-front-00.webp",
+                "b6e0647183921814120368eb0b3a5d66dfc0593c"),
+            "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-rear-turn-01.webp": (
+                "5c7026cbd2c6b0fd177031b358ef63b8bb88ed5c",
+                "crime-rush-library/vehicles/models/solyanka/sprites/body-rear-turn-01.webp",
+                "d13d076de26ab4824d80eccfe34b8dd36c83b142"),
+        }
+        approved = {name: target for name, (original, target, replacement) in approved_replacements.items()
+                    if baseline_visuals.get(name) == original and current_visuals.get(target) == replacement}
         report["baseline_visual_integrity"] = {
+            "owner_approved_replacements": [{"baseline": name, "replacement": target} for name, target in sorted(approved.items())],
             "unchanged": sum(current_visuals.get(name) == oid for name, oid in baseline_visuals.items()),
             "relocated_or_duplicate": [{"baseline": name, "matches": by_blob[oid]} for name, oid in baseline_visuals.items() if current_visuals.get(name) != oid and oid in by_blob],
-            "missing_original_bytes": [name for name, oid in baseline_visuals.items() if oid not in by_blob],
+            "missing_original_bytes": [name for name, oid in baseline_visuals.items() if oid not in by_blob and name not in approved],
             "protected_path_changes": [row["path"] for row in report["assets"] if row["status"] in {"protected-shared", "protected-waterfront"} and row["path"] in baseline_visuals and current_visuals.get(row["path"]) != baseline_visuals[row["path"]]]
         }
         # Waterfront path identities remain protected, including baseline names
