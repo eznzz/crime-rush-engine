@@ -32,6 +32,14 @@ window.CrimeRushSpriteRegistry={
     }
   ],
   "characters": {
+  "fuelman": {
+    "label": "Fuelman",
+    "legacyId": "fuelman"
+  },
+  "no-face": {
+    "label": "No-Face",
+    "legacyId": "no-face"
+  },
 
   "alex-vo": {
     "label": "Алекс VO",
