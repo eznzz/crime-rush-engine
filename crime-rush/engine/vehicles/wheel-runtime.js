@@ -155,13 +155,16 @@ function treadPlan(style,phase,detail){
  const plan={grooves:style==='T02'?[.25,.5,.75]:[.30,.70],rows};treadPlans.set(key,plan);treadMisses++;return plan;
 }
 function treadStats(){return {entries:treadPlans.size,hits:treadHits,misses:treadMisses,maxEntries:treadMaxEntries,phaseBins:treadBins};}
+// Screen-space quality only: never change the calibrated silhouette or contacts.
+function wheelLOD(diameter){return diameter>=64?0:diameter>=32?1:diameter>=16?2:3;}
+function textureSize(radius,lod){const size=Math.max(16,Math.min(192,Math.round(radius*2)));return lod===0?size:Math.min(size,lod===1?64:lod===2?32:16);}
 function createRenderer(profile,opts={}){const renderer=raster.createRenderer(opts);
 const oval=(ctx,x,y,rx,ry,c)=>{if(rx<=0||ry<=0)return;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();};
 // Project angular coordinates on the visible half of the tire cylinder.
 // The near face is opaque and painted last; the far shoulder curves with yaw.
-function movingTread(ctx,l,y,b,r,rx,outward,phase,speed,style){
- if(b<2||r<3)return;
- const velocity=Math.abs(speed||0),detail=r>=15&&velocity<30,plan=treadPlan(style,phase,detail);
+function movingTread(ctx,l,y,b,r,rx,outward,phase,speed,style,lod){
+ if(b<2||r<3||lod===3)return;
+ const velocity=Math.abs(speed||0),detail=lod===0&&r>=15&&velocity<30,plan=treadPlan(style,phase,detail);
  const point=(u,s,c)=>rx<=.5?[l+Math.min(b-Math.min(2,b/2),Math.max(Math.min(2,b/2),b*u)),y+Math.max(-r+3,Math.min(r-3,r*s))]:[l+b*u-outward*rx*c,y+r*s];
  const emit=(p,move)=>{const q=point(...p);if(move)ctx.moveTo(...q);else ctx.lineTo(...q);};
  ctx.save();
@@ -170,16 +173,16 @@ function movingTread(ctx,l,y,b,r,rx,outward,phase,speed,style){
  const width=Math.max(.55,Math.min(1.3,b*.045));ctx.lineWidth=width;ctx.strokeStyle='#111416';
  for(const u of plan.grooves){ctx.beginPath();for(let i=0;i<arc.length;i++)emit([u,...arc[i]],i===0);ctx.stroke();}
  // Keep original compositing order, including overlapping groove highlights.
- for(const row of plan.rows){for(const [p,q] of row.dark){ctx.beginPath();emit(p,true);emit(q,false);ctx.stroke();}
+ for(let i=0;i<plan.rows.length;i+=lod===2?2:1){const row=plan.rows[i];for(const [p,q] of row.dark){ctx.beginPath();emit(p,true);emit(q,false);ctx.stroke();}
  if(row.light.length){ctx.strokeStyle='#46494b';ctx.lineWidth=.55;for(const [p,q] of row.light){ctx.beginPath();emit(p,true);emit(q,false);ctx.stroke();}ctx.strokeStyle='#111416';ctx.lineWidth=width;}}
  ctx.restore();
 }
-function projectedRim(ctx,o,x,y,rx,r,phase,speed){if(!(rx>.5))return;const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm,size=Math.max(16,Math.min(192,Math.round(r*2))),texture=renderer.texture(o,{size,phase,speedKmh:speed}),crop=size*k;ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx*k,r*k,0,0,Math.PI*2);ctx.clip();ctx.imageSmoothingEnabled=false;ctx.drawImage(texture,(size-crop)/2,(size-crop)/2,crop,crop,x-rx*k,y-r*k,2*rx*k,2*r*k);ctx.restore();}
-function drawProjected(ctx,w,id,phase,speed){const {x,y,radius:r,rx,tread,dir,config:o}=w;if(id===profile.sideView){renderer.draw(ctx,o,{x,y,radius:r,phase:typeof phase==='number'?phase:phase[w.id[0]],speedKmh:speed});return;}const wheelPhase=typeof phase==='number'?phase:(phase[w.id[0]]??0);const ax=x-dir*tread;const reverse=!!w.reverseFace!==!!w.innerFace,visibleX=reverse?ax:x,hiddenX=reverse?x:ax;const l=Math.min(x,ax),b=Math.abs(x-ax);oval(ctx,hiddenX,y,rx,r,'#292c2f');const corner=cornerRadius(profile,id,b,r);if(corner>0){ctx.save();roundedBand(ctx,l,y-r,b,2*r,corner);ctx.clip();}ctx.fillStyle='#292c2f';ctx.fillRect(l,y-r,b,2*r);if(corner>0)ctx.restore();/* Paint details strictly inside the band, independently of the corner clip. */const inset=Math.min(2,b/4);ctx.fillStyle='#3b3d40';ctx.fillRect(l+inset,y-r*.82,b-2*inset,Math.max(1,r*.08));ctx.fillStyle='#171a1c';ctx.fillRect(l+inset,y+r*.78,b-2*inset,r*.13);movingTread(ctx,l,y,b,r,rx,Math.sign(visibleX-hiddenX)||1,wheelPhase,speed,o.tireStyle);if(rx>.5){ctx.save();try{oval(ctx,visibleX,y,rx,r,'#222527');if(w.innerFace){const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;oval(ctx,visibleX,y,rx*k,r*k,'#34383b');oval(ctx,visibleX,y,rx*k*.72,r*k*.72,'#202427');oval(ctx,visibleX,y,rx*k*.25,r*k*.25,'#565d61');return;}const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;if(o.tireStyle==='T02'){oval(ctx,visibleX,y,rx*(k+(1-k)*.65),r*(k+(1-k)*.65),'#e6e6dc');oval(ctx,visibleX,y,rx*(k+(1-k)*.51),r*(k+(1-k)*.51),'#292c2f');}oval(ctx,visibleX,y,rx*k,r*k,o.rimColor);oval(ctx,visibleX,y,rx*k*.72,r*k*.72,'#596268');oval(ctx,visibleX,y,rx*k*.25,r*k*.25,'#9ba3a7');projectedRim(ctx,o,visibleX,y,rx,r,wheelPhase,speed);}finally{ctx.restore();}}}
+function projectedRim(ctx,o,x,y,rx,r,phase,speed,lod){if(!(rx>.5))return;const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm,size=textureSize(r,lod),texture=renderer.texture(o,{size,phase:lod===3?0:phase,speedKmh:speed}),crop=size*k;ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx*k,r*k,0,0,Math.PI*2);ctx.clip();ctx.imageSmoothingEnabled=false;ctx.drawImage(texture,(size-crop)/2,(size-crop)/2,crop,crop,x-rx*k,y-r*k,2*rx*k,2*r*k);ctx.restore();}
+function drawProjected(ctx,w,id,phase,speed,lod){const {x,y,radius:r,rx,tread,dir,config:o}=w;if(id===profile.sideView){renderer.draw(ctx,o,{x,y,radius:r,phase:typeof phase==='number'?phase:phase[w.id[0]],speedKmh:speed,size:textureSize(r,lod)});return;}const wheelPhase=typeof phase==='number'?phase:(phase[w.id[0]]??0);const ax=x-dir*tread;const reverse=!!w.reverseFace!==!!w.innerFace,visibleX=reverse?ax:x,hiddenX=reverse?x:ax;const l=Math.min(x,ax),b=Math.abs(x-ax);oval(ctx,hiddenX,y,rx,r,'#292c2f');const corner=cornerRadius(profile,id,b,r);if(corner>0){ctx.save();roundedBand(ctx,l,y-r,b,2*r,corner);ctx.clip();}ctx.fillStyle='#292c2f';ctx.fillRect(l,y-r,b,2*r);if(corner>0)ctx.restore();/* Paint details strictly inside the band, independently of the corner clip. */const inset=Math.min(2,b/4);ctx.fillStyle='#3b3d40';ctx.fillRect(l+inset,y-r*.82,b-2*inset,Math.max(1,r*.08));ctx.fillStyle='#171a1c';ctx.fillRect(l+inset,y+r*.78,b-2*inset,r*.13);movingTread(ctx,l,y,b,r,rx,Math.sign(visibleX-hiddenX)||1,wheelPhase,speed,o.tireStyle,lod);if(rx>.5){ctx.save();try{oval(ctx,visibleX,y,rx,r,'#222527');if(w.innerFace){const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;oval(ctx,visibleX,y,rx*k,r*k,'#34383b');oval(ctx,visibleX,y,rx*k*.72,r*k*.72,'#202427');oval(ctx,visibleX,y,rx*k*.25,r*k*.25,'#565d61');return;}const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm;if(o.tireStyle==='T02'){oval(ctx,visibleX,y,rx*(k+(1-k)*.65),r*(k+(1-k)*.65),'#e6e6dc');oval(ctx,visibleX,y,rx*(k+(1-k)*.51),r*(k+(1-k)*.51),'#292c2f');}oval(ctx,visibleX,y,rx*k,r*k,o.rimColor);oval(ctx,visibleX,y,rx*k*.72,r*k*.72,'#596268');oval(ctx,visibleX,y,rx*k*.25,r*k*.25,'#9ba3a7');projectedRim(ctx,o,visibleX,y,rx,r,wheelPhase,speed,lod);}finally{ctx.restore();}}}
 
-function wheel(g,w,id,phase,speed){const side=id===profile.sideView,outer=w.x+w.dir*w.tread/2;drawProjected(g,{...w,x:side?w.x:outer,radius:w.r,innerFace:!!w.innerFace},id,phase,speed);}
+function wheel(g,w,id,phase,speed,screenScale=Infinity){const side=id===profile.sideView,outer=w.x+w.dir*w.tread/2;drawProjected(g,{...w,x:side?w.x:outer,radius:w.r,innerFace:!!w.innerFace},id,phase,speed,wheelLOD(w.r*2*screenScale));}
 
 return Object.freeze({draw:wheel,clear:renderer.clear,stats:()=>({...renderer.stats(),tread:treadStats()})});
 }
-const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,transferSideArchPixels,solidSideArchPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
+const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,transferSideArchPixels,solidSideArchPixels,advancePhases,cornerRadius,wheelLOD,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
 })(globalThis);
