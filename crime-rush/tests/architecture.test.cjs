@@ -180,3 +180,11 @@ for(const file of ['modules/drive/adapter.js','modules/drive/road-preview-runtim
 const retiredRuntimeConsumers=[];
 for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path.join(root,dir)).filter(f=>/\.(js|html)$/.test(f)&&!f.includes('/tests/'))){const aliases=[...new Set(fs.readFileSync(file,'utf8').match(/\b(?:CrimeRushT1R13Drive|CrimeRushR13Workspace|T1Zip)\b/g)||[])];if(aliases.length)retiredRuntimeConsumers.push({file:path.relative(root,file),aliases});}
 assert.deepEqual(retiredRuntimeConsumers,[],'All retired runtime consumers: '+JSON.stringify(retiredRuntimeConsumers));
+
+// L.1/L.2: retired historical drive bootstrap must not return.
+assert.ok(!fs.existsSync(path.join(root,'crime-rush/modules/drive/runtime.js')));
+assert.doesNotMatch(read('crime-rush/modules/drive/index.html'),/<script\b[^>]*src="runtime\.js(?:[?\"])/);
+for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path.join(root,dir)).filter(f=>/\.(js|html)$/.test(f)&&!f.includes('/tests/'))){
+ const source=fs.readFileSync(file,'utf8');
+ assert.doesNotMatch(source,/\bCrimeRushDrive\b|\bSpriteLibrary\s*\.\s*(?:driveSetup|driveSelect|driveInitialize)\b/,file);
+}

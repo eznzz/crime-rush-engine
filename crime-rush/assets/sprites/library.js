@@ -18,7 +18,7 @@ window.SpriteLibrary = (()=>{
  const angles=[5,10,15,20,30,40];
  const legacyRoles=['rear','left','leftmini','right','rightmini'];
  const angleRoles=angles.map(a=>'rear-'+String(a).padStart(2,'0'));
- let activeDrive=null,initializeDrive=null;
+ let activeDrive=null;
  // A resource is published only after a successful load. Concurrent requests share
  // one promise; failures remain retryable. Existing images are never replaced mid-frame.
  const pendingByStore=new WeakMap();
@@ -46,7 +46,6 @@ window.SpriteLibrary = (()=>{
   const reference='drive:'+registry.referenceVehicle+':rear';
   return {cars,roles,traffic,personal,keys,reference};
  }
- let selectDrive=null;
  // Rare NPCs use only straight rear and the smallest available rear angle.
  // Load these after the first frame, not on the critical startup path.
  function rareTrafficKeys(car){const role=['rear-05','rear-10'].find(r=>car.f[r]);return role?['drive:'+car.id+':rear','drive:'+car.id+':'+role]:[];}
@@ -58,22 +57,6 @@ window.SpriteLibrary = (()=>{
   // Load the full roster concurrently; do not publish a partial friend pool.
   await loadAssets(personal,images,keys,priority);
   return readyFriendModels(images);
- }
- function driveSetup(assets,images,preferred){
-  const {cars,roles,traffic,personal,keys,reference}=driveManifest();
-  if(!cars.length)throw Error('Нет автомобиля с ракурсами поездки');
-  const startup=cars.find(c=>c.id===preferred)||cars.find(c=>c.id===registry.defaultVehicle)||cars[0];
-  Object.assign(assets,traffic);for(const key of [...keys(startup),reference])if(personal[key])assets[key]=personal[key];
-  const apply=c=>{for(const r of new Set([...legacyRoles,...angleRoles,'front','front-06','front-15','front-quarter']))delete images[r];activeDrive=c;for(const r of roles(c))images[r]=images['drive:'+c.id+':'+r];};
-  activeDrive=startup;
-  const el=document.createElement('select');el.id='driveCarChoice';select(el,cars.map(c=>[c.id,displayLabel('vehicles',c.id)]));el.value=startup.id;const label=document.createElement('label');label.textContent='Автомобиль для теста: ';label.append(el);document.querySelector('header').append(label);
-  let selection=0;
-  selectDrive=async id=>{const car=cars.find(c=>c.id===id);if(!car)throw Error('Неизвестный автомобиль: '+id);const token=++selection;el.disabled=true;el.value=activeDrive.id;
-   try{await loadAssets(personal,images,keys(car));if(token!==selection)return false;await window.CrimeRushCacheWarmup?.prepare(images,keys(car));if(token!==selection)return false;apply(car);el.value=car.id;return true;}
-   finally{if(token===selection){el.disabled=false;el.value=activeDrive.id;}}
-  };
-  el.addEventListener('change',()=>{const id=el.value;selectDrive(id).catch(e=>{console.error(e);window.alert(e.message);});});
-  initializeDrive=()=>{if(!keys(startup).every(k=>images[k]?.naturalWidth))throw Error('Не удалось загрузить стартовый автомобиль');apply(startup);el.value=startup.id;};
  }
  // Warm the browser's ordinary HTTP cache from the garage. A new selection
  // supersedes the queue; at most one low-priority image is requested at a time.
@@ -141,5 +124,5 @@ window.SpriteLibrary = (()=>{
   return baseHeight;
  }
 
- return {prepareSilhouette:silhouette,vehicleLabel:id=>displayLabel('vehicles',id),characterGroundOffset,staticSetup,driveSetup,loadAssets,loadRareTraffic,friendModels,readyFriendModels,prefetchDrive,driveSelect:id=>selectDrive(id),driveFrame,driveReferenceHeight,drivePlayerHeight,driveGroundOffset,staticCarHeight,driveInitialize:()=>initializeDrive?.()};
+ return {prepareSilhouette:silhouette,vehicleLabel:id=>displayLabel('vehicles',id),characterGroundOffset,staticSetup,loadAssets,loadRareTraffic,friendModels,readyFriendModels,prefetchDrive,driveFrame,driveReferenceHeight,drivePlayerHeight,driveGroundOffset,staticCarHeight};
 })();
