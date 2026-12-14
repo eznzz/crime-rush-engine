@@ -150,28 +150,37 @@
           "id": "FL",
           "x": 433.715,
           "ground": 221,
-          "face": 0,
+          "face": 0.06,
           "dir": -1,
           "depth": -1,
-          "referenceRadius": 40
+          "referenceRadius": 40,
+          "reverseFace": true,
+          "treadFactor": 1,
+          "innerFace": false
         },
         {
           "id": "RL",
           "x": 199.457,
           "ground": 240,
-          "face": 0,
+          "face": 0.16,
           "dir": -1,
           "depth": 0,
-          "referenceRadius": 47
+          "referenceRadius": 47,
+          "reverseFace": true,
+          "treadFactor": 1,
+          "innerFace": false
         },
         {
           "id": "RR",
           "x": 411.753,
           "ground": 240,
-          "face": 0,
+          "face": 0.12,
           "dir": -1,
           "depth": 0,
-          "referenceRadius": 47
+          "referenceRadius": 47,
+          "reverseFace": true,
+          "treadFactor": 1,
+          "innerFace": false
         }
       ],
       "brakes": [

@@ -81,30 +81,30 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 436.847,
+          "x": 410,
           "ground": 222.6,
-          "face": 0.43,
+          "face": 0.16,
           "dir": 1,
           "depth": -1,
-          "referenceRadius": 39.2
+          "referenceRadius": 33.4
         },
         {
           "id": "FR",
-          "x": 170.43,
-          "ground": 240,
-          "face": 0.43,
+          "x": 192,
+          "ground": 233,
+          "face": 0.22,
           "dir": 1,
           "depth": 0,
           "referenceRadius": 44.3
         },
         {
           "id": "FL",
-          "x": 334.891,
-          "ground": 240,
-          "face": 0.43,
+          "x": 372,
+          "ground": 233,
+          "face": 0.22,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 44.4
+          "referenceRadius": 45
         }
       ],
       "brakes": [],
@@ -158,27 +158,27 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 462.642,
+          "x": 419.073,
           "ground": 218,
-          "face": 0.35,
+          "face": 0.06,
           "dir": 1,
           "depth": -1,
           "referenceRadius": 40
         },
         {
           "id": "RR",
-          "x": 174.273,
-          "ground": 240,
-          "face": 0.42,
+          "x": 199.457,
+          "ground": 230,
+          "face": 0.16,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 47.5
+          "referenceRadius": 44.3
         },
         {
           "id": "RL",
-          "x": 356.64,
-          "ground": 240,
-          "face": 0.42,
+          "x": 397.112,
+          "ground": 230,
+          "face": 0.1,
           "dir": 1,
           "depth": 0,
           "referenceRadius": 44.7
@@ -200,8 +200,8 @@
       ],
       "manualArchMask": [],
       "plateRect": [
-        189,
-        148,
+        264,
+        138,
         51,
         23
       ]
