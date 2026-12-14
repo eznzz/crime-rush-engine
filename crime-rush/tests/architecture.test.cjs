@@ -168,7 +168,7 @@ for(const [file,required] of [
 }
 
 // Owner acceptance corrections: render-only arch exclusion and reduced limiter shake.
-assert.match(read('crime-rush/engine/vehicles/renderer.js'),/showArch=showArch&&!\['solyanka','kremovaya'\]/);
+assert.match(read('crime-rush/engine/vehicles/renderer.js'),/showArch=showArch&&!\['classic','solyanka','kremovaya'\]/);
 assert.match(read('crime-rush/engine/renderer/renderer.js'),/\?0:\.4\*speedShakeIntensity/);
 
 for(const name of ['stance-rush','final-games'])assert.ok(!fs.existsSync(path.join(root,name)),name+' must remain retired');
