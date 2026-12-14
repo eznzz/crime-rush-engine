@@ -70,8 +70,8 @@
       "format": "WebP",
       "width": 600,
       "height": 256,
-      "bytes": 56190,
-      "gitBlobSHA1": "23439fdcdc085f890beb07a6833e89a4ae44b2f9"
+      "bytes": 59118,
+      "gitBlobSHA1": "b6e0647183921814120368eb0b3a5d66dfc0593c"
     },
     {
       "id": "front-turn-01",
@@ -100,10 +100,10 @@
       "format": "WebP",
       "width": 600,
       "height": 256,
-      "bytes": 80040,
-      "gitBlobSHA1": "5c7026cbd2c6b0fd177031b358ef63b8bb88ed5c"
+      "bytes": 56692,
+      "gitBlobSHA1": "d13d076de26ab4824d80eccfe34b8dd36c83b142"
     }
   ],
   "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
-  "sourceCommit": "147242e8dbeaae28897409591557b69c2d01b6b5"
+  "sourceCommit": "ff3b8f9dc61db0a5cde12e6670bd9999b6866204"
 }
