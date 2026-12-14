@@ -1,5 +1,13 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## Актуализация 2.16 — Legacy Physical Retirement (14.12.2026)
+
+Последний подтверждённый MAIN перед этим кандидатом: `93c4ef1bec432c6fda16bf2f0a01a165734a2f70` (PR #336, Classic). PR #330, #333 и #334 закрыли старые меню, четыре миссии, неканонические маршруты Drive, Alpha-переключение, резервный precomposed renderer и старый preview traffic. Общие функции advance и road-angle geometry сохранены. PR #331/#332/#335/#336 синхронизировали Surfer, Sputnik, Pobeditel и Classic. PR #337 — Vasilisa, отдельная ветка; финальный CI на момент подготовки открыт.
+
+Текущий кандидат физически удаляет пять Legacy physics passports, убирает lookup fallback и переводит physicsDonor канонических моделей на существующие native ID. 21 профиль (12 personal / 9 traffic); параметры прежнего общего баланса не меняются. Исторические импортные aliases не создают отдельных профилей. Старые registry descriptors, SpriteLibrary loaders, CrimeRushDrive lifecycle, precomposed assets и остальные renderer branches ещё существуют: полное удаление Legacy НЕ завершено. Тесты требуют точного набора 21 ID, отклонения удалённых профилей и сохранения baseline trajectory.
+
+Активная архитектура: Garage, Vehicle LAB, Drive LAB/Test Drive и отдельная Test Mission; Driving LAB, Roadside и атмосфера используют общий test-drive runtime. Native Vehicle Standard v1, Generation Standard 1.1. Пять дорожных комплексов. Визуальная приёмка новых кузовов и калибровок, физические устройства, 360-секундная миссия, точный MAIN/Pages и релиз остаются открыты. VERSION и Stable неизменны. Все предыдущие срезы ниже — исторические, не текущие подтверждения.
+
 ## Актуальный контракт — 14.12.2026
 
 ## RC acceptance opened — 14.12.2026

@@ -1,5 +1,21 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## Актуальный план 2.16 — Legacy Physical Retirement (14.12.2026)
+
+Предыдущая RC freeze не отменяет утверждённую владельцем очистку. Приоритет — завершить Native-only архитектуру без регрессии gameplay и без публикации Stable.
+
+| Пакет | Состояние / критерий |
+|---|---|
+| L.0 — Active routes | MAIN: #330/#333/#334; старые меню, четыре миссии, fallback renderer и preview traffic закрыты |
+| L.1 — Loaders | Открыт: удалить старые SpriteLibrary загрузчики после миграции всех потребителей, сохранить общий loadAssets и character resources |
+| L.2 — API | Открыт: удалить CrimeRushDrive historical lifecycle и остальные недостижимые runtime entry points |
+| L.3 — Physics | Текущий кандидат: 26 → 21 профилей, native donor IDs, отсутствие legacy fallback; fresh CI обязателен |
+| L.4 — Registry | Открыт: убрать Legacy descriptors, старые capabilities и соответствующие тестовые ожидания; проверить import aliases отдельно |
+| L.5 — Assets | Открыт: удалить доказанно неиспользуемые precomposed sprites, manifest entries и release dependencies; исходники сохранить в Git history |
+| L.6 — Docs & release | CURRENT/ROADMAP актуализированы этим кандидатом; итоговый audit, CRC/SHA256, extracted ENGINE/LIBRARY smoke, full CI и owner acceptance ещё открыты |
+
+PR #337 (Vasilisa) проверяется отдельно. Не считать физическое удаление завершённым до L.1–L.6. Не снижать тестовое покрытие; сохранить канонические кузова, колёса, подвеску, геометрию дороги, персонажей, пять Roadside комплексов, HUD, звук и атмосферу. VERSION без изменения; Stable только после отдельной приёмки. Ниже сохранена история прежних этапов и контрольных точек.
+
 ## Актуальный контракт — 14.12.2026
 
 ## RC acceptance opened — 14.12.2026
