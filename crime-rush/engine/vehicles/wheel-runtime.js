@@ -140,34 +140,38 @@ function cornerRadius(profile,view,width,radius){const p=profile.straightTireRou
 // the straight edges so fractional wheel coordinates are not antialiased twice.
 // Only the four corner arcs intersect the original painted band.
 function roundedBand(ctx,x,y,w,h,r){const p=2;ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+r,y-p);ctx.lineTo(x+w-r,y-p);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w+p,y+r);ctx.lineTo(x+w+p,y+h-r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+w-r,y+h+p);ctx.lineTo(x+r,y+h+p);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x-p,y+h-r);ctx.lineTo(x-p,y+r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+// Bounded shared angular geometry: 2 styles x 32 pitch phases x 2 detail levels.
+// No canvas, vehicle ID, dimensions or position in the cache key.
+const treadBins=32,treadMaxEntries=128,treadPlans=new Map(),arc=Array.from({length:17},(_,i)=>{const a=-Math.PI/2+i*Math.PI/16;return [Math.sin(a),Math.cos(a)];});
+let treadHits=0,treadMisses=0;
+function treadPlan(style,phase,detail){
+ const pitch=Math.PI*2/(style==='T02'?32:36),cycle=((phase%pitch)+pitch)%pitch/pitch,bin=Math.round(cycle*treadBins)%treadBins,key=style+'|'+bin+'|'+Number(detail);
+ if(treadPlans.has(key)){treadHits++;return treadPlans.get(key);}
+ const point=(u,a)=>[u,Math.sin(a),Math.cos(a)],segment=(u,a,v,z)=>[point(u,a),point(v,z)],rows=[];
+ for(let a=-Math.PI/2+bin/treadBins*pitch;a<Math.PI/2-1e-12;a+=pitch){
+  const z=Math.min(Math.PI/2,a+pitch*.28),m=Math.min(Math.PI/2,a+pitch*.12),h=Math.min(Math.PI/2,a+pitch*.13),hz=Math.min(Math.PI/2,z+pitch*.13);
+  rows.push({dark:[segment(.06,a,.29,z),segment(.29,z,.48,m),segment(.52,m,.71,z),segment(.71,z,.94,a)],light:detail?[segment(.08,h,.27,hz),segment(.73,hz,.92,h)]:[]});
+ }
+ const plan={grooves:style==='T02'?[.25,.5,.75]:[.30,.70],rows};treadPlans.set(key,plan);treadMisses++;return plan;
+}
+function treadStats(){return {entries:treadPlans.size,hits:treadHits,misses:treadMisses,maxEntries:treadMaxEntries,phaseBins:treadBins};}
 function createRenderer(profile,opts={}){const renderer=raster.createRenderer(opts);
 const oval=(ctx,x,y,rx,ry,c)=>{if(rx<=0||ry<=0)return;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();};
 // Project angular coordinates on the visible half of the tire cylinder.
 // The near face is opaque and painted last; the far shoulder curves with yaw.
 function movingTread(ctx,l,y,b,r,rx,outward,phase,speed,style){
  if(b<2||r<3)return;
- const tau=Math.PI*2,velocity=Math.abs(speed||0),pitch=tau/(style==='T02'?32:36),shift=((phase%pitch)+pitch)%pitch;
- // In end-on views keep strokes inside the band without a second clip:
- // intersecting fractional antialiased clips changes pixels along straight edges.
- const point=(u,a)=>rx<=.5?[l+Math.min(b-Math.min(2,b/2),Math.max(Math.min(2,b/2),b*u)),y+Math.max(-r+3,Math.min(r-3,r*Math.sin(a)))]:[l+b*u-outward*rx*Math.cos(a),y+r*Math.sin(a)];
- const trace=(u,a,v,z)=>{ctx.beginPath();ctx.moveTo(...point(u,a));ctx.lineTo(...point(v,z));ctx.stroke();};
+ const velocity=Math.abs(speed||0),detail=r>=15&&velocity<30,plan=treadPlan(style,phase,detail);
+ const point=(u,s,c)=>rx<=.5?[l+Math.min(b-Math.min(2,b/2),Math.max(Math.min(2,b/2),b*u)),y+Math.max(-r+3,Math.min(r-3,r*s))]:[l+b*u-outward*rx*c,y+r*s];
+ const emit=(p,move)=>{const q=point(...p);if(move)ctx.moveTo(...q);else ctx.lineTo(...q);};
  ctx.save();
- if(rx>.5){ctx.beginPath();ctx.moveTo(...point(0,-Math.PI/2));
- for(let i=1;i<=16;i++)ctx.lineTo(...point(0,-Math.PI/2+i*Math.PI/16));
- for(let i=16;i>=0;i--)ctx.lineTo(...point(1,-Math.PI/2+i*Math.PI/16));
- ctx.closePath();ctx.clip();}
+ if(rx>.5){ctx.beginPath();for(let i=0;i<arc.length;i++)emit([0,...arc[i]],i===0);for(let i=arc.length-1;i>=0;i--)emit([1,...arc[i]],false);ctx.closePath();ctx.clip();}
  ctx.globalAlpha*=velocity>=30?.18:velocity>0?.36:.78;
- ctx.lineWidth=Math.max(.55,Math.min(1.3,b*.045));ctx.strokeStyle='#111416';
- // Circumferential grooves follow the same projected ellipse as the shoulder.
- for(const u of (style==='T02'?[.25,.5,.75]:[.30,.70])){
-  ctx.beginPath();ctx.moveTo(...point(u,-Math.PI/2));
-  for(let i=1;i<=16;i++)ctx.lineTo(...point(u,-Math.PI/2+i*Math.PI/16));ctx.stroke();
- }
- for(let a=-Math.PI/2+shift;a<Math.PI/2;a+=pitch){
-  const z=Math.min(Math.PI/2,a+pitch*.28),m=Math.min(Math.PI/2,a+pitch*.12);
-  trace(.06,a,.29,z);trace(.29,z,.48,m);trace(.52,m,.71,z);trace(.71,z,.94,a);
-  if(r>=15&&velocity<30){ctx.strokeStyle='#46494b';ctx.lineWidth=.55;const h=Math.min(Math.PI/2,a+pitch*.13);trace(.08,h,.27,Math.min(Math.PI/2,z+pitch*.13));trace(.73,Math.min(Math.PI/2,z+pitch*.13),.92,h);ctx.strokeStyle='#111416';ctx.lineWidth=Math.max(.55,Math.min(1.3,b*.045));}
- }
+ const width=Math.max(.55,Math.min(1.3,b*.045));ctx.lineWidth=width;ctx.strokeStyle='#111416';
+ for(const u of plan.grooves){ctx.beginPath();for(let i=0;i<arc.length;i++)emit([u,...arc[i]],i===0);ctx.stroke();}
+ // Keep original compositing order, including overlapping groove highlights.
+ for(const row of plan.rows){for(const [p,q] of row.dark){ctx.beginPath();emit(p,true);emit(q,false);ctx.stroke();}
+ if(row.light.length){ctx.strokeStyle='#46494b';ctx.lineWidth=.55;for(const [p,q] of row.light){ctx.beginPath();emit(p,true);emit(q,false);ctx.stroke();}ctx.strokeStyle='#111416';ctx.lineWidth=width;}}
  ctx.restore();
 }
 function projectedRim(ctx,o,x,y,rx,r,phase,speed){if(!(rx>.5))return;const k=o.rimDiameterInch*25.4/o.tireOuterDiameterMm,size=Math.max(16,Math.min(192,Math.round(r*2))),texture=renderer.texture(o,{size,phase,speedKmh:speed}),crop=size*k;ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx*k,r*k,0,0,Math.PI*2);ctx.clip();ctx.imageSmoothingEnabled=false;ctx.drawImage(texture,(size-crop)/2,(size-crop)/2,crop,crop,x-rx*k,y-r*k,2*rx*k,2*r*k);ctx.restore();}
@@ -175,7 +179,7 @@ function drawProjected(ctx,w,id,phase,speed){const {x,y,radius:r,rx,tread,dir,co
 
 function wheel(g,w,id,phase,speed){const side=id===profile.sideView,outer=w.x+w.dir*w.tread/2;drawProjected(g,{...w,x:side?w.x:outer,radius:w.r,innerFace:!!w.innerFace},id,phase,speed);}
 
-return Object.freeze({draw:wheel,clear:renderer.clear,stats:renderer.stats});
+return Object.freeze({draw:wheel,clear:renderer.clear,stats:()=>({...renderer.stats(),tread:treadStats()})});
 }
 const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,transferSideArchPixels,solidSideArchPixels,advancePhases,cornerRadius,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
 })(globalThis);
