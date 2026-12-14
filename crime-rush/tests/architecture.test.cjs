@@ -188,3 +188,7 @@ for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path
  const source=fs.readFileSync(file,'utf8');
  assert.doesNotMatch(source,/\bCrimeRushDrive\b|\bSpriteLibrary\s*\.\s*(?:driveSetup|driveSelect|driveInitialize)\b/,file);
 }
+
+// L.1: Garage only registers character resources; vehicle bodies belong to native runtime.
+assert.match(read('crime-rush/modules/garage/index.html'),/SpriteLibrary\.setupCharacters\(ASSETS,library\)/);
+assert.doesNotMatch(read('crime-rush/assets/sprites/library.js'),/\bstaticSetup\b|defaultGarageVehicle/);

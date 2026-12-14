@@ -9,6 +9,12 @@ async function main(){
  const ctx={window:{SPRITE_CATALOG:{},CrimeRushSpriteRegistry:{}},location:{search:''},document:{currentScript:{src:'https://example.test/crime-rush/assets/sprites/library.js'}},URL,URLSearchParams,Image};
  vm.runInNewContext(source,ctx);
  const loader=ctx.window.SpriteLibrary,images={};
+ assert.equal(loader.staticSetup,undefined);
+ const controls={};class Option {constructor(label,value){this.label=label;this.value=value;}}
+ ctx.Option=Option;ctx.document.getElementById=id=>{assert.ok(['manChoice','pose'].includes(id),id);return controls[id]??={value:'',options:[],replaceChildren(){this.options=[];this.value='';},add(o){this.options.push(o);if(!this.value)this.value=o.value;},addEventListener(){}};};
+ ctx.window.SPRITE_CATALOG.characters={alex:{man:'alex.webp','man-side':'alex-side.webp'}};ctx.window.SPRITE_CATALOG.vehicles={legacy:{side:'legacy.webp'}};ctx.window.CrimeRushSpriteRegistry.defaultCharacter='alex';ctx.window.CrimeRushSpriteRegistry.characters={alex:{label:'Alex'}};
+ const characterAssets={},characterLibrary={characters:{},vehicles:{}};loader.setupCharacters(characterAssets,characterLibrary);
+ assert.deepEqual(Object.keys(characterAssets).sort(),['character:alex:man','character:alex:man-side']);assert.deepEqual(Object.keys(characterLibrary.vehicles),[]);assert.equal(controls.manChoice.value,'alex');
  outcomes.set('bad','error');outcomes.set('empty','empty');outcomes.set('good','ok');
  const assets={sprite:['bad','empty','good']};
  await Promise.all([loader.loadAssets(assets,images),loader.loadAssets(assets,images,['sprite','sprite'])]);
