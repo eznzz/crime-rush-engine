@@ -20,7 +20,7 @@ function migrateVehicleActor(a){
 const isNative=a=>a?.kind==='vehicles'&&!!registry.get(a.sprite)?.views.includes(a.view);
 const actorVehicleId=a=>migrateVehicleActor(a).sprite;
 const nativePath=(v,id=nativeId)=>registry.bodyPath(id,v);
-function withNativeCatalog(catalog){return {...catalog,vehicles:{...Object.fromEntries(Object.entries(catalog.vehicles).map(([id,v])=>[id.startsWith('legacy:')?id:'legacy:'+id,v])),...Object.fromEntries(registry.list().map(d=>[d.id,d.bodyPaths]))}};}
+function withNativeCatalog(catalog){return {...catalog,vehicles:Object.fromEntries(registry.list().map(d=>[d.id,d.bodyPaths]))};}
 
 const gradeDefaults=Object.freeze({brightness:1,contrast:1,saturation:1,warmth:0});
 const gradeLimits=Object.freeze({brightness:[.5,1.5],contrast:[.5,1.5],saturation:[0,2],warmth:[-1,1]});
