@@ -19,3 +19,5 @@
 @keyframes cr-dialogue-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:800px),(max-height:500px){#roadsideDialog.cr-dialogue{width:90vw;max-height:82dvh}.cr-dialogue-panel{padding:8px;gap:8px}.cr-dialogue-portrait{flex-basis:65px;height:75px}}
 @media(prefers-reduced-motion:reduce){.cr-dialogue-panel{animation:none}}
+
+.cr-dialogue-wallet{background:#20251b;color:#b0cd8c;border:1px solid #59664c;padding:8px;font-size:.85em;overflow-wrap:anywhere}
