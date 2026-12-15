@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## Dialogue V1 — новый этап разработки (15.12.2026)
+
+Владелец утвердил внедрение самостоятельной системы диалогов и контекстных действий. [Dialogue Standard V1](crime-rush/docs/DIALOGUE-STANDARD.md). D.1a — foundation candidate: чистая модель, сценарий Fuelman, unit-тесты переходов, отмены, доступности, подтверждения и изоляции сессий. D.1b — портреты из текущих спрайтов, DOM/CSS, текстовая анимация, адаптер существующих операций АЗС, native Drive и Roadside LAB. D.2 — Scene Lab preview, интеграционные браузерные тесты всех пяти конфигураций, мобильная и визуальная приёмка. Интеграция в игровой runtime пока не выполнена. Не менять экономику, физику, исходные ресурсы и VERSION. Релизная база 4654b51 (ENGINE 2.0.0 / LIBRARY 1.0.0) остаётся отдельно проверенной; публичные Stable releases и Pages пока не подтверждены. Новый PR требует собственного полного CI.
+
+---
+
 ## Stable release candidate — 15.12.2026
 
 Owner approved ENGINE 2.0.0 and LIBRARY 1.0.0 and requested publication. RA.1–RA.5 accepted by owner; exact runtime MAIN 2165709 and documentation MAIN 470547c passed full CI. [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49522476334) · [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49522476185) · [Browser/Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49522476326). This version-only and documentation candidate requires fresh full CI, merge, exact MAIN verification and confirmed Pages before publication. No tag or published Stable release is claimed. See [release notes](https://github.com/eznzz/crime-rush-engine/blob/stable-engine-2-library-1/RELEASE-NOTES.md). No new gameplay, physics, calibration or asset changes.
