@@ -182,7 +182,25 @@ function drawProjected(ctx,w,id,phase,speed,level){const {x,y,radius:r,rx,tread,
 
 function wheel(g,w,id,phase,speed,scale=null){const side=id===profile.sideView,outer=w.x+w.dir*w.tread/2;drawProjected(g,{...w,x:side?w.x:outer,radius:w.r,innerFace:!!w.innerFace},id,phase,speed,wheelLOD(w.r,scale));}
 
-return Object.freeze({draw:wheel,clear:renderer.clear,stats:()=>({...renderer.stats(),tread:treadStats()})});
+// Warm only the first useful variants. Never evict an existing raster during warmup.
+async function warmup(model,{traffic=false,active=()=>true,yieldTask=()=>new Promise(resolve=>setTimeout(resolve,0))}={}){
+ const limit=traffic?2:8,views=traffic?['rear-00','front-00','side-90','rear-turn-01','front-turn-01']:['rear-00','rear-turn-01','side-90','front-turn-01','front-00'];
+ let attempted=0,generated=0,reused=0,skipped=0;
+ const seen=new Set();
+ for(const id of views){if(!model.views[id])continue;for(const wheel of geometry(model.wheels,model.views[id],profile)){
+ if(!active()||attempted>=limit)return {attempted,generated,reused,skipped,cancelled:!active()};
+ const level=traffic?2:0,options=textureOptions(wheel.r,level),key=JSON.stringify([raster.normalize(wheel.config),options]);
+ if(seen.has(key))continue;seen.add(key);
+ if(id!==profile.sideView&&(wheel.innerFace||wheel.rx<=.5)){if(wheel.tread>=2)treadPlan(wheel.config.tireStyle,0,!traffic&&wheel.r>=15);continue;}
+ attempted++;const before=renderer.stats().misses;
+ const image=renderer.texture(wheel.config,{...options,phase:0,speedKmh:traffic?80:0,warm:true});
+ if(!image)skipped++;else if(renderer.stats().misses===before)reused++;else generated++;
+ treadPlan(wheel.config.tireStyle,0,!traffic&&wheel.r>=15);
+ await yieldTask();
+ }}
+ return {attempted,generated,reused,skipped,cancelled:!active()};
+}
+return Object.freeze({draw:wheel,warmup,clear:renderer.clear,stats:()=>({...renderer.stats(),tread:treadStats()})});
 }
 const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,transferSideArchPixels,solidSideArchPixels,advancePhases,cornerRadius,wheelLOD,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
 })(globalThis);
