@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## D.3.9 — повторный аудит runtime (15.12.2026)
+
+HEAD [a6b984f](https://github.com/eznzz/crime-rush-engine/commit/a6b984fe7b4e34fc9b0ebc5e35f2936bafd4523e): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49564119467), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49564119629), [Browser/Release 10/10 PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49564119504). Исправление hit testing подтверждено. Получен и просмотрен [browser-labs](https://github.com/eznzz/crime-rush-engine/actions/runs/49564119504/artifacts/16892903201), 9 PNG. Компактный iframe 786×240 CSS px, диалог x=31.4375..754.546875, y=8..232 (224 px), overflow=0, все 5 кнопок высотой 44 px. Работоспособность подтверждена, но портреты всё ещё слишком мелкие и видны почти в полный рост, телефон почти не выступает, компактный режим чрезмерно перекрывает сцену. Внесён кандидат: отдельный crop-контейнер с overflow:hidden, исходное изображение пропорционально ширине, нижняя привязка, компактные интервалы, выступ телефона и ширина inventory. Проверка реального обрезания добавлена в browser suite. Новый CI и визуальная проверка нужны; точная геометрия эталона пока не сертифицирована. D.4 Dialogue Lab остаётся следующим самостоятельным пакетом. PR #363 открыт, MAIN/VERSION не изменены.
+
+---
+
 ## D.3.9 / D.4 — каноническая геометрия и регрессия ввода (15.12.2026)
 
 Владелец одобрил спецификацию Dialogue UI Standard V1.0 и предложил отдельный тестовый режим позже. Геометрия зафиксирована в crime-rush/docs/DIALOGUE-STANDARD.md; текущее CSS-соответствие точным координатам не сертифицировано. HEAD ba13333: Unit и Catalog PASS, Release PASS, Browser/Release FAIL: [labs](https://github.com/eznzz/crime-rush-engine/actions/runs/49560534980/job/152598832811) — увеличенный портрет Fuelman перехватывает клик #roadsideClose. Исправление: pointer-events:none на декоративном портрете, приоритет слоя header/close; обычный Playwright click сохранён, добавлена проверка elementFromPoint. Новый CI и повторная визуальная приёмка открыты.

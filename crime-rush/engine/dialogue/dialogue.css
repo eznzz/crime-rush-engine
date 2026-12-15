@@ -112,3 +112,26 @@
 #roadsideDialog.cr-dialogue .cr-dialogue-portrait,#roadsideDialog.cr-dialogue .cr-dialogue-portrait img{pointer-events:none}
 #roadsideDialog.cr-dialogue header{position:relative;z-index:3}
 #roadsideDialog.cr-dialogue #roadsideClose{position:relative;z-index:4}
+
+/* D.3.9: actual waist-up crop, not object-fit of the full-height sprite.
+   Keep the crop box anchored to panel bottom; no source pixel modifications. */
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait{align-self:stretch}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait img{width:100%;height:auto;max-height:none;object-fit:initial;top:0;bottom:auto}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait{overflow:visible}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop{position:absolute;bottom:-10px;left:0;width:100%;height:clamp(104px,12.9vw,165px);overflow:hidden;pointer-events:none}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop img{width:100%;height:auto;max-width:none;transform:none}
+#roadsideDialog.cr-dialogue #roadsideActions{gap:37px}
+#phoneOverlay .cr-phone-device{flex-basis:clamp(78px,7.62vw,100px);margin-top:0;position:relative;bottom:0;transform:translateY(-20px);margin-bottom:-30px}
+#inventoryDialog{width:min(55.66vw,760px)}
+@media(max-height:500px){
+ #roadsideDialog.cr-dialogue #roadsideActions{gap:10px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-panel{padding:5px 8px;min-height:44px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop{height:74px;bottom:-5px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-panel.previous .cr-portrait-crop{height:58px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-wallet{font-size:11px;padding:2px 6px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-response .cr-dialogue-words{margin-bottom:2px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait{flex-basis:68px}
+ #roadsideDialog.cr-dialogue{padding-top:20px}
+ #phoneOverlay .cr-phone-device{flex-basis:64px;transform:translateY(-12px);margin-bottom:-18px}
+ #inventoryDialog{width:min(90vw,540px)}
+}

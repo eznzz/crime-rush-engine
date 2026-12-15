@@ -17,7 +17,7 @@ for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-bi
  await at(type);await open();
  for(const [name,enabled] of [['Заправиться',type!=='service-only'],['Сервис',type==='service-only'||type.startsWith('fuel-service-')],['Магазин',type!=='service-only']]){
  await btn(name).waitFor();assert.equal(await btn(name).isEnabled(),enabled,type+' '+name);}
- assert.ok(await dialog.locator('img').first().evaluate(async img=>{await img.decode();return img.naturalWidth>0;}));
+ assert.ok(await dialog.locator('img').first().evaluate(async img=>{await img.decode();const crop=img.closest('.cr-portrait-crop');return img.naturalWidth>0&&!!crop&&getComputedStyle(crop).overflow==='hidden'&&img.getBoundingClientRect().height>crop.getBoundingClientRect().height;}),'Portrait must crop the original full-height image');
  await close();
 }
 await at('fuel-service-big');assert.deepEqual(await state(),{balance:5000,inventory:{}});
