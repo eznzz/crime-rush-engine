@@ -1,5 +1,16 @@
 # Dialogue & Context Interaction Standard V1
 
+## D.3.6 — Канонический Phone Sprite V1 (15.12.2026)
+
+Владелец утвердил дизайн телефона. Предыдущая контрольная точка [518f64d](https://github.com/eznzz/crime-rush-engine/commit/518f64ddb427cca30a14b0bc36ea2d8be39ebeef): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748333), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748132), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748116). PR #363.
+
+- D.3.6.1: дизайн принят владельцем, повторная генерация не проводилась.
+- D.3.6.2–5: исходный дизайн нормализован на общей геометрии, три состояния LCD (call, sms, active), 104 × 124 px каждый. Runtime-атлас 312 × 124 px, 4590 bytes, WebP lossless после оптимизации общей палитры до 48 цветов; одинаковый альфа-канал и корпус, изменения только внутри LCD. LIBRARY support/phone-states.webp, запись в manifest.js, SHA256 803e97d6de12f7a679a14f8f52f97e462870269fa835ca905b0fe350b6c85da1. CSS-макет заменён атласом; переключение background-position 0/50/100%, без дополнительной трансформации и тени. HUD не изменён.
+- D.3.6.6–7: браузерная регрессия расширена: загрузка атласа, размеры, идентичность альфа-каналов и корпуса, состояния, результаты звонка/SMS, сброс, скриншоты. Новый полный CI и визуальная проверка ещё не подтверждены.
+- D.3.4–5: канонический магазин и предметные спрайты остаются открыты. Автоматические телефонные события миссий ещё не подключены. VERSION и MAIN без изменений. Публикация Stable отдельно.
+
+---
+
 ## D.3 — Owner-approved HUD visual language (15.12.2026)
 
 Owner approved sequential NPC/player panels, protruding original portraits, consistent shop/inventory and separate call/SMS formats; explicitly rejected the independent green style. Canonical materials come from existing drive HUD: original LIBRARY support/dash-leather.svg, dash-cluster dark vinyl gradients and #67635a bezel, dash-switches recessed neutral controls, BeetlePixel and #c6bba1 instrument labels. Amber #f4c37d for numerical readouts; green only for existing LCD semantics, not general panel or button styling. Preserve accepted HUD itself. Phone runtime and dedicated store presentation remain pending. D.3 visual and full CI acceptance open.

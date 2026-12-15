@@ -40,18 +40,23 @@ assert.deepEqual(await state(),{balance:3540,inventory:{medkit:1,water:1}});
 fs.writeFileSync('artifacts/dialogue/compact-layout.json',JSON.stringify(geometry,null,2));
 await page.setViewportSize({width:1440,height:900});
 // Exercise actual non-modal phone controls in the Roadside Lab.
-const phone=f.locator('#phoneOverlay');
-await page.click('#phoneCall');await phone.waitFor({state:'visible'});
+const phone=f.locator('#phoneOverlay'),device=phone.locator('.cr-phone-device');
+await f.evaluate(()=>{window.__phoneResults=[];window.addEventListener('crime-rush-phone-result',e=>window.__phoneResults.push(e.detail));});
+async function phoneFrame(expected,position){await device.waitFor({state:'visible'});assert.equal(await device.getAttribute('data-state'),expected);assert.equal(await device.evaluate(e=>getComputedStyle(e).backgroundPosition),position);}
+
+await page.click('#phoneCall');await phone.waitFor({state:'visible'});await phoneFrame('call','0% 0%');
+const spriteCheck=await device.evaluate(async e=>{const url=getComputedStyle(e).backgroundImage.slice(5,-2);const img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);const frames=[0,104,208].map(i=>x.getImageData(i,0,104,124).data);let alpha=0,outside=0,diffs=[0,0];for(let j=0;j<104*124;j++){const x=j%104,y=Math.floor(j/104),i=j*4;for(let k=1;k<=2;k++){if(frames[0][i+3]!==frames[k][i+3])alpha++;if([0,1,2].some(c=>frames[0][i+c]!==frames[k][i+c])){diffs[k-1]++;if(x<41||x>77||y<27||y>51)outside++;}}}return {width:img.naturalWidth,height:img.naturalHeight,alpha,outside,diffs};});assert.equal(spriteCheck.width,312);assert.equal(spriteCheck.height,124);assert.equal(spriteCheck.alpha,0);assert.equal(spriteCheck.outside,0);assert.ok(spriteCheck.diffs.every(v=>v>0));
+await page.locator('#scene').screenshot({path:'artifacts/dialogue/phone-incoming.png'});
 assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);
 await phone.getByRole('button',{name:'Принять',exact:true}).click();
-assert.match(await phone.innerText(),/Есть разговор/);
+assert.match(await phone.innerText(),/Есть разговор/);await phoneFrame('active','100% 0%');
 await page.locator('#scene').screenshot({path:'artifacts/dialogue/phone-call.png'});
 await phone.getByRole('button',{name:'Согласиться',exact:true}).click();await phone.waitFor({state:'hidden'});
-await page.click('#phoneSms');await phone.waitFor({state:'visible'});
+await page.click('#phoneSms');await phone.waitFor({state:'visible'});await phoneFrame('sms','50% 0%');
 await page.locator('#scene').screenshot({path:'artifacts/dialogue/phone-sms.png'});
 assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);
 await phone.getByRole('button',{name:'Закрыть',exact:true}).click();await phone.waitFor({state:'hidden'});
 await page.click('#phoneCall');await phone.getByRole('button',{name:'Отклонить',exact:true}).click();await phone.waitFor({state:'hidden'});
 await page.click('#phoneSms');await phone.waitFor({state:'visible'});
-await page.click('#respawn');await phone.waitFor({state:'hidden'});assert.deepEqual(await state(),{balance:5000,inventory:{}});assert.deepEqual(errors,[]);console.log('Dialogue roadside: five contexts, paid services, shop/trade/resale, cancellation, inventory, reset OK');
+await page.click('#respawn');await phone.waitFor({state:'hidden'});assert.deepEqual(await f.evaluate(()=>__phoneResults.map(r=>r.reason)),['agree','closed','declined','reset']);assert.deepEqual(await state(),{balance:5000,inventory:{}});assert.deepEqual(errors,[]);console.log('Dialogue roadside: five contexts, paid services, shop/trade/resale, cancellation, inventory, reset OK');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

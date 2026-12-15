@@ -1,5 +1,16 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## D.3.6 — Канонический Phone Sprite V1 (15.12.2026)
+
+Владелец утвердил дизайн телефона. Предыдущая контрольная точка [518f64d](https://github.com/eznzz/crime-rush-engine/commit/518f64ddb427cca30a14b0bc36ea2d8be39ebeef): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748333), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748132), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748116). PR #363.
+
+- D.3.6.1: дизайн принят владельцем, повторная генерация не проводилась.
+- D.3.6.2–5: исходный дизайн нормализован на общей геометрии, три состояния LCD (call, sms, active), 104 × 124 px каждый. Runtime-атлас 312 × 124 px, 4590 bytes, WebP lossless после оптимизации общей палитры до 48 цветов; одинаковый альфа-канал и корпус, изменения только внутри LCD. LIBRARY support/phone-states.webp, запись в manifest.js, SHA256 803e97d6de12f7a679a14f8f52f97e462870269fa835ca905b0fe350b6c85da1. CSS-макет заменён атласом; переключение background-position 0/50/100%, без дополнительной трансформации и тени. HUD не изменён.
+- D.3.6.6–7: браузерная регрессия расширена: загрузка атласа, размеры, идентичность альфа-каналов и корпуса, состояния, результаты звонка/SMS, сброс, скриншоты. Новый полный CI и визуальная проверка ещё не подтверждены.
+- D.3.4–5: канонический магазин и предметные спрайты остаются открыты. Автоматические телефонные события миссий ещё не подключены. VERSION и MAIN без изменений. Публикация Stable отдельно.
+
+---
+
 ## D.3 — Canonical HUD Interaction & Phone V1 (15.12.2026)
 
 PR [#363](https://github.com/eznzz/crime-rush-engine/pull/363), branch dialogue-v1-fuelman. Verified baseline [8a3addd](https://github.com/eznzz/crime-rush-engine/commit/8a3adddb72b49ed2dbe059cde06e2c2d667bdc35): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49545486170), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49545486117), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49545486015). This baseline did not exercise the standalone phone component. D.2 default dialogue activation implemented and verified; explicit dialogue=0 compatibility retained. D.3 owner approved composition, separate NPC/player panels and phone/SMS concept; rejected green theme. Use original HUD dash-leather.svg, neutral controls, BeetlePixel, bronze-grey frame, amber numeric readouts, green only for LCD. No change to accepted HUD, physics, prices, character assets or VERSION.
