@@ -75,29 +75,16 @@ function resolveCalibration(id){id=canonicalId(id);return nativeById.get(id)||ca
 const compatibilityAliases=Object.freeze(Object.assign(Object.create(null),{"t1-master-white":"classic","t1-yaichnitsa":"yaichnitsa","t1-surfer":"surfer","t2-pobeditel":"pobeditel","t3-vasilek":"vasilisa","t4-sputnik":"sputnik","t5-kosmich":"kosmich","trfc-bus-pazik":"bus-pazik","trfc-kalinka":"kalinka","trfc-police1":"police1","trfc-priora-blue":"priora-blue","trfc-kalinka-1":"kalinka-1","trfc-kalinka-2":"kalinka-2","trfc-kalinka-3":"kalinka-3","trfc-prio":"prio","t1-niva":"niva","t3-shestroyka":"kremovaya","t5-muniversal":"kosmich-u","t6-zazik":"zazik","trfc-bychok":"bychok","t3-solyanka":"solyanka","t1-master-white-r13":"classic","t1-yaichnitsa-r5":"yaichnitsa","t1-classic":"classic","t3-vasilisa":"vasilisa","t3-kremovaya":"kremovaya","t5-kosmich-u":"kosmich-u"}));
 const canonicalId=id=>typeof id==='string'&&Object.hasOwn(compatibilityAliases,id)?compatibilityAliases[id]:id;
 const nativeById=new Map(nativeModels.map(d=>[d.id,d]));
-function legacyModels(spriteCatalog=root.SPRITE_CATALOG,spriteRegistry=root.CrimeRushSpriteRegistry,pairs=root.CrimeRushRacePairs){
- const cars=spriteCatalog?.vehicles||{},people=Array.isArray(pairs)?pairs:(spriteRegistry?.pairs||[]).map(p=>({man:p.character,car:p.vehicle}));
- return Object.entries(cars).filter(([id,v])=>!id.startsWith('traffic-')&&v.side&&v.rear).map(([id,v])=>{
-  const owner=people.find(p=>p.car===id)?.man??null;
-  return Object.freeze({id:'legacy:'+id,legacyId:id,title:spriteRegistry?.vehicles?.[id]?.label||id,owner,family:'legacy',type:'vehicles',standard:'legacy',renderer:'legacy',status:'published',reference:false,physicsDonor:'legacy:'+id,physicsProfile:'legacy:'+id,views:Object.freeze(Object.keys(v)),bodyPaths:Object.freeze({...v}),capabilities:Object.freeze({drivingLab:true,physicsLab:true,sceneLab:true,garage:true,mission:true,production:true})});
- });
-}
-function all(context={}){return [...legacyModels(context.catalog,context.registry,context.pairs),...nativeModels];}
-function resolve(id,context={}){return nativeById.get(canonicalId(id))||legacyModels(context.catalog,context.registry,context.pairs).find(d=>d.id===id||d.legacyId===id)||null;}
-// Traffic remains outside the personal roster, but can use the common rendering API.
-function resolveRenderable(id,context={}){
- const d=resolve(id,context);if(d)return d;
- const traffic=calibrationModels.find(d=>d.id===canonicalId(id)&&d.trafficOnly);if(traffic)return traffic;
- const cars=(context.catalog??root.SPRITE_CATALOG)?.vehicles;
- const v=typeof id==='string'&&id.startsWith('traffic-')&&cars&&Object.hasOwn(cars,id)?cars[id]:null;
- if(!v?.front||!v?.rear)return null;
- return Object.freeze({id,title:id,owner:null,family:'legacy',type:'traffic',standard:'legacy',renderer:'legacy',status:'published',views:Object.freeze(Object.keys(v)),bodyPaths:Object.freeze({...v}),capabilities:Object.freeze({sceneLab:true,traffic:true,production:true})});
-}
-function listFor(capability,context={}){return [...all(context),...calibrationModels].filter(d=>d.capabilities[capability]===true);}
+// Runtime discovery contains canonical descriptors only. Historical aliases are
+// retained for identity imports, not for precomposed sprite discovery.
+function all(){return [...nativeModels];}
+function resolve(id){return nativeById.get(canonicalId(id))||null;}
+function resolveRenderable(id){return resolve(id)||calibrationModels.find(d=>d.id===canonicalId(id)&&d.trafficOnly)||null;}
+function listFor(capability){return [...nativeModels,...calibrationModels].filter(d=>d.capabilities[capability]===true);}
 function vehiclesForOwner(owner){return [...nativeModels,...calibrationModels].filter(d=>d.ownerIds.includes(owner==='oldie-2'?'juls':owner));}
 function friendModels(playerId){return nativeModels.filter(d=>d.id!==canonicalId(playerId)&&d.capabilities.mission&&!d.trafficOnly);}
-function listByFamily(family,context={}){return all(context).filter(d=>d.family===family);}
-const unified=Object.freeze({vehicleLabStandard,vehicleStandard,typeProfiles,legacyProjectionProfile,acceptsPassportEnvelope,standards,nativeModels,calibrationModels,resolveCalibration,all,resolve,resolveRenderable,listFor,listByFamily,friendModels,legacyModels,canonicalId,compatibilityAliases,vehiclesForOwner,nativeOwnership});
+function listByFamily(family){return all().filter(d=>d.family===family);}
+const unified=Object.freeze({vehicleLabStandard,vehicleStandard,typeProfiles,legacyProjectionProfile,acceptsPassportEnvelope,standards,nativeModels,calibrationModels,resolveCalibration,all,resolve,resolveRenderable,listFor,listByFamily,friendModels,canonicalId,compatibilityAliases,vehiclesForOwner,nativeOwnership});
 const api=Object.freeze({get:id=>nativeById.get(canonicalId(id))??null,list:()=>nativeModels.slice(),has:id=>nativeById.has(canonicalId(id)),bodyPath(id,view){const d=nativeById.get(canonicalId(id));if(!d?.bodyPaths[view])throw Error('Unknown T1 view');return d.bodyPaths[view];},createRegistry,definitionFor,types,defaultId,standard:vehicleLabStandard.id,views:r13Views,unified});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else {root.CrimeRushNativeVehicles=api;root.CrimeRushVehicleRegistry=unified;}
 })(globalThis);
