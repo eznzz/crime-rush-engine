@@ -12,7 +12,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  // Identical seeded workload per case. CPU Canvas submission, not presented game FPS.
  for(const count of [4,12,24])for(const adaptive of [false,true])for(const warm of [false,true]){
   const renderer=W.createRenderer(P,{shared:false}),start=performance.now();let warmReport=[];
-  if(warm)for(const m of models)warmReport.push(await renderer.warmup(m,{traffic:true,yieldTask:async()=>{}}));
+  if(warm){for(const m of models)warmReport.push(await renderer.warmup(m,{traffic:true,yieldTask:async()=>{}}));const exact={attempted:0,generated:0,reused:0,skipped:0};for(let i=0;i<count;i++){const view=layouts[i%2][i%5],scale=[.16,.32,.64,1][i%4],phase=(i*.31)%(Math.PI*2);for(const w of view.wheels){const status=renderer.warmVariant(w,view.id,phase,80,adaptive?scale:null);if(status!=='not-needed'){exact.attempted++;exact[status]++;}}}warmReport.push(exact);}
   const warmupMs=performance.now()-start,before=renderer.stats(),times=[];let wheels=0;
   for(let f=0;f<60;f++){
    const mark=performance.now();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1280,900);
@@ -26,8 +26,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  }
  return rows;
  });
- for(const row of rows){assert.equal(row.frames,60);assert.ok(row.wheels>0);for(const k of ['warmupMs','firstFrameMs','meanMs','p50Ms','p95Ms','p99Ms','hitRate','rasterBytes','rasterEntries','treadEntries'])assert.ok(Number.isFinite(row[k])&&row[k]>=0,k);assert.ok(row.hitRate<=1&&row.rasterBytes<=16*1024*1024&&row.rasterEntries<=96&&row.treadEntries<=128);assert.ok(row.p50Ms<=row.p95Ms&&row.p95Ms<=row.p99Ms);results.push(row);console.log('WHEEL_PERF '+JSON.stringify(row));}
+ for(const row of rows){assert.equal(row.frames,60);assert.ok(row.wheels>0);if(row.warm){assert.ok(row.warmReport.slice(0,2).every(x=>x.attempted>0),'production traffic warmup must attempt actual textures');assert.ok(row.warmReport.some(x=>x.generated>0),'warm scenario must generate textures');}for(const k of ['warmupMs','firstFrameMs','meanMs','p50Ms','p95Ms','p99Ms','hitRate','rasterBytes','rasterEntries','treadEntries'])assert.ok(Number.isFinite(row[k])&&row[k]>=0,k);assert.ok(row.hitRate<=1&&row.rasterBytes<=16*1024*1024&&row.rasterEntries<=256&&row.treadEntries<=128);assert.ok(row.p50Ms<=row.p95Ms&&row.p95Ms<=row.p99Ms);results.push(row);console.log('WHEEL_PERF '+JSON.stringify(row));}
  assert.equal(results.length,12);assert.deepEqual(errors,[]);
  }finally{await page.close();}
-}finally{fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync('artifacts/wheel-performance.json',JSON.stringify({browser:'chromium',version:browser.version(),scope:'wheel-only CPU Canvas submission; raster cold/warm; angular cache shared across cases; not full-scene FPS or GPU timing',framesPerCase:60,results},null,2)+'\n');await browser.close();}
+}finally{fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync('artifacts/wheel-performance.json',JSON.stringify({browser:'chromium',version:browser.version(),scope:'wheel-only CPU Canvas submission; raster cold/warm (production warmup plus bounded exact first-frame variants); angular cache shared across cases; not full-scene FPS or GPU timing',framesPerCase:60,results},null,2)+'\n');await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
