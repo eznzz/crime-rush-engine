@@ -1,5 +1,13 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## D.4 — Dialogue Lab V1, первый интегрированный пакет (15.12.2026)
+
+Предыдущий HEAD aa4ad95: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49581428492), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49581428605), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49581428506). Владелец разрешил начать Dialogue Lab до окончательной визуальной приёмки. Добавлен раздел существующего Roadside Lab и ссылка из Scene Lab, работа с нативным iframe (без копии интерфейса), прямые сценарии welcome/fuel/repair/shop/inventory/call/SMS, рабочие размеры панелей/портретов/телефона/предметов, пресеты viewport, сетка, замеры DOM и hit targets, экспорт JSON, reset и возврат runtime. Калибровка только в лабораторном iframe, production CSS/ресурсы и VERSION неизменны. Добавлены браузерные проверки входа, измерений, применения/сброса и отсутствия изменения баланса. Новый CI не подтверждён.
+
+D.4.2–D.4.5: первый функциональный срез. Открыто: точные координаты X/Y и масштабирование относительно scene rect, управление таймингами, импорт JSON, экспорт полного композита PNG (не только canvas), автоматическое сравнение с эталонной геометрией, полная проверка сценариев и визуальная приёмка. Не заявлять точное соответствие канону. D.3.9/merge остаются открыты. MAIN не изменён.
+
+---
+
 ## D.3.9 — повторный аудит runtime (15.12.2026)
 
 HEAD [a6b984f](https://github.com/eznzz/crime-rush-engine/commit/a6b984fe7b4e34fc9b0ebc5e35f2936bafd4523e): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49564119467), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49564119629), [Browser/Release 10/10 PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49564119504). Исправление hit testing подтверждено. Получен и просмотрен [browser-labs](https://github.com/eznzz/crime-rush-engine/actions/runs/49564119504/artifacts/16892903201), 9 PNG. Компактный iframe 786×240 CSS px, диалог x=31.4375..754.546875, y=8..232 (224 px), overflow=0, все 5 кнопок высотой 44 px. Работоспособность подтверждена, но портреты всё ещё слишком мелкие и видны почти в полный рост, телефон почти не выступает, компактный режим чрезмерно перекрывает сцену. Внесён кандидат: отдельный crop-контейнер с overflow:hidden, исходное изображение пропорционально ширине, нижняя привязка, компактные интервалы, выступ телефона и ширина inventory. Проверка реального обрезания добавлена в browser suite. Новый CI и визуальная проверка нужны; точная геометрия эталона пока не сертифицирована. D.4 Dialogue Lab остаётся следующим самостоятельным пакетом. PR #363 открыт, MAIN/VERSION не изменены.
