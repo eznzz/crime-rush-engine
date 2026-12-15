@@ -22,6 +22,13 @@ jobs:
       - name: Resource inventory integrity (read-only)
         run: python3 tools/audit-resources.py --check --baseline 310c4106f363d7503d5140594b2f611fe3b2f417 --output /tmp/resource-audit.json --precomposed-summary
 
+      - name: Record exact Git tree and legacy artwork blob identities
+        run: |
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+          git ls-tree -r HEAD -- crime-rush-library/assets/sprites/vehicles crime-rush-library/assets/sprites/traffic archive/legacy-vehicle-sprites
+          git grep -n -E 'SPRITE_CATALOG[.\[]|CrimeRushAnimations|animations/config\.js' -- crime-rush crime-rush-library ':!crime-rush-library/manifest.js' ':!crime-rush/tests' || test "$?" -eq 1
+
       - name: Publish resource dependency inventory
         if: always()
         uses: actions/upload-artifact@v4
