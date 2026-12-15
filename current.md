@@ -12,8 +12,8 @@
 | L.1 — Legacy Loaders | Основная очистка MAIN #339–#341; остаточные зависимости проверяются в L.4/L.5 |
 | L.2 — Legacy API | MAIN #339–#341/#353/#354: исторический lifecycle, старые SpriteLibrary API и недостижимые Garage branches удалены; Legacy Runtime Adapter ещё существует |
 | L.3 — Physics | MAIN #338; 21 канонический профиль |
-| L.4 — Registry Cleanup | Кандидат #358: L.4.1–L.4.5 реализованы; полный CI нового SHA и финальная интеграция открыты |
-| L.5 — Physical Assets | Открыт; удалять только доказанно неиспользуемые ресурсы после L.4 |
+| L.4 — Registry Cleanup | MAIN #358: L.4.1–L.4.6 завершены; полный обязательный CI PASS |
+| L.5 — Physical Assets | Аудит начат: 258 dynamic-review, 15 manual-review; физическое удаление пока не разрешено доказательствами |
 | L.6 — Final Audit | Открыт; итоговые документация, resource audit, архивы, CI и приёмка |
 | W.1–W.8 — Wheel Rendering | MAIN #344/#346/#348–#352 |
 | W.9 — Sidewall Rotation | MAIN #356; все обязательные CI PASS, визуальная приёмка открыта |
@@ -29,9 +29,9 @@
 | #355 | Туман текстурированных поверхностей и непрозрачных деталей дорожных комплексов | `f4878e8` |
 | #356 | Вращение плечевого рельефа и боковины T01/T02 при движении | `8b38c0d` |
 
-Канонический автопарк: 21 модель (12 личных / 9 traffic), 21 физический профиль, 5 ракурсов на модель. В кандидате #358 реестр Native-only; legacy-дескрипторы и runtime adapter удалены. MAIN до merge остаётся на предыдущем runtime. Сохранить семь калибровок владельца #343, персонажей Fuelman/No-Face #345, канонические кузова, пять дорожных комплексов, геометрию дороги, HUD, звук и атмосферу.
+Канонический автопарк: 21 модель (12 личных / 9 traffic), 21 физический профиль, 5 ракурсов на модель. В MAIN #358 реестр Native-only; legacy-дескрипторы, fallback, runtime adapter и R11 registration удалены. Сохранить семь калибровок владельца #343, персонажей Fuelman/No-Face #345, канонические кузова, пять дорожных комплексов, геометрию дороги, HUD, звук и атмосферу.
 
-### L.4 — критерии завершения кандидата
+### L.4 — завершённые критерии (история реализации)
 
 | Подэтап | Работа / критерий завершения |
 |---|---|
@@ -51,6 +51,10 @@
 - Не ослаблять тесты; каждый Merge после полного обязательного CI. VERSION не изменять, Stable не публиковать без отдельной приёмки.
 
 Кандидат #358: точный промежуточный head `d96ef5e1a8b8f045560dc99ae66299df3cfe5e78` прошёл [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49499053047), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49499053012), [Browser/Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49499052891). Последующая очистка R11 требует нового полного CI. Installer `tools/install-native-vehicle.py` отсутствует в проверенном дереве; сохранены импортные aliases и envelope T1-SG-1.8. Набережная и Гараж сохранены. Ресурсы, калибровки, VERSION и Stable не изменены.
+
+### L.5–L.6 — актуальный пакет аудита
+
+MAIN [8314e4c](https://github.com/eznzz/crime-rush-engine/commit/8314e4c1bab4da213ea79c540662cb0e38d1753b), merge #358. Проверенный head `424cd0147a85f14f6981b5e91c430efd77e3babb`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49500302449), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49500302465), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49500302463) (10/10 jobs). ENGINE 903 entries, LIBRARY 691 entries; CRC, SHA256, manifest, isolation и extracted smoke PASS. Audit: 720 library files, 568 visuals, 625 manifest entries, 0 missing/unlisted visuals, 0 missing original bytes, 0 protected path changes, 0 existing cleanup candidates. 258 dynamic-resolution-review + 15 manual-review требуют анализа, не являются разрешением на удаление. Новый аудит выделяет precomposed vehicle/traffic artwork, точные ссылки и directory markers; manifest также является публичным каталогом LIBRARY. Сохранены Гараж и Набережная. Физические ресурсы не удалены; новый SHA требует полного CI. VERSION и Stable неизменны.
 
 Ниже — исторические контрольные точки. При противоречии приоритет имеет этот актуальный раздел.
 
