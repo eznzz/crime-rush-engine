@@ -72,6 +72,37 @@ def review_legacy_vehicle_dependencies(sources, import_edges, root):
             "policy": "Exact evidence and directory markers require review; absence of matches is not proof against arbitrary dynamic URLs."}, errors
 
 
+def review_precomposed_assets(rows, sources):
+    """Inventory legacy vehicle artwork independently of runtime registry membership."""
+    prefixes = ("crime-rush-library/assets/sprites/vehicles/",
+                "crime-rush-library/assets/sprites/traffic/")
+    report = []
+    for row in rows:
+        if not row["path"].startswith(prefixes):
+            continue
+        key = row["path"].removeprefix("crime-rush-library/")
+        hits = []
+        for source, kind, content in sources:
+            for line, value in enumerate(content.splitlines(), 1):
+                if key in value or row["path"] in value:
+                    hits.append({"source": source, "kind": kind, "line": line})
+        report.append({
+            "path": row["path"], "bytes": row["bytes"], "sha256": row["sha256"],
+            "published_in_library": row["manifest"], "exact_references": hits,
+            "status": row["status"],
+            "decision": "retain-explicit-consumer" if any(hit["kind"] not in {"documentation"} for hit in hits) else "review-library-only" if row["manifest"] else "retain-pending-dependency-review",
+        })
+    directory_markers = []
+    for source, kind, content in sources:
+        for line, value in enumerate(content.splitlines(), 1):
+            if any(prefix in value for prefix in ("assets/sprites/vehicles", "assets/sprites/traffic")):
+                directory_markers.append({"source": source, "kind": kind, "line": line})
+    return {"files": report, "directory_markers": directory_markers,
+            "total_files": len(report), "total_bytes": sum(row["bytes"] for row in report),
+            "published_files": sum(row["published_in_library"] for row in report),
+            "policy": "Published LIBRARY resources, literal references and dynamically constructed paths require explicit retirement review. No automatic deletion."}
+
+
 def build():
     library = files(LIB)
     assets = [p for p in library if p.suffix.lower() in VISUAL]
@@ -312,16 +343,49 @@ def build():
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"\b(?:fetch|import|require|URL|resolve|loadImage)\s*\(|\.src\s*=|\$\{", line):
                 dynamic_sites.append({"source": src, "line": number, "kind": kind, "excerpt": line.strip()[:400]})
-    return {"schema":10,"vehicle_identity_path_review":identity_paths,"typed_id_review":typed_id_review,"legacy_vehicle_dependencies":legacy_vehicle_dependencies,"retired_lab_editors":retired_lab_editors,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
+    return {"schema":11,"precomposed_vehicle_review":review_precomposed_assets(rows, sources),"vehicle_identity_path_review":identity_paths,"typed_id_review":typed_id_review,"legacy_vehicle_dependencies":legacy_vehicle_dependencies,"retired_lab_editors":retired_lab_editors,"legacy_adapter_review":legacy_adapter_review,"module_retirement_errors":module_retirement_errors,"module_cleanup_candidates":module_candidates,"import_edges":import_edges,"legacy_import_edges":legacy_import_edges,"source_archive_inventory":source_archive_inventory,"archive_errors":archive_errors,"retired_paths":retired_paths,"canonical_missing":canonical_missing,"cleanup_candidates":cleanup_candidates,"dynamic_sites_review":dynamic_sites,"policy":"No deletion is authorized by this static inventory. Dynamic paths, compatibility consumers, LAB, frozen games and waterfront must be resolved separately.","library_files":len(library),"visual_assets":len(assets),"manifest_entries":len(manifest),"missing_manifest":missing,"unlisted_visuals":[x["path"] for x in rows if not x["manifest"]],"counts":dict(collections.Counter(x["status"] for x in rows)),"duplicate_bytes":[v for v in hashes.values() if len(v)>1],"vehicle_passports":[rel(p) for p in library if p.name=="vehicle.json"],"source_archives":[rel(p) for p in library if p.suffix==".zip"],"assets":rows}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)
     parser.add_argument("--baseline", help="Git ref for original shared visual byte integrity")
-    parser.add_argument("--check",action="store_true",help="Fail only on missing manifest entries or lost waterfront asset")
+    parser.add_argument("--check",action="store_true",help="Fail on resource integrity violations, including missing or unlisted visual assets")
+    parser.add_argument("--precomposed-summary", action="store_true", help="Print a compact per-file legacy artwork inventory for CI review")
     args=parser.parse_args()
     report=build()
     report["retired_runtime_aliases"] = [{"path": rel(p), "alias": alias} for base in (ROOT/"crime-rush", LIB) for p in files(base) if p.suffix in {".js", ".html"} and "tests" not in p.relative_to(base).parts for alias in sorted(set(re.findall(r"\b(?:CrimeRushT1R13Drive|CrimeRushR13Workspace|T1Zip)\b", p.read_text(encoding="utf-8", errors="replace"))))]
     report["retired_project_paths"] = [name for name in ("stance-rush", "final-games") if (ROOT/name).exists()]
+    # Historical precomposed artwork may be relocated outside distributable roots,
+    # but only at its exact original relative path and with byte-identical Git blobs.
+    # Never treat arbitrary files in an archive directory as replacements.
+    legacy_archive = ROOT / "archive/legacy-vehicle-sprites"
+    archive_errors = []
+    archived_visuals = []
+    for p in files(legacy_archive):
+        key = p.relative_to(legacy_archive).as_posix()
+        original = "crime-rush-library/" + key
+        if p.suffix.lower() not in VISUAL or not key.startswith(("assets/sprites/vehicles/", "assets/sprites/traffic/")):
+            archive_errors.append({"path": rel(p), "reason": "unexpected historical archive path"})
+            continue
+        try:
+            original_blob = subprocess.check_output(["git", "rev-parse", "ee6312dd7b6f7749f3fcf5032b7fbaabba52686d:" + original], cwd=ROOT, stderr=subprocess.DEVNULL).decode().strip()
+            actual_blob = hashlib.sha1(b"blob " + str(p.stat().st_size).encode() + b"\0" + p.read_bytes()).hexdigest()
+            if actual_blob != original_blob or (ROOT / original).exists():
+                archive_errors.append({"path": rel(p), "reason": "historical blob mismatch or active duplicate"})
+            else:
+                archived_visuals.append({"original": original, "archive": rel(p), "blob": actual_blob})
+        except subprocess.CalledProcessError:
+            archive_errors.append({"path": rel(p), "reason": "no original blob at pinned migration checkpoint"})
+    # Exact complete retirement inventory, not just a count of surviving files.
+    checkpoint = "ee6312dd7b6f7749f3fcf5032b7fbaabba52686d"
+    original_tree = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", checkpoint, "--", "crime-rush-library/assets/sprites/vehicles", "crime-rush-library/assets/sprites/traffic"], cwd=ROOT).decode().splitlines()
+    expected_originals = {name for name in original_tree if Path(name).suffix.lower() in VISUAL}
+    actual_originals = {row["original"] for row in archived_visuals}
+    if len(expected_originals) != 60 or actual_originals != expected_originals:
+        archive_errors.append({"reason": "incomplete historical precomposed inventory", "missing": sorted(expected_originals - actual_originals), "unexpected": sorted(actual_originals - expected_originals)})
+    if report["precomposed_vehicle_review"]["total_files"]:
+        archive_errors.append({"reason": "precomposed vehicle artwork remains in active LIBRARY"})
+    report["historical_precomposed_archive"] = archived_visuals
+    report["archive_errors"].extend(archive_errors)
     if args.baseline:
         # Protect original visual bytes even when canonical storage paths change.
         # Git blob hashes include the original byte content, not the filename.
@@ -348,6 +412,9 @@ def main():
         by_blob = collections.defaultdict(list)
         for name, oid in current_visuals.items():
             by_blob[oid].append(name)
+        for row in archived_visuals:
+            if baseline_visuals.get(row["original"]) == row["blob"]:
+                by_blob[row["blob"]].append(row["archive"])
         # Owner-approved exact replacements, not a general exemption for modified artwork.
         approved_replacements = {
             "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-rear-00.webp": (
@@ -506,8 +573,11 @@ def main():
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({k:v for k,v in report.items() if k not in {"assets", "dynamic_sites_review", "source_archive_inventory", "import_edges", "legacy_import_edges"}},ensure_ascii=False,indent=2))
-    if args.check and (report["retired_project_paths"] or report["retired_runtime_aliases"] or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["module_retirement_errors"] or report["archive_errors"] or report["retired_paths"] or report["canonical_missing"] or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
+    print(json.dumps({k:v for k,v in report.items() if k not in {"assets", "dynamic_sites_review", "source_archive_inventory", "import_edges", "legacy_import_edges", "precomposed_vehicle_review"}},ensure_ascii=False,indent=2))
+    if args.precomposed_summary:
+        review = report["precomposed_vehicle_review"]
+        print(json.dumps({"precomposed_summary": {k:v for k,v in review.items() if k not in {"files","directory_markers"}}, "precomposed_files": [{"path": row["path"], "bytes": row["bytes"], "published_in_library": row["published_in_library"], "exact_references": row["exact_references"]} for row in review["files"]], "precomposed_directory_markers": review["directory_markers"]}, ensure_ascii=False, indent=2))
+    if args.check and (report["unlisted_visuals"] or report["retired_project_paths"] or report["retired_runtime_aliases"] or report.get("baseline_visual_integrity", {}).get("missing_original_bytes") or report.get("baseline_visual_integrity", {}).get("protected_path_changes") or report["module_retirement_errors"] or report["archive_errors"] or report["retired_paths"] or report["canonical_missing"] or report["missing_manifest"] or not any(x["path"].endswith("/promenade-clear.webp") and x["status"]=="protected-waterfront" for x in report["assets"])):
         raise SystemExit(1)
 if __name__=="__main__":
     main()
