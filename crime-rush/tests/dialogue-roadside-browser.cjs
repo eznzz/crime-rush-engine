@@ -3,9 +3,9 @@ fs.mkdirSync('artifacts/dialogue',{recursive:true});
 (async()=>{const browser=await chromium.launch({headless:true});try{
 const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'}),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
-await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/scene-lab/roadside/?dialogue=1');
+await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/scene-lab/roadside/');
 await page.waitForFunction(()=>!document.querySelector('#controls').disabled,{},{timeout:180000});
-const f=page.frames().find(x=>x.url().includes('roadsideScene=1'));assert.ok(f);assert.equal(new URL(f.url()).searchParams.get('dialogue'),'1');
+const f=page.frames().find(x=>x.url().includes('roadsideScene=1'));assert.ok(f);assert.equal(new URL(f.url()).searchParams.has('dialogue'),false,'Default dialogue must not require a query flag');
 await page.locator('#generationPanel summary').click();await page.locator('#diagnostics summary').click();
 const state=()=>f.evaluate(()=>CrimeRushRoadsideLive.economySnapshot());
 const dialog=f.locator('#roadsideDialog'),btn=name=>dialog.getByRole('button',{name,exact:true});
