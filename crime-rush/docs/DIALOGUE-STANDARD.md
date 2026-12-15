@@ -1,5 +1,16 @@
 # Dialogue & Context Interaction Standard V1
 
+## D.3.5a/b — Inventory Asset Set V1 (15.12.2026)
+
+Владелец утвердил полный набор: аптечка, вода, хот-дог. Предыдущий HEAD [2be6098](https://github.com/eznzz/crime-rush-engine/commit/2be6098ab695cab5d12dc1f090a1b4922c8c0f65) — [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49554658765), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49554658504), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49554658487).
+- D.3.5a: утверждённая графика сохранена, без повторной генерации. Три вырезанных из исходного изображения предмета, общий runtime-атлас 192×64 (кадры 64×64), прозрачность, единая нижняя привязка, оптимизированная палитра, WebP lossless 2756 байт. SHA256 15073108b7bc29a84093050ba01c56d7ac5e44cb7018a2cfcfe5c0f1b314765c.
+- D.3.5b: support/inventory-items.webp зарегистрирован в LIBRARY; manifest 569. CSS-пиктограммы заменены растровыми ресурсами магазина, продажи и инвентаря. food сохраняется как стабильный ID; отображаемое название «Хот-дог», цены 200/100 ₽ неизменны.
+- D.3.8: добавлены проверки декодирования, прозрачности, размеров, трёх состояний карточек и названия товара. Новый полный CI и фактическая визуальная приёмка ещё не подтверждены.
+- D.3.9: следующий крупный пакет — устранение обнаруженных регрессий, проверка полного CI, визуальная приёмка на desktop/mobile, merge и post-merge CI. Не менять VERSION, оригинальный HUD, физику, калибровки. Автоматические миссионные звонки, использование предметов и постоянное сохранение за пределами текущего V1. Stable publication отдельно.
+PR #363. MAIN без изменений.
+
+---
+
 ## D.3.6 — Канонический Phone Sprite V1 (15.12.2026)
 
 Владелец утвердил дизайн телефона. Предыдущая контрольная точка [518f64d](https://github.com/eznzz/crime-rush-engine/commit/518f64ddb427cca30a14b0bc36ea2d8be39ebeef): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748333), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748132), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748116). PR #363.
