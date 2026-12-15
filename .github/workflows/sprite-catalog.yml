@@ -20,7 +20,7 @@ jobs:
       - run: node crime-rush/tests/resource-loader.test.cjs
 
       - name: Resource inventory integrity (read-only)
-        run: python3 tools/audit-resources.py --check --baseline 310c4106f363d7503d5140594b2f611fe3b2f417 --output /tmp/resource-audit.json
+        run: python3 tools/audit-resources.py --check --baseline 310c4106f363d7503d5140594b2f611fe3b2f417 --output /tmp/resource-audit.json --precomposed-summary
 
       - name: Publish resource dependency inventory
         if: always()
