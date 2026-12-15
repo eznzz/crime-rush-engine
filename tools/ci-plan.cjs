@@ -14,6 +14,7 @@ const groups=Object.freeze({
     "lab-visual-browser",
     "driving-workspace-browser",
     "scene-lab-browser",
+    "dialogue-roadside-browser",
     "t1-r13-drive-browser",
     "vehicle-registry-browser",
     "vehicle-lab-r13-browser"

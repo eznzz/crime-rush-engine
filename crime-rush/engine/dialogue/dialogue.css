@@ -1,0 +1,137 @@
+/* Dialogue candidate, scoped to the existing native modal. */
+#roadsideDialog.cr-dialogue{width:min(64vw,760px);max-width:92vw;max-height:78dvh;background:transparent;border:0;padding:8px;box-shadow:none;color:#c6bba1;font:clamp(13px,1.4vw,19px)/1.4 BeetlePixel,monospace}
+#roadsideDialog.cr-dialogue::backdrop{background:transparent}
+#roadsideDialog.cr-dialogue header{justify-content:flex-end}
+#roadsideDialog.cr-dialogue #roadsideTitle,#roadsideDialog.cr-dialogue #roadsideStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#roadsideDialog.cr-dialogue #roadsideActions{gap:14px;text-align:left}
+.cr-dialogue-panel{display:flex;flex-direction:row-reverse;align-items:end;gap:12px;padding:12px;background:repeating-linear-gradient(135deg,#24231f 0 5px,#171816 5px 8px);border:2px solid #67635a;box-shadow:inset 0 0 0 2px #101310;animation:cr-dialogue-enter 160ms steps(5,end) both}
+.cr-dialogue-panel.player{flex-direction:row}
+.cr-dialogue-panel.previous{opacity:.82}
+.cr-dialogue-portrait{flex:0 0 clamp(56px,12vw,112px);height:clamp(65px,12vw,125px);overflow:hidden;position:relative}
+.cr-dialogue-portrait img{display:block;width:100%;height:auto;image-rendering:pixelated;position:absolute;top:0;left:0}
+.cr-dialogue-body{flex:1;min-width:0}
+.cr-dialogue-speaker{color:#c6bba1;font-size:.8em;text-transform:uppercase}
+.cr-dialogue-words{margin:4px 0 8px;min-height:2em;overflow-wrap:anywhere}
+.cr-dialogue-actions{display:flex;flex-wrap:wrap;gap:6px}
+#roadsideDialog.cr-dialogue button{min-height:44px;min-width:44px;background:#393938;color:#c6bba1;border:1px solid #555348;padding:6px 10px;text-transform:uppercase;touch-action:manipulation}
+#roadsideDialog.cr-dialogue button:disabled{opacity:.45}
+#roadsideDialog.cr-dialogue button:focus-visible{outline:2px solid #e5d6a6}
+@keyframes cr-dialogue-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px),(max-height:500px){#roadsideDialog.cr-dialogue{width:90vw;max-height:82dvh}.cr-dialogue-panel{padding:8px;gap:8px}.cr-dialogue-portrait{flex-basis:65px;height:75px}}
+@media(prefers-reduced-motion:reduce){.cr-dialogue-panel{animation:none}}
+
+.cr-dialogue-wallet{background:#25231f;color:#c6bba1;border:1px solid #555348;padding:8px;font-size:.85em;overflow-wrap:anywhere}
+
+#inventoryMenu{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:20;background:#25231f;color:#c6bba1;border:1px solid #555348;min-height:44px;padding:8px;font:inherit;touch-action:manipulation}#inventoryMenu[hidden]{display:none!important}#inventoryDialog{width:min(420px,90vw);max-height:85dvh;overflow:auto;background:#171816;color:#c6bba1;border:2px solid #67635a;font:16px/1.5 BeetlePixel,monospace;padding:16px}#inventoryDialog::backdrop{background:#0005}#inventoryDialog header{display:flex;justify-content:space-between;align-items:center;gap:12px}#inventoryDialog h2{font:inherit;color:#c6bba1}#inventoryDialog button{min-width:44px;min-height:44px;background:#393938;color:#c6bba1;border:1px solid #555348;font:inherit}#inventoryBody li{padding:6px 0}
+
+/* Small landscape viewports: preserve the active controls, scroll history rather than shrink targets. */
+#roadsideDialog.cr-dialogue{box-sizing:border-box;overflow:auto;overscroll-behavior:contain;scroll-padding:12px}
+.cr-dialogue-panel{box-sizing:border-box;min-width:0}.cr-dialogue-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.cr-dialogue-body input[type=range]{min-height:44px;touch-action:pan-y}.cr-dialogue-body output{display:block;color:#c6bba1;margin:4px 0 8px}
+@media(max-height:460px){#roadsideDialog.cr-dialogue{max-height:calc(100dvh - 16px);width:min(92vw,680px);padding:4px;font-size:13px}#roadsideDialog.cr-dialogue #roadsideActions{gap:6px}.cr-dialogue-panel.previous{padding:5px 8px}.cr-dialogue-panel.previous .cr-dialogue-portrait{height:38px;flex-basis:38px}.cr-dialogue-panel.previous .cr-dialogue-words{min-height:0;margin:0}.cr-dialogue-wallet{padding:4px 8px}.cr-dialogue-panel{gap:8px}.cr-dialogue-words{min-height:0}.cr-dialogue-actions{gap:4px}}
+#inventoryDialog{box-sizing:border-box;max-width:calc(100vw - 16px);overscroll-behavior:contain}
+
+/* Owner-approved canonical panels; original portrait sprites remain untouched. */
+:root{--cr-panel-ink:#c6bba1;--cr-panel-border:#67635a;--cr-panel-surface:url('../../../crime-rush-library/support/dash-leather.svg?v=29.10'),linear-gradient(#24231f,#171816);--cr-panel-action:linear-gradient(#77746a 0 12%,#393938 12% 78%,#171614 78%);--cr-panel-control-ink:#c6bba1}
+#roadsideDialog.cr-dialogue{width:min(56vw,860px);padding:36px 8px 8px}
+#roadsideDialog.cr-dialogue #roadsideActions{gap:36px}
+.cr-dialogue-panel,#inventoryDialog{background:var(--cr-panel-surface);border:2px solid var(--cr-panel-border);color:var(--cr-panel-ink);box-shadow:inset 0 0 0 2px #101310}
+.cr-dialogue-panel{position:relative;align-items:end;min-height:76px;padding:12px 16px;gap:16px}
+.cr-dialogue-panel .cr-dialogue-portrait{align-self:end;flex:0 0 clamp(74px,11vw,132px);height:clamp(90px,13vw,150px);margin-top:-42px;margin-bottom:-12px;overflow:hidden}
+.cr-dialogue-panel .cr-dialogue-portrait img{width:100%;height:auto;top:0;image-rendering:pixelated}
+.cr-dialogue-speaker{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cr-dialogue-words{min-height:0;margin:0 0 6px}
+.cr-dialogue-panel.cr-dialogue-raised{animation:cr-dialogue-rise 240ms steps(8,end) both}
+.cr-dialogue-response{animation:cr-dialogue-response 240ms 120ms steps(8,end) both}
+@keyframes cr-dialogue-rise{from{transform:translateY(42px)}to{transform:translateY(0)}}
+@keyframes cr-dialogue-response{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#roadsideDialog.cr-dialogue button,#inventoryDialog button,#inventoryMenu{background:var(--cr-panel-action);color:var(--cr-panel-control-ink)}
+.cr-dialogue-wallet{border-color:var(--cr-panel-border);background:var(--cr-panel-surface)}
+#inventoryBody ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;padding:0;list-style:none}#inventoryBody li{border:1px solid #555348;background:#151816;padding:12px}
+@media(max-width:800px),(max-height:500px){#roadsideDialog.cr-dialogue{width:92vw;padding:24px 6px 6px}#roadsideDialog.cr-dialogue #roadsideActions{gap:20px}.cr-dialogue-panel{padding:8px;gap:8px;min-height:50px}.cr-dialogue-panel .cr-dialogue-portrait{flex-basis:65px;height:78px;margin-top:-20px;margin-bottom:-8px}}
+@media(prefers-reduced-motion:reduce){.cr-dialogue-panel.cr-dialogue-raised,.cr-dialogue-response{animation:none}}
+
+/* Match dash-cluster and dash-switches, not a separate green UI theme. */
+.cr-dialogue-panel,#inventoryDialog,.cr-dialogue-wallet{background-size:256px 128px,100% 100%;background-repeat:repeat,no-repeat}
+#roadsideDialog.cr-dialogue button,#inventoryDialog button,#inventoryMenu{border:2px solid #555348;box-shadow:inset 0 1px #89847a,0 2px #101310;color:var(--cr-panel-control-ink);font-family:BeetlePixel,monospace}
+#roadsideDialog.cr-dialogue button:not(:disabled):active,#inventoryDialog button:active,#inventoryMenu:active{box-shadow:inset 0 2px 3px #101310;transform:translateY(1px)}
+#roadsideDialog.cr-dialogue button:focus-visible,#inventoryDialog button:focus-visible,#inventoryMenu:focus-visible{outline:2px solid #f4c37d;outline-offset:2px}
+.cr-dialogue-body output,.cr-dialogue-wallet{color:#f4c37d;font-variant-numeric:tabular-nums}
+.cr-dialogue-body input[type=range]{accent-color:#a99b82}
+#inventoryBody li{border-color:#555348;box-shadow:inset 0 2px #101310}
+
+/* Phone uses exactly the same HUD material, outside the modal input lock. */
+#phoneOverlay{position:fixed;z-index:19;top:26%;left:50%;transform:translateX(-50%);width:min(56vw,860px);box-sizing:border-box;max-height:55dvh;overflow:auto;padding:22px 4px 4px;pointer-events:none;font:clamp(13px,1.4vw,19px)/1.4 BeetlePixel,monospace}
+#phoneOverlay[hidden]{display:none!important}
+#phoneOverlay .cr-phone-panel{align-items:center;pointer-events:none}
+#phoneOverlay button{pointer-events:auto;min-width:44px;min-height:44px;border:2px solid #555348;box-shadow:inset 0 1px #89847a,0 2px #101310;background:var(--cr-panel-action);color:var(--cr-panel-control-ink);font:inherit;padding:6px 10px;text-transform:uppercase;touch-action:manipulation}
+#phoneOverlay button:focus-visible{outline:2px solid #f4c37d}
+.cr-phone-device{flex:0 0 clamp(68px,8.5vw,104px);aspect-ratio:104/124;align-self:end;margin-top:-24px;margin-bottom:-12px;background-image:url('../../../crime-rush-library/support/phone-states.webp?v=1');background-size:300% 100%;background-repeat:no-repeat;background-position:0% 0%;image-rendering:pixelated}
+.cr-phone-device[data-state="sms"]{background-position:50% 0%}
+.cr-phone-device[data-state="active"]{background-position:100% 0%}
+.cr-phone-heading{font-size:.8em;color:#f4c37d}.cr-phone-name{margin:4px 0;color:var(--cr-panel-ink)}
+@media(max-width:800px),(max-height:500px){#phoneOverlay{width:90vw;top:10%;max-height:65dvh;padding-top:18px}.cr-phone-device{flex-basis:60px;margin-top:-12px;margin-bottom:-8px}}
+
+/* Shared shop/inventory slots. Procedural placeholder pictograms, not final item art. */
+.cr-shop-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+#roadsideDialog.cr-dialogue .cr-shop-item{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;text-transform:none;padding:8px 4px;background:#151816;box-shadow:inset 0 2px #101310}
+.cr-item-name{font:inherit;text-align:center;overflow-wrap:anywhere}.cr-shop-price,.cr-item-count{color:#f4c37d;font-size:.8em;font-variant-numeric:tabular-nums}
+.cr-item-icon{display:block;width:48px;height:48px;flex:none;margin:3px auto;image-rendering:pixelated;background-image:url('../../../crime-rush-library/support/inventory-items.webp?v=1');background-size:300% 100%;background-repeat:no-repeat;background-position:0% 0%}
+.cr-item-icon[data-item="water"]{background-position:50% 0%}
+.cr-item-icon[data-item="food"]{background-position:100% 0%}
+#inventoryBody li{display:grid;justify-items:center;gap:5px;min-width:0}
+#inventoryBody>p{color:#f4c37d;font-variant-numeric:tabular-nums}
+@media(max-height:460px){.cr-shop-catalog{gap:4px}#roadsideDialog.cr-dialogue .cr-shop-item{padding:4px 2px}.cr-item-icon{scale:.8;margin-block:0}}
+
+/* D.3.9 reference alignment: portrait crop is independent of panel height.
+   Retain original LIBRARY pixels and the native HUD material. */
+#roadsideDialog.cr-dialogue #roadsideActions{gap:30px}
+#roadsideDialog.cr-dialogue .cr-dialogue-panel{min-height:64px;padding:10px 16px;align-items:center}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait{position:relative;align-self:stretch;flex:0 0 clamp(90px,11.5vw,148px);height:auto;min-height:44px;margin:0;overflow:visible}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait img{position:absolute;top:auto;bottom:-10px;left:0;width:100%;height:clamp(108px,14vw,178px);object-fit:cover;object-position:center top;clip-path:inset(0 0 0 0)}
+#roadsideDialog.cr-dialogue .cr-dialogue-panel.previous{opacity:1}
+#roadsideDialog.cr-dialogue .cr-dialogue-words{margin:0 0 4px}
+#roadsideDialog.cr-dialogue .cr-dialogue-wallet{padding:4px 8px}
+#phoneOverlay{padding-top:48px}
+#phoneOverlay .cr-phone-panel{min-height:70px;padding:10px 14px;align-items:center}
+#phoneOverlay .cr-phone-device{flex-basis:clamp(90px,10vw,124px);align-self:end;margin-top:-48px;margin-bottom:-10px}
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue{padding-top:30px}
+ #roadsideDialog.cr-dialogue #roadsideActions{gap:20px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-panel{min-height:48px;padding:6px 8px;gap:8px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait{flex-basis:74px;min-height:36px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait img{height:95px;bottom:-6px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-panel.previous .cr-dialogue-portrait{flex-basis:64px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-panel.previous .cr-dialogue-portrait img{height:76px}
+ #phoneOverlay{padding-top:28px}
+ #phoneOverlay .cr-phone-panel{padding:6px 8px;min-height:48px}
+ #phoneOverlay .cr-phone-device{flex-basis:74px;margin-top:-28px;margin-bottom:-6px}
+}
+
+/* Decorative protruding portraits must never intercept actionable controls. */
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait,#roadsideDialog.cr-dialogue .cr-dialogue-portrait img{pointer-events:none}
+#roadsideDialog.cr-dialogue header{position:relative;z-index:3}
+#roadsideDialog.cr-dialogue #roadsideClose{position:relative;z-index:4}
+
+/* D.3.9: actual waist-up crop, not object-fit of the full-height sprite.
+   Keep the crop box anchored to panel bottom; no source pixel modifications. */
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait{align-self:stretch}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait img{width:100%;height:auto;max-height:none;object-fit:initial;top:0;bottom:auto}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait{overflow:visible}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop{position:absolute;bottom:-10px;left:0;width:100%;height:clamp(104px,12.9vw,165px);overflow:hidden;pointer-events:none}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop img{width:100%;height:auto;max-width:none;transform:none}
+#roadsideDialog.cr-dialogue #roadsideActions{gap:37px}
+#phoneOverlay .cr-phone-device{flex-basis:clamp(78px,7.62vw,100px);margin-top:0;position:relative;bottom:0;transform:translateY(-20px);margin-bottom:-30px}
+#inventoryDialog{width:min(55.66vw,760px)}
+@media(max-height:500px){
+ #roadsideDialog.cr-dialogue #roadsideActions{gap:10px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-panel{padding:5px 8px;min-height:44px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop{height:74px;bottom:-5px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-panel.previous .cr-portrait-crop{height:58px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-wallet{font-size:11px;padding:2px 6px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-response .cr-dialogue-words{margin-bottom:2px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait{flex-basis:68px}
+ #roadsideDialog.cr-dialogue{padding-top:20px}
+ #phoneOverlay .cr-phone-device{flex-basis:64px;transform:translateY(-12px);margin-bottom:-18px}
+ #inventoryDialog{width:min(90vw,540px)}
+}
