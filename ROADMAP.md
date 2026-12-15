@@ -1,5 +1,27 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## Актуальная контрольная точка — Shop & Inventory UI V1 (15.12.2026)
+
+Владелец утвердил визуальную концепцию магазина и инвентаря: карточки товаров, цену покупки/продажи, фактическое количество предметов, общие слоты и материалы оригинального HUD CRIME RUSH. Самостоятельная зелёная тема исключена. Принятие концепции не означает приёмку фактических скриншотов на всех устройствах.
+
+Кандидат [06d9a90](https://github.com/eznzz/crime-rush-engine/commit/06d9a9026946c3839271130e37fcd56bfec92623), [PR #363](https://github.com/eznzz/crime-rush-engine/pull/363): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49553827082), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49553827220), [Browser/Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49553827212) на момент фиксации ещё выполняется. Исправление standalone manifest 567 → 568 и проверка загрузки phone-states.webp внесены; окончательный результат нового CI ещё не подтверждён. 
+
+| Этап | Статус |
+|---|---|
+| D.1–D.2 — Dialogue, Economy, Inventory V1 | Функциональность реализована; предыдущие контрольные точки CI PASS, в составе открытого PR |
+| D.3.1–3 — HUD, панели NPC/игрока, анимация | Концепция утверждена, реализация внесена, итоговая визуальная проверка открыта |
+| D.3.4 — Shop UI V1 | Компоновка утверждена владельцем, реализована, новый полный CI ожидается |
+| D.3.5 — Inventory UI V1 | Компоновка утверждена владельцем, реализована с временными CSS-пиктограммами |
+| D.3.5a — Asset Production | Следующий пакет: канонические пиксельные спрайты аптечки, воды и еды |
+| D.3.5b — Asset Integration | После утверждения графики: нормализация масштаба/ракурса, прозрачность без внешних теней, регистрация LIBRARY, замена CSS-пиктограмм в магазине и инвентаре |
+| D.3.6–7 — Phone Runtime/Sprite/Preview | Телефонный дизайн принят, атлас подключён, браузерные проверки состояний на 8e6d6f4 PASS; автоматические события миссий ещё не реализованы |
+| D.3.8 — Integration CI | Проверка нового HEAD, самостоятельного LIBRARY, транзакций, телефонных состояний, компактной компоновки и скриншотов |
+| D.3.9 — Acceptance & merge | Фактическая визуальная и мобильная приёмка, полный CI точного SHA, merge и post-merge CI |
+
+Текущие цены и правила экономики сохраняются. Не изменять оригинальный HUD, физику, исходные спрайты, калибровки или VERSION. MAIN остаётся b938146; публичная публикация Stable — отдельная задача. Более ранние контрольные точки ниже являются историей, а не текущим статусом.
+
+---
+
 ## D.3.4–5 — HUD shop and inventory cards (15.12.2026)
 
 Phone atlas HEAD 8e6d6f4: Unit, Catalog and all browser shards PASS; release standalone assertion failed on manifest 568 vs old 567. Update exact expected count to 568 and check standalone atlas decoding 312 × 124. Shop buy/sell screens now present shared item cards with configured price and current owned quantity, inventory uses matching slots. CSS pictograms are temporary, not owner-approved item artwork; no new binary item assets or economic changes. Browser assertions and shop screenshot added. Full CI of this package and visual acceptance pending. PR #363, MAIN and VERSION unchanged.
