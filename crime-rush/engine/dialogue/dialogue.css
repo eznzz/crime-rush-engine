@@ -82,3 +82,28 @@
 #inventoryBody li{display:grid;justify-items:center;gap:5px;min-width:0}
 #inventoryBody>p{color:#f4c37d;font-variant-numeric:tabular-nums}
 @media(max-height:460px){.cr-shop-catalog{gap:4px}#roadsideDialog.cr-dialogue .cr-shop-item{padding:4px 2px}.cr-item-icon{scale:.8;margin-block:0}}
+
+/* D.3.9 reference alignment: portrait crop is independent of panel height.
+   Retain original LIBRARY pixels and the native HUD material. */
+#roadsideDialog.cr-dialogue #roadsideActions{gap:30px}
+#roadsideDialog.cr-dialogue .cr-dialogue-panel{min-height:64px;padding:10px 16px;align-items:center}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait{position:relative;align-self:stretch;flex:0 0 clamp(90px,11.5vw,148px);height:auto;min-height:44px;margin:0;overflow:visible}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait img{position:absolute;top:auto;bottom:-10px;left:0;width:100%;height:clamp(108px,14vw,178px);object-fit:cover;object-position:center top;clip-path:inset(0 0 0 0)}
+#roadsideDialog.cr-dialogue .cr-dialogue-panel.previous{opacity:1}
+#roadsideDialog.cr-dialogue .cr-dialogue-words{margin:0 0 4px}
+#roadsideDialog.cr-dialogue .cr-dialogue-wallet{padding:4px 8px}
+#phoneOverlay{padding-top:48px}
+#phoneOverlay .cr-phone-panel{min-height:70px;padding:10px 14px;align-items:center}
+#phoneOverlay .cr-phone-device{flex-basis:clamp(90px,10vw,124px);align-self:end;margin-top:-48px;margin-bottom:-10px}
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue{padding-top:30px}
+ #roadsideDialog.cr-dialogue #roadsideActions{gap:20px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-panel{min-height:48px;padding:6px 8px;gap:8px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait{flex-basis:74px;min-height:36px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait img{height:95px;bottom:-6px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-panel.previous .cr-dialogue-portrait{flex-basis:64px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-panel.previous .cr-dialogue-portrait img{height:76px}
+ #phoneOverlay{padding-top:28px}
+ #phoneOverlay .cr-phone-panel{padding:6px 8px;min-height:48px}
+ #phoneOverlay .cr-phone-device{flex-basis:74px;margin-top:-28px;margin-bottom:-6px}
+}

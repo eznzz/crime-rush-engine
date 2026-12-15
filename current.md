@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## D.3.9 — Фактическая визуальная проверка (15.12.2026)
+
+HEAD [996cdcc](https://github.com/eznzz/crime-rush-engine/commit/996cdcc781afac11fb04df0a450e6bfffe2d1d4f): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49558622748), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49558622559), [Browser/Release 10/10 PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49558622703). Из [browser-labs](https://github.com/eznzz/crime-rush-engine/actions/runs/49558622703/artifacts/16888605664) получены и просмотрены 9 фактических PNG: desktop welcome/refuel/shop/inventory, compact welcome/purchase, phone incoming/call/SMS. Рабочие спрайты и HUD-палитра подтверждены визуально. Выявлены отклонения от референса: маленькие портреты и телефон, чрезмерная высота панелей, высокая доля перекрытия сцены в compact. Кандидат исправления: независимое от высоты панели кадрирование портретов, увеличение телефона, сокращение отступов, отображение баланса только в контекстах обслуживания/торговли. Исходные ресурсы, HUD, экономика и физика неизменны. Новый CI, повторный просмотр скриншотов и приёмка владельца ещё открыты. MAIN/VERSION не изменены, PR #363 не объединён.
+
+---
+
 ## D.3.5a/b — Inventory Asset Set V1 (15.12.2026)
 
 Владелец утвердил полный набор: аптечка, вода, хот-дог. Предыдущий HEAD [2be6098](https://github.com/eznzz/crime-rush-engine/commit/2be6098ab695cab5d12dc1f090a1b4922c8c0f65) — [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49554658765), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49554658504), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49554658487).
