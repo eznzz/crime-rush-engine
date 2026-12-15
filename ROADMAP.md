@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## D.4 RC — исправление focus lifecycle инвентаря (15.12.2026)
+
+HEAD 2887524: Unit/Catalog PASS, Browser/Release FAIL в [dialogue-roadside-browser](https://github.com/eznzz/crime-rush-engine/actions/runs/49600781434/job/152743723941): отсутствует Inventory в geometry.targets. Исходный inventory blur handler закрывал окно при переходе к родительской панели измерения. Внесён ограниченный флаг только для явно открытого Dialogue Lab inventory в roadside lab; очистка ввода, закрытие при скрытии документа, обычный inventory blur и production сохранены. Флаг снимается при закрытии окна и сбое открытия. Добавлена проверка сохранения open при измерении и восстановления штатного blur после закрытия; исходная проверка geometry.targets сохранена. Новый CI и визуальная приёмка открыты. MAIN/VERSION не изменены.
+
+---
+
 ## D.4 Precision Calibration — текст, кнопки, инвентарь и доказательства (15.12.2026)
 
 HEAD a26cf88: Unit/Catalog/Labs/Release PASS; полный Browser CI ещё выполняется (49597130594). Добавлены рабочие координаты текста NPC/player, группы ответов и инвентаря, ширина и интервал кнопок с сохранением минимальной сенсорной цели. Отчёт включает текст, группу ответов, инвентарь. В browser suite добавлены полные PNG iframe с HUD и окнами и JSON замеров welcome/inventory. Ручной экспорт полного PNG из интерфейса не реализован: кнопка инструкции явно отличает canvas PNG от браузерного скриншота. Координатная калибровка остаётся экспериментальной, при компактном размере потоковая компоновка, соответствие эталону не утверждено. Новый CI нужен. MAIN/VERSION и production runtime не изменены.
