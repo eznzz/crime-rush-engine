@@ -30,3 +30,23 @@
 .cr-dialogue-body input[type=range]{min-height:44px;touch-action:pan-y}.cr-dialogue-body output{display:block;color:#b0cd8c;margin:4px 0 8px}
 @media(max-height:460px){#roadsideDialog.cr-dialogue{max-height:calc(100dvh - 16px);width:min(92vw,680px);padding:4px;font-size:13px}#roadsideDialog.cr-dialogue #roadsideActions{gap:6px}.cr-dialogue-panel.previous{padding:5px 8px}.cr-dialogue-panel.previous .cr-dialogue-portrait{height:38px;flex-basis:38px}.cr-dialogue-panel.previous .cr-dialogue-words{min-height:0;margin:0}.cr-dialogue-wallet{padding:4px 8px}.cr-dialogue-panel{gap:8px}.cr-dialogue-words{min-height:0}.cr-dialogue-actions{gap:4px}}
 #inventoryDialog{box-sizing:border-box;max-width:calc(100vw - 16px);overscroll-behavior:contain}
+
+/* Owner-approved canonical panels; original portrait sprites remain untouched. */
+:root{--cr-panel-ink:#d4c6a7;--cr-panel-border:#817862;--cr-panel-surface:repeating-linear-gradient(135deg,#13160f 0 5px,#181c14 5px 8px);--cr-panel-action:#39432f;--cr-panel-green:#b0cd8c}
+#roadsideDialog.cr-dialogue{width:min(56vw,860px);padding:36px 8px 8px}
+#roadsideDialog.cr-dialogue #roadsideActions{gap:36px}
+.cr-dialogue-panel,#inventoryDialog{background:var(--cr-panel-surface);border:2px solid var(--cr-panel-border);color:var(--cr-panel-ink);box-shadow:inset 0 0 0 2px #0b100b}
+.cr-dialogue-panel{position:relative;align-items:end;min-height:76px;padding:12px 16px;gap:16px}
+.cr-dialogue-panel .cr-dialogue-portrait{align-self:end;flex:0 0 clamp(74px,11vw,132px);height:clamp(90px,13vw,150px);margin-top:-42px;margin-bottom:-12px;overflow:hidden}
+.cr-dialogue-panel .cr-dialogue-portrait img{width:100%;height:auto;top:0;image-rendering:pixelated}
+.cr-dialogue-speaker{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cr-dialogue-words{min-height:0;margin:0 0 6px}
+.cr-dialogue-panel.cr-dialogue-raised{animation:cr-dialogue-rise 240ms steps(8,end) both}
+.cr-dialogue-response{animation:cr-dialogue-response 240ms 120ms steps(8,end) both}
+@keyframes cr-dialogue-rise{from{transform:translateY(42px)}to{transform:translateY(0)}}
+@keyframes cr-dialogue-response{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#roadsideDialog.cr-dialogue button,#inventoryDialog button,#inventoryMenu{background:var(--cr-panel-action);color:var(--cr-panel-green)}
+.cr-dialogue-wallet{border-color:var(--cr-panel-border);background:var(--cr-panel-surface)}
+#inventoryBody ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;padding:0;list-style:none}#inventoryBody li{border:1px solid #59664c;background:#11160f;padding:12px}
+@media(max-width:800px),(max-height:500px){#roadsideDialog.cr-dialogue{width:92vw;padding:24px 6px 6px}#roadsideDialog.cr-dialogue #roadsideActions{gap:20px}.cr-dialogue-panel{padding:8px;gap:8px;min-height:50px}.cr-dialogue-panel .cr-dialogue-portrait{flex-basis:65px;height:78px;margin-top:-20px;margin-bottom:-8px}}
+@media(prefers-reduced-motion:reduce){.cr-dialogue-panel.cr-dialogue-raised,.cr-dialogue-response{animation:none}}
