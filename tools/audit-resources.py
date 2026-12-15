@@ -90,7 +90,7 @@ def review_precomposed_assets(rows, sources):
             "path": row["path"], "bytes": row["bytes"], "sha256": row["sha256"],
             "published_in_library": row["manifest"], "exact_references": hits,
             "status": row["status"],
-            "decision": "retain-pending-dependency-review",
+            "decision": "retain-explicit-consumer" if any(hit["kind"] not in {"documentation"} for hit in hits) else "review-library-only" if row["manifest"] else "retain-pending-dependency-review",
         })
     directory_markers = []
     for source, kind, content in sources:
