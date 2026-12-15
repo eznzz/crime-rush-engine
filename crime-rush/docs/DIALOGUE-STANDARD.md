@@ -1,5 +1,12 @@
 # Dialogue & Context Interaction Standard V1
 
+
+## D.1b / Economy & Inventory V1 — 15.12.2026
+
+Owner approved minimal functional services and requested inventory purchases plus future dialogue barter/resale. Candidate opt-in `dialogue=1`: wallet 5000 ₽; fuel 30 ₽/%; repair 50 ₽/% (existing 0.5 condition step = 10% = 500 ₽); medkit 500, water 100, food 200. Prices provisional. Shop purchases add real item counts; current dialogue displays wallet, inventory and quote. Pure economy API `buy`, `exchange({give,receive,money})`, `sell` supports atomic item exchange, removal/addition and resale; no negative stock/balance, max 99 per ID. Dialogue UI for barter/resale and final pricing remain future work. No consumption, persistence, income or new gameplay survival effects. Existing run reset clears test wallet/inventory; no reset on dialogue close. Ordinary menu unchanged until acceptance. Full CI and live browser tests required; no VERSION change.
+
+---
+
 Status: D.1 foundation candidate, 15.12.2026. Owner requested implementation after approval of ENGINE 2.0.0 / LIBRARY 1.0.0. Existing release versions and accepted runtime remain unchanged; public Stable publication is a separate outstanding gate.
 
 ## Responsibility boundaries
