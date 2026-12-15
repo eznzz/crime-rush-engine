@@ -216,3 +216,6 @@ assert.doesNotMatch(read('crime-rush/modules/garage/index.html'),/\b(?:nativeGar
 
 // L.5: precomposed vehicles must not re-enter sprite runtime discovery.
 assert.deepEqual(Object.keys(ctx.SPRITE_CATALOG.vehicles),[]);
+
+// L.5: default animation configuration uses native vehicles, never a precomposed sprite.
+{const config=vm.createContext({});config.window=config;vm.runInContext(read('crime-rush/modules/animations/config.js'),config);const registry=require('../../crime-rush-library/vehicles/catalog.js').unified;for(const stage of Object.values(config.CrimeRushAnimations)){assert.ok(registry.resolve(stage.nativeVehicle)?.capabilities.mission);assert.equal(stage.vehicle,undefined);}}
