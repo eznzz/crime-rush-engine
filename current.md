@@ -1,5 +1,12 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+
+## D.1b / Economy & Inventory V1 — 15.12.2026
+
+Owner approved minimal functional services and requested inventory purchases plus future dialogue barter/resale. Candidate opt-in `dialogue=1`: wallet 5000 ₽; fuel 30 ₽/%; repair 50 ₽/% (existing 0.5 condition step = 10% = 500 ₽); medkit 500, water 100, food 200. Prices provisional. Shop purchases add real item counts; current dialogue displays wallet, inventory and quote. Pure economy API `buy`, `exchange({give,receive,money})`, `sell` supports atomic item exchange, removal/addition and resale; no negative stock/balance, max 99 per ID. Dialogue UI for barter/resale and final pricing remain future work. No consumption, persistence, income or new gameplay survival effects. Existing run reset clears test wallet/inventory; no reset on dialogue close. Ordinary menu unchanged until acceptance. Full CI and live browser tests required; no VERSION change.
+
+---
+
 ## Dialogue V1 — новый этап разработки (15.12.2026)
 
 Владелец утвердил внедрение самостоятельной системы диалогов и контекстных действий. [Dialogue Standard V1](crime-rush/docs/DIALOGUE-STANDARD.md). D.1a — foundation candidate: чистая модель, сценарий Fuelman, unit-тесты переходов, отмены, доступности, подтверждения и изоляции сессий. D.1b — портреты из текущих спрайтов, DOM/CSS, текстовая анимация, адаптер существующих операций АЗС, native Drive и Roadside LAB. D.2 — Scene Lab preview, интеграционные браузерные тесты всех пяти конфигураций, мобильная и визуальная приёмка. Интеграция в игровой runtime пока не выполнена. Не менять экономику, физику, исходные ресурсы и VERSION. Релизная база 4654b51 (ENGINE 2.0.0 / LIBRARY 1.0.0) остаётся отдельно проверенной; публичные Stable releases и Pages пока не подтверждены. Новый PR требует собственного полного CI.
