@@ -1,5 +1,11 @@
 # Dialogue & Context Interaction Standard V1
 
+## D.3 — Owner-approved HUD visual language (15.12.2026)
+
+Owner approved sequential NPC/player panels, protruding original portraits, consistent shop/inventory and separate call/SMS formats; explicitly rejected the independent green style. Canonical materials come from existing drive HUD: original LIBRARY support/dash-leather.svg, dash-cluster dark vinyl gradients and #67635a bezel, dash-switches recessed neutral controls, BeetlePixel and #c6bba1 instrument labels. Amber #f4c37d for numerical readouts; green only for existing LCD semantics, not general panel or button styling. Preserve accepted HUD itself. Phone runtime and dedicated store presentation remain pending. D.3 visual and full CI acceptance open.
+
+---
+
 ## Dialogue / Economy / Inventory V1 — D.2 acceptance checkpoint (15.12.2026)
 
 PR [#363](https://github.com/eznzz/crime-rush-engine/pull/363), verified functional HEAD [803e263](https://github.com/eznzz/crime-rush-engine/commit/803e26375d6152a85743153eab3ae6c5fdeeeb76). [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49539196603) · [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49539196325) · [Browser/Release PASS, 10/10](https://github.com/eznzz/crime-rush-engine/actions/runs/49539196308). The dedicated dialogue-roadside-browser suite passed in 34 seconds: all five roadside contexts, NPC portrait loading, cancellation, paid refuel and repair, purchase, trade, resale, inventory modal and run reset. Expected final balance 3540 ₽, one medkit and one water, verified by browser assertions. Diagnostic paused Lab inventory access fixed; normal driving guard retained.
