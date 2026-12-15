@@ -39,5 +39,19 @@ await btn('Магазин').click();await btn('Вода').click();await amount(1
 assert.deepEqual(await state(),{balance:3540,inventory:{medkit:1,water:1}});
 fs.writeFileSync('artifacts/dialogue/compact-layout.json',JSON.stringify(geometry,null,2));
 await page.setViewportSize({width:1440,height:900});
-await page.click('#respawn');assert.deepEqual(await state(),{balance:5000,inventory:{}});assert.deepEqual(errors,[]);console.log('Dialogue roadside: five contexts, paid services, shop/trade/resale, cancellation, inventory, reset OK');
+// Exercise actual non-modal phone controls in the Roadside Lab.
+const phone=f.locator('#phoneOverlay');
+await page.click('#phoneCall');await phone.waitFor({state:'visible'});
+assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);
+await phone.getByRole('button',{name:'Принять',exact:true}).click();
+assert.match(await phone.innerText(),/Есть разговор/);
+await page.locator('#scene').screenshot({path:'artifacts/dialogue/phone-call.png'});
+await phone.getByRole('button',{name:'Согласиться',exact:true}).click();await phone.waitFor({state:'hidden'});
+await page.click('#phoneSms');await phone.waitFor({state:'visible'});
+await page.locator('#scene').screenshot({path:'artifacts/dialogue/phone-sms.png'});
+assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);
+await phone.getByRole('button',{name:'Закрыть',exact:true}).click();await phone.waitFor({state:'hidden'});
+await page.click('#phoneCall');await phone.getByRole('button',{name:'Отклонить',exact:true}).click();await phone.waitFor({state:'hidden'});
+await page.click('#phoneSms');await phone.waitFor({state:'visible'});
+await page.click('#respawn');await phone.waitFor({state:'hidden'});assert.deepEqual(await state(),{balance:5000,inventory:{}});assert.deepEqual(errors,[]);console.log('Dialogue roadside: five contexts, paid services, shop/trade/resale, cancellation, inventory, reset OK');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
