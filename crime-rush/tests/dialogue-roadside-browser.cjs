@@ -83,6 +83,8 @@ async function captureReference(name,applied){
 await page.locator('#dlWelcome').click();await btn('Заправиться').waitFor();
 await captureReference('welcome-runtime',false);
 await page.locator('#dlApply').check();
+assert.equal(await page.locator('#dlFields input[type=range]').count(),111);
+await page.locator('#dl-range-npcArtX').evaluate(e=>{e.value='12';e.dispatchEvent(new Event('input',{bubbles:true}));});assert.equal(await page.locator('#dl-npcArtX').inputValue(),'12');assert.match(await f.locator('#crDialogueLabOverrides').innerText(),/left:calc\(0% \+ 12px\)/);await page.locator('#dl-npcArtX').fill('0');await page.locator('#dl-npcArtX').dispatchEvent('change');assert.equal(await page.locator('#dl-range-npcArtX').inputValue(),'0');await page.locator('#dlReset').click();
 await captureReference('welcome-calibrated',true);
 await page.locator('#dlClose').click();await dialog.waitFor({state:'hidden'});
 await page.locator('#dlInventory').click();await f.locator('#inventoryDialog').waitFor({state:'visible'});
