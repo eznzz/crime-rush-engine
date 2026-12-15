@@ -354,6 +354,29 @@ def main():
     report=build()
     report["retired_runtime_aliases"] = [{"path": rel(p), "alias": alias} for base in (ROOT/"crime-rush", LIB) for p in files(base) if p.suffix in {".js", ".html"} and "tests" not in p.relative_to(base).parts for alias in sorted(set(re.findall(r"\b(?:CrimeRushT1R13Drive|CrimeRushR13Workspace|T1Zip)\b", p.read_text(encoding="utf-8", errors="replace"))))]
     report["retired_project_paths"] = [name for name in ("stance-rush", "final-games") if (ROOT/name).exists()]
+    # Historical precomposed artwork may be relocated outside distributable roots,
+    # but only at its exact original relative path and with byte-identical Git blobs.
+    # Never treat arbitrary files in an archive directory as replacements.
+    legacy_archive = ROOT / "archive/legacy-vehicle-sprites"
+    archive_errors = []
+    archived_visuals = []
+    for p in files(legacy_archive):
+        key = p.relative_to(legacy_archive).as_posix()
+        original = "crime-rush-library/" + key
+        if p.suffix.lower() not in VISUAL or not key.startswith(("assets/sprites/vehicles/", "assets/sprites/traffic/")):
+            archive_errors.append({"path": rel(p), "reason": "unexpected historical archive path"})
+            continue
+        try:
+            original_blob = subprocess.check_output(["git", "rev-parse", "ee6312dd7b6f7749f3fcf5032b7fbaabba52686d:" + original], cwd=ROOT, stderr=subprocess.DEVNULL).decode().strip()
+            actual_blob = hashlib.sha1(b"blob " + str(p.stat().st_size).encode() + b"\0" + p.read_bytes()).hexdigest()
+            if actual_blob != original_blob or (ROOT / original).exists():
+                archive_errors.append({"path": rel(p), "reason": "historical blob mismatch or active duplicate"})
+            else:
+                archived_visuals.append({"original": original, "archive": rel(p), "blob": actual_blob})
+        except subprocess.CalledProcessError:
+            archive_errors.append({"path": rel(p), "reason": "no original blob at pinned migration checkpoint"})
+    report["historical_precomposed_archive"] = archived_visuals
+    report["archive_errors"].extend(archive_errors)
     if args.baseline:
         # Protect original visual bytes even when canonical storage paths change.
         # Git blob hashes include the original byte content, not the filename.
@@ -380,6 +403,9 @@ def main():
         by_blob = collections.defaultdict(list)
         for name, oid in current_visuals.items():
             by_blob[oid].append(name)
+        for row in archived_visuals:
+            if baseline_visuals.get(row["original"]) == row["blob"]:
+                by_blob[row["blob"]].append(row["archive"])
         # Owner-approved exact replacements, not a general exemption for modified artwork.
         approved_replacements = {
             "crime-rush-library/vehicles/t3/t3-solyanka/sprites/body-rear-00.webp": (
