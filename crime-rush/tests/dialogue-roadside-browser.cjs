@@ -1,4 +1,5 @@
-const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
+fs.mkdirSync('artifacts/dialogue',{recursive:true});
 (async()=>{const browser=await chromium.launch({headless:true});try{
 const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'}),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
@@ -21,10 +22,22 @@ for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-bi
 }
 await at('fuel-service-big');assert.deepEqual(await state(),{balance:5000,inventory:{}});
 await f.evaluate(()=>{CrimeRushFuel.reset();CrimeRushFuel.tick(100,0);CrimeRushVehicleCondition.set(3);});
-await open();await btn('Заправиться').click();await amount(2);await btn('Отмена').click();await btn('Заправиться').waitFor();assert.equal((await state()).balance,5000);
+await open();await btn('Заправиться').waitFor();await page.locator('#scene').screenshot({path:'artifacts/dialogue/desktop-welcome.png'});await btn('Заправиться').click();await amount(2);await page.locator('#scene').screenshot({path:'artifacts/dialogue/desktop-refuel.png'});await btn('Отмена').click();await btn('Заправиться').waitFor();assert.equal((await state()).balance,5000);
 await btn('Заправиться').click();await amount(2);await btn('Подтвердить').click();await btn('Сервис').waitFor();assert.equal((await state()).balance,4940);
 await btn('Сервис').click();await amount(10);await btn('Подтвердить').click();await btn('Магазин').waitFor();assert.equal((await state()).balance,4440);assert.equal(await f.evaluate(()=>CrimeRushVehicleCondition.get()),3.5);
 await btn('Магазин').click();await btn('Аптечка').click();await amount(2);await btn('Подтвердить').click();await btn('Обмен').click();await amount(1);await btn('Подтвердить').click();await btn('Продать').click();await btn('Вода').click();await amount(2);await btn('Подтвердить').click();await btn('Назад').click();assert.deepEqual(await state(),{balance:3540,inventory:{medkit:1,water:1}});
-await close();assert.equal(await f.evaluate(()=>CrimeRushRoadLab.moving()),false,'Diagnostic stop intentionally freezes the lab clock');assert.equal(await f.evaluate(()=>CrimeRushDrivingLab.roadsidePose().speed),0);await f.locator('#inventoryMenu').waitFor({state:'visible'});await f.locator('#inventoryMenu').click();await f.locator('#inventoryDialog').waitFor({state:'visible'});assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),true);assert.match(await f.locator('#inventoryBody').innerText(),/3540/);await f.locator('#inventoryClose').click();assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);
+await close();assert.equal(await f.evaluate(()=>CrimeRushRoadLab.moving()),false,'Diagnostic stop intentionally freezes the lab clock');assert.equal(await f.evaluate(()=>CrimeRushDrivingLab.roadsidePose().speed),0);await f.locator('#inventoryMenu').waitFor({state:'visible'});await f.locator('#inventoryMenu').click();await f.locator('#inventoryDialog').waitFor({state:'visible'});assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),true);assert.match(await f.locator('#inventoryBody').innerText(),/3540/);await page.locator('#scene').screenshot({path:'artifacts/dialogue/desktop-inventory.png'});await f.locator('#inventoryClose').click();assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);
+// Resize the same native scene to small landscape viewport and verify reachable touch targets.
+await page.setViewportSize({width:844,height:390});
+await page.locator('#scene').evaluate(e=>e.scrollIntoView({block:'center'}));
+await open();await btn('Магазин').waitFor();
+const geometry=await dialog.evaluate(e=>{const r=e.getBoundingClientRect();return {width:innerWidth,height:innerHeight,left:r.left,right:r.right,top:r.top,bottom:r.bottom,overflow:e.scrollWidth-e.clientWidth,targets:[...e.querySelectorAll('button:not([disabled])')].map(b=>({label:b.textContent,height:b.getBoundingClientRect().height,width:b.getBoundingClientRect().width}))};});
+assert.ok(geometry.left>=-1&&geometry.right<=geometry.width+1&&geometry.top>=-1&&geometry.bottom<=geometry.height+1&&geometry.overflow<=2,JSON.stringify(geometry));
+assert.ok(geometry.targets.every(t=>t.height>=43&&t.width>=43),JSON.stringify(geometry));
+await page.locator('#scene').screenshot({path:'artifacts/dialogue/compact-welcome.png'});
+await btn('Магазин').click();await btn('Вода').click();await amount(1);await page.locator('#scene').screenshot({path:'artifacts/dialogue/compact-purchase.png'});await btn('Отмена').click();await btn('Вода').waitFor();await close();
+assert.deepEqual(await state(),{balance:3540,inventory:{medkit:1,water:1}});
+fs.writeFileSync('artifacts/dialogue/compact-layout.json',JSON.stringify(geometry,null,2));
+await page.setViewportSize({width:1440,height:900});
 await page.click('#respawn');assert.deepEqual(await state(),{balance:5000,inventory:{}});assert.deepEqual(errors,[]);console.log('Dialogue roadside: five contexts, paid services, shop/trade/resale, cancellation, inventory, reset OK');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
