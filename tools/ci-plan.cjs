@@ -32,7 +32,8 @@ const groups=Object.freeze({
   ],
   "performance": [
     "lighting-performance-browser",
-    "suspension-performance-browser"
+    "suspension-performance-browser",
+    "wheel-performance-browser"
   ]
 });
 const all=Object.keys(groups);
