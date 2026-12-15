@@ -16,8 +16,8 @@ const L=lab?E.roadsideSelectedLayout():E.roadsideLayoutAt(world);if(!L)return nu
 const pose=window.CrimeRushDrivingLab.roadsidePose?.()??null;const state=pose??{world,offset:lane-g.outer,speed:CrimeRushSpeed.toDisplaySpeed(driveVelocity),halfLength:S.rules.vehicleHalfLength,halfWidth:S.rules.vehicleHalfWidth};const context=S.context(L,state);return {L,...state,context};}
 const valid=v=>!!v?.context.firstButton&&(lab||(!gameOver&&!paused))&&!window.CrimeRushOrientation?.blocked()&&!document.getElementById('settingsDialog')?.open&&!main?.inert;
 function limit(){const v=sample();return v?S.serviceSpeedLimit(v.L,v.world,v.offset):Infinity;}
-function update(){if(lastDistance!==null&&distance<lastDistance-1000)reset();lastDistance=distance;const v=sample(),ok=valid(v);if(dialog.open&&!ok)dialog.close();showPrompt(ok&&!dialog.open&&!inventoryDialog?.open);updateInventory();}
-function reset(){lastDistance=null;clearTimeout(hideTimer);shown=false;button.classList.remove('roadside-active','roadside-hiding');button.hidden=true;button.disabled=true;button.setAttribute('aria-hidden','true');if(dialog.open)dialog.close();if(inventoryDialog?.open)inventoryDialog.close();}
+function update(){if(lastDistance!==null&&distance<lastDistance-1000)reset();lastDistance=distance;const v=sample(),ok=valid(v);if(dialog.open&&!ok)dialog.close();showPrompt(ok&&!dialog.open&&!inventoryDialog?.open);updateInventory();window.CrimeRushPhoneLive?.update();}
+function reset(){lastDistance=null;clearTimeout(hideTimer);shown=false;button.classList.remove('roadside-active','roadside-hiding');button.hidden=true;button.disabled=true;button.setAttribute('aria-hidden','true');if(dialog.open)dialog.close();if(inventoryDialog?.open)inventoryDialog.close();window.CrimeRushPhoneLive?.close('reset');}
 const labels={menu:'МЕНЮ ВЗАИМОДЕЙСТВИЯ',shop:'МАГАЗИН',catalog:'КАТАЛОГ ТОВАРОВ',refuel:'ЗАПРАВКА',repair:'АВТОСЕРВИС'};
 function addButton(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;actions.append(b);return b;}
 function amountInfo(id){return id==='refuel'?{missing:Math.max(0,CrimeRushFuelConfig.capacity-CrimeRushFuel.get()),step:.01,unit:1}:{missing:Math.max(0,CrimeRushVehicleCondition.max-CrimeRushVehicleCondition.get()),step:CrimeRushDamageConfig.step,unit:100/CrimeRushVehicleCondition.max};}
@@ -54,5 +54,13 @@ function openDialogue(){
 }
 button.onclick=e=>{e.stopPropagation();if(dialog.open||inventoryDialog?.open||!valid(sample()))return;clearDriveInput();status.textContent='';dialog.showModal();if(!dialogueEnabled)render();else if(!openDialogue()){dialog.close();console.error('Dialogue runtime unavailable');}update();};
 document.getElementById('roadsideClose').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialogueView?.dispose();dialogueSession?.close();dialogueView=null;dialogueSession=null;dialog.classList.remove('cr-dialogue');clearDriveInput();button.blur();update();});window.addEventListener('blur',()=>{clearDriveInput();if(dialog.open&&!lab)dialog.close();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog.open)dialog.close();});
+const phoneContainer=document.getElementById('phoneOverlay');
+if(dialogueEnabled&&phoneContainer&&window.CrimeRushPhone){
+ document.body.append(phoneContainer);
+ const phone=window.CrimeRushPhone.mount(phoneContainer,{canShow:()=>!document.hidden&&!gameOver&&!main?.inert&&!window.CrimeRushOrientation?.blocked()&&!dialog.open&&!inventoryDialog?.open&&!document.getElementById('settingsDialog')?.open&&!!window.CrimeRushDrivingLab?.active()&&(lab||testDrive||!!window.CrimeRushMissionBridge?.nativeVehicle()),onResult:result=>window.dispatchEvent(new CustomEvent('crime-rush-phone-result',{detail:result}))});
+ window.CrimeRushPhoneLive=phone;
+ document.addEventListener('visibilitychange',()=>phone.update());
+ window.addEventListener('pagehide',()=>phone.close('reset'));
+}
 window.CrimeRushRoadsideLive=Object.freeze({limit,update,reset,resetEconomy:()=>economy?.reset(),economySnapshot:()=>economy?.snapshot(),blocksInput:()=>dialog.open||!!inventoryDialog?.open,snapshot:()=>{const v=sample();return v?{id:v.L.site.id,world:v.world,offset:v.offset,speed:v.speed,configuration:v.L.configuration,halfWidth:v.halfWidth,halfLength:v.halfLength,overlap:Math.max(0,...v.L.zones.map(z=>S.overlapRatio(z,v))),clear:S.clear(v.L,v.world,v.offset,v.halfLength,v.halfWidth),context:v.context,screen:dialog.open?screen:null}:null;}});
 })();
