@@ -81,7 +81,7 @@ jobs:
         run: node -e "const r=require('./artifacts/native-mission-performance.json');if(r.measurements.length!==10||r.matchedRender.blocks.length!==12)process.exit(1)"
       - name: Require performance reports in full runs
         if: matrix.group == 'performance'
-        run: test -s artifacts/lighting-performance.json && test -s artifacts/suspension-performance.json
+        run: test -s artifacts/lighting-performance.json && test -s artifacts/suspension-performance.json && test -s artifacts/wheel-performance.json
   release:
     needs: plan
     if: needs.plan.outputs.mode == 'full'
