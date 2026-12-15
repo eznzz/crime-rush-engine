@@ -71,3 +71,19 @@
 .cr-phone-device[data-state="active"]{background-position:100% 0%}
 .cr-phone-heading{font-size:.8em;color:#f4c37d}.cr-phone-name{margin:4px 0;color:var(--cr-panel-ink)}
 @media(max-width:800px),(max-height:500px){#phoneOverlay{width:90vw;top:10%;max-height:65dvh;padding-top:18px}.cr-phone-device{flex-basis:60px;margin-top:-12px;margin-bottom:-8px}}
+
+/* Shared shop/inventory slots. Procedural placeholder pictograms, not final item art. */
+.cr-shop-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+#roadsideDialog.cr-dialogue .cr-shop-item{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;text-transform:none;padding:8px 4px;background:#151816;box-shadow:inset 0 2px #101310}
+.cr-item-name{font:inherit;text-align:center;overflow-wrap:anywhere}.cr-shop-price,.cr-item-count{color:#f4c37d;font-size:.8em;font-variant-numeric:tabular-nums}
+.cr-item-icon{display:block;position:relative;width:32px;height:32px;flex:none;margin:3px auto;image-rendering:pixelated}
+.cr-item-icon[data-item="medkit"]{width:32px;height:25px;margin-top:10px;background:#c6bba1;border:3px solid #67635a;box-shadow:inset 0 -3px #89847a}
+.cr-item-icon[data-item="medkit"]::before,.cr-item-icon[data-item="medkit"]::after{content:"";position:absolute;background:#9e5144;left:50%;top:50%;transform:translate(-50%,-50%)}
+.cr-item-icon[data-item="medkit"]::before{width:15px;height:5px}.cr-item-icon[data-item="medkit"]::after{width:5px;height:15px}
+.cr-item-icon[data-item="water"]{width:16px;height:27px;margin-top:8px;background:linear-gradient(90deg,#576e7b 0 25%,#a5bbc0 25% 65%,#718994 65%);border:2px solid #555348}
+.cr-item-icon[data-item="water"]::before{content:"";position:absolute;left:3px;right:3px;top:-6px;height:5px;background:#77746a;border:1px solid #555348}
+.cr-item-icon[data-item="food"]{width:26px;height:29px;background:linear-gradient(#89847a 0 18%,#9b7650 18% 76%,#89847a 76%);border:2px solid #555348}
+.cr-item-icon[data-item="food"]::after{content:"";position:absolute;inset:9px 4px;background:#c6bba1;border:1px solid #67635a}
+#inventoryBody li{display:grid;justify-items:center;gap:5px;min-width:0}
+#inventoryBody>p{color:#f4c37d;font-variant-numeric:tabular-nums}
+@media(max-height:460px){.cr-shop-catalog{gap:4px}#roadsideDialog.cr-dialogue .cr-shop-item{padding:4px 2px}.cr-item-icon{scale:.8;margin-block:0}}

@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## D.3.4–5 — HUD shop and inventory cards (15.12.2026)
+
+Phone atlas HEAD 8e6d6f4: Unit, Catalog and all browser shards PASS; release standalone assertion failed on manifest 568 vs old 567. Update exact expected count to 568 and check standalone atlas decoding 312 × 124. Shop buy/sell screens now present shared item cards with configured price and current owned quantity, inventory uses matching slots. CSS pictograms are temporary, not owner-approved item artwork; no new binary item assets or economic changes. Browser assertions and shop screenshot added. Full CI of this package and visual acceptance pending. PR #363, MAIN and VERSION unchanged.
+
+---
+
 ## D.3.6 — Канонический Phone Sprite V1 (15.12.2026)
 
 Владелец утвердил дизайн телефона. Предыдущая контрольная точка [518f64d](https://github.com/eznzz/crime-rush-engine/commit/518f64ddb427cca30a14b0bc36ea2d8be39ebeef): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748333), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748132), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49546748116). PR #363.
