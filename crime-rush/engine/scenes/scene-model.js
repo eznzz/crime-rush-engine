@@ -7,8 +7,18 @@ const unified=old.unified,models=[...unified.nativeModels,...unified.calibration
 const registry=Object.freeze({get,has:id=>!!get(id),list:()=>[...models],bodyPath(id,v){const d=get(id);if(!d||!d.views.includes(v))throw Error('Unknown native view: '+id+'/'+v);return d.bodyPaths[v];}});
 const nativeId=old.defaultId,nativeViews=old.views;
 const legacySprite=id=>typeof id==='string'&&id.startsWith('legacy:')?id.slice(7):id;
-const isNative=a=>a?.kind==='vehicles'&&registry.has(a.sprite)&&!['side','front','rear','front-quarter'].includes(a.view);
-const actorVehicleId=a=>isNative(a)?unified.canonicalId(a.sprite):'legacy:'+legacySprite(a.sprite);
+// Historical scene IDs are import aliases, never replacement vehicles.
+const historicalViews=Object.freeze({side:'side-90',front:'front-00',rear:'rear-00','front-quarter':'front-turn-01'});
+function migrateVehicleActor(a){
+ if(a.kind!=='vehicles')return a;
+ const raw=legacySprite(a.sprite),id=unified.canonicalId(raw==='vasilek'?'vasilisa':raw),d=registry.get(id);
+ if(!d)throw Error('Unknown scene vehicle: '+a.sprite);
+ const view=Object.hasOwn(historicalViews,a.view)?historicalViews[a.view]:a.view;
+ if(!d.views.includes(view))throw Error('Unsupported scene vehicle view: '+a.sprite+'/'+a.view);
+ return a.sprite===d.id&&a.view===view?a:{...a,sprite:d.id,view};
+}
+const isNative=a=>a?.kind==='vehicles'&&!!registry.get(a.sprite)?.views.includes(a.view);
+const actorVehicleId=a=>migrateVehicleActor(a).sprite;
 const nativePath=(v,id=nativeId)=>registry.bodyPath(id,v);
 function withNativeCatalog(catalog){return {...catalog,vehicles:{...Object.fromEntries(Object.entries(catalog.vehicles).map(([id,v])=>[id.startsWith('legacy:')?id:'legacy:'+id,v])),...Object.fromEntries(registry.list().map(d=>[d.id,d.bodyPaths]))}};}
 
@@ -22,9 +32,12 @@ function validate(s,catalog,assets){
  colorGrade(s.colorGrade);for(const o of [...s.layers,...s.actors])colorGrade(o.colorGrade);
  const ids=new Set();for(const o of [...s.layers,...s.actors]){if(typeof o.id!=='string'||!o.id||ids.has(o.id)||!number(o.x,-4096,8192)||!number(o.y,-4096,8192)||!number(o.z,-1000,1000)||!number(o.height,1,4096))throw Error('Некорректный объект: '+o.id);ids.add(o.id);}
  for(const l of s.layers)if(!assets.includes(l.asset)||!number(l.width,1,4096)||![undefined,'drift'].includes(l.motion))throw Error('Неизвестный слой: '+l.id);
- for(const a of s.actors){if(isNative(a)){if(!registry.get(a.sprite).views.includes(a.view)||!assets.includes(nativePath(a.view,a.sprite))||typeof a.shadow!=='boolean'||(a.mirror!==undefined&&typeof a.mirror!=='boolean'))throw Error('Некорректный T1: '+a.id);}else {const group=catalog[a.kind]||{},key=a.kind==='vehicles'?legacySprite(a.sprite):a.sprite,views=a.kind==='vehicles'?(group['legacy:'+key]??group[key]):group[key];if(!['vehicles','characters'].includes(a.kind)||!views||!Object.hasOwn(views,a.view)||typeof a.shadow!=='boolean')throw Error('Неизвестный спрайт: '+a.id);}}
+ const migrated=s.actors.map(migrateVehicleActor);
+ for(const a of migrated){if(a.kind==='vehicles'){if(!isNative(a)||!assets.includes(nativePath(a.view,a.sprite))||typeof a.shadow!=='boolean'||(a.mirror!==undefined&&typeof a.mirror!=='boolean'))throw Error('Некорректный автомобиль: '+a.id);}else {const views=catalog.characters?.[a.sprite];if(a.kind!=='characters'||!views||!Object.hasOwn(views,a.view)||typeof a.shadow!=='boolean')throw Error('Неизвестный спрайт: '+a.id);}}
  for(const a of s.actors)if(a.animation!==undefined){const q=a.animation;if(a.kind!=='characters'||!q||q.type!=='breathing'||typeof q.enabled!=='boolean'||!number(q.amplitude,0,.025)||!number(q.frequency,0,20)||typeof q.lockFeet!=='boolean')throw Error('Некорректная анимация: '+a.id);}
+ // Commit identity changes only after the whole scene passes validation.
+ for(let i=0;i<migrated.length;i++)if(migrated[i]!==s.actors[i])Object.assign(s.actors[i],migrated[i]);
  return s;
 }
-const api={clone,validate,colorGrade,neutralGrade,gradePixels,gradeDefaults,gradeLimits,times,weather,nativeId,nativeViews,registry,isNative,actorVehicleId,nativePath,withNativeCatalog,fromPreset:p=>({schemaVersion:1,...clone(p)})};if(typeof module!=='undefined')module.exports=api;else root.CrimeRushSceneModel=api;
+const api={clone,validate,colorGrade,neutralGrade,gradePixels,gradeDefaults,gradeLimits,times,weather,nativeId,nativeViews,registry,isNative,actorVehicleId,migrateVehicleActor,nativePath,withNativeCatalog,fromPreset:p=>{const s={schemaVersion:1,...clone(p)};s.actors=s.actors.map(migrateVehicleActor);return s;}};if(typeof module!=='undefined')module.exports=api;else root.CrimeRushSceneModel=api;
 })(typeof window!=='undefined'?window:globalThis);
