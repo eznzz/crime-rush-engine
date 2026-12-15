@@ -1,5 +1,23 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## D.3 — Canonical HUD Interaction & Phone V1 (15.12.2026)
+
+PR [#363](https://github.com/eznzz/crime-rush-engine/pull/363), branch dialogue-v1-fuelman. Verified baseline [8a3addd](https://github.com/eznzz/crime-rush-engine/commit/8a3adddb72b49ed2dbe059cde06e2c2d667bdc35): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49545486170), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49545486117), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49545486015). This baseline did not exercise the standalone phone component. D.2 default dialogue activation implemented and verified; explicit dialogue=0 compatibility retained. D.3 owner approved composition, separate NPC/player panels and phone/SMS concept; rejected green theme. Use original HUD dash-leather.svg, neutral controls, BeetlePixel, bronze-grey frame, amber numeric readouts, green only for LCD. No change to accepted HUD, physics, prices, character assets or VERSION.
+
+| Stage | Status |
+|---|---|
+| D.3.1–3 HUD materials, sequential panels and animation | Implemented; visual acceptance open |
+| D.3.4 dedicated store presentation | Open; existing functional shop uses shared style |
+| D.3.5 graphic inventory | Text grid styled; original item artwork pending |
+| D.3.6 Phone V1 | Non-modal runtime mounted in native Drive; call accept/decline, SMS, choice result event, modal conflict/reset handling; provisional CSS handset |
+| D.3.7 Phone preview | Roadside Lab buttons Test call / Test SMS |
+| D.3.8 Browser verification | Extended scenario and screenshot artifacts; fresh CI pending |
+| D.3.9 Visual acceptance, final integration | Open; real device review and canonical handset artwork pending |
+
+Phone events are manually triggered in Lab; no automatic mission calls or actual mission effects yet. No phone modal or deliberate driving pause. Full CI on exact final head and owner visual acceptance before merge. MAIN remains b938146; stable publication still separate.
+
+---
+
 ## Dialogue / Economy / Inventory V1 — D.2 acceptance checkpoint (15.12.2026)
 
 PR [#363](https://github.com/eznzz/crime-rush-engine/pull/363), verified functional HEAD [803e263](https://github.com/eznzz/crime-rush-engine/commit/803e26375d6152a85743153eab3ae6c5fdeeeb76). [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49539196603) · [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49539196325) · [Browser/Release PASS, 10/10](https://github.com/eznzz/crime-rush-engine/actions/runs/49539196308). The dedicated dialogue-roadside-browser suite passed in 34 seconds: all five roadside contexts, NPC portrait loading, cancellation, paid refuel and repair, purchase, trade, resale, inventory modal and run reset. Expected final balance 3540 ₽, one medkit and one water, verified by browser assertions. Diagnostic paused Lab inventory access fixed; normal driving guard retained.
