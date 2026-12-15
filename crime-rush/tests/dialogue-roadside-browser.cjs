@@ -71,7 +71,7 @@ async function captureReference(name,applied){
  const data=JSON.parse(await page.locator('#dlReport').innerText());
  assert.deepEqual(data.viewport,{width:1024,height:609});
  assert.equal(data.applied,applied);
- assert.equal(data.grid,false);
+ assert.equal(data.grid,false);if(name==='welcome-calibrated'){assert.equal(data.walletOverlap,false,'Wallet must not intersect NPC panel');assert.ok(data.geometry.targets.some(t=>t.name==='Player panel'));assert.ok(data.elements.filter(e=>e.targetOK!==undefined).every(e=>e.targetOK),'Preserve touch target sizes');}
  assert.ok(data.geometry.basis.scale>0);
  assert.ok(data.geometry.targets.length>0);
  assert.ok(data.geometry.targets.every(t=>Object.values(t.delta).every(Number.isFinite)));
