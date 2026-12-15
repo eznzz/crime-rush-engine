@@ -30,19 +30,21 @@ else{const info=amountInfo(next),range=document.createElement('input'),readout=d
 addButton('Назад',()=>{status.textContent='';render(next==='catalog'?'shop':'menu');});}
 // Opt-in live candidate; existing modal remains the owner of input blocking.
 let dialogueView=null,dialogueSession=null;
+const prices=window.CrimeRushEconomyConfig,economy=prices&&window.CrimeRushEconomy?.create(prices);
 function openDialogue(){
  const playerId=window.CrimeRushSpriteIdentity.canonicalId('characters',q.get('man')||q.get('nativeCharacter')||window.CrimeRushSpriteRegistry.defaultCharacter);
- if(!playerId||!window.CrimeRushDialogueView||!window.CrimeRushDialogueModel||!window.CrimeRushFuelmanDialogue)return false;
+ if(!economy||!playerId||!window.CrimeRushDialogueView||!window.CrimeRushDialogueModel||!window.CrimeRushFuelmanDialogue)return false;
  const site=sample()?.L.site.id;
  const available=id=>{const v=sample();return valid(v)&&dialog.open&&v.L.site.id===site&&v.context.actions.some(a=>a.id===id&&a.enabled);};
- const quote=id=>{if(!available(id)||!['refuel','repair'].includes(id))return null;const info=amountInfo(id),max=Math.floor((info.missing+1e-9)/info.step)*info.step;return {max,step:info.step,unit:id==='refuel'?'%':' ед.'};};
- const execute=(id,amount)=>{if(!available(id))return {ok:false};const get=id==='refuel'?()=>CrimeRushFuel.get():()=>CrimeRushVehicleCondition.get(),before=get();if(!perform(id,amount))return {ok:false};return {ok:true,amount:get()-before,unit:id==='refuel'?'%':' ед.'};};
+ const item=id=>id.startsWith('buy-')&&Object.hasOwn(prices.items,id.slice(4))?prices.items[id.slice(4)]:null;
+ const quote=id=>{if(!economy)return null;const product=item(id);if(product)return available('shop')?economy.quote({max:99-(economy.snapshot().inventory[id.slice(4)]||0),step:1,rate:product.price,unit:' шт.'}):null;if(!available(id)||!['refuel','repair'].includes(id))return null;const info=amountInfo(id);return economy.quote({max:info.missing*info.unit,step:info.step*info.unit,rate:id==='refuel'?prices.fuelPerPercent:prices.repairPerPercent,unit:'%'});};
+ const execute=(id,amount)=>{const offer=quote(id);if(!offer||amount>offer.max+1e-8)return {ok:false};const product=item(id);if(product)return {...economy.buy(id.slice(4),amount,product.price),unit:' шт.'};const info=amountInfo(id),get=id==='refuel'?()=>CrimeRushFuel.get():()=>CrimeRushVehicleCondition.get();const result=economy.purchase({amount,rate:offer.rate,apply:n=>{const before=get();if(!perform(id,n/info.unit))return 0;return (get()-before)*info.unit;}});return {...result,unit:'%'};};
  dialogueSession=window.CrimeRushDialogueModel.create(window.CrimeRushFuelmanDialogue,{playerId,available,quote,execute});
  dialog.classList.add('cr-dialogue');title.textContent='Диалог с Fuelman';
- dialogueView=window.CrimeRushDialogueView.mount(actions,dialogueSession,{playerId,portrait:id=>{const key=window.CrimeRushSpriteIdentity.canonicalId('characters',id),src=window.SPRITE_CATALOG.characters[key]?.['man-front'];return src?'../../../crime-rush-library/'+src:null;},label:id=>window.CrimeRushSpriteIdentity.label('characters',id),onNode:n=>{screen=n.id;},onEnd:()=>dialog.close()});
+ dialogueView=window.CrimeRushDialogueView.mount(actions,dialogueSession,{playerId,wallet:()=>economy.snapshot(),itemLabel:id=>prices.items[id]?.label||id,portrait:id=>{const key=window.CrimeRushSpriteIdentity.canonicalId('characters',id),src=window.SPRITE_CATALOG.characters[key]?.['man-front'];return src?'../../../crime-rush-library/'+src:null;},label:id=>window.CrimeRushSpriteIdentity.label('characters',id),onNode:n=>{screen=n.id;},onEnd:()=>dialog.close()});
  return true;
 }
 button.onclick=e=>{e.stopPropagation();if(dialog.open||!valid(sample()))return;clearDriveInput();status.textContent='';dialog.showModal();if(q.get('dialogue')!=='1'||!openDialogue())render();update();};
 document.getElementById('roadsideClose').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialogueView?.dispose();dialogueSession?.close();dialogueView=null;dialogueSession=null;dialog.classList.remove('cr-dialogue');clearDriveInput();button.blur();update();});window.addEventListener('blur',()=>{clearDriveInput();if(dialog.open&&!lab)dialog.close();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog.open)dialog.close();});
-window.CrimeRushRoadsideLive=Object.freeze({limit,update,reset,blocksInput:()=>dialog.open,snapshot:()=>{const v=sample();return v?{id:v.L.site.id,world:v.world,offset:v.offset,speed:v.speed,configuration:v.L.configuration,halfWidth:v.halfWidth,halfLength:v.halfLength,overlap:Math.max(0,...v.L.zones.map(z=>S.overlapRatio(z,v))),clear:S.clear(v.L,v.world,v.offset,v.halfLength,v.halfWidth),context:v.context,screen:dialog.open?screen:null}:null;}});
+window.CrimeRushRoadsideLive=Object.freeze({limit,update,reset,resetEconomy:()=>economy?.reset(),economySnapshot:()=>economy?.snapshot(),blocksInput:()=>dialog.open,snapshot:()=>{const v=sample();return v?{id:v.L.site.id,world:v.world,offset:v.offset,speed:v.speed,configuration:v.L.configuration,halfWidth:v.halfWidth,halfLength:v.halfLength,overlap:Math.max(0,...v.L.zones.map(z=>S.overlapRatio(z,v))),clear:S.clear(v.L,v.world,v.offset,v.halfLength,v.halfWidth),context:v.context,screen:dialog.open?screen:null}:null;}});
 })();
