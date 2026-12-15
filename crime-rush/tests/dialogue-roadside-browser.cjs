@@ -11,7 +11,7 @@ const state=()=>f.evaluate(()=>CrimeRushRoadsideLive.economySnapshot());
 const dialog=f.locator('#roadsideDialog'),btn=name=>dialog.getByRole('button',{name,exact:true});
 async function at(type){await page.selectOption('#type',type);await page.waitForFunction(t=>JSON.parse(document.getElementById('details').textContent).configuration===t,type);await page.selectOption('#position','fuel');await page.locator('#scene').evaluate(e=>e.scrollIntoView({block:'center'}));await f.locator('#roadsideMenu').waitFor({state:'visible'});}
 async function open(){await f.locator('#roadsideMenu').click();await dialog.waitFor({state:'visible'});assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),true);}
-async function close(){await f.locator('#roadsideClose').click();await dialog.waitFor({state:'hidden'});assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);}
+async function close(){const control=f.locator('#roadsideClose');await control.scrollIntoViewIfNeeded();assert.equal(await control.evaluate(e=>{const r=e.getBoundingClientRect();const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return hit===e||e.contains(hit);}),true,'Decorative portrait must not intercept close control');await control.click();await dialog.waitFor({state:'hidden'});assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);}
 async function amount(n){const range=dialog.locator('#roadsideAmount');await range.waitFor({state:'visible'});await range.evaluate((e,n)=>{e.value=String(n);e.dispatchEvent(new Event('input',{bubbles:true}));},n);assert.equal(Number(await range.inputValue()),n);}
 for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-big','service-only']){
  await at(type);await open();

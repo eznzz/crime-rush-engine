@@ -107,3 +107,8 @@
  #phoneOverlay .cr-phone-panel{padding:6px 8px;min-height:48px}
  #phoneOverlay .cr-phone-device{flex-basis:74px;margin-top:-28px;margin-bottom:-6px}
 }
+
+/* Decorative protruding portraits must never intercept actionable controls. */
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait,#roadsideDialog.cr-dialogue .cr-dialogue-portrait img{pointer-events:none}
+#roadsideDialog.cr-dialogue header{position:relative;z-index:3}
+#roadsideDialog.cr-dialogue #roadsideClose{position:relative;z-index:4}

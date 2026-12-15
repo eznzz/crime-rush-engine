@@ -1,5 +1,20 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## D.3.9 / D.4 — каноническая геометрия и регрессия ввода (15.12.2026)
+
+Владелец одобрил спецификацию Dialogue UI Standard V1.0 и предложил отдельный тестовый режим позже. Геометрия зафиксирована в crime-rush/docs/DIALOGUE-STANDARD.md; текущее CSS-соответствие точным координатам не сертифицировано. HEAD ba13333: Unit и Catalog PASS, Release PASS, Browser/Release FAIL: [labs](https://github.com/eznzz/crime-rush-engine/actions/runs/49560534980/job/152598832811) — увеличенный портрет Fuelman перехватывает клик #roadsideClose. Исправление: pointer-events:none на декоративном портрете, приоритет слоя header/close; обычный Playwright click сохранён, добавлена проверка elementFromPoint. Новый CI и повторная визуальная приёмка открыты.
+
+D.4 — Dialogue Lab V1, самостоятельный последующий пакет, не реализован:
+- D.4.1: формализация стандарта — документация утверждённой целевой геометрии внесена; реализация и проверка остаются открыты.
+- D.4.2: режим Scene Lab на реальных runtime-компонентах, сценарии NPC/player, телефон, магазин, инвентарь, сервис.
+- D.4.3: калибровка координат, размеров, кропа, типографики, анимаций, desktop/mobile; сетка и границы.
+- D.4.4: экспорт JSON, скриншоты, сброс к канону; без автоматической записи калибровок в MAIN.
+- D.4.5: проверка геометрии, интерактивных целей и отсутствия перекрытий; D.4.6: приёмка владельца.
+
+PR #363 открыт, MAIN/VERSION и исходные ресурсы неизменны. D.3.9 требует полного CI точного HEAD и визуальной приёмки до merge.
+
+---
+
 ## D.3.9 — Фактическая визуальная проверка (15.12.2026)
 
 HEAD [996cdcc](https://github.com/eznzz/crime-rush-engine/commit/996cdcc781afac11fb04df0a450e6bfffe2d1d4f): [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49558622748), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49558622559), [Browser/Release 10/10 PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49558622703). Из [browser-labs](https://github.com/eznzz/crime-rush-engine/actions/runs/49558622703/artifacts/16888605664) получены и просмотрены 9 фактических PNG: desktop welcome/refuel/shop/inventory, compact welcome/purchase, phone incoming/call/SMS. Рабочие спрайты и HUD-палитра подтверждены визуально. Выявлены отклонения от референса: маленькие портреты и телефон, чрезмерная высота панелей, высокая доля перекрытия сцены в compact. Кандидат исправления: независимое от высоты панели кадрирование портретов, увеличение телефона, сокращение отступов, отображение баланса только в контекстах обслуживания/торговли. Исходные ресурсы, HUD, экономика и физика неизменны. Новый CI, повторный просмотр скриншотов и приёмка владельца ещё открыты. MAIN/VERSION не изменены, PR #363 не объединён.
