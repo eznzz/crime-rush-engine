@@ -1,0 +1,30 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true});try{
+const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'}),errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/scene-lab/roadside/?dialogue=1');
+await page.waitForFunction(()=>!document.querySelector('#controls').disabled,{},{timeout:180000});
+const f=page.frames().find(x=>x.url().includes('roadsideScene=1'));assert.ok(f);assert.equal(new URL(f.url()).searchParams.get('dialogue'),'1');
+await page.locator('#generationPanel summary').click();await page.locator('#diagnostics summary').click();
+const state=()=>f.evaluate(()=>CrimeRushRoadsideLive.economySnapshot());
+const dialog=f.locator('#roadsideDialog'),btn=name=>dialog.getByRole('button',{name,exact:true});
+async function at(type){await page.selectOption('#type',type);await page.waitForFunction(t=>JSON.parse(document.getElementById('details').textContent).configuration===t,type);await page.selectOption('#position','fuel');await page.locator('#scene').evaluate(e=>e.scrollIntoView({block:'center'}));await f.locator('#roadsideMenu').waitFor({state:'visible'});}
+async function open(){await f.locator('#roadsideMenu').click();await dialog.waitFor({state:'visible'});assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),true);}
+async function close(){await f.locator('#roadsideClose').click();await dialog.waitFor({state:'hidden'});assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);}
+async function amount(n){const range=dialog.locator('#roadsideAmount');await range.waitFor({state:'visible'});await range.evaluate((e,n)=>{e.value=String(n);e.dispatchEvent(new Event('input',{bubbles:true}));},n);assert.equal(Number(await range.inputValue()),n);}
+for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-big','service-only']){
+ await at(type);await open();
+ for(const [name,enabled] of [['Заправиться',type!=='service-only'],['Сервис',type==='service-only'||type.startsWith('fuel-service-')],['Магазин',type!=='service-only']]){
+ await btn(name).waitFor();assert.equal(await btn(name).isEnabled(),enabled,type+' '+name);}
+ assert.ok(await dialog.locator('img').first().evaluate(async img=>{await img.decode();return img.naturalWidth>0;}));
+ await close();
+}
+await at('fuel-service-big');assert.deepEqual(await state(),{balance:5000,inventory:{}});
+await f.evaluate(()=>{CrimeRushFuel.reset();CrimeRushFuel.tick(100,0);CrimeRushVehicleCondition.set(3);});
+await open();await btn('Заправиться').click();await amount(2);await btn('Отмена').click();await btn('Заправиться').waitFor();assert.equal((await state()).balance,5000);
+await btn('Заправиться').click();await amount(2);await btn('Подтвердить').click();await btn('Сервис').waitFor();assert.equal((await state()).balance,4940);
+await btn('Сервис').click();await amount(10);await btn('Подтвердить').click();await btn('Магазин').waitFor();assert.equal((await state()).balance,4440);assert.equal(await f.evaluate(()=>CrimeRushVehicleCondition.get()),3.5);
+await btn('Магазин').click();await btn('Аптечка').click();await amount(2);await btn('Подтвердить').click();await btn('Обмен').click();await amount(1);await btn('Подтвердить').click();await btn('Продать').click();await btn('Вода').click();await amount(2);await btn('Подтвердить').click();await btn('Назад').click();assert.deepEqual(await state(),{balance:3540,inventory:{medkit:1,water:1}});
+await close();await f.locator('#inventoryMenu').click();await f.locator('#inventoryDialog').waitFor({state:'visible'});assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),true);assert.match(await f.locator('#inventoryBody').innerText(),/3540/);await f.locator('#inventoryClose').click();assert.equal(await f.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);
+await page.click('#respawn');assert.deepEqual(await state(),{balance:5000,inventory:{}});assert.deepEqual(errors,[]);console.log('Dialogue roadside: five contexts, paid services, shop/trade/resale, cancellation, inventory, reset OK');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
