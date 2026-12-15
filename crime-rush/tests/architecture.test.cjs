@@ -210,3 +210,6 @@ assert.deepEqual(retiredProjectionConsumers,[],'All retired projection API consu
 
 // L.2: Garage uses only native vehicle selection and mission departure.
 assert.doesNotMatch(read('crime-rush/modules/garage/index.html'),/\b(?:nativeGarageMode|warmMissionDeparture|CrimeRushPrepareGarageDeparture|CrimeRushRacePairs)\b|\blibrary\.vehicles\b/);
+
+// L.4: retired discovery and renderer implementation must not return.
+{const catalog=read('crime-rush-library/vehicles/catalog.js'),runtime=read('crime-rush/engine/vehicles/runtime.js'),scene=read('crime-rush/engine/scenes/scene-model.js');assert.doesNotMatch(catalog,/\b(?:legacyModels|r11Models|publishedDefinitions|definitionFor|createRegistry)\b|T1-SG-1\.6/);assert.doesNotMatch(runtime,/renderer\s*===\s*['"]legacy|\bpixelSnap\b/);assert.doesNotMatch(scene,/Object\.entries\(catalog\.vehicles\)/);}

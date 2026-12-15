@@ -1,13 +1,12 @@
 /* Common rendering facade. Geometry and resource ownership stay with the adapter. */
 (function(root){'use strict';
 function assertSize(value){if(!Number.isFinite(value)||value<=0)throw Error('Invalid vehicle size');}
-function geometry(image,width,height,anchorX,anchorY,referenceHeight,visibleWidth,pixelSnap=false){
- return Object.freeze({image,width,height,anchorX,anchorY,referenceHeight,visibleWidth,pixelSnap});
+function geometry(image,width,height,anchorX,anchorY,referenceHeight,visibleWidth){
+ return Object.freeze({image,width,height,anchorX,anchorY,referenceHeight,visibleWidth});
 }
 function measure(f,height){assertSize(height);const s=height/f.referenceHeight;return {scale:s,width:f.width*s,height:f.height*s,visibleWidth:f.visibleWidth*s};}
 function drawCaptured(ctx,f,x,y,height,opts={}){
  const g=measure(f,height),s=g.scale;
- if(f.pixelSnap&&!opts.mirror){ctx.drawImage(f.image,Math.round(x-f.anchorX*s),Math.round(y-f.anchorY*s),Math.round(g.width),Math.round(g.height));return;}
  ctx.save();try{ctx.imageSmoothingEnabled=false;ctx.translate(x,y);if(opts.mirror)ctx.scale(-1,1);ctx.drawImage(f.image,-f.anchorX*s,-f.anchorY*s,g.width,g.height);}finally{ctx.restore();}
 }
 
@@ -16,15 +15,6 @@ async function open(library,id){
  if(!d)throw Error('Unknown vehicle: '+id);
  let disposed=false;
  const check=view=>{if(disposed)throw Error('Vehicle runtime disposed: '+d.id);if(!d.views.includes(view))throw Error('Unknown view: '+view);};
- if(d.renderer==='legacy'){
-  const pending=new Map(),images=new Map(),scope=root.CrimeRushAssets.shared.scope();
-  async function load(view){check(view);if(!pending.has(view)){const p=scope.image(new URL(d.bodyPaths[view],library)).then(image=>{check(view);images.set(view,image);});pending.set(view,p);p.catch(()=>pending.delete(view));}return pending.get(view);}
-  function frame(view){check(view);const image=images.get(view);if(!image)throw Error('Vehicle view not loaded: '+view);return image;}
-  function capture(view){const image=frame(view),w=image.naturalWidth,h=image.naturalHeight;return geometry(image,w,h,w/2,h,h,w,true);}
-  function draw(ctx,view,x,y,width,opts={}){assertSize(width);const f=capture(view);drawCaptured(ctx,f,x,y,width*f.referenceHeight/f.width,opts);}
-  function dispose(){disposed=true;pending.clear();images.clear();scope.dispose();}
-  return Object.freeze({definition:d,load,preload:()=>Promise.all(d.views.map(load)),frame,capture,draw,dispose});
- }
  if(d.renderer!=='t1-r13')throw Error('Unsupported renderer: '+d.renderer);
  const instance=root.CrimeRushVehicleRenderer.createInstance(),directory=new URL('./',library);
  try{if(!await instance.prepare(d.id,directory.href,{libraryURL:directory}))throw Error('Vehicle loading cancelled: '+id);}catch(e){instance.dispose();throw e;}
