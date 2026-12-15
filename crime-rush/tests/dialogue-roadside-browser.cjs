@@ -84,6 +84,11 @@ await page.locator('#dlWelcome').click();await btn('Заправиться').wai
 await captureReference('welcome-runtime',false);
 await page.locator('#dlApply').check();
 assert.equal(await page.locator('#dlFields input[type=range]').count(),111);
+await page.locator('#dlPin').check();assert.ok(await page.locator('#dlPreview').evaluate(e=>e.classList.contains('dl-pinned')));await page.locator('#dlPin').uncheck();
+await page.locator('#dlSearch').fill('npcArtX');assert.equal(await page.locator('#dlFields label:not([hidden])').count(),1);await page.locator('#dlSearch').fill('');
+await page.locator('#dlCollapse').click();assert.equal(await page.locator('#dlFields details[open]').count(),0);await page.locator('#dlExpand').click();assert.equal(await page.locator('#dlFields details[open]').count(),20);
+await page.locator('#dl-npcArtX').fill('7');await page.locator('#dl-npcArtX').dispatchEvent('change');await page.locator('#dl-playerArtX').fill('9');await page.locator('#dl-playerArtX').dispatchEvent('change');
+await page.locator('[data-reset-group="Портрет NPC"]').click();assert.equal(await page.locator('#dl-npcArtX').inputValue(),'0');assert.equal(await page.locator('#dl-playerArtX').inputValue(),'9');await page.locator('#dlReset').click();
 await page.locator('#dl-range-npcArtX').evaluate(e=>{e.value='12';e.dispatchEvent(new Event('input',{bubbles:true}));});assert.equal(await page.locator('#dl-npcArtX').inputValue(),'12');assert.match(await f.locator('#crDialogueLabOverrides').innerText(),/left:calc\(0% \+ 12px\)/);await page.locator('#dl-npcArtX').fill('0');await page.locator('#dl-npcArtX').dispatchEvent('change');assert.equal(await page.locator('#dl-range-npcArtX').inputValue(),'0');await page.locator('#dlReset').click();
 await captureReference('welcome-calibrated',true);
 await page.locator('#dlClose').click();await dialog.waitFor({state:'hidden'});
