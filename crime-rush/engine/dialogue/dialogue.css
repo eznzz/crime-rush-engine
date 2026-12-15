@@ -59,3 +59,15 @@
 .cr-dialogue-body output,.cr-dialogue-wallet{color:#f4c37d;font-variant-numeric:tabular-nums}
 .cr-dialogue-body input[type=range]{accent-color:#a99b82}
 #inventoryBody li{border-color:#555348;box-shadow:inset 0 2px #101310}
+
+/* Phone uses exactly the same HUD material, outside the modal input lock. */
+#phoneOverlay{position:fixed;z-index:19;top:26%;left:50%;transform:translateX(-50%);width:min(56vw,860px);box-sizing:border-box;max-height:55dvh;overflow:auto;padding:22px 4px 4px;pointer-events:none;font:clamp(13px,1.4vw,19px)/1.4 BeetlePixel,monospace}
+#phoneOverlay[hidden]{display:none!important}
+#phoneOverlay .cr-phone-panel{align-items:center;pointer-events:none}
+#phoneOverlay button{pointer-events:auto;min-width:44px;min-height:44px;border:2px solid #555348;box-shadow:inset 0 1px #89847a,0 2px #101310;background:var(--cr-panel-action);color:var(--cr-panel-control-ink);font:inherit;padding:6px 10px;text-transform:uppercase;touch-action:manipulation}
+#phoneOverlay button:focus-visible{outline:2px solid #f4c37d}
+.cr-phone-device{flex:0 0 52px;box-sizing:border-box;padding:8px 6px;background:linear-gradient(#77746a,#393938 20%,#171614);border:3px solid #67635a;border-radius:9px;transform:rotate(12deg);margin-top:-20px;box-shadow:2px 3px #101310}
+.cr-phone-lcd{font:10px BeetlePixel,monospace;text-align:center;background:#101b12;color:#98bd75;border:2px solid #555348;padding:5px 0}
+.cr-phone-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:7px}.cr-phone-keypad i{height:6px;background:#c6bba1;border:1px solid #555348;border-radius:1px}
+.cr-phone-heading{font-size:.8em;color:#f4c37d}.cr-phone-name{margin:4px 0;color:var(--cr-panel-ink)}
+@media(max-width:800px),(max-height:500px){#phoneOverlay{width:90vw;top:10%;max-height:65dvh;padding-top:18px}.cr-phone-device{flex-basis:42px;margin-top:-12px;padding:5px}.cr-phone-keypad{gap:2px}}
