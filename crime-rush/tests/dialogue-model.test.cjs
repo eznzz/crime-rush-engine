@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const M=require('../engine/dialogue/model.js'),F=require('../project/dialogues/fuelman.js');
+M.validate(F);
+let fuel=38,health=75,calls=0,allowed=new Set(['refuel','repair','shop']);
+const d=M.create(F,{playerId:'governor',available:id=>allowed.has(id),quote:id=>({max:id==='refuel'?100-fuel:100-health,step:1,unit:'%'}),execute(id,amount){calls++;if(!allowed.has(id))return {ok:false};if(id==='refuel')fuel+=amount;else health+=amount;return {ok:true,amount,unit:'%'};}});
+const choose=id=>d.choose(id,d.snapshot().revision),advance=()=>d.advance(d.snapshot().revision);
+assert.equal(d.snapshot().speaker,'fuelman');assert.equal(choose('refuel').speaker,'governor');assert.equal(advance().transaction,'refuel');
+const token=d.snapshot().revision;assert.equal(d.confirm(NaN,token),false);assert.equal(d.confirm(63,token),false);assert.equal(d.confirm(1.5,token),false);assert.equal(calls,0);
+assert.equal(d.confirm(20,token).id,'fuel-complete');assert.equal(fuel,58);assert.equal(d.confirm(20,token),false);assert.equal(calls,1);assert.equal(d.snapshot().result.amount,20);
+advance();choose('repair');advance();assert.equal(d.cancel(d.snapshot().revision).id,'cancelled');assert.equal(health,75);assert.equal(calls,1);advance();
+allowed.delete('repair');assert.equal(d.snapshot().choices.find(c=>c.id==='repair').enabled,false);assert.equal(choose('repair'),false);choose('shop');advance();assert.equal(choose('back').id,'welcome');
+choose('refuel');advance();fuel=100;assert.equal(d.confirm(1,d.snapshot().revision).id,'unavailable');assert.equal(calls,1);advance();choose('leave');assert.equal(advance().closed,true);assert.equal(d.close(),false);assert.equal(d.choose('refuel',d.snapshot().revision),false);
+for(const change of [s=>s.start='missing',s=>s.nodes.welcome.choices[0].next='missing',s=>s.nodes.welcome.choices.push(s.nodes.welcome.choices[0]),s=>s.nodes.goodbye.next='welcome',s=>s.mode='passive',s=>s.nodes.extra={speaker:'fuelman',text:'x',end:true}]){const s=structuredClone(F);change(s);assert.throws(()=>M.validate(s));}
+const a=M.create(F,{playerId:'alex',available:()=>true}),b=M.create(F,{playerId:'tosha',available:()=>true});a.choose('refuel',0);assert.equal(a.snapshot().speaker,'alex');assert.equal(b.snapshot().speaker,'fuelman');assert.equal(b.snapshot().revision,0);assert.ok(d.snapshot().history.length<=2);
+console.log('Dialogue V1: graph validation, session isolation, choice gating, transactions, stale confirmation, cancellation and exit OK');
