@@ -1,8 +1,13 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
-## Stable release candidate — 15.12.2026
+## Актуальный релизный статус — 15.12.2026
 
-Owner approved ENGINE 2.0.0 and LIBRARY 1.0.0 and requested publication. RA.1–RA.5 accepted by owner; exact runtime MAIN 2165709 and documentation MAIN 470547c passed full CI. [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49522476334) · [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49522476185) · [Browser/Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49522476326). This version-only and documentation candidate requires fresh full CI, merge, exact MAIN verification and confirmed Pages before publication. No tag or published Stable release is claimed. See [release notes](https://github.com/eznzz/crime-rush-engine/blob/stable-engine-2-library-1/RELEASE-NOTES.md). No new gameplay, physics, calibration or asset changes.
+**ENGINE 2.0.0 / LIBRARY 1.0.0 — утверждены владельцем, интегрированы в MAIN; публичный Stable Release ещё не подтверждён.**
+
+Релизный MAIN: [4654b51](https://github.com/eznzz/crime-rush-engine/commit/4654b51ca27d73392e43f4dfd1a431ed1ef2f934), merge [#361](https://github.com/eznzz/crime-rush-engine/pull/361). VERSION: ENGINE 2.0.0, LIBRARY 1.0.0. Полный post-merge CI точного SHA: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49525202811) · [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49525202672) · [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49525202908). [Версионные архивы exact MAIN](https://github.com/eznzz/crime-rush-engine/actions/runs/49525202908/artifacts/16870618658). [Release Notes](RELEASE-NOTES.md).
+
+L.0–L.6 завершены; RA.1–RA.5 приняты владельцем 15.12.2026. RA.6: MAIN и архивы PASS; GitHub Pages остаётся неподтверждённым. RA.7: версии утверждены, документация и release notes интегрированы; публичные теги и GitHub Releases ещё не созданы/не подтверждены. Предложенные теги engine-v2.0.0 и library-v1.0.0 должны указывать на проверенный релизный MAIN. Не считать CI artifacts публичными GitHub Releases. Никаких изменений runtime, ресурсов, физики или калибровок после принятого #359. Этот docs-only checkpoint требует собственного CI.
+
 
 ---
 
@@ -20,10 +25,10 @@ Owner approved ENGINE 2.0.0 and LIBRARY 1.0.0 and requested publication. RA.1–
 | L.3 — Physics | MAIN #338; 21 канонический профиль |
 | L.4 — Registry Cleanup | MAIN #358: L.4.1–L.4.6 завершены; полный обязательный CI PASS |
 | L.5 — Physical Assets | MAIN #359: 60/60 precomposed WebP перенесены, исходные blob сохранены; PASS |
-| L.6 — Final Audit | MAIN #359: полный CI и post-merge CI PASS; отдельная Release Acceptance открыта |
+| L.6 — Final Audit | MAIN #359: полный CI и post-merge CI PASS; RA.1–RA.5 приняты владельцем, публикация открыта |
 | W.1–W.8 — Wheel Rendering | MAIN #344/#346/#348–#352 |
 | W.9 — Sidewall Rotation | MAIN #356; все обязательные CI PASS, визуальная приёмка подтверждена владельцем 15.12.2026 |
-| Roadside Atmospheric Fog | MAIN #355; все обязательные CI PASS, визуальная приёмка открыта |
+| Roadside Atmospheric Fog | MAIN #355; все обязательные CI PASS, визуальная приёмка подтверждена владельцем 15.12.2026 |
 
 ### Последние интеграции
 
@@ -60,9 +65,9 @@ Owner approved ENGINE 2.0.0 and LIBRARY 1.0.0 and requested publication. RA.1–
 | RA.4 — реальные мобильные устройства | PASS — подтверждение владельца; модели устройств не предоставлены |
 | RA.5 — непрерывная миссия 360 секунд | PASS — подтверждение владельца |
 | RA.6 — MAIN, Pages, релизные архивы | MAIN и архивы PASS; Pages ещё не подтверждён независимым доступом |
-| RA.7 — финальная документация и решение о релизе | Этот docs-only PR; собственный CI и решение после RA.6 |
+| RA.7 — финальная документация и решение о релизе | Владелец утвердил версии; #360 и #361 MAIN, полный CI PASS; публикация ещё открыта |
 
-RA.1–RA.5 приняты на основании явного сообщения владельца от 15.12.2026, не как независимые измерения агента. Исторический wheel-only benchmark #351 не является FPS полной сцены; цели 95% и 1–2 ms не сертифицированы. ENGINE 843 entries, LIBRARY 631 entries, 32 исходных ZIP сохранены byte-for-byte; CRC, source SHA256, manifest, isolation, extracted standalone LIBRARY PASS. [Архивы exact MAIN](https://github.com/eznzz/crime-rush-engine/actions/runs/49513951543/artifacts/16865946661). Проверка публичных Pages из текущего окружения недоступна; это не доказательство отказа сайта. Владелец отдельно утвердил ENGINE 2.0.0 / LIBRARY 1.0.0 и запросил публикацию; текущий кандидат меняет VERSION, публикация только после полного CI, exact MAIN и Pages.
+RA.1–RA.5 приняты на основании явного сообщения владельца от 15.12.2026, не как независимые измерения агента. Исторический wheel-only benchmark #351 не является FPS полной сцены; цели 95% и 1–2 ms не сертифицированы. ENGINE 843 entries, LIBRARY 631 entries, 32 исходных ZIP сохранены byte-for-byte; CRC, source SHA256, manifest, isolation, extracted standalone LIBRARY PASS. [Архивы exact MAIN](https://github.com/eznzz/crime-rush-engine/actions/runs/49513951543/artifacts/16865946661). Проверка публичных Pages из текущего окружения недоступна; это не доказательство отказа сайта. Владелец отдельно утвердил ENGINE 2.0.0 / LIBRARY 1.0.0 и запросил публикацию; VERSION изменены в MAIN #361, post-merge CI PASS; Pages и публичная публикация остаются открытыми.
 
 
 Кандидат #358: точный промежуточный head `d96ef5e1a8b8f045560dc99ae66299df3cfe5e78` прошёл [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49499053047), [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49499053012), [Browser/Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49499052891). Последующая очистка R11 требует нового полного CI. Installer `tools/install-native-vehicle.py` отсутствует в проверенном дереве; сохранены импортные aliases и envelope T1-SG-1.8. Набережная и Гараж сохранены. Ресурсы, калибровки, VERSION и Stable не изменены.
