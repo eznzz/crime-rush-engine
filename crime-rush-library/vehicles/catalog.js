@@ -1,30 +1,6 @@
-/* LIBRARY procedural vehicle catalog; T2/T3 reserved, not enabled. */
+/* LIBRARY canonical vehicle catalog. */
 (function(root){'use strict';
-const standard='T1-SG-1.6',views=Object.freeze(['side-90','front-00','front-05','front-10','rear-00','rear-05','rear-10','rear-15','rear-20']);
-const defaultId='classic',canvas=Object.freeze({width:600,height:256,anchorX:300,anchorY:240}),types=Object.freeze({t1:Object.freeze({id:'t1',standard,enabled:true,referenceId:defaultId,canvas,referenceHeight:224}),t2:Object.freeze({id:'t2',enabled:false}),t3:Object.freeze({id:'t3',enabled:false})});
-const safePath=p=>typeof p==='string'&&/^[a-z0-9][a-z0-9/._-]*$/i.test(p)&&p.split('/').every(x=>x&&x!=='.'&&x!=='..');
-function definitionFor({id,title,owner=null,physicsDonor='yaichnitsa',type='t1'}){
- const t=types[type];if(!t?.enabled||typeof id!=='string'||!new RegExp('^'+type+'-[a-z0-9]+(?:-[a-z0-9]+)*$').test(id)||typeof title!=='string'||!title.trim()||title.length>120||owner!==null&&(typeof owner!=='string'||!/^[a-z0-9-]+$/.test(owner)))throw Error('Некорректный ID, название или владелец');
- const dir='vehicles/'+type+'/'+id;
- return {id,title:title.trim(),type,owner,standard:t.standard,calibrationRevision:'R11',passport:dir+'/'+id+'.json',bodyDirectory:dir+'/sprites',bodyPrefix:id+'-',bodyExtension:'webp',canvas:{...t.canvas},referenceHeight:t.referenceHeight,physicsDonor};
-}
-function createRegistry(definitions){
- const entries=Object.create(null);
- for(const d of definitions){
-  if(!d||typeof d.id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.id)||Object.hasOwn(entries,d.id)||typeof d.title!=='string'||!d.title||d.standard!==standard||!safePath(d.passport)||!safePath(d.bodyDirectory)||!safePath(d.physicsDonor)||!d.calibrationRevision||d.canvas?.width!==600||d.canvas?.height!==256||d.canvas?.anchorX!==300||d.canvas?.anchorY!==240||d.referenceHeight!==224)throw Error('Invalid native vehicle definition: '+d?.id);
-  const prefix=d.bodyPrefix??'body-',extension=d.bodyExtension??'webp';if(!/^[a-z0-9-]+$/.test(prefix)||!['png','webp'].includes(extension)||d.type!==undefined&&d.type!=='t1'||d.owner!=null&&(typeof d.owner!=='string'||!/^[a-z0-9-]+$/.test(d.owner)))throw Error('Invalid native file naming or owner: '+d.id);
-  const bodyPaths=Object.freeze(Object.fromEntries(views.map(v=>[v,d.bodyDirectory+'/'+prefix+v+'.'+extension])));
-  entries[d.id]=Object.freeze({...d,canvas:Object.freeze({...d.canvas}),views,bodyPaths});
- }
- const get=id=>Object.hasOwn(entries,id)?entries[id]:null;
- return Object.freeze({get,list:()=>Object.values(entries),has:id=>!!get(id),bodyPath(id,view){const d=get(id);if(!d||!views.includes(view))throw Error('Unknown native vehicle/view: '+id+'/'+view);return d.bodyPaths[view];}});
-}
-// Published definitions are managed by tools/install-native-vehicle.py.
-const publishedDefinitions = [];
-// END PUBLISHED DEFINITIONS
-const registry=createRegistry(publishedDefinitions);
-// The original API above remains an R11 compatibility facade for installer and local archives.
-// The unified registry below is the only new discovery API; capability flags prevent premature activation.
+const defaultId='classic',canvas=Object.freeze({width:600,height:256,anchorX:300,anchorY:240});
 const r13Views=Object.freeze(['side-90','front-00','front-turn-01','rear-00','rear-turn-01']);
 const rearYaw=Object.freeze([0,3]);
 const vehicleLabStandard=Object.freeze({id:'vehicle-standard',title:'Vehicle Standard',version:1});
@@ -48,7 +24,6 @@ function acceptsPassportEnvelope(p){
  return p.standard==='vehicle-lab-standard'&&p.standardVersion===1&&p.typeVersion===1&&(['t1','t2','t3','t4','t5','t6'].includes(p.type)?d.type==='vehicles':p.type==='trfc'&&d.type==='traffic');
 }
 const standards=Object.freeze({
- 'T1-SG-1.6':Object.freeze({id:'T1-SG-1.6',renderer:'t1-r11',views,referenceId:defaultId,canvas,referenceHeight:224}),
  'T1-SG-1.8':Object.freeze({id:'T1-SG-1.8',renderer:'t1-r13',views:r13Views,rearYaw,referenceId:'classic',canvas,referenceHeight:199})
 });
 // Storage paths are explicit metadata, independent of the model's classification.
@@ -65,7 +40,6 @@ const r13Definitions=Object.freeze([
  bodyPaths:Object.freeze(Object.fromEntries(r13Views.map(v=>[v,bodyDirectory+'/body-'+v+'.webp']))),
  capabilities:Object.freeze({drivingLab:true,physicsLab:true,artworkReview:true,vehicleLab:true,sceneLab:true,garage:true,mission:true,production:false})
 });}));
-const r11Models=Object.freeze(registry.list().map(d=>Object.freeze({...d,renderer:'t1-r11',status:'published',reference:d.id===defaultId,alphaPolicy:'r11',physicsProfile:d.id,capabilities:Object.freeze({drivingLab:false,legacyPreview:true,physicsLab:true,artworkReview:true,vehicleLab:true,sceneLab:true,garage:true,mission:true,production:false})})));
 // Personal calibration candidates are explicitly enabled for test gameplay, not production.
 // Calibration-only entries do not enter the gameplay/native roster until owner acceptance.
 const independentModels=Object.freeze([{"id":"surfer","title":"Сёрфер","type":"vehicles","storageDirectory":"vehicles/models/surfer"},{"id":"pobeditel","title":"Победитель","type":"vehicles","storageDirectory":"vehicles/models/pobeditel"},{"id":"vasilisa","title":"Василиса","type":"vehicles","storageDirectory":"vehicles/models/vasilisa"},{"id":"sputnik","title":"Спутник","type":"vehicles","storageDirectory":"vehicles/models/sputnik"},{"id":"kosmich","title":"Космич","type":"vehicles","storageDirectory":"vehicles/models/kosmich"},{"id":"bus-pazik","title":"Пазик","type":"traffic","trafficScale":2,"trafficOnly":true,"storageDirectory":"vehicles/models/bus-pazik"},{"id":"kalinka","title":"Калинка","type":"traffic","trafficScale":1,"trafficOnly":true,"storageDirectory":"vehicles/models/kalinka"},{"id":"police1","title":"Полиция 1","type":"traffic","trafficScale":1,"police":true,"storageDirectory":"vehicles/models/police1"},{"id":"priora-blue","title":"Приора синяя","type":"traffic","trafficScale":1,"trafficOnly":true,"storageDirectory":"vehicles/models/priora-blue"},{"id":"kalinka-1","title":"Калинка золотистая","type":"traffic","trafficScale":1,"trafficOnly":true,"storageDirectory":"vehicles/models/kalinka-1"},{"id":"kalinka-2","title":"Калинка серебристая","type":"traffic","trafficScale":1,"trafficOnly":true,"storageDirectory":"vehicles/models/kalinka-2"},{"id":"kalinka-3","title":"Калинка синяя","type":"traffic","trafficScale":1,"trafficOnly":true,"storageDirectory":"vehicles/models/kalinka-3"},{"id":"prio","title":"Приора серебристая","type":"traffic","trafficScale":1,"trafficOnly":true,"storageDirectory":"vehicles/models/prio"},{"id":"niva","title":"Нива","type":"vehicles","storageDirectory":"vehicles/models/niva"},{"id":"kremovaya","title":"Кремовая","type":"vehicles","storageDirectory":"vehicles/models/kremovaya"},{"id":"kosmich-u","title":"Космич-У","type":"vehicles","storageDirectory":"vehicles/models/kosmich-u"},{"id":"zazik","title":"Зазик","type":"vehicles","storageDirectory":"vehicles/models/zazik"},{"id":"bychok","title":"Бычок","type":"traffic","trafficOnly":true,"trafficScale":2,"storageDirectory":"vehicles/models/bychok"},{"id":"solyanka","title":"Солянка","type":"vehicles","physicsDonor":"vasilek","storageDirectory":"vehicles/models/solyanka"}].map(m=>{const dir=modelDirectory(m)+'/',bodyDirectory=dir+'sprites';return Object.freeze({...m,owner:ownerIdsFor(m.id)[0]??null,ownerIds:ownerIdsFor(m.id),family:'vehicle-lab',standard:vehicleLabStandard.id,standardVersion:1,renderer:'t1-r13',status:'calibration-draft',reference:false,alphaPolicy:'independent',rearNose:'right',passport:dir+'vehicle.json',artwork:dir+'artwork.json',bodyDirectory,bodyPrefix:'body-',bodyExtension:'webp',canvas,referenceHeight:199,views:r13Views,bodyPaths:Object.freeze(Object.fromEntries(r13Views.map(v=>[v,bodyDirectory+'/body-'+v+'.webp']))),physicsProfile:m.id,physicsDonor:m.physicsDonor==='vasilek'?'vasilisa':'yaichnitsa',capabilities:Object.freeze({vehicleLab:!m.trafficOnly&&!m.police,artworkReview:true,traffic:!!(m.trafficOnly||m.police)&&!m.labOnly,drivingLab:!m.trafficOnly&&!m.labOnly&&!m.police,physicsLab:!m.trafficOnly&&!m.labOnly&&!m.police,sceneLab:!m.labOnly,garage:!m.trafficOnly&&!m.labOnly&&!m.police,mission:!m.trafficOnly&&!m.labOnly&&!m.police,production:false})});}));
@@ -85,6 +59,6 @@ function vehiclesForOwner(owner){return [...nativeModels,...calibrationModels].f
 function friendModels(playerId){return nativeModels.filter(d=>d.id!==canonicalId(playerId)&&d.capabilities.mission&&!d.trafficOnly);}
 function listByFamily(family){return all().filter(d=>d.family===family);}
 const unified=Object.freeze({vehicleLabStandard,vehicleStandard,typeProfiles,legacyProjectionProfile,acceptsPassportEnvelope,standards,nativeModels,calibrationModels,resolveCalibration,all,resolve,resolveRenderable,listFor,listByFamily,friendModels,canonicalId,compatibilityAliases,vehiclesForOwner,nativeOwnership});
-const api=Object.freeze({get:id=>nativeById.get(canonicalId(id))??null,list:()=>nativeModels.slice(),has:id=>nativeById.has(canonicalId(id)),bodyPath(id,view){const d=nativeById.get(canonicalId(id));if(!d?.bodyPaths[view])throw Error('Unknown T1 view');return d.bodyPaths[view];},createRegistry,definitionFor,types,defaultId,standard:vehicleLabStandard.id,views:r13Views,unified});
+const api=Object.freeze({get:id=>nativeById.get(canonicalId(id))??null,list:()=>nativeModels.slice(),has:id=>nativeById.has(canonicalId(id)),bodyPath(id,view){const d=nativeById.get(canonicalId(id));if(!d?.bodyPaths[view])throw Error('Unknown T1 view');return d.bodyPaths[view];},defaultId,standard:vehicleLabStandard.id,views:r13Views,unified});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else {root.CrimeRushNativeVehicles=api;root.CrimeRushVehicleRegistry=unified;}
 })(globalThis);
