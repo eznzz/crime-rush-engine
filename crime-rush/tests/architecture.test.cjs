@@ -200,3 +200,10 @@ for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path
 }
 assert.doesNotMatch(read('crime-rush/assets/sprites/library.js'),/\b(?:driveManifest|rareTrafficKeys|loadRareTraffic|prefetchDrive|driveFrame|readyFriendModels|friendModels)\b/);
 assert.match(read('crime-rush/modules/drive/road-preview-runtime.js'),/CrimeRushVehicleRegistry\.friendModels/);
+
+// L.2: road projection is canonical, independent of legacy precomposed sprite dimensions.
+assert.equal(require('../engine/world/projection-state.js').vehicleReferenceHeight,204);
+assert.doesNotMatch(read('crime-rush/assets/sprites/library.js'),/\b(?:activeDrive|driveReferenceHeight|drivePlayerHeight|driveGroundOffset|staticCarHeight|normalizedCars)\b/);
+const retiredProjectionConsumers=[];
+for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path.join(root,dir)).filter(f=>/\.(js|html)$/.test(f)&&!f.includes('/tests/'))){const matches=fs.readFileSync(file,'utf8').match(/\bSpriteLibrary\s*\.\s*(?:driveReferenceHeight|drivePlayerHeight|driveGroundOffset|staticCarHeight)\b/g);if(matches)retiredProjectionConsumers.push({file:path.relative(root,file),matches:[...new Set(matches)]});}
+assert.deepEqual(retiredProjectionConsumers,[],'All retired projection API consumers');

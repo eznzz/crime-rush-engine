@@ -26,7 +26,7 @@ function horizontalOverlap(a,b){return a.left<b.right&&b.left<a.right;}
 function trafficCollisionBounds(car,z){
  const lane=car.lane+(car.offset||0),p=car.opposite?project(z):passingProjection(z,lane);
  const frame=car.opposite?DriveTraffic.frameFor(car.model,DriveTraffic.perspective(project,z,lane),trafficAvailable,true):DriveTraffic.sameDirectionFrame(car.model,lane,trafficAvailable,false);
- const px=car.opposite?p.center+p.half*(typeof physicalLane==='function'?physicalLane(z,lane):lane):p.x,h=TRAFFIC_CAR_SCALE*p.q*SpriteLibrary.driveReferenceHeight(I);
+ const px=car.opposite?p.center+p.half*(typeof physicalLane==='function'?physicalLane(z,lane):lane):p.x,h=TRAFFIC_CAR_SCALE*p.q*CrimeRushProjectionState.vehicleReferenceHeight;
  const nativeFriend=window.CrimeRushRoadRuntime?.friendRenderer(car.model);if(nativeFriend){const shadow=nativeFriend.shadow({nativeId:'rear-00',mirror:false},px,p.y,h),half=shadow?.rx??h*.5;return {left:px-half,right:px+half};}
  const stable=window.CrimeRushDrivingLab?.mission?.()?CrimeRushVehiclePose.trafficFootprint(car,h):null;
  return stable?{left:px-stable/2,right:px+stable/2}:collisionBounds(frame,px,h);
@@ -37,8 +37,8 @@ function reprojectPlayerSweep(previous){const p=project(previous.z),px=p.center+
 function playerTrafficPosition(){
  const z=playerDepth(),p=project(z);const authoritative=window.CrimeRushDrivingLab?.physicalPlayerLane?.(z);let px=Number.isFinite(authoritative)?p.center+p.half*authoritative:typeof motorwayPreviewPlayerX==='function'?motorwayPreviewPlayerX(W/2+x*450,z,.13):W/2+x*450;
  const frame=displayedPlayerFrame(px,PLAYER_GROUND_Y),asset=I[frame.name];
- const base=PLAYER_CAR_SCALE*p.q*SpriteLibrary.driveReferenceHeight(I);
- const experimental=!!window.CrimeRushDrivingLab?.active(),h=experimental?CrimeRushVehiclePose.playerBase(base):SpriteLibrary.drivePlayerHeight(I,frame.name,base,frame.visualAngle);
+ const base=PLAYER_CAR_SCALE*p.q*CrimeRushProjectionState.vehicleReferenceHeight;
+ const experimental=!!window.CrimeRushDrivingLab?.active(),h=experimental?CrimeRushVehiclePose.playerBase(base):base;
  const native=window.CrimeRushVehicleRenderer?.active()&&frame.nativeId?window.CrimeRushVehicleRenderer:null;
  const calibrated=native?{footprint:native.footprint(frame,h)}:experimental?CrimeRushVehiclePose.layout(frame,px,PLAYER_GROUND_Y,h):null;
  if(calibrated&&!Number.isFinite(authoritative))px=motorwayPreviewPlayerX(W/2+x*450,z,calibrated.footprint/(2*p.half));
