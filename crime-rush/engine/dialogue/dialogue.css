@@ -21,3 +21,5 @@
 @media(prefers-reduced-motion:reduce){.cr-dialogue-panel{animation:none}}
 
 .cr-dialogue-wallet{background:#20251b;color:#b0cd8c;border:1px solid #59664c;padding:8px;font-size:.85em;overflow-wrap:anywhere}
+
+#inventoryMenu{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:20;background:#20251b;color:#b0cd8c;border:1px solid #59664c;min-height:44px;padding:8px;font:inherit;touch-action:manipulation}#inventoryMenu[hidden]{display:none!important}#inventoryDialog{width:min(420px,90vw);max-height:85dvh;overflow:auto;background:#1b2018;color:#d4c6a7;border:2px solid #817862;font:16px/1.5 BeetlePixel,monospace;padding:16px}#inventoryDialog::backdrop{background:#0005}#inventoryDialog header{display:flex;justify-content:space-between;align-items:center;gap:12px}#inventoryDialog h2{font:inherit;color:#b0cd8c}#inventoryDialog button{min-width:44px;min-height:44px;background:#343d2c;color:#b0cd8c;border:1px solid #59664c;font:inherit}#inventoryBody li{padding:6px 0}
