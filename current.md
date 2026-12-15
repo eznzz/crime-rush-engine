@@ -56,6 +56,8 @@
 
 MAIN [8314e4c](https://github.com/eznzz/crime-rush-engine/commit/8314e4c1bab4da213ea79c540662cb0e38d1753b), merge #358. Проверенный head `424cd0147a85f14f6981b5e91c430efd77e3babb`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49500302449), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49500302465), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49500302463) (10/10 jobs). ENGINE 903 entries, LIBRARY 691 entries; CRC, SHA256, manifest, isolation и extracted smoke PASS. Audit: 720 library files, 568 visuals, 625 manifest entries, 0 missing/unlisted visuals, 0 missing original bytes, 0 protected path changes, 0 existing cleanup candidates. 258 dynamic-resolution-review + 15 manual-review требуют анализа, не являются разрешением на удаление. Новый аудит выделяет precomposed vehicle/traffic artwork, точные ссылки и directory markers; manifest также является публичным каталогом LIBRARY. Сохранены Гараж и Набережная. Физические ресурсы не удалены; новый SHA требует полного CI. VERSION и Stable неизменны.
 
+Промежуточный аудит #359 (head `0d5d68ab`, Catalog PASS): 60 precomposed WebP, 29 732 110 байт, все опубликованы в LIBRARY. 59 файлов имеют точные ссылки только из старого sprite catalog/extended roster; боковой Победитель дополнительно используется в animations/config.js. Кандидат отключает регистрацию всех старых транспортных спрайтов, сохраняет identity metadata, manifest и физические файлы до проверки динамических потребителей. Это не завершённое физическое удаление. Новый полный CI обязателен.
+
 Ниже — исторические контрольные точки. При противоречии приоритет имеет этот актуальный раздел.
 
 ## Wheel Rendering Correction — W.8 historical audit checkpoint (15.12.2026)
