@@ -28,5 +28,6 @@ function geometryAt(L,segments,motorway,world){
   const end=segments[i+1]?.world??Infinity,g=L.at(world),smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);},factor=Math.min(smooth((world-s.world)/2400),smooth((end-world)/2400)),level=g.level*factor,median=.23*Math.min(1,level),extra=.5*Math.max(0,level-1),outer=median+1+extra,innerRail=median-.085*Math.min(1,level);
   return {...g,level,median,inner:median,outer,extra,innerRail,anchor:-(median+outer)/2*Math.min(1,level),shoulder:outer+.22*Math.min(1,level),rail:outer+.28*Math.min(1,level)};
 }
-const api=Object.freeze({create,geometryAt});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushProjectionState=api;
+// Canonical road projection calibration; independent of sprite dimensions.
+const api=Object.freeze({create,geometryAt,vehicleReferenceHeight:204});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushProjectionState=api;
 })(globalThis);

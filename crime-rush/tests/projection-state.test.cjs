@@ -14,3 +14,5 @@ const S=require('../engine/renderer/surface.js');function canvas(){const calls=[
 
 // Real classic-script order: the wet-road renderer must not replace the Canvas API.
 {const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');const scope={CrimeRushAtmosphere:{}};scope.window=scope;vm.createContext(scope);for(const file of ['renderer/surface.js','atmosphere/surface.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../engine',file),'utf8'),scope,{filename:file});assert.equal(typeof scope.CrimeRushCanvasSurface.create,'function');assert.equal(typeof scope.CrimeRushCanvasSurface.stateGuard,'function');assert.equal(typeof scope.CrimeRushSurface.draw,'function');const ctx={save(){},restore(){}};const surface=scope.CrimeRushCanvasSurface.create({getContext:()=>ctx});const guard=surface.createStateGuard();assert.equal(guard.scope(()=>42),42);assert.equal(guard.stats().depth,0);}
+
+assert.equal(require('../engine/world/projection-state.js').vehicleReferenceHeight,204,'native road projection calibration');

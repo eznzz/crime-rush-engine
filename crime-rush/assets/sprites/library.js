@@ -1,6 +1,5 @@
 window.SpriteLibrary = (()=>{
  const catalog=window.SPRITE_CATALOG;
- const driveQuery=new URLSearchParams(location.search),vehicleLabPreview=driveQuery.get('vehicleLab')==='1'&&driveQuery.has('roadLab')&&driveQuery.has('drivingLab')&&!driveQuery.has('integration');
  const root=new URL('../../../crime-rush-library/',document.currentScript.src);
  const registry=window.CrimeRushSpriteRegistry;
  const displayLabel=(kind,id)=>window.CrimeRushSpriteIdentity?.label(kind,id)??registry[kind]?.[id]?.label??id;
@@ -14,7 +13,6 @@ window.SpriteLibrary = (()=>{
   select(m,Object.keys(library.characters).map(x=>[x,displayLabel('characters',x)]));if(library.characters[registry.defaultCharacter])m.value=registry.defaultCharacter;
   const update=()=>{const old=p.value;select(p,Object.keys(library.characters[m.value].poses).map(x=>[x,poses[x]]));if([...p.options].some(o=>o.value===old))p.value=old;};m.addEventListener('change',update);update();
  }
- let activeDrive=null;
  // A resource is published only after a successful load. Concurrent requests share
  // one promise; failures remain retryable. Existing images are never replaced mid-frame.
  const pendingByStore=new WeakMap();
@@ -32,20 +30,7 @@ window.SpriteLibrary = (()=>{
    }).finally(()=>pending.delete(key));pending.set(key,task);return task;
   }await Promise.all(Array.from({length:Math.min(4,list.length)},worker));const missing=results.filter(Boolean);if(missing.length)throw Error('Не удалось загрузить спрайты: '+missing.join(', '));
  }
- // 204 is the established road projection calibration, not a donor image dimension.
- function driveReferenceHeight(images){return window.CrimeRushVehicleRenderer?.active()||vehicleLabPreview?204:activeDrive?.modern?204:images.rear.height;}
- // Calibrate independently drawn M412 and Sputnik once using the straight rear view of the VAZ.
- // Keep one source-pixel scale for every angle, preserving natural perspective.
- const normalizedCars=new Set(['yaichnitsa','sputnik','pobeditel','vasilek']);
- const sizeFactor=id=>id==='pobeditel'?1.1:1;
- function staticCarHeight(images,library,id,base){
-  if(!normalizedCars.has(id))return base;
-  const a=images[library.vehicles[id]?.side],ref=images[library.vehicles[registry.referenceVehicle]?.side];
-  if(!a?.naturalWidth||!ref?.naturalWidth)return base*sizeFactor(id);
-  return base*ref.naturalWidth/ref.naturalHeight*a.naturalHeight/a.naturalWidth*sizeFactor(id);
- }
- // M412 HD frames have different canvas proportions. Measure the visible
- // silhouette once per image, independently of transparent export margins.
+ // Measure visible character contact independently of transparent export margins.
  const silhouetteCache=new WeakMap();
  function silhouette(image){
   if(!image?.naturalWidth||!image.naturalHeight)return {height:1,bottom:1};
@@ -65,23 +50,5 @@ window.SpriteLibrary = (()=>{
  }
  // Character contact correction is cached by source image; keep the original sprite scale.
  function characterGroundOffset(image,height){return height*(1-silhouette(image).bottom);}
- function driveGroundOffset(images,role,height){
-  if(!['vasilek'].includes(activeDrive?.id))return 0;
-  return height*(1-silhouette(images[role]).bottom);
- }
- function drivePlayerHeight(images,role,baseHeight,visualAngle){
-  const id=activeDrive?.id,current=images[role],reference=images['drive:'+registry.referenceVehicle+':rear'];
-  if(!current?.naturalWidth||!reference?.naturalWidth)return baseHeight;
-  // Lock vertical scale to the straight rear silhouette; turning changes only
-  // the natural aspect ratio of the selected sprite, not the car's zoom.
-  if(normalizedCars.has(id)){
-   const rear=images['drive:'+id+':rear'];
-   if(!rear?.naturalWidth||!rear.naturalHeight)return baseHeight*sizeFactor(id);
-   const h=baseHeight*(reference.naturalWidth/reference.naturalHeight)/(rear.naturalWidth/rear.naturalHeight)*sizeFactor(id);
-   return ['vasilek'].includes(id)?h*silhouette(rear).height/silhouette(current).height:h;
-  }
-  return baseHeight;
- }
-
- return {prepareSilhouette:silhouette,characterGroundOffset,setupCharacters,loadAssets,driveReferenceHeight,drivePlayerHeight,driveGroundOffset,staticCarHeight};
+ return {prepareSilhouette:silhouette,characterGroundOffset,setupCharacters,loadAssets};
 })();
