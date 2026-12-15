@@ -17,7 +17,7 @@ function mount(container,session,{playerId,portrait,label=id=>id,onEnd=()=>{},on
  if(actions.children.length)actions.lastElementChild.scrollIntoView({block:'nearest',inline:'nearest'});
  }
  words.tabIndex=0;words.onclick=finish;words.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();finish();}};
- function tick(){if(!live()||complete)return;words.textContent=chars.slice(0,++index).join('');if(index>=chars.length)finish();else timer=setTimeout(tick,25);}
+ function tick(){if(!live()||complete)return;words.textContent=chars.slice(0,++index).join('');if(index>=chars.length)finish();else{const q=new URLSearchParams(location.search),raw=document.documentElement.dataset.dialogueLabTypeMs;const delay=q.has('roadLab')&&q.get('roadsideScene')==='1'&&raw!==undefined&&raw!==''?Number(raw):25;timer=setTimeout(tick,Number.isFinite(delay)&&delay>=0&&delay<=150?delay:25);}}
  if(reducedMotion())finish();else tick();
  }
  render();return Object.freeze({dispose,render});

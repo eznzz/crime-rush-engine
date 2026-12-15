@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## D.4 Precision Calibration — кандидат (15.12.2026)
+
+HEAD 8ab4bb4: Unit, Catalog, Browser/Release PASS (49585236281, 49585236282, 49585236372). Добавлены scene-relative масштаб, координаты welcome/портретов/телефона, измерение отклонений (±2 эталонных px), тайминги и импорт JSON с валидацией и атомарным применением. Координатная подстройка только в лаборатории при S≥0.75; компактные/транзакционные состояния сохраняют потоковую компоновку. Добавлены проверки валидного и невалидного импорта и отчёта. Production default печати 25 ms неизменён. Новый CI не подтверждён. Открыто: точное позиционирование текста, кнопок, инвентаря, всех динамических состояний, полный PNG и визуальная приёмка. MAIN/VERSION не изменены.
+
+---
+
 ## D.4 — Dialogue Lab V1, первый интегрированный пакет (15.12.2026)
 
 Предыдущий HEAD aa4ad95: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49581428492), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49581428605), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49581428506). Владелец разрешил начать Dialogue Lab до окончательной визуальной приёмки. Добавлен раздел существующего Roadside Lab и ссылка из Scene Lab, работа с нативным iframe (без копии интерфейса), прямые сценарии welcome/fuel/repair/shop/inventory/call/SMS, рабочие размеры панелей/портретов/телефона/предметов, пресеты viewport, сетка, замеры DOM и hit targets, экспорт JSON, reset и возврат runtime. Калибровка только в лабораторном iframe, production CSS/ресурсы и VERSION неизменны. Добавлены браузерные проверки входа, измерений, применения/сброса и отсутствия изменения баланса. Новый CI не подтверждён.
