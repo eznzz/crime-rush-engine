@@ -1,5 +1,34 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## Wheel Rendering Correction — W.8 audit candidate (15.12.2026)
+
+Verified pre-merge runtime head `291ef5a34ac1d319e87e19e77c7a4f093f7b2bd5`, integrated MAIN `0d820cec8c221fe1f61f55c57285698df0ce59da`. [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622612), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622666), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622751). New audit candidate requires its own full CI.
+
+| Stage | Status |
+|---|---|
+| W.1–W.3 | MAIN #344: cylindrical tread, opaque near face, independent inner face |
+| W.4 | MAIN #346: shared angular templates (2 styles × 32 bins × 2 detail levels), constant-time raster byte accounting |
+| W.5 | MAIN #348: four projected-diameter LOD bands (64/32/16 px), 24/16/8/1 rim phases, full capture/debug default |
+| W.6 | MAIN #349/#351: bounded non-evicting warmup, corrected eligible-variant deduplication |
+| W.7 | MAIN #350/#351: 12 Chromium cases × 60 samples; JSON report required |
+| W.8 | This candidate: documentation and strengthened regression coverage; fresh full CI pending |
+
+Raster cache default: 256 entries, 16 MiB estimated RGBA storage; warm insertion ceilings 24 entries / 4 MiB; angular cache maximum 128 plans. Warmup prepares up to eight mission variants and two per primary traffic model, yields between requests and checks cancellation. Friend and additional scene warmup not yet covered. LOD thresholds remain provisional.
+
+### Measured checkpoint (#351, adaptive LOD)
+
+| Vehicles | Cold first frame (ms) | Warm first frame (ms) | Warm mean (ms) | Warm P95 (ms) | Warm raster hit rate |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 3.9 | 0.2 | 0.90 | 2.4 | 86.0% |
+| 12 | 6.8 | 0.5 | 2.16 | 4.4 | 86.8% |
+| 24 | 9.7 | 0.8 | 2.79 | 5.1 | 93.3% |
+
+24-vehicle adaptive warm case: 178 raster entries / 2,973,504 bytes (2.84 MiB). These are wheel-only CPU Canvas submission measurements for Classic and Yaichnitsa, not presented game FPS or GPU timing. Warm scenarios include bounded exact first-frame preparation in addition to production traffic warmup; angular plans are shared between cases. 95% hit-rate and 1–2 ms wheel budget remain goals, not certified gates. Manual visual approval of tread/LOD, physical-device performance, full-scene FPS and broader fleet measurements remain open. #342 and #347 closed as superseded. No VERSION change or Stable release.
+
+### Resume Legacy Physical Retirement
+
+L.3 physics consolidation is integrated (#338). L.1/L.2 loader and historical lifecycle removals are integrated (#339–#341), but remaining legacy rendering and registry branches require source-level audit before deletion. L.4 registry, L.5 physical assets, L.6 final documentation/release audit remain open. Seven owner calibrations (#343) and Fuelman/No-Face (#345) are integrated. Preserve these inputs. Older checkpoints below are historical, not statements of current MAIN.
+
 > L.1/L.2 checkpoint: PR #339 and #340 merged after full CI. This candidate removes precomposed drive manifest, rare traffic loader, prefetch queue and obsolete frame-selection API. Native friend traffic remains owned by CrimeRushRoadRuntime. Remaining legacy render/registry branches are not retired yet; full CI required. VERSION and calibration unchanged.
 
 > MAIN `1edf09a5bb5dd91d4e9bb4e0b8d67fa089c6bc6d`: пять новых кузовов Solyanka синхронизированы с artwork.json, точными заменами Resource Audit и общим CI-валидатором. 600 × 256, lossless RGBA, VP8X/VP8L/PSAI по заголовкам; декодирование и браузерная приёмка требуют нового CI. Калибровки, VERSION и Stable не изменены.
