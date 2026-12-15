@@ -1,6 +1,14 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
-## Wheel Rendering Correction — W.8 audit candidate (15.12.2026)
+## Owner visual corrections — 15.12.2026
+
+Latest MAIN before this candidate: `f4878e8b0606c3935b8123e89ce08376b0181daf`. Roadside fog fix #355 merged after [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49491326478), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49491326474), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49491326500). Shared scene optical depth now applies to projected textured station surfaces, solid faces and opaque ground details. Procedural decorations and translucent shadows remain outside this correction; visual acceptance and fog performance remain open.
+
+W.1–W.8 integrated (#344–#352). Owner reported static-looking sidewall during garage departure. W.9 candidate: side-wheel raster now uses rotating shoulder relief (29/35 blocks rather than 32-fold symmetry which aliases at 8/16 cached phases) and low-frequency molded rubber detail, with speed-dependent attenuation. Existing native departure phase, tire silhouette, diameter, width, rim design, whitewall band, suspension and contact calibration unchanged. LOD3 remains intentionally frozen. Tests compare only rubber pixels across adjacent phase bins and verify invariant alpha and frozen LOD. Fresh full CI and visual departure acceptance pending; no claim of new FPS measurements.
+
+Legacy Physical Retirement: L.0 and L.3 integrated; L.1/L.2 cleanup #339–#341, #353 and #354 integrated. L.4 registry/runtime adapter audit started, physical removal not yet performed. L.5 assets and L.6 final audit open. Resume after visual corrections. VERSION unchanged; no Stable release.
+
+## Wheel Rendering Correction — W.8 historical audit checkpoint (15.12.2026)
 
 Verified pre-merge runtime head `291ef5a34ac1d319e87e19e77c7a4f093f7b2bd5`, integrated MAIN `0d820cec8c221fe1f61f55c57285698df0ce59da`. [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622612), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622666), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622751). New audit candidate requires its own full CI.
 
@@ -11,7 +19,7 @@ Verified pre-merge runtime head `291ef5a34ac1d319e87e19e77c7a4f093f7b2bd5`, inte
 | W.5 | MAIN #348: four projected-diameter LOD bands (64/32/16 px), 24/16/8/1 rim phases, full capture/debug default |
 | W.6 | MAIN #349/#351: bounded non-evicting warmup, corrected eligible-variant deduplication |
 | W.7 | MAIN #350/#351: 12 Chromium cases × 60 samples; JSON report required |
-| W.8 | This candidate: documentation and strengthened regression coverage; fresh full CI pending |
+| W.8 | MAIN #352: documentation and strengthened regression coverage |
 
 Raster cache default: 256 entries, 16 MiB estimated RGBA storage; warm insertion ceilings 24 entries / 4 MiB; angular cache maximum 128 plans. Warmup prepares up to eight mission variants and two per primary traffic model, yields between requests and checks cancellation. Friend and additional scene warmup not yet covered. LOD thresholds remain provisional.
 

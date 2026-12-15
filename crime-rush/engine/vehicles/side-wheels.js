@@ -17,7 +17,10 @@ function raster(input={},options={}){
  const frame=Math.floor(mod(phase,TAU)/TAU*phases)*TAU/phases;
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
  const dx=(x+.5-R)/R,dy=(y+.5-R)/R,r=Math.hypot(dx,dy);if(r>=1)continue;const a=Math.atan2(dy,dx),u=a-frame,L=-dy*.45-dx*.22,idx=(y*size+x)*4;let c;
- if(r>rim){const t=(r-rim)/(1-rim);let v=26+13*Math.sin(t*Math.PI)+7*L-10*Math.max(0,(t-.83)/.17);if(t>.72&&t<.96){const groove=Math.abs(sector(u+(t-.72)*.035,32));if(groove<.20)v-=12;else if(groove<.30)v+=4;}if(t<.045)v=18;if(t>.96)v=13;if(o.tireStyle==='T02'&&t>.57&&t<.69)v=216+L*24;c=gray(v);}
+ if(r>rim){const t=(r-rim)/(1-rim);let v=26+13*Math.sin(t*Math.PI)+7*L-10*Math.max(0,(t-.83)/.17);// Shoulder grooves rotate with the rubber, while illumination stays fixed. Avoid 32-fold symmetry, which aliases with 8/16 cached phases.
+ if(t>.70&&t<.97){const blocks=o.tireStyle==='T02'?29:35,groove=Math.abs(sector(u+(t-.70)*.08,blocks)),relief=speed>=30?.48:speed>=8?.75:1;if(groove<.22)v-=22*relief;else if(groove<.35)v+=13*relief;}
+ // Low-frequency molded sidewall relief stays visible at small projected sizes and tracks the same axle phase.
+ if(t>.13&&t<.53){const envelope=Math.sin(Math.PI*(t-.13)/.40),mark=Math.cos(3*u+.35)*.65+Math.cos(5*u-1.1)*.35;v+=(speed>=30?7:15)*envelope*mark;}if(t<.045)v=18;if(t>.96)v=13;if(o.tireStyle==='T02'&&t>.57&&t<.69)v=216+L*24;c=gray(v);}
  else {const q=r/rim;const light=.92+L*.32;const steel=shade(base,light);c=steel;
  if(q>.95)c=gray(80+L*40);else if(q>.87)c=o.design==='W07'?chrome(q,a):shade(base,1.15+L*.55,12);else if(q>.79)c=o.design==='W07'?chrome(q,a):shade(base,.72+L*.35);
  else if(o.design==='W07'){
