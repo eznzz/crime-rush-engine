@@ -1,16 +1,60 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
-## Owner visual corrections — 15.12.2026
+## Актуальная контрольная точка — 15.12.2026
 
-Latest MAIN before this candidate: `f4878e8b0606c3935b8123e89ce08376b0181daf`. Roadside fog fix #355 merged after [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49491326478), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49491326474), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49491326500). Shared scene optical depth now applies to projected textured station surfaces, solid faces and opaque ground details. Procedural decorations and translucent shadows remain outside this correction; visual acceptance and fog performance remain open.
+Последний интегрированный runtime MAIN: [`8b38c0d`](https://github.com/eznzz/crime-rush-engine/commit/8b38c0d3eda0d421571a1ea3a956c78ed54a16b4). Точный проверенный head PR #356: `d1476ba7c57426268bd3d54140a0832752929dd1`. [CRIME RUSH tests PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49492697316) · [Validate shared sprite catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49492697313) · [Browser and release verification PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49492697339). Targeted road iteration — skipped. Этот пакет изменяет только документацию; его новый SHA требует собственного полного CI.
 
-W.1–W.8 integrated (#344–#352). Owner reported static-looking sidewall during garage departure. W.9 candidate: side-wheel raster now uses rotating shoulder relief (29/35 blocks rather than 32-fold symmetry which aliases at 8/16 cached phases) and low-frequency molded rubber detail, with speed-dependent attenuation. Existing native departure phase, tire silhouette, diameter, width, rim design, whitewall band, suspension and contact calibration unchanged. LOD3 remains intentionally frozen. Tests compare only rubber pixels across adjacent phase bins and verify invariant alpha and frozen LOD. Fresh full CI and visual departure acceptance pending; no claim of new FPS measurements.
+### Состояние проекта
 
-Legacy Physical Retirement: L.0 and L.3 integrated; L.1/L.2 cleanup #339–#341, #353 and #354 integrated. L.4 registry/runtime adapter audit started, physical removal not yet performed. L.5 assets and L.6 final audit open. Resume after visual corrections. VERSION unchanged; no Stable release.
+| Пакет | Фактический статус |
+|---|---|
+| L.0 — Active Routes | MAIN #330/#333/#334; завершён |
+| L.1 — Legacy Loaders | Основная очистка MAIN #339–#341; остаточные зависимости проверяются в L.4/L.5 |
+| L.2 — Legacy API | MAIN #339–#341/#353/#354: исторический lifecycle, старые SpriteLibrary API и недостижимые Garage branches удалены; Legacy Runtime Adapter ещё существует |
+| L.3 — Physics | MAIN #338; 21 канонический профиль |
+| L.4 — Registry Cleanup | Аудит Scene Model и Registry выполнен; миграция исходников ещё не начата |
+| L.5 — Physical Assets | Открыт; удалять только доказанно неиспользуемые ресурсы после L.4 |
+| L.6 — Final Audit | Открыт; итоговые документация, resource audit, архивы, CI и приёмка |
+| W.1–W.8 — Wheel Rendering | MAIN #344/#346/#348–#352 |
+| W.9 — Sidewall Rotation | MAIN #356; все обязательные CI PASS, визуальная приёмка открыта |
+| Roadside Atmospheric Fog | MAIN #355; все обязательные CI PASS, визуальная приёмка открыта |
+
+### Последние интеграции
+
+| PR | Изменение | Merge SHA (short) |
+|---|---|---|
+| #352 | W.8: регрессионный аудит колёс | `200f7ad` |
+| #353 | Удалены устаревшие API высоты/контакта SpriteLibrary; каноническая проекция 204 px | `e1a0f49` |
+| #354 | Удалены недостижимые Garage mode/departure branches | `8c119ec` |
+| #355 | Туман текстурированных поверхностей и непрозрачных деталей дорожных комплексов | `f4878e8` |
+| #356 | Вращение плечевого рельефа и боковины T01/T02 при движении | `8b38c0d` |
+
+Канонический автопарк: 21 модель (12 личных / 9 traffic), 21 физический профиль, 5 ракурсов на модель. Это целевой Native-only реестр; старые дескрипторы всё ещё существуют параллельно. Сохранить семь калибровок владельца #343, персонажей Fuelman/No-Face #345, канонические кузова, пять дорожных комплексов, геометрию дороги, HUD, звук и атмосферу.
+
+### Следующий приоритет — L.4
+
+| Подэтап | Работа / критерий завершения |
+|---|---|
+| L.4.1 | Scene Model: исследовать исторические сцены, явное отображение старых ID/ракурсов на канонические без изменения сохранённых координат, масштаба и персонажей; неизвестные ID не подменять произвольно; тесты импорта и рендеринга |
+| L.4.2 | Удалить legacyModels и старые дескрипторы после миграции потребителей |
+| L.4.3 | Удалить fallback resolve/resolveRenderable и старые capability gates; сохранить обоснованные aliases импорта калибровок |
+| L.4.4 | Физически удалить Legacy Runtime Adapter после проверки всех потребителей |
+| L.4.5 | Аудит R11 installer/archive compatibility; удалять лишь после миграции необходимых инструментов |
+| L.4.6 | Регрессионный аудит 21 модели, Scene Lab, Garage, Drive Lab, Native Mission; полный CI |
+
+Затем L.5: инвентаризация старых precomposed sprites, ссылки из manifest/catalog/release tools, удаление только доказанно неиспользуемых файлов с сохранением Git history. L.6: финальный аудит ENGINE/LIBRARY, CRC/SHA256, extracted smoke, документация, полный CI точного SHA.
+
+### Открытые проверки и ограничения
+
+- Ручная визуальная приёмка W.1–W.9, особенно вращение покрышек при выезде из Garage, и тумана АЗС #355. Процедурные декорации и полупрозрачные тени АЗС не входят в #355.
+- Измерения #351 остаются историческим wheel-only CPU Canvas benchmark, не FPS полной сцены: при 24 авто warm mean 2.79 ms, P95 5.1 ms, hit rate 93.3%, raster 2.84 MiB. Цели 95% и 1–2 ms не сертифицированы. Новые измерения W.9/тумана, физические устройства, полная сцена, 360-секундная миссия и exact MAIN/Pages acceptance открыты.
+- Не ослаблять тесты; каждый Merge после полного обязательного CI. VERSION не изменять, Stable не публиковать без отдельной приёмки.
+
+Ниже — исторические контрольные точки. При противоречии приоритет имеет этот актуальный раздел.
 
 ## Wheel Rendering Correction — W.8 historical audit checkpoint (15.12.2026)
 
-Verified pre-merge runtime head `291ef5a34ac1d319e87e19e77c7a4f093f7b2bd5`, integrated MAIN `0d820cec8c221fe1f61f55c57285698df0ce59da`. [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622612), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622666), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622751). New audit candidate requires its own full CI.
+Verified pre-merge runtime head `291ef5a34ac1d319e87e19e77c7a4f093f7b2bd5`, integrated MAIN `0d820cec8c221fe1f61f55c57285698df0ce59da`. [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622612), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622666), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49483622751). W.8 subsequently merged in #352 after full CI.
 
 | Stage | Status |
 |---|---|
@@ -43,7 +87,7 @@ L.3 physics consolidation is integrated (#338). L.1/L.2 loader and historical li
 
 > Синхронизация кандидата #338: актуальный MAIN `f6177120251d25d54e0ed50f53e0bea57edb3102` содержит загрузки Vasilisa и Kosmich. В этот кандидат включены оба комплекта метаданных и проверки (10 кузовных файлов), вместе с 21 каноническим профилем физики. PR #337 заменяется этим кандидатом; полный CI нового SHA обязателен. Калибровки и VERSION не менялись.
 
-## Актуализация 2.16 — Legacy Physical Retirement (14.12.2026)
+## Историческая актуализация 2.16 — Legacy Physical Retirement (14.12.2026)
 
 Последний подтверждённый MAIN перед этим кандидатом: `93c4ef1bec432c6fda16bf2f0a01a165734a2f70` (PR #336, Classic). PR #330, #333 и #334 закрыли старые меню, четыре миссии, неканонические маршруты Drive, Alpha-переключение, резервный precomposed renderer и старый preview traffic. Общие функции advance и road-angle geometry сохранены. PR #331/#332/#335/#336 синхронизировали Surfer, Sputnik, Pobeditel и Classic. PR #337 — Vasilisa, отдельная ветка; финальный CI на момент подготовки открыт.
 
