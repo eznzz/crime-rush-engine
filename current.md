@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## D.4.6 — Native HUD evidence fix (15.12.2026)
+
+HEAD f1efb67: Unit/Catalog PASS, labs FAIL (49617943332/job/152805248342), assertion HUD must have measurable geometry. Причина: road-lab-bridge намеренно скрывает .drive-hud и растягивает viewport на весь iframe. Добавлен отдельный опциональный флаг штатного HUD в Dialogue Lab, сохраняющий исходный режим Road Lab по умолчанию; используется существующая DOM-панель, а не копия. При reference capture HUD включается, при завершении проверяется возврат к скрытому состоянию. Исходная проверка геометрии HUD не ослаблена. Новый CI и визуальная приёмка открыты. MAIN/VERSION не изменены.
+
+---
+
 ## D.4.6 — Reference viewport evidence (15.12.2026)
 
 HEAD 09a3f41: полный CI PASS (Unit 49609239985, Catalog 49609239720, Browser/Release 49609239952; labs 16913632340). Предыдущие JSON фиксировали runtime, applied=false. Исправлен размер фиксированного iframe с учётом рамки: внутренний viewport 1024×609. Добавлены парные PNG/JSON welcome runtime и calibrated, calibrated inventory и phone; проверки точного viewport, applied/grid, конечных отклонений, измеримости HUD, очистки overrides и неизменности экономики. Полная видимость HUD записывается как диагностический факт, не как искусственный PASS. Отклонения от канона остаются предметом визуальной приёмки. Новый CI не подтверждён. MAIN/VERSION не изменены.
