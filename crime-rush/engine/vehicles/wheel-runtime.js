@@ -190,8 +190,8 @@ async function warmup(model,{traffic=false,active=()=>true,yieldTask=()=>new Pro
  for(const id of views){if(!model.views[id])continue;for(const wheel of geometry(model.wheels,model.views[id],profile)){
  if(!active()||attempted>=limit)return {attempted,generated,reused,skipped,cancelled:!active()};
  const level=traffic?2:0,options=textureOptions(wheel.r,level),key=JSON.stringify([raster.normalize(wheel.config),options]);
- if(seen.has(key))continue;seen.add(key);
  if(id!==profile.sideView&&(wheel.innerFace||wheel.rx<=.5)){if(wheel.tread>=2)treadPlan(wheel.config.tireStyle,0,!traffic&&wheel.r>=15);continue;}
+ if(seen.has(key))continue;seen.add(key);
  attempted++;const before=renderer.stats().misses;
  const image=renderer.texture(wheel.config,{...options,phase:0,speedKmh:traffic?80:0,warm:true});
  if(!image)skipped++;else if(renderer.stats().misses===before)reused++;else generated++;
@@ -200,7 +200,13 @@ async function warmup(model,{traffic=false,active=()=>true,yieldTask=()=>new Pro
  }}
  return {attempted,generated,reused,skipped,cancelled:!active()};
 }
-return Object.freeze({draw:wheel,warmup,clear:renderer.clear,stats:()=>({...renderer.stats(),tread:treadStats()})});
+function warmVariant(w,id,phase=0,speed=0,scale=null){
+ if(id!==profile.sideView&&(w.innerFace||w.rx<=.5))return 'not-needed';
+ const level=wheelLOD(w.r,scale),before=renderer.stats().misses;
+ const image=renderer.texture(w.config,{...textureOptions(w.r,level),phase,speedKmh:speed,warm:true});
+ return !image?'skipped':renderer.stats().misses===before?'reused':'generated';
+}
+return Object.freeze({draw:wheel,warmup,warmVariant,clear:renderer.clear,stats:()=>({...renderer.stats(),tread:treadStats()})});
 }
 const api=Object.freeze({DESIGNS:raster.DESIGNS,TIRES:raster.TIRES,normalize:raster.normalize,sidewall:raster.sidewall,validateAxles,geometry,validateContactViews,contactGeometry,archPixels,silhouetteArchPixels,validateArchMask,manualArchPixels,transferSideArchPixels,solidSideArchPixels,advancePhases,cornerRadius,wheelLOD,createRenderer});if(typeof module==='object'&&module.exports)module.exports=api;else root.CrimeRushWheelRuntime=api;
 })(globalThis);
