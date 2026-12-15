@@ -207,3 +207,6 @@ assert.doesNotMatch(read('crime-rush/assets/sprites/library.js'),/\b(?:activeDri
 const retiredProjectionConsumers=[];
 for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path.join(root,dir)).filter(f=>/\.(js|html)$/.test(f)&&!f.includes('/tests/'))){const matches=fs.readFileSync(file,'utf8').match(/\bSpriteLibrary\s*\.\s*(?:driveReferenceHeight|drivePlayerHeight|driveGroundOffset|staticCarHeight)\b/g);if(matches)retiredProjectionConsumers.push({file:path.relative(root,file),matches:[...new Set(matches)]});}
 assert.deepEqual(retiredProjectionConsumers,[],'All retired projection API consumers');
+
+// L.2: Garage uses only native vehicle selection and mission departure.
+assert.doesNotMatch(read('crime-rush/modules/garage/index.html'),/\b(?:nativeGarageMode|warmMissionDeparture|CrimeRushPrepareGarageDeparture|CrimeRushRacePairs)\b|\blibrary\.vehicles\b/);
