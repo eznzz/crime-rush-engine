@@ -13,8 +13,8 @@
 | L.2 — Legacy API | MAIN #339–#341/#353/#354: исторический lifecycle, старые SpriteLibrary API и недостижимые Garage branches удалены; Legacy Runtime Adapter ещё существует |
 | L.3 — Physics | MAIN #338; 21 канонический профиль |
 | L.4 — Registry Cleanup | MAIN #358: L.4.1–L.4.6 завершены; полный обязательный CI PASS |
-| L.5 — Physical Assets | Аудит начат: 258 dynamic-review, 15 manual-review; физическое удаление пока не разрешено доказательствами |
-| L.6 — Final Audit | Открыт; итоговые документация, resource audit, архивы, CI и приёмка |
+| L.5 — Physical Assets | Кандидат #359: 60/60 precomposed WebP перенесены в исторический архив; финальный CI открыт |
+| L.6 — Final Audit | Кандидат #359: финальные guards и документация реализованы; full CI точного SHA и merge открыты; визуальная/релизная приёмка отдельно |
 | W.1–W.8 — Wheel Rendering | MAIN #344/#346/#348–#352 |
 | W.9 — Sidewall Rotation | MAIN #356; все обязательные CI PASS, визуальная приёмка открыта |
 | Roadside Atmospheric Fog | MAIN #355; все обязательные CI PASS, визуальная приёмка открыта |
@@ -57,6 +57,8 @@
 MAIN [8314e4c](https://github.com/eznzz/crime-rush-engine/commit/8314e4c1bab4da213ea79c540662cb0e38d1753b), merge #358. Проверенный head `424cd0147a85f14f6981b5e91c430efd77e3babb`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49500302449), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49500302465), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49500302463) (10/10 jobs). ENGINE 903 entries, LIBRARY 691 entries; CRC, SHA256, manifest, isolation и extracted smoke PASS. Audit: 720 library files, 568 visuals, 625 manifest entries, 0 missing/unlisted visuals, 0 missing original bytes, 0 protected path changes, 0 existing cleanup candidates. 258 dynamic-resolution-review + 15 manual-review требуют анализа, не являются разрешением на удаление. Новый аудит выделяет precomposed vehicle/traffic artwork, точные ссылки и directory markers; manifest также является публичным каталогом LIBRARY. Сохранены Гараж и Набережная. Физические ресурсы не удалены; новый SHA требует полного CI. VERSION и Stable неизменны.
 
 Промежуточный аудит #359 (head `0d5d68ab`, Catalog PASS): 60 precomposed WebP, 29 732 110 байт, все опубликованы в LIBRARY. 59 файлов имеют точные ссылки только из старого sprite catalog/extended roster; боковой Победитель дополнительно используется в animations/config.js. Кандидат отключает регистрацию всех старых транспортных спрайтов, сохраняет identity metadata, manifest и физические файлы до проверки динамических потребителей. Это не завершённое физическое удаление. Новый полный CI обязателен.
+
+Итоговый кандидат #359: 60/60 исторических WebP (29 732 110 байт) перенесены без изменения Git blob в `archive/legacy-vehicle-sprites/`, вне ENGINE/LIBRARY/SOURCES. Manifest 627 → 567 записей (625 → 565 учитываемых Resource Audit). Промежуточный SHA `8361062451ac18a8dafdb0e5c80980a5094e4e23` с 59 перенесёнными файлами: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49511206098), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49511206201), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49511206274). Animation переведён на canonical nativeVehicle; последние 60/60 и guards требуют нового полного CI. Защищены 21 модель/21 physics profile/105 ракурсов, калибровки, персонажи, Гараж и Набережная, 32 исходных ZIP. VERSION/Stable без изменений. Визуальная приёмка колёс, тумана, фактические FPS полной сцены, реальные устройства, непрерывные 360 секунд и release acceptance остаются открытыми.
 
 Ниже — исторические контрольные точки. При противоречии приоритет имеет этот актуальный раздел.
 

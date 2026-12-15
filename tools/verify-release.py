@@ -31,7 +31,7 @@ def check(target, groups):
         resources = re.findall(r'"([^"]+\.(?:webp|png|svg|ico|json|jpg|jpeg|gif|avif))"', manifest, re.I)
         assert len(resources) == len(set(resources))
         assert all("crime-rush-library/"+p in expected for p in resources)
-        assert not any(n.startswith(("stance-rush/", "final-games/")) for n in names)
+        assert not any(n.startswith(("stance-rush/", "final-games/", "archive/", "crime-rush-library/assets/sprites/vehicles/", "crime-rush-library/assets/sprites/traffic/")) for n in names)
     print(f"{target}: {len(names)} entries; CRC, source SHA256, manifest and isolation OK")
 check("engine", ["crime-rush", "crime-rush-library"])
 check("library", ["crime-rush-library"])

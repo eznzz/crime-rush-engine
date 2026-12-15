@@ -219,3 +219,7 @@ assert.deepEqual(Object.keys(ctx.SPRITE_CATALOG.vehicles),[]);
 
 // L.5: default animation configuration uses native vehicles, never a precomposed sprite.
 {const config=vm.createContext({});config.window=config;vm.runInContext(read('crime-rush/modules/animations/config.js'),config);const registry=require('../../crime-rush-library/vehicles/catalog.js').unified;for(const stage of Object.values(config.CrimeRushAnimations)){assert.ok(registry.resolve(stage.nativeVehicle)?.capabilities.mission);assert.equal(stage.vehicle,undefined);}}
+
+// L.5 final: no historical precomposed art or archive URL in active runtime.
+assert.equal(ctx.CrimeRushResourceManifest.filter(p=>/^assets\/sprites\/(vehicles|traffic)\//.test(p)).length,0);
+for(const dir of ['crime-rush','crime-rush-library'])for(const file of walk(path.join(root,dir)).filter(f=>/\.(js|html|css|json)$/.test(f)&&!f.includes('/tests/'))){assert.doesNotMatch(fs.readFileSync(file,'utf8'),/assets\/sprites\/(?:vehicles|traffic)\/|archive\/legacy-vehicle-sprites\//,file);}

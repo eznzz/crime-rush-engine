@@ -60,7 +60,6 @@ window.CrimeRushResourceManifest=Object.freeze([
   "assets/sprites/hud/temperature.svg",
   "assets/sprites/pickups/fuel-canister.webp",
   "assets/sprites/pickups/repair-kit.webp",
-  "assets/sprites/vehicles/pobeditel/side.webp",
   "assets/webp/atmosphere/cloud-cover-overcast.webp",
   "assets/webp/atmosphere/cloud-cover-rain.webp",
   "assets/webp/atmosphere/cloud-cover-storm.webp",

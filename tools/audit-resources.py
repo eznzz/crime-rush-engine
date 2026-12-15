@@ -375,6 +375,15 @@ def main():
                 archived_visuals.append({"original": original, "archive": rel(p), "blob": actual_blob})
         except subprocess.CalledProcessError:
             archive_errors.append({"path": rel(p), "reason": "no original blob at pinned migration checkpoint"})
+    # Exact complete retirement inventory, not just a count of surviving files.
+    checkpoint = "ee6312dd7b6f7749f3fcf5032b7fbaabba52686d"
+    original_tree = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", checkpoint, "--", "crime-rush-library/assets/sprites/vehicles", "crime-rush-library/assets/sprites/traffic"], cwd=ROOT).decode().splitlines()
+    expected_originals = {name for name in original_tree if Path(name).suffix.lower() in VISUAL}
+    actual_originals = {row["original"] for row in archived_visuals}
+    if len(expected_originals) != 60 or actual_originals != expected_originals:
+        archive_errors.append({"reason": "incomplete historical precomposed inventory", "missing": sorted(expected_originals - actual_originals), "unexpected": sorted(actual_originals - expected_originals)})
+    if report["precomposed_vehicle_review"]["total_files"]:
+        archive_errors.append({"reason": "precomposed vehicle artwork remains in active LIBRARY"})
     report["historical_precomposed_archive"] = archived_visuals
     report["archive_errors"].extend(archive_errors)
     if args.baseline:
