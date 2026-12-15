@@ -49,7 +49,7 @@ $('dlInventory').onclick=action(async()=>{await stop();const b=await waitFor(()=
 for(const [id,kind] of [['dlCall','call'],['dlSms','sms']])$(id).onclick=action(()=>{close();if(!child().CrimeRushPhoneLive.show({id:'dialogue-lab-'+kind,kind,sender:'Неизвестный номер',text:'Когда будешь в городе, заезжай ко мне.',choices:[{id:'agree',label:'Согласиться'}]}))throw Error('Телефон недоступен');});
 $('dlClose').onclick=action(close);
 $('dlAnimate').onchange=$('dlApply').onchange=$('dlGrid').onchange=()=>{apply();measure();};
-$('dlViewport').onchange=()=>{const v=$('dlViewport').value;if(v==='auto'){frame.style.width='';frame.style.height='';frame.style.maxWidth='';}else{const [w,h]=v.split(',').map(Number);frame.style.width=w+'px';frame.style.maxWidth='none';frame.style.height=h+'px';}apply();setTimeout(()=>{apply();measure();},150);};
+$('dlViewport').onchange=()=>{const v=$('dlViewport').value;if(v==='auto'){frame.style.width='';frame.style.height='';frame.style.maxWidth='';}else{const [w,h]=v.split(',').map(Number);frame.style.width=(w+frame.offsetWidth-frame.clientWidth)+'px';frame.style.maxWidth='none';frame.style.height=(h+frame.offsetHeight-frame.clientHeight)+'px';}apply();setTimeout(()=>{apply();measure();},150);};
 $('dlReset').onclick=()=>{draft={...canonical};fields();apply();measure();};
 $('dlRuntime').onclick=()=>{$('dlApply').checked=false;$('dlGrid').checked=false;apply();measure();};
 $('dlMeasure').onclick=measure;

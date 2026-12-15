@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## D.4.6 — Reference viewport evidence (15.12.2026)
+
+HEAD 09a3f41: полный CI PASS (Unit 49609239985, Catalog 49609239720, Browser/Release 49609239952; labs 16913632340). Предыдущие JSON фиксировали runtime, applied=false. Исправлен размер фиксированного iframe с учётом рамки: внутренний viewport 1024×609. Добавлены парные PNG/JSON welcome runtime и calibrated, calibrated inventory и phone; проверки точного viewport, applied/grid, конечных отклонений, измеримости HUD, очистки overrides и неизменности экономики. Полная видимость HUD записывается как диагностический факт, не как искусственный PASS. Отклонения от канона остаются предметом визуальной приёмки. Новый CI не подтверждён. MAIN/VERSION не изменены.
+
+---
+
 ## D.4 RC — исправление focus lifecycle инвентаря (15.12.2026)
 
 HEAD 2887524: Unit/Catalog PASS, Browser/Release FAIL в [dialogue-roadside-browser](https://github.com/eznzz/crime-rush-engine/actions/runs/49600781434/job/152743723941): отсутствует Inventory в geometry.targets. Исходный inventory blur handler закрывал окно при переходе к родительской панели измерения. Внесён ограниченный флаг только для явно открытого Dialogue Lab inventory в roadside lab; очистка ввода, закрытие при скрытии документа, обычный inventory blur и production сохранены. Флаг снимается при закрытии окна и сбое открытия. Добавлена проверка сохранения open при измерении и восстановления штатного blur после закрытия; исходная проверка geometry.targets сохранена. Новый CI и визуальная приёмка открыты. MAIN/VERSION не изменены.
