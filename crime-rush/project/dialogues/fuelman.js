@@ -10,7 +10,12 @@ const scenario={schemaVersion:1,id:'roadside.fuelman',mode:'modal',start:'welcom
  'repair-amount':{speaker:'fuelman',text:'Какой объём ремонта нужен?',transaction:'repair',onSuccess:'repair-complete',onCancel:'cancelled',onUnavailable:'unavailable'},
  'repair-complete':{speaker:'fuelman',text:'Ремонт выполнен. Могу ещё чем-то помочь?',next:'welcome'},
  'request-shop':{speaker:'$player',text:'Хочу посмотреть товары.',next:'shop'},
- shop:{speaker:'fuelman',text:'Ассортимент пока не утверждён.',choices:[{id:'back',label:'Назад',next:'welcome'},{id:'leave',label:'Уйти',next:'goodbye'}]},
+ shop:{speaker:'fuelman',text:'Вот что есть в магазине. Что вам нужно?',choices:[{id:'medkit',label:'Аптечка',next:'buy-medkit'},{id:'water',label:'Вода',next:'buy-water'},{id:'food',label:'Еда',next:'buy-food'},{id:'back',label:'Назад',next:'welcome'},{id:'leave',label:'Уйти',next:'goodbye'}]},
+ 'buy-medkit':{speaker:'fuelman',text:'Сколько аптечек вам нужно?',transaction:'buy-medkit',onSuccess:'shop-complete',onCancel:'shop',onUnavailable:'shop-unavailable'},
+ 'buy-water':{speaker:'fuelman',text:'Сколько бутылок воды вам нужно?',transaction:'buy-water',onSuccess:'shop-complete',onCancel:'shop',onUnavailable:'shop-unavailable'},
+ 'buy-food':{speaker:'fuelman',text:'Сколько порций еды вам нужно?',transaction:'buy-food',onSuccess:'shop-complete',onCancel:'shop',onUnavailable:'shop-unavailable'},
+ 'shop-complete':{speaker:'fuelman',text:'Покупка оформлена. Что-нибудь ещё?',next:'shop'},
+ 'shop-unavailable':{speaker:'fuelman',text:'Покупка недоступна. Выберите другой товар.',next:'shop'},
  cancelled:{speaker:'fuelman',text:'Хорошо. Чем ещё могу помочь?',next:'welcome'},
  unavailable:{speaker:'fuelman',text:'Сейчас эта услуга недоступна или не требуется.',next:'welcome'},
  goodbye:{speaker:'fuelman',text:'Счастливого пути!',end:true}
