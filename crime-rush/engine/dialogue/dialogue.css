@@ -385,3 +385,26 @@
  #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]{gap:var(--cr-pair-gap)}
  #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel.player .cr-portrait-crop{height:88px}
 }
+
+/* Preflight layout: the complete line and real controls participate in layout
+   before reveal; only their visibility and interactivity change. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-measured-words{
+ display:grid;min-width:0;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-measured-words::before{
+ content:attr(data-full-text);visibility:hidden;grid-area:1/1;pointer-events:none;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-measured-words{
+ position:relative;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-measured-words>.cr-dialogue-live-text{grid-area:1/1;min-width:0}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-reserved{
+ visibility:hidden!important;pointer-events:none;
+}
+
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel:not(.previous){animation-duration:160ms;animation-timing-function:ease-out}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-response{animation-delay:0ms;animation-duration:120ms;animation-timing-function:ease-out}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-pending{animation:none}
+@media(prefers-reduced-motion:reduce){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel{animation:none}
+}
