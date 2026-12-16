@@ -674,3 +674,34 @@
 body:has(#phoneOverlay:not([hidden])) > #roadsideMenu{visibility:hidden;pointer-events:none}
 #phoneOverlay .cr-phone-panel{pointer-events:none}
 #phoneOverlay .cr-dialogue-actions button{pointer-events:auto}
+
+/* Unified HUD refinement: compact text padding, unchanged touch hit areas. */
+:is(#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-actions button:not(.cr-shop-item):not(.cr-dialogue-step){
+ padding-block:1px;line-height:1.15;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel[data-choice-for] .cr-dialogue-choices button{padding-block:1px;line-height:1.15}
+:is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-body{
+ margin-block-start:calc(var(--cr-speech-content-inset) + 4px);
+}
+/* Inventory and retail use the same frame and recess material as speech.
+   Square cells use the gauge glass treatment without changing capacity. */
+:root{
+ --cr-slot-glass:linear-gradient(168deg,#dce5cf16 0 25%,transparent 25%),linear-gradient(180deg,#303a32,#151b17 65%,#101411);
+ --cr-slot-shadow:inset 0 1px #d7dcc233,inset 2px 0 #06090652,inset -2px 0 #06090652,inset 0 -2px #06090652;
+}
+#roadsideDialog.cr-dialogue.cr-shop-window,#inventoryDialog{
+ background-image:var(--cr-hud-frame-surface);box-shadow:var(--cr-hud-frame-shadow);
+ border-color:var(--cr-panel-border);border-radius:var(--cr-hud-recess-radius,5px);
+}
+#roadsideDialog.cr-shop-window .cr-shop-catalog,.cr-shop-inventory,.cr-shop-footer,.cr-shop-amount,#inventoryBody ul{
+ background-image:var(--cr-hud-recess-surface);box-shadow:var(--cr-hud-recess-shadow);
+ border-color:var(--cr-hud-recess-border-color);
+}
+#roadsideDialog.cr-shop-window .cr-shop-catalog .cr-shop-item,#roadsideDialog.cr-shop-window .cr-shop-catalog .cr-shop-empty,#roadsideDialog.cr-shop-window .cr-shop-owned-slot,#inventoryBody li{
+ background:var(--cr-slot-glass);border:1px solid #77786b;box-shadow:var(--cr-slot-shadow);border-radius:2px;aspect-ratio:1;
+}
+#roadsideDialog.cr-shop-window .cr-shop-item[data-selected=true]{outline:2px solid #f4c37d;outline-offset:-2px}
+#inventoryDialog header button,#roadsideDialog.cr-shop-window .cr-shop-footer button:not(.cr-dialogue-step){
+ background:transparent;border:0;box-shadow:none;padding-block:1px;min-height:44px;
+}
+#inventoryDialog header button:is(:hover,:focus-visible),#roadsideDialog.cr-shop-window .cr-shop-footer button:not(:disabled):is(:hover,:focus-visible){color:#f4c37d;background:transparent}
