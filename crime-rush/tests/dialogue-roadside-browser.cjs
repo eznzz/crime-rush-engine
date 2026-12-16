@@ -125,7 +125,8 @@ assert.ok(fitAudit.inside&&fitAudit.topInset>=13&&fitAudit.bottomInset>=13&&Math
 fs.writeFileSync('artifacts/dialogue/response-fit-lift.json',JSON.stringify(fitAudit,null,2));
 assert.ok(await dialog.locator('.cr-dialogue-panel').evaluateAll(es=>es.length===2&&es.every(p=>{const r=p.getBoundingClientRect(),c=p.querySelector('.cr-portrait-crop').getBoundingClientRect();return c.top<r.top&&c.bottom<=r.bottom;})),'Both portraits must protrude at the explicit 1024 × 609 desktop reference size');
 await page.locator('#dlApply').check();
-assert.equal(await page.locator('#dlFields input[type=range]').count(),134);
+assert.equal(await page.locator('#dlFields input[type=range]').count(),135);
+ assert.equal(await page.locator('#dl-range-shopWidth').count(),1,'Dedicated shop width slider must be present');
 await page.locator('#dlPin').check();assert.ok(await page.locator('#dlPreview').evaluate(e=>e.classList.contains('dl-pinned')));await page.locator('#dlPin').uncheck();
 await page.locator('#dlSearch').fill('npcArtX');assert.equal(await page.locator('#dlFields label:not([hidden])').count(),1);await page.locator('#dlSearch').fill('');
 await page.locator('#dlCollapse').click();assert.equal(await page.locator('#dlFields details[open]').count(),0);await page.locator('#dlExpand').click();assert.equal(await page.locator('#dlFields details[open]').count(),20);
