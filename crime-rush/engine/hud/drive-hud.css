@@ -21,7 +21,7 @@ main .drive-stage #cv{position:relative;inset:auto;display:block;width:100%;heig
 
 /* Full-width vintage dashboard: molded black vinyl, inset instruments, vents and radio. */
 main{--cluster-height:clamp(112px,19vh,176px)}
-.drive-hud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr);align-items:stretch;gap:clamp(4px,1vw,14px);padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border-top:5px solid #65605a;border-bottom:4px solid #111211;background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(#343431,#232522 12%,#3b3934 20%,#2a2c29 74%,#151715);box-shadow:inset 0 3px #111412,inset 0 -4px #4b4840}
+.drive-hud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr);align-items:stretch;gap:clamp(4px,1vw,14px);padding:var(--cr-hud-frame-inset) max(var(--cr-hud-frame-inset),env(safe-area-inset-right)) max(var(--cr-hud-frame-inset),env(safe-area-inset-bottom)) max(var(--cr-hud-frame-inset),env(safe-area-inset-left));border-top:5px solid #65605a;border-bottom:4px solid #111211;background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(#343431,#232522 12%,#3b3934 20%,#2a2c29 74%,#151715);box-shadow:inset 0 3px #111412,inset 0 -4px #4b4840}
 .dash-wing,.dash-cluster{min-width:0;min-height:0;display:flex;align-items:center;justify-content:space-evenly;gap:clamp(4px,.8vw,12px);background:#252724;border:2px solid #4d4c44;border-radius:5px;box-shadow:inset 0 3px #111411,0 2px #141513;padding:5px;overflow:hidden}
 .dash-cluster{justify-content:space-between;background:#151816;border:3px solid #67635a;box-shadow:inset 0 0 0 2px #101310;gap:6px}
 .dash-dial{display:block;flex:0 1 auto;height:100%;width:auto;min-width:0;max-width:30%;font-family:BeetlePixel,monospace}
@@ -209,9 +209,9 @@ main{--cluster-height:clamp(112px,19vh,176px)}
 
 /* Retro dashboard material finish: paint only, no geometry or control changes. */
 .drive-hud{
- background-image:url("../../../crime-rush-library/support/dash-leather.svg?v=29.10"),linear-gradient(180deg,#5b5347 0%,#3b362e 5%,#292622 12%,#494238 23%,#343029 55%,#25231e 88%,#171614 100%);
+ background-image:var(--cr-hud-frame-surface);
  border-top-color:#817568;
- box-shadow:inset 0 1px #a0937b80,inset 0 4px 5px #100e0bb3,inset 0 -3px #151410,inset 0 -5px #625a4833;
+ box-shadow:var(--cr-hud-frame-shadow);
 }
 .dash-wing,.dash-cluster{
  border-color:#797367 #3c3b32 #252720 #656055;
@@ -828,6 +828,9 @@ body>#roadsideMenu.roadside-active{animation:roadside-appear 250ms ease-out both
 #roadsideMenu .roadside-arrow-left{transform:scaleX(-1)}
 
 :root{
+ --cr-hud-frame-inset:8px;
+ --cr-hud-frame-surface:url("../../../crime-rush-library/support/dash-leather.svg?v=29.10"),linear-gradient(180deg,#5b5347 0%,#3b362e 5%,#292622 12%,#494238 23%,#343029 55%,#25231e 88%,#171614 100%);
+ --cr-hud-frame-shadow:inset 0 1px #a0937b80,inset 0 4px 5px #100e0bb3,inset 0 -3px #151410,inset 0 -5px #625a4833;
  --cr-hud-recess-border:3px solid;
  --cr-hud-recess-radius:5px;
  --cr-hud-recess-border-color:#151610 #34342b #8d8470 #34342b;
