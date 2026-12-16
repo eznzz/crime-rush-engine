@@ -605,3 +605,35 @@
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel[data-choice-for] .cr-dialogue-choices button{
  box-sizing:border-box;height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding-block:4px;
 }
+
+/* Text-only dialogue actions: retain touch targets and native button semantics.
+   Shop product slots, amount controls, phone and inventory remain unchanged. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions .cr-dialogue-panel .cr-dialogue-actions button:not(.cr-shop-item):not(.cr-dialogue-step){
+ background:transparent;
+ border:0;
+ box-shadow:none;
+ outline:none;
+ padding-inline:0;
+ padding-block:2px;
+ min-width:44px;
+ min-height:44px;
+ max-width:100%;
+ height:auto;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ text-align:left;
+ transform:none;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions .cr-dialogue-panel .cr-dialogue-actions button:not(.cr-shop-item):not(.cr-dialogue-step):not(:disabled):is(:hover,:focus-visible,:active){
+ color:#f4c37d;
+ background:transparent;
+ box-shadow:none;
+ outline:none;
+ transform:none;
+}
+@media(forced-colors:active){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions .cr-dialogue-panel .cr-dialogue-actions button:not(.cr-shop-item):not(.cr-dialogue-step):focus-visible{
+  color:Highlight;
+  text-decoration:underline;
+ }
+}
