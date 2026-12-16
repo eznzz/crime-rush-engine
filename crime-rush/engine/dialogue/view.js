@@ -15,22 +15,41 @@ function mount(container,session,{playerId,portrait,label=id=>id,onEnd=()=>{},on
  const isPlayer=n=>n.isPlayer??n.speaker===playerId;
  const speechKey=n=>n.choice?'choice:'+n.revision:String(n.revision);
  function panel(n,previous){const p=el('section','cr-dialogue-panel'+(isPlayer(n)?' player':'')+(previous?' previous':'')),pic=el('div','cr-dialogue-portrait'),body=el('div','cr-dialogue-body'),words=el('p','cr-dialogue-words',previous?format(n):'');if(n.id)p.dataset.speechId=n.id;if(Number.isInteger(n.revision)){p.dataset.speechEvent=String(n.revision);p.dataset.speechKey=speechKey(n);}p.dataset.speaker=n.speaker;const src=portrait(n.speaker);if(src){const img=el('img');img.src=src;img.alt='';const crop=el('div','cr-portrait-crop');crop.append(img);pic.append(crop);normalizePortrait(img);}body.append(el('div','cr-dialogue-speaker',label(n.speaker)),words);p.append(pic,body);return {p,body,words};}
- // Keep the 8px gap where the stagger makes it safe. On the same side (or
- // compact screens), add only the clearance needed by the protruding crop.
+ // Keep 8px between bays unless the protruding crop would cover the
+ // previous text or portrait. Fit both characters together, never separately.
  function fitPortraits(){
   container.style.removeProperty('--cr-dialogue-dynamic-gap');
-  if(!modal||modal.classList.contains('dl-reference-welcome')||container.dataset.dialogueLayout!=='pair')return;
-  const [upper,lower]=container.querySelectorAll('.cr-dialogue-panel');if(!upper||!lower)return;
-  const lowerCrop=lower.querySelector('.cr-portrait-crop');if(!lowerCrop)return;
-  const b=lowerCrop.getBoundingClientRect();let extra=0;
-  for(const target of upper.querySelectorAll('.cr-dialogue-body,.cr-portrait-crop')){
-   const a=target.getBoundingClientRect();
-   if(a.width&&a.height&&b.width&&b.height&&b.left<a.right&&b.right>a.left&&b.top<a.bottom+4&&b.bottom>a.top)extra=Math.max(extra,a.bottom+4-b.top);
+  modal?.style.removeProperty('--cr-dialogue-fit-height');
+  if(!modal||modal.classList.contains('dl-reference-welcome')||container.dataset.dialogueLayout==='shop')return;
+  const panels=[...container.querySelectorAll('.cr-dialogue-panel')];
+  const crops=panels.map(p=>p.querySelector('.cr-portrait-crop')).filter(Boolean);if(!crops.length)return;
+  function fitGap(){
+   container.style.removeProperty('--cr-dialogue-dynamic-gap');
+   if(panels.length!==2)return;
+   const [upper,lower]=panels,lowerCrop=lower.querySelector('.cr-portrait-crop');if(!lowerCrop)return;
+   const b=lowerCrop.getBoundingClientRect();let extra=0;
+   for(const target of upper.querySelectorAll('.cr-dialogue-body,.cr-portrait-crop')){
+    const a=target.getBoundingClientRect();
+    if(a.width&&a.height&&b.width&&b.height&&b.left<a.right&&b.right>a.left&&b.top<a.bottom+4&&b.bottom>a.top)extra=Math.max(extra,a.bottom+4-b.top);
+   }
+   if(extra>0)container.style.setProperty('--cr-dialogue-dynamic-gap',Math.ceil(8+extra)+'px');
   }
-  if(extra>0)container.style.setProperty('--cr-dialogue-dynamic-gap',Math.ceil(8+extra)+'px');
+  fitGap();
+  const scale=Number(getComputedStyle(modal).getPropertyValue('--cr-portrait-scale'));
+  if(!(scale>1))return; // Preserve the approved compact dimensions.
+  const sceneBottom=parseFloat(modal.style.getPropertyValue('--cr-scene-bottom')),sceneHeight=parseFloat(modal.style.getPropertyValue('--cr-scene-height'));
+  const boundary=Number.isFinite(sceneBottom)&&Number.isFinite(sceneHeight)?Math.max(0,root.innerHeight-sceneBottom-sceneHeight+12)+2:2;
+  const top=()=>Math.min(modal.getBoundingClientRect().top,...crops.map(c=>c.getBoundingClientRect().top));
+  if(top()>=boundary)return;
+  const target=crops[0].getBoundingClientRect().height;
+  const apply=h=>{modal.style.setProperty('--cr-dialogue-fit-height',h+'px');fitGap();};
+  let min=Math.ceil(target/scale),max=Math.floor(target),best=min;
+  apply(min);if(top()<boundary)return; // Existing baseline is the lower bound.
+  while(min<=max){const mid=Math.floor((min+max)/2);apply(mid);if(top()>=boundary){best=mid;min=mid+1;}else max=mid-1;}
+  apply(best);
  }
  root.addEventListener('resize',fitPortraits);
- function dispose(){root.removeEventListener('resize',fitPortraits);container.style.removeProperty('--cr-dialogue-dynamic-gap');if(continueHandler)modal?.removeEventListener('keydown',continueHandler);continueHandler=null;disposed=true;generation++;stopTimer();container.replaceChildren();}
+ function dispose(){root.removeEventListener('resize',fitPortraits);container.style.removeProperty('--cr-dialogue-dynamic-gap');modal?.style.removeProperty('--cr-dialogue-fit-height');if(continueHandler)modal?.removeEventListener('keydown',continueHandler);continueHandler=null;disposed=true;generation++;stopTimer();container.replaceChildren();}
  function render(){if(disposed)return;const before=lastSpeech&&!reducedMotion()?Array.from(container.querySelectorAll('.cr-dialogue-panel')).map(e=>({id:e.dataset.speechKey,choiceFor:e.dataset.choiceFor,y:e.getBoundingClientRect().top})):[];transitioning=false;if(continueHandler)modal?.removeEventListener('keydown',continueHandler);continueHandler=null;stopTimer();const gen=++generation;let s=session.snapshot();if(!s.closed&&!shopNode(s.id)&&s.transaction&&!session.quote()){const next=session.confirm(0,s.revision);if(next)s=next;}if(s.closed){dispose();onEnd();return;}onNode(s);container.replaceChildren();const shop=shopNode(s.id);if(s.id==='shop'||s.id==='sell-menu'){shopMode=s.id;shopSelection=null;}if(!shop)shopSelection=null;modal?.classList.toggle('cr-shop-window',shop);const close=modal?.querySelector('#roadsideClose');if(close)close.hidden=!shop;const money=wallet();if(money&&shop){const summary=Object.entries(money.inventory).map(([id,n])=>itemLabel(id)+' × '+n).join(' · ');container.append(el('div','cr-dialogue-wallet','Баланс: '+money.balance+' ₽ · Инвентарь: '+(summary||'пуст')));}const last=s.history.at(-1);const prior=!shop&&last&&(last.choice||!shopNode(last.id))?last:null;const responseNeeded=!shop&&!prior&&!s.end&&s.choices.length>0&&!isPlayer(s);const paired=!!(responseNeeded||prior);container.dataset.dialogueLayout=shop?'shop':paired?'pair':'single';if(prior)container.append(panel(prior,true).p);const {p,body,words}=shop?(()=>{const p=el('section','cr-shop-surface'),body=el('div','cr-dialogue-body'),words=el('p','cr-dialogue-words');p.append(el('h3','','МАГАЗИН'),body);body.append(words);return {p,body,words};})():panel(s,false);container.append(p);const line=format(s),chars=Array.from(line),actions=el('div','cr-dialogue-actions');if(shop)actions.classList.add('cr-shop-footer');else if(s.choices.length)actions.classList.add('cr-dialogue-choices');body.append(actions);let index=0,complete=false,revealed=false;const liveText=shop?words:el('span','cr-dialogue-live-text');if(!shop)words.append(liveText);const controls=[];let prepared=false,advanceAction=null;let response=null;if(responseNeeded){response=panel({speaker:playerId,isPlayer:true,text:'Выберите вариант ответа:'},false);response.p.classList.add('cr-dialogue-pending');response.p.dataset.choiceFor=String(s.revision);response.words.textContent='Выберите вариант ответа:';response.body.append(actions);response.p.setAttribute('aria-hidden','true');container.append(response.p);}const speed=document.getElementById('hudSpeed');if(speed&&modal){const size=parseFloat(getComputedStyle(speed).fontSize);if(Number.isFinite(size))modal.style.setProperty('--cr-speech-font',Math.max(13,size)+'px');}
  const live=()=>!disposed&&gen===generation;
  const transition=fn=>{if(!live()||transitioning)return;const next=fn();if(!next)return;stopTimer();const oldTop=container.querySelector('.cr-dialogue-panel'),previous=next.history?.at(-1);const retain=previous&&(previous.choice||!shopNode(previous.id))&&oldTop?.dataset.speechKey===speechKey(previous);if(!reducedMotion()&&oldTop&&!retain&&!shopNode(next.id||'')&&!next.closed&&typeof oldTop.animate==='function'){transitioning=true;oldTop.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-16px)',opacity:0}],{duration:80,easing:'ease-in',fill:'forwards'}).finished.then(()=>{if(live())render();},()=>{if(live())render();});}else render();};
@@ -39,7 +58,18 @@ function mount(container,session,{playerId,portrait,label=id=>id,onEnd=()=>{},on
  function shopTiles(){const grid=el('div','cr-shop-catalog');grid.setAttribute('aria-label','Каталог товаров');for(const id of ['medkit','water','food']){const item=itemInfo(id);if(!item)continue;const c=s.choices.find(x=>x.id===id),b=el(c?'button':'span','cr-shop-item');if(c){b.type='button';b.disabled=!c.enabled;b.onclick=()=>{shopSelection=id;transition(()=>session.choose(c.id,s.revision));};}else if(shopSelection===id)b.setAttribute('data-selected','true');b.dataset.item=id;b.setAttribute('aria-label',itemLabel(id));b.title=itemLabel(id)+' · '+(shopMode==='sell-menu'?item.resale:item.price)+' ₽ · В наличии: '+(money?.inventory[id]||0);const icon=el('span','cr-item-icon');icon.dataset.item=id;b.append(icon,el('span','cr-shop-price',(shopMode==='sell-menu'?item.resale:item.price)+' ₽'),el('span','cr-item-count','В наличии: '+(money?.inventory[id]||0)));grid.append(b);}for(let i=grid.children.length;i<32;i++)grid.append(el('span','cr-shop-empty'));body.insertBefore(grid,actions);shopInventory();}
  function prepareControls(){if(prepared)return;prepared=true;
  if(s.choices.length){if(shop){shopTiles();for(const c of s.choices.filter(c=>!itemInfo(c.id)))button(c.label,()=>transition(()=>session.choose(c.id,s.revision)),!c.enabled);const confirm=button('Подтвердить',()=>{},true);confirm.title='Сначала выберите товар';}else for(const c of s.choices){const choice=button(c.label,()=>transition(()=>session.choose(c.id,s.revision)),!c.enabled);choice.classList.add('cr-dialogue-choice');choice.setAttribute('aria-label',c.label);}}
- else if(s.transaction){if(shop)shopTiles();const q=session.quote();if(!q){body.append(el('p','','Недостаточно средств, услуга недоступна или не требуется.'));button('Назад',()=>transition(()=>session.confirm(0,s.revision)));return;}const range=el('input'),output=el('output');range.type='range';range.id='roadsideAmount';range.min='0';range.max=String(q.max);range.step=String(q.step);range.value=String(q.max);range.setAttribute('aria-label','Объём обслуживания');const confirm=button('Подтвердить',()=>transition(()=>session.confirm(Number(range.value),s.revision)));button('Отмена',()=>transition(()=>session.cancel(s.revision)));if(shop){const amount=el('div','cr-shop-amount');amount.append(range,output);body.insertBefore(amount,actions);}else{body.insertBefore(range,actions);body.insertBefore(output,actions);}output.setAttribute('aria-live','polite');const sync=()=>{output.textContent='+'+Number(Number(range.value).toFixed(2))+q.unit+(q.rate?' · '+(q.kind==='sale'?'Получите ':'Стоимость ')+Math.max(0,Math.ceil(Number(range.value)*q.rate-1e-8))+' ₽':'');confirm.disabled=Number(range.value)<=0;};range.oninput=sync;sync();}
+ else if(s.transaction){if(shop)shopTiles();const q=session.quote();if(!q){body.append(el('p','','Недостаточно средств, услуга недоступна или не требуется.'));button('Назад',()=>transition(()=>session.confirm(0,s.revision)));return;}const range=el('input'),output=el('output');range.type='range';range.id='roadsideAmount';range.min='0';range.max=String(q.max);range.step=String(q.step);range.value=String(q.max);range.setAttribute('aria-label','Объём обслуживания');const confirm=button('Подтвердить',()=>transition(()=>session.confirm(Number(range.value),s.revision)));button('Отмена',()=>transition(()=>session.cancel(s.revision)));const amount=el('div',shop?'cr-shop-amount':'cr-dialogue-amount');let minus=null,plus=null;
+ if(shop)amount.append(range,output);else{
+ // Use one percentage point per side-button press (or one native step if
+ // larger); the slider keeps the original transaction precision.
+ const jump=q.unit.trim()==='%'?Math.max(1,Math.round(1/q.step)):1;
+ const adjust=direction=>{const steps=Math.round(Number(range.value)/q.step)+direction*jump;range.value=String(Math.min(q.max,Math.max(0,Number((steps*q.step).toPrecision(12)))));sync();};
+ minus=button('−',()=>adjust(-1));minus.classList.add('cr-dialogue-step');minus.setAttribute('aria-label','Уменьшить объём');
+ plus=button('+',()=>adjust(1));plus.classList.add('cr-dialogue-step');plus.setAttribute('aria-label','Увеличить объём');
+ amount.append(minus,range,plus,output);
+ }
+ body.insertBefore(amount,actions);output.setAttribute('aria-live','polite');range.setAttribute('aria-describedby','roadsideAmountValue');output.id='roadsideAmountValue';output.setAttribute('for','roadsideAmount');
+ const sync=()=>{const value=Number(range.value);output.textContent='+'+Number(value.toFixed(2))+q.unit+(q.rate?' · '+(q.kind==='sale'?'Получите ':'Стоимость ')+Math.max(0,Math.ceil(value*q.rate-1e-8))+' ₽':'');confirm.disabled=value<=0;if(minus)minus.disabled=value<=0;if(plus)plus.disabled=value>=q.max-1e-9;};range.oninput=sync;sync();}
  else{if(shop)shopTiles();const advance=()=>transition(()=>session.advance(s.revision));advanceAction=advance;button(s.end?'Закрыть':'Продолжить',advance);}
  }
  function reveal(){if(!live()||revealed)return;revealed=true;stopTimer();words.onclick=null;words.removeAttribute('tabindex');words.onkeydown=null;if(shop)prepareControls();for(const e of controls){e.classList.remove('cr-dialogue-reserved');e.inert=false;e.removeAttribute('aria-hidden');}if(response){response.p.classList.replace('cr-dialogue-pending','cr-dialogue-response');response.p.removeAttribute('aria-hidden');if(!reducedMotion())enter(response.p);}if(advanceAction){words.onclick=advanceAction;words.tabIndex=0;words.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();advanceAction();}};if(labValue('dialogueLabAuto',1,0,1))schedule(advanceAction,shop?250:Math.max(s.end?1200:Math.min(3000,750+chars.length*25),labValue('dialogueLabPauseMs',0,0,3000)));}if(shop&&actions.children.length)actions.lastElementChild.scrollIntoView({block:'nearest',inline:'nearest'});
