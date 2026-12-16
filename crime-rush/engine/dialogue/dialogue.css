@@ -545,3 +545,28 @@
   margin:3px 8px;
  }
 }
+/* Shared action spacing for ordinary dialogue, shop footer and phone.
+   Product-slot grids retain their independently approved compact geometry. */
+:root{--cr-dialogue-button-x-gap:12px;--cr-dialogue-button-y-gap:4px}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions,
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions.cr-dialogue-choices,
+#roadsideDialog.cr-dialogue.cr-shop-window .cr-shop-footer,
+#phoneOverlay .cr-dialogue-actions{
+ column-gap:var(--cr-dialogue-button-x-gap);row-gap:var(--cr-dialogue-button-y-gap);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount{
+ display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;
+ width:min(100%,300px);min-width:0;gap:4px var(--cr-dialogue-button-x-gap);margin:4px 0;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount input[type=range]{
+ width:100%;min-width:0;min-height:44px;margin:0;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount .cr-dialogue-step{
+ box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+ font:inherit;text-align:center;justify-content:center;line-height:1;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount output{
+ grid-column:1/-1;margin:0;min-width:0;overflow-wrap:anywhere;
+}
+@media(max-width:800px),(max-height:500px){:root{--cr-dialogue-button-x-gap:8px;--cr-dialogue-button-y-gap:2px}}
+@media(max-height:360px){:root{--cr-dialogue-button-x-gap:6px}}
