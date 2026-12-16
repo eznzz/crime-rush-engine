@@ -275,8 +275,6 @@
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]{gap:var(--cr-pair-gap);align-items:center}
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel{width:var(--cr-pair-width);max-width:100%;flex:none}
-#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel:first-of-type{margin-left:calc(2 * var(--cr-pair-shift))}
-#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel:last-of-type{margin-right:calc(2 * var(--cr-pair-shift))}
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="single"]{align-items:center}
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="single"]>.cr-dialogue-panel{width:var(--cr-single-width);max-width:100%;margin-inline:auto}
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]:has(>.player:first-of-type)>.cr-dialogue-panel:first-of-type{margin-left:0;margin-right:calc(2 * var(--cr-pair-shift))}
@@ -313,4 +311,34 @@
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.player .cr-portrait-crop{
  right:auto;
  left:calc(3% - 1.88px);
+}
+
+/* Stable speech slots: speaker identity, not DOM order or reveal phase. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window){
+ font-size:var(--cr-speech-font,clamp(13px,2vh,21px));
+ overflow:auto;scrollbar-width:none;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window)::-webkit-scrollbar{display:none}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel:not(.player){
+ order:0;margin-inline:calc(2 * var(--cr-pair-shift)) 0;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel.player{
+ order:1;margin-inline:0 calc(2 * var(--cr-pair-shift));
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-body{padding:0}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions button{
+ font-size:inherit;white-space:normal;overflow-wrap:anywhere;max-width:100%;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-pending{visibility:hidden;animation:none}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel,
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.cr-dialogue-raised,
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-response{
+ animation-name:cr-dialogue-fade;
+}
+@keyframes cr-dialogue-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel{animation:none}
+}
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel.player .cr-portrait-crop{height:88px}
 }
