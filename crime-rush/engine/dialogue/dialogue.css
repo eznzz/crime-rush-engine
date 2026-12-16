@@ -285,3 +285,32 @@
  #roadsideDialog.cr-dialogue:not(.cr-shop-window){--cr-pair-shift:0px;--cr-pair-gap:28px;--cr-pair-width:100%;width:94vw}
  #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel:last-of-type .cr-portrait-crop{height:88px}
 }
+
+/* Dialogue inset: 3% of each panel's outer width, including its 2px border.
+   Keep the portrait crop flush with the outer bottom edge. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel{
+ container-type:inline-size;
+ padding:0!important;
+ gap:0!important;
+ align-items:start;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-body{
+ padding:0;
+ margin:calc(3cqw - 1.88px);
+ align-self:start;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-portrait{
+ margin-inline-end:calc(3cqw - 1.88px);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.player .cr-dialogue-portrait{
+ margin-inline-end:0;
+ margin-inline-start:calc(3cqw - 1.88px);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-portrait-crop{
+ right:calc(3% - 1.88px);
+ bottom:-2px;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.player .cr-portrait-crop{
+ right:auto;
+ left:calc(3% - 1.88px);
+}
