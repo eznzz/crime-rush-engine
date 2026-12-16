@@ -669,5 +669,8 @@
 /* Non-modal phone actions must sit above roadside HUD controls while
    transparent areas continue to pass pointer events to the driving scene. */
 #phoneOverlay{z-index:100;pointer-events:none}
+/* Roadside is portaled to body at z-index 1000. While a phone is visible,
+   suppress that competing action only; driving remains non-modal. */
+body:has(#phoneOverlay:not([hidden])) > #roadsideMenu{visibility:hidden;pointer-events:none}
 #phoneOverlay .cr-phone-panel{pointer-events:none}
 #phoneOverlay .cr-dialogue-actions button{pointer-events:auto}
