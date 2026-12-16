@@ -521,3 +521,18 @@
  #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){--cr-portrait-width:104px;--cr-portrait-slot-height:clamp(56px,16vh,82px);--cr-portrait-height:clamp(82px,23vh,104px);--cr-speech-frame:4px}
  #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body{margin:8px 10px}
 }
+/* Very short embedded road viewport: reserve room for the protruding head
+   without shrinking text or the 44px touch targets. Desktop is unchanged. */
+@media(max-height:360px){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){
+  --cr-portrait-width:82px;
+  --cr-portrait-slot-height:clamp(42px,14vh,52px);
+  --cr-portrait-height:clamp(66px,25vh,82px);
+ }
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel{
+  padding-block-start:calc(var(--cr-speech-frame) + var(--cr-speech-recess-border) + 2px)!important;
+ }
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body{
+  margin:3px 8px;
+ }
+}

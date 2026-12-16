@@ -40,8 +40,8 @@ await close();assert.equal(await f.evaluate(()=>CrimeRushRoadLab.moving()),false
 await page.setViewportSize({width:844,height:390});
 await page.locator('#scene').evaluate(e=>e.scrollIntoView({block:'center'}));
 await open();await btn('Магазин').waitFor();
-const geometry=await dialog.evaluate(e=>{const r=e.getBoundingClientRect();return {width:innerWidth,height:innerHeight,left:r.left,right:r.right,top:r.top,bottom:r.bottom,overflow:e.scrollWidth-e.clientWidth,targets:[...e.querySelectorAll('button:not([disabled]):not([hidden])')].map(b=>({label:b.textContent,height:b.getBoundingClientRect().height,width:b.getBoundingClientRect().width}))};});
-assert.ok(geometry.left>=-1&&geometry.right<=geometry.width+1&&geometry.top>=-1&&geometry.bottom<=geometry.height+1&&geometry.overflow<=2,JSON.stringify(geometry));
+const geometry=await dialog.evaluate(e=>{const r=e.getBoundingClientRect();return {width:innerWidth,height:innerHeight,left:r.left,right:r.right,top:r.top,bottom:r.bottom,overflow:e.scrollWidth-e.clientWidth,portraitTop:Math.min(...[...e.querySelectorAll('.cr-portrait-crop')].map(c=>c.getBoundingClientRect().top)),targets:[...e.querySelectorAll('button:not([disabled]):not([hidden])')].map(b=>({label:b.textContent,height:b.getBoundingClientRect().height,width:b.getBoundingClientRect().width}))};});
+assert.ok(geometry.left>=-1&&geometry.right<=geometry.width+1&&geometry.top>=-1&&geometry.portraitTop>=-1&&geometry.bottom<=geometry.height+1&&geometry.overflow<=2,JSON.stringify(geometry));
 assert.ok(geometry.targets.every(t=>t.height>=43&&t.width>=43),JSON.stringify(geometry));
 await page.locator('#scene').screenshot({path:'artifacts/dialogue/compact-welcome.png'});
 await btn('Магазин').click();await btn('Вода').click();await amount(1);await page.locator('#scene').screenshot({path:'artifacts/dialogue/compact-purchase.png'});await btn('Отмена').click();await btn('Вода').waitFor();await close();
