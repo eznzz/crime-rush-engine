@@ -269,7 +269,7 @@
 
 /* V2 alternating speech layout. Lower portrait must clear the upper panel. */
 #roadsideDialog.cr-dialogue:not(.cr-shop-window){
- --cr-pair-shift:clamp(88px,9vw,116px);--cr-pair-gap:16px;
+ --cr-pair-shift:clamp(79.2px,8.1vw,104.4px);--cr-pair-gap:16px;
  --cr-pair-width:min(56vw,760px);--cr-single-width:var(--cr-pair-width);
  width:min(calc(var(--cr-pair-width) + 2 * var(--cr-pair-shift) + 16px),96vw);
 }
@@ -337,5 +337,51 @@
  #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel{animation:none}
 }
 @media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel.player .cr-portrait-crop{height:88px}
+}
+
+/* Dialogue reference candidate: enlarged, separately calibrated portrait silhouettes.
+   Keep the requested horizontal shift; raise the vertical clearance when needed. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window){
+ --cr-player-art-width:clamp(155px,20.925vw,263.5px);
+ --cr-npc-art-width:clamp(183px,24.705vw,311.1px);
+ --cr-player-crop-height:clamp(173.6px,23.25vw,294.5px);
+ --cr-npc-crop-height:clamp(205px,27.45vw,347.7px);
+ padding-top:max(32px,calc(var(--cr-npc-crop-height) - 64px));
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel{
+ --cr-art-width:var(--cr-npc-art-width);
+ --cr-crop-height:var(--cr-npc-crop-height);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.player{
+ --cr-art-width:var(--cr-player-art-width);
+ --cr-crop-height:var(--cr-player-crop-height);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-portrait{
+ flex-basis:min(var(--cr-art-width),46%);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-portrait-crop{
+ width:min(var(--cr-art-width),46%);height:var(--cr-crop-height);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]{
+ gap:max(var(--cr-pair-gap),calc(var(--cr-player-crop-height) - 98px));
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions.cr-dialogue-choices{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-choices button.cr-dialogue-choice{
+ background:none;border:0;box-shadow:none;text-align:left;text-transform:none;
+ padding:2px 3px;min-height:44px;min-width:44px;white-space:normal;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-choice::before{content:"› ";opacity:0}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-choice:not(:disabled):is(:hover,:focus-visible){color:#f4c37d;background:#c6bba112;outline:none}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-choice:not(:disabled):is(:hover,:focus-visible)::before{opacity:1}
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window){
+  --cr-player-art-width:96px;--cr-npc-art-width:113.3px;
+  --cr-player-crop-height:105px;--cr-npc-crop-height:124px;
+  padding-top:64px;
+ }
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]{gap:var(--cr-pair-gap)}
  #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel.player .cr-portrait-crop{height:88px}
 }
