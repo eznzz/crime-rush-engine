@@ -452,7 +452,7 @@
  --cr-pair-gap:8px;
  --cr-panel-limit:calc(var(--cr-scene-height,100dvh)*.35);
 }
-#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel{
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel:is(.player,:not(.player)){
  order:0;
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]{gap:8px}
