@@ -22,7 +22,7 @@ function css(){const d=draft,p=n=>Math.round(n*basis().scale*100)/100,dur=n=>$('
 #roadsideDialog.cr-dialogue .cr-dialogue-panel.player .cr-dialogue-portrait{flex-basis:${p(d.playerWidth)}px!important}
 #roadsideDialog.cr-dialogue .cr-portrait-crop{width:${p(d.npcWidth)}px!important;height:${p(d.npcCrop)}px!important}
 #roadsideDialog.cr-dialogue .cr-dialogue-panel.player .cr-portrait-crop{width:${p(d.playerWidth)}px!important;height:${p(d.playerCrop)}px!important}
-#phoneOverlay .cr-phone-device{flex-basis:${p(d.phoneWidth)}px!important;transform:translateY(-${p(d.phoneLift)}px)!important}
+#phoneOverlay .cr-phone-device{width:${p(d.phoneWidth)}px!important;height:${p(d.phoneWidth)*124/104}px!important;transform:translateY(-${p(d.phoneLift)}px)!important}
 #inventoryDialog .cr-item-icon{width:${p(d.itemSize)}px!important;height:${p(d.itemSize)}px!important}
 #roadsideDialog.cr-dialogue.cr-shop-window .cr-item-icon{width:${p(d.shopIconSize)}px!important;height:${p(d.shopIconSize)}px!important}
 #roadsideDialog.cr-dialogue.cr-shop-window{width:min(94vw,${p(d.npcPanelWidth)}px)!important;min-height:min(85dvh,${p(d.shopHeight)}px)!important;padding:${p(d.shopOuterPadding)}px!important;--cr-section-pad:${p(d.shopSectionPadding)}px;--cr-section-gap:${p(d.shopSectionGap)}px;--cr-recess-depth:${p(d.recessDepth)}px}

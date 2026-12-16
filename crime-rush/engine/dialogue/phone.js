@@ -1,18 +1,34 @@
 // Non-modal phone interaction. Project supplies messages and callbacks; no mission effects here.
 (function(root){'use strict';
 function mount(container,{onResult=()=>{},canShow=()=>true}={}){
- let state=null,revision=0;
+ let state=null,revision=0,fitKey='';
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
  function close(reason='closed'){if(!state)return false;const old=state;state=null;revision++;container.replaceChildren();container.hidden=true;onResult({id:old.id,reason});return true;}
  function render(){container.replaceChildren();if(!state){container.hidden=true;return;}container.hidden=false;const token=revision,s=state;
- const panel=el('section','cr-dialogue-panel cr-phone-panel'),picture=el('div','cr-phone-device');picture.setAttribute('aria-hidden','true');picture.dataset.state=s.kind==='sms'?'sms':s.phase==='incoming'?'call':'active';
- const body=el('div','cr-dialogue-body'),title=el('div','cr-phone-heading',s.kind==='sms'?'ВХОДЯЩЕЕ SMS':s.phase==='incoming'?'ВХОДЯЩИЙ ЗВОНОК':'ТЕЛЕФОННЫЙ РАЗГОВОР'),name=el('p','cr-phone-name',s.sender),words=el('p','cr-dialogue-words',s.phase==='incoming'&&s.kind==='call'?'Вам звонят…':s.text),actions=el('div','cr-dialogue-actions');words.setAttribute('aria-live','polite');body.append(title,name,words,actions);panel.append(picture,body);container.append(panel);
- function button(label,fn){const b=el('button','',label);b.type='button';b.onclick=()=>{if(state&&revision===token&&canShow())fn();};actions.append(b);}
+ const panel=el('section','cr-dialogue-panel cr-phone-panel'),portrait=el('div','cr-dialogue-portrait'),picture=el('div','cr-portrait-crop cr-phone-device');portrait.setAttribute('aria-hidden','true');portrait.append(picture);picture.dataset.state=s.kind==='sms'?'sms':s.phase==='incoming'?'call':'active';
+ const body=el('div','cr-dialogue-body'),title=el('span','cr-phone-heading',s.kind==='sms'?'ВХОДЯЩЕЕ SMS':s.phase==='incoming'?'ВХОДЯЩИЙ ЗВОНОК':'ТЕЛЕФОННЫЙ РАЗГОВОР'),words=el('p','cr-dialogue-words'),actions=el('div','cr-dialogue-actions cr-dialogue-choices');title.textContent+=' · '+s.sender;words.append(title,document.createTextNode(s.phase==='incoming'&&s.kind==='call'?'Вам звонят…':s.text));words.setAttribute('aria-live','polite');body.append(words,actions);panel.append(portrait,body);container.append(panel);
+ function button(label,fn){const b=el('button','cr-dialogue-choice',label);b.type='button';b.onclick=()=>{if(state&&revision===token&&canShow())fn();};actions.append(b);}
  if(s.kind==='call'&&s.phase==='incoming'){button('Принять',()=>{state={...s,phase:'answered'};revision++;render();});button('Отклонить',()=>close('declined'));}
  else{for(const c of s.choices)button(c.label,()=>close(c.id));button(s.kind==='call'?'Завершить':'Закрыть',()=>close('closed'));}
+  fitKey='';fit();
+ }
+ function fit(){
+  if(!state)return;
+  const speed=document.getElementById('hudSpeed'),font=speed?Math.max(13,parseFloat(getComputedStyle(speed).fontSize)):null;
+  const bottom=parseFloat(container.style.getPropertyValue('--cr-scene-bottom')),height=parseFloat(container.style.getPropertyValue('--cr-scene-height'));
+  const key=[root.innerWidth,root.innerHeight,bottom,height,font].join(':');if(key===fitKey)return;fitKey=key;
+  if(Number.isFinite(font))container.style.setProperty('--cr-speech-font',font+'px');
+  container.style.removeProperty('--cr-dialogue-lift');container.style.removeProperty('--cr-dialogue-fit-height');
+  const crop=container.querySelector('.cr-portrait-crop'),boundary=Number.isFinite(bottom)&&Number.isFinite(height)?Math.max(0,root.innerHeight-bottom-height+12)+2:2;
+  const top=()=>Math.min(container.getBoundingClientRect().top,crop.getBoundingClientRect().top);
+  const target=crop.getBoundingClientRect().height;
+  if(top()<boundary)container.style.setProperty('--cr-dialogue-fit-height',Math.max(Math.ceil(target/1.3),Math.floor(target-(boundary-top())))+'px');
+  const requested=(Number.isFinite(height)?height:root.innerHeight)*.15;
+  container.style.setProperty('--cr-dialogue-lift',Math.max(0,Math.min(requested,top()-boundary))+'px');
  }
  function show(input){if(state||!canShow()||!input||!['call','sms'].includes(input.kind)||typeof input.id!=='string'||!input.id||typeof input.sender!=='string'||!input.sender||typeof input.text!=='string'||!input.text||input.text.length>4096)return false;const choices=input.choices??[];if(!Array.isArray(choices)||choices.length>4||choices.some(c=>!c||typeof c.id!=='string'||!c.id||['closed','declined','reset','blocked'].includes(c.id)||typeof c.label!=='string'||!c.label)||new Set(choices.map(c=>c.id)).size!==choices.length)return false;state={id:input.id,kind:input.kind,sender:input.sender,text:input.text,choices:choices.map(c=>({...c})),phase:'incoming'};revision++;render();return true;}
- function update(){if(state&&!canShow())close('blocked');}
+ function update(){if(state&&!canShow())close('blocked');else if(state)fit();}
+ root.addEventListener('resize',()=>{if(state)fit();});
  container.hidden=true;container.setAttribute('aria-label','Телефон');return Object.freeze({show,close,update,snapshot:()=>state?{...state,choices:state.choices.map(c=>({...c}))}:null});
 }
 root.CrimeRushPhone=Object.freeze({mount});
