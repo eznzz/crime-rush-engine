@@ -26,7 +26,7 @@ function create(scenario,{playerId,available=()=>true,quote=()=>null,execute=()=
  const node=()=>closed?null:s.nodes[current];
  const speaker=n=>n.speaker==='$player'?playerId:n.speaker;
  const snapshot=()=>{const n=node();return {id:closed?null:current,revision,mode:s.mode,closed,busy,speaker:n?speaker(n):null,isPlayer:n?.speaker==='$player',text:n?.text??null,choices:(n?.choices||[]).map(c=>({...c,enabled:!c.requires||available(c.requires)===true})),transaction:n?.transaction??null,end:n?.end===true,history:history.map(v=>({...v})),result:result?{...result}:null};};
- function remember(entry){history.push(entry);if(history.length>2)history.shift();}
+ function remember(entry){const last=history.at(-1);if(last&&last.speaker===entry.speaker&&last.isPlayer===entry.isPlayer)history[history.length-1]=entry;else{history.push(entry);if(history.length>2)history.shift();}}
  function move(next,{record=true}={}){const n=node();if(n&&record)remember({id:current,revision,speaker:speaker(n),isPlayer:n.speaker==='$player',text:n.text,result:result?{...result}:null});current=next;revision++;return snapshot();}
  function guard(token){return !closed&&!busy&&token===revision;}
  function getQuote(){const n=node();if(!n?.transaction||busy)return null;const q=quote(n.transaction);if(!q||!Number.isFinite(q.max)||!Number.isFinite(q.step)||q.max<=0||q.step<=0||typeof q.unit!=='string')return null;return {max:q.max,step:q.step,unit:q.unit,...(Number.isFinite(q.rate)&&q.rate>0?{rate:q.rate,balance:q.balance}: {}),...(q.kind==='sale'||q.kind==='trade'?{kind:q.kind}: {})};}
