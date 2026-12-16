@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## V2 HUD material and portrait framing — 16.12.2026
+
+Owner provided portrait/phone reference frames and requested recessed HUD-style shop and inventory sections. Candidate uses original dash-leather and dash-cluster palette, inset shadows, instrument bezels, section/outer padding and spacing; preserves small 16px item artwork, persistent grids and confirmation. Portrait crop bottom anchored, independent artwork offsets retained, decorative regions pointer-transparent. Seven additional Lab controls (127 visible total), tests assert recessed section padding and shadows. Actual anatomical waist crop and non-overlap still require visual calibration against owner references; no asset modifications. Previous HEAD ec7a768 full CI PASS. New CI and visual acceptance open; MAIN/VERSION unchanged.
+
+---
+
 ## V2 reading flow — 16.12.2026
 
 Owner approved combined shop layout. HEAD f20c8f8 Unit/Catalog and all browser shards except mission-yaichnitsa PASS; mission failed before test due Microsoft apt HTTP403; rerun requested and in progress when inspected. New candidate: defer answer/transaction controls until full text plus 2500ms configurable reading delay (or explicit click/Enter/tap); manual mode suppresses automatic progression; passive messages retain single reading pause; generation guards and listener cleanup. Shop immediate and reduced-motion behavior retained. Added real-time browser assertions for manual/automatic reveal and 1280x720 screenshot. Exact 16:9 coordinate migration remains open. MAIN/VERSION unchanged; full new CI required.
