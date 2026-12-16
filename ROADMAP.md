@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## V2 compact inventory/shop — 16.12.2026
+
+Owner clarification: minimal screen footprint. Candidate defaults: 16px icons; shop width 438px, inventory width 244px, compact 2px spacing; shop interactive cells retain at least 44px target height, passive inventory cells 32px. Names and stock retained in accessible DOM and title, prices/counts visible. Four new controls: independent shop width/icon size/cell height and inventory cell height; 117 total. Original sprites unchanged. New CI and visual acceptance pending. Previous HEAD 562971f Unit/Catalog PASS, browser in progress when checked.
+
+---
+
 ## Dialogue UI V2 — 16.12.2026
 
 Owner approved eight visual changes. Candidate: ordinary dialog close X hidden, balance only shop/inventory, portrait-free shop surface with 32 cells (3 real goods + 29 placeholders), inventory 8 player + 3 reserved car slots (no new vehicle upgrades or capacity semantics), icons 24px, larger portraits, single-line smaller text/buttons with 44px touch minimum, 2500ms normal passive reading pause and manual continue, lab 1280×720 default plus pause/auto controls. Reduced-motion tests use shortened passive delay; exact 16:9 coordinate migration, choice reveal pacing and actual visual approval still open. Original HUD materials and source assets retained. Full CI required before merge; no VERSION bump.

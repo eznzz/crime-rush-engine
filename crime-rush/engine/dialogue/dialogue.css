@@ -168,3 +168,18 @@
  #roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(4,minmax(0,1fr))}
  #inventoryDialog{width:min(94vw,540px)}
 }
+
+/* V2 owner compact item windows: small artwork, tight tiles, usable purchase targets. */
+#roadsideDialog.cr-dialogue.cr-shop-window{width:min(94vw,438px);padding:6px 8px}
+#roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;margin:4px 0}
+#roadsideDialog.cr-shop-window .cr-shop-item{padding:2px 1px;min-height:44px;font-size:10px;line-height:1.1}
+#roadsideDialog.cr-shop-window .cr-shop-item .cr-item-name,#roadsideDialog.cr-shop-window .cr-shop-item .cr-item-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#roadsideDialog.cr-shop-window .cr-shop-item .cr-shop-price{font-size:10px;white-space:nowrap}
+#roadsideDialog.cr-shop-window .cr-shop-empty{min-height:32px}
+#roadsideDialog.cr-shop-window .cr-item-icon,#inventoryDialog .cr-item-icon{width:16px;height:16px;margin:0 auto}
+#inventoryDialog{width:min(94vw,244px);padding:6px 8px}
+#inventoryBody ul{gap:2px;margin:3px 0;padding:0}
+#inventoryBody li{position:relative;min-height:32px;padding:2px;font-size:10px;gap:1px}
+#inventoryBody li .cr-item-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#inventoryBody .cr-item-count{font-size:10px}
+@media(max-width:460px){#roadsideDialog.cr-dialogue.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(4,minmax(0,1fr))}}
