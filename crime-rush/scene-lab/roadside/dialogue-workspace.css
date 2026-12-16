@@ -1,0 +1,26 @@
+/* Native iframe remains at the selected CSS viewport; fit scales the entire composition uniformly. */
+#dialogueWorkspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,360px);gap:12px;align-items:start}
+#dlStage{min-width:0;position:sticky;top:8px;display:flex;flex-direction:column;gap:6px}
+#dlToolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#dlToolbar button{min-height:44px}
+#dlToolbar span{color:#b4bdc4;font-size:12px}
+#dlPreview,#dlPreview.dl-pinned{position:relative;top:auto;max-height:none;overflow:hidden;min-width:0;display:grid;place-items:center;background:#101316;box-shadow:none}
+#dlSide{min-width:0;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:1px solid #49515b;background:#171b20;padding:8px;box-sizing:border-box}
+#dlSide fieldset{margin:8px 0;padding:8px;gap:6px;min-width:0}
+#dlSide label{min-width:0}
+#dlSide .dl-group label{grid-template-columns:minmax(0,1fr) 68px;scroll-margin-top:0}
+#dlSide .dl-group label span{grid-column:1/-1}
+#dlSide input[type=range]{min-height:30px}
+#dlSide [hidden]{display:none!important}
+#dialogueWorkspace.dl-full{position:fixed;inset:0;z-index:9999;background:#171b20;padding:8px;grid-template-columns:minmax(0,1fr) minmax(290px,360px);height:100dvh;box-sizing:border-box;align-items:stretch}
+html.dl-workspace-open{overflow:hidden}
+#dialogueWorkspace.dl-full #dlStage{position:static;min-height:0}
+#dialogueWorkspace.dl-full #dlPreview{flex:1;min-height:0}
+#dialogueWorkspace.dl-full #dlSide{max-height:none;min-height:0}
+#dialogueWorkspace.dl-side-hidden{grid-template-columns:minmax(0,1fr)}
+#dialogueWorkspace.dl-side-hidden #dlSide{display:none}
+#dialogueWorkspace.dl-fit #scene{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--dl-fit,1));transform-origin:center;max-width:none!important}
+@media(max-width:760px){#dialogueWorkspace{grid-template-columns:1fr}#dlStage{position:static}#dlSide{max-height:60dvh}#dialogueWorkspace.dl-full{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,42%)}#dialogueWorkspace.dl-full.dl-side-hidden{grid-template-rows:minmax(0,1fr)}}
+
+/* Outside fullsize keep exact reference captures scrollable rather than crop. */
+#dialogueWorkspace:not(.dl-fit) #dlPreview{overflow:auto;place-items:start}
