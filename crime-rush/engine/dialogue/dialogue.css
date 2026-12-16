@@ -463,20 +463,22 @@
  #roadsideDialog.cr-dialogue:not(.cr-shop-window){--cr-pair-shift:0px}
 }
 
-/* V3.4: two-layer HUD frame and bottom-anchored, 170% portraits.
+/* V3.5: half of the V3.4 desktop portrait scale, edge-aligned.
    Outer bounds and the approved horizontal stagger stay unchanged. */
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){
  --cr-portrait-slot-height:clamp(96px,12.5vh,156px);
  --cr-portrait-base-width:clamp(155px,18vw,220px);
  --cr-portrait-base-height:min(clamp(178px,23vh,220px),var(--cr-portrait-base-width),calc(var(--cr-pair-width)*.30 - 10px));
- --cr-portrait-scale:1.7;
+ --cr-portrait-scale:.85;
  --cr-portrait-target-height:calc(var(--cr-portrait-base-height) * var(--cr-portrait-scale));
  --cr-portrait-height:var(--cr-dialogue-fit-height,var(--cr-portrait-target-height));
  --cr-portrait-width:min(calc(var(--cr-portrait-base-width) * var(--cr-portrait-scale)),calc(var(--cr-portrait-height) * 1.12));
- --cr-portrait-column-limit:50%;
+ --cr-portrait-column-limit:30%;
  --cr-portrait-crop-width:max(100%,var(--cr-portrait-height));
  --cr-speech-frame:var(--cr-hud-frame-inset,8px);
  --cr-speech-recess-border:3px;
+ /* 10% of the unshifted crop-centre to outer edge distance. */
+ --cr-portrait-edge-shift:calc(5% + (var(--cr-speech-frame) + var(--cr-speech-recess-border) + 5px)*.1);
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions[data-dialogue-layout="pair"]{
  gap:var(--cr-dialogue-dynamic-gap,8px);
@@ -508,9 +510,10 @@
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-portrait-crop{
  position:absolute;inset:auto 0 0 auto;width:var(--cr-portrait-crop-width);height:var(--cr-portrait-height);max-height:none;overflow:hidden;
+ transform:translateX(var(--cr-portrait-edge-shift));
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel.player .cr-portrait-crop{
- inset:auto auto 0 0;
+ inset:auto auto 0 0;transform:translateX(calc(-1 * var(--cr-portrait-edge-shift)));
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-portrait-crop img{
  position:absolute;width:auto;height:calc(var(--cr-portrait-height) * var(--cr-image-ratio,2.1));max-width:none;max-height:none;
@@ -518,7 +521,7 @@
  transform:translateX(var(--cr-image-center,-50%));object-fit:initial;image-rendering:pixelated;
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body{
- position:relative;z-index:2;align-self:center;min-width:0;margin:calc(3cqw - 1.88px);padding:0;
+ position:relative;z-index:2;align-self:center;min-width:0;margin:clamp(6px,1.25cqw,12px) calc(3cqw - 1.88px);padding:0;
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions.cr-dialogue-choices{width:100%;margin-inline:0;justify-items:stretch}
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-actions button:not(.cr-shop-item){
@@ -527,7 +530,7 @@
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-choice::before{content:none}
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions button:not(:disabled):is(:hover,:focus-visible){color:#f4c37d;background:#c6bba112}
 @media(max-width:800px),(max-height:500px){
- #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){--cr-portrait-scale:1;--cr-portrait-column-limit:30%;--cr-portrait-crop-width:100%;--cr-portrait-width:104px;--cr-portrait-slot-height:clamp(56px,16vh,82px);--cr-portrait-height:clamp(82px,23vh,104px);--cr-speech-frame:4px}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){--cr-portrait-scale:1;--cr-portrait-edge-shift:0px;--cr-portrait-column-limit:30%;--cr-portrait-crop-width:100%;--cr-portrait-width:104px;--cr-portrait-slot-height:clamp(56px,16vh,82px);--cr-portrait-height:clamp(82px,23vh,104px);--cr-speech-frame:4px}
  #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body{margin:8px 10px}
 }
 /* Very short embedded road viewport: reserve room for the protruding head
