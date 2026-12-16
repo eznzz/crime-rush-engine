@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## V2 reading flow — 16.12.2026
+
+Owner approved combined shop layout. HEAD f20c8f8 Unit/Catalog and all browser shards except mission-yaichnitsa PASS; mission failed before test due Microsoft apt HTTP403; rerun requested and in progress when inspected. New candidate: defer answer/transaction controls until full text plus 2500ms configurable reading delay (or explicit click/Enter/tap); manual mode suppresses automatic progression; passive messages retain single reading pause; generation guards and listener cleanup. Shop immediate and reduced-motion behavior retained. Added real-time browser assertions for manual/automatic reveal and 1280x720 screenshot. Exact 16:9 coordinate migration remains open. MAIN/VERSION unchanged; full new CI required.
+
+---
+
 ## V2 combined shop window — 16.12.2026
 
 Owner reference: shared dialogue width, independent height, catalog and player inventory inside a single portrait-free shop surface, dedicated confirmation zone. Native shop candidate retains 32 catalog cells and 8 owned cells during quantity selection, sale and trade. Confirmation disabled until selection; actual transaction remains through validated session. Icon artwork remains 16px; small cells and 44px purchase targets retained. Lab binds shop width to npcPanelWidth, adds height, grid gap, owned cell size and footer height; old shopWidth retained for JSON compatibility only (not a visible control); 120 visible sliders. New CI and visual acceptance pending; MAIN/VERSION untouched.
