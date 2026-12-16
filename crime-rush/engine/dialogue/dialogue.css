@@ -581,3 +581,14 @@
 #roadsideDialog.cr-dialogue output .cr-amount-volume,
 #roadsideDialog.cr-dialogue output .cr-amount-price{display:block;line-height:1.15}
 #roadsideDialog.cr-dialogue output .cr-amount-price{white-space:normal;overflow-wrap:normal}
+
+/* V3.5: the response grid must not inflate the speech bay when the portrait
+   is reduced. Keep the HUD recess, horizontal insets, button gaps and 44px
+   targets; remove only excess vertical space around the desktop choices. */
+@media(min-width:801px) and (min-height:501px){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel[data-choice-for]{
+  padding-block-start:calc(var(--cr-speech-frame) + var(--cr-speech-recess-border))!important;
+ }
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel[data-choice-for] .cr-dialogue-body{margin-block:0}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel[data-choice-for] .cr-dialogue-words{margin-bottom:0}
+}
