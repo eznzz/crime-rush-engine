@@ -431,7 +431,7 @@
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel,
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-response{
- animation:none!important;opacity:1;
+ animation:none;opacity:1;
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-body{
  min-width:0;overflow-wrap:anywhere;
@@ -463,56 +463,48 @@
  #roadsideDialog.cr-dialogue:not(.cr-shop-window){--cr-pair-shift:0px}
 }
 
-/* V3 stage 2: center the answer grid in the usable speech body. */
-#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions.cr-dialogue-choices{width:100%;margin-inline:auto;justify-items:stretch}
-#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-choices button.cr-dialogue-choice{text-align:center;justify-content:center;min-height:44px}
-
-/* V3.1 HUD instrument bezel: all speech content lives inside the recessed bay.
-   Source: engine/hud/drive-hud.css .dash-cluster. Keep shop and inventory unchanged. */
-#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-panel{
+/* V3.2: runtime speech bays use the same material tokens as the actual HUD.
+   Keep the approved V3 horizontal shift, regardless of the visible turn. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){
+ --cr-portrait-height:clamp(96px,12.5vh,156px);
+ --cr-portrait-width:clamp(128px,18vw,220px);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel{
  box-sizing:border-box;position:relative;display:flex;align-items:stretch;
- border:3px solid #67635a;border-radius:5px;
- background-color:#151816;background-image:var(--cr-panel-surface);
- background-size:256px 128px,100% 100%;background-repeat:repeat,no-repeat;
- box-shadow:inset 0 0 0 2px #101310;
- overflow:hidden;padding:5px!important;gap:0!important;
+ border:var(--cr-hud-recess-border,3px solid);
+ border-color:var(--cr-hud-recess-border-color,#151610 #34342b #8d8470 #34342b);
+ border-radius:var(--cr-hud-recess-radius,5px);background-color:#151816;
+ background-image:var(--cr-hud-recess-surface);
+ background-size:100% 100%,256px 128px,100% 100%;background-repeat:no-repeat,repeat,no-repeat;
+ box-shadow:var(--cr-hud-recess-shadow);
+ overflow:hidden;padding:5px 5px 0!important;gap:0!important;
 }
-#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-panel .cr-dialogue-portrait{
- position:relative;align-self:stretch;flex:0 0 min(var(--cr-art-width),30%);
- height:auto;min-height:0;margin:0;overflow:hidden;
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-panel::after{
+ content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+ box-shadow:var(--cr-hud-recess-edge);
 }
-#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-panel .cr-portrait-crop{
- position:absolute;inset:auto 0 0;width:100%;height:100%;max-height:var(--cr-crop-height);overflow:hidden;
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-portrait{
+ position:relative;align-self:stretch;flex:0 0 min(var(--cr-portrait-width),30%);
+ min-height:var(--cr-portrait-height);height:auto;margin:0;overflow:hidden;
 }
-#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-panel .cr-portrait-crop img{
- width:100%;height:auto;max-width:none;position:absolute;top:0;left:0;image-rendering:pixelated;
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-portrait-crop{
+ position:absolute;inset:auto 0 0;width:100%;height:var(--cr-portrait-height);max-height:none;overflow:hidden;
 }
-#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-panel .cr-dialogue-body{
- align-self:center;min-width:0;margin:calc(3cqw - 1.88px);
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-portrait-crop img{
+ position:absolute;width:auto;height:calc(var(--cr-portrait-height) * var(--cr-image-ratio,2.1));max-width:none;max-height:none;
+ left:50%;top:calc(var(--cr-portrait-height) * var(--cr-image-top,0));bottom:auto;
+ transform:translateX(var(--cr-image-center,-50%));object-fit:initial;image-rendering:pixelated;
 }
-
-/* V3.1 shared portrait scale: no NPC/player multiplier. All roles use the
-   same image width, crop ratio and viewport-dependent size. */
-#roadsideDialog.cr-dialogue:not(.cr-shop-window){
- --cr-portrait-width:clamp(155px,20.925vw,263.5px);
- --cr-portrait-height:clamp(173.6px,23.25vw,294.5px);
- --cr-player-art-width:var(--cr-portrait-width);
- --cr-npc-art-width:var(--cr-portrait-width);
- --cr-player-crop-height:var(--cr-portrait-height);
- --cr-npc-crop-height:var(--cr-portrait-height);
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body{
+ align-self:center;min-width:0;margin:calc(3cqw - 1.88px);padding:0;
 }
-#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel:is(.player,:not(.player)){
- --cr-art-width:var(--cr-portrait-width);
- --cr-crop-height:var(--cr-portrait-height);
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions.cr-dialogue-choices{width:100%;margin-inline:0;justify-items:stretch}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-actions button:not(.cr-shop-item){
+ text-align:left;justify-content:flex-start;padding-inline:0;min-height:44px;
 }
-#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel:is(.player,:not(.player)) .cr-dialogue-portrait{
- flex:0 0 min(var(--cr-portrait-width),30%);margin:0;align-self:stretch;
-}
-#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel:is(.player,:not(.player)) .cr-portrait-crop{
- inset:auto 0 0;width:100%;height:100%;max-height:var(--cr-portrait-height);
-}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-choice::before{content:none}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions button:not(:disabled):is(:hover,:focus-visible){color:#f4c37d;background:#c6bba112}
 @media(max-width:800px),(max-height:500px){
- #roadsideDialog.cr-dialogue:not(.cr-shop-window){
-  --cr-portrait-width:96px;--cr-portrait-height:105px;
- }
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){--cr-portrait-width:90px;--cr-portrait-height:clamp(56px,16vh,82px)}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body{margin:8px 10px}
 }
