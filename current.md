@@ -1,5 +1,39 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## Актуальный срез / передача в новый чат — 16.12.2026
+
+**Dialogue V3.5 интегрирован в MAIN.** Владелец объединил [PR #374](https://github.com/eznzz/crime-rush-engine/pull/374). Последняя интеграция runtime — [d83a536](https://github.com/eznzz/crime-rush-engine/commit/d83a536a31f7cb1d7eecd014f96fc6a4ab8bbd27), pre-merge HEAD `5ad573736251c495ba422a263f241a0cb21a9754`. ENGINE **2.0.0**, LIBRARY **1.0.0** (VERSION не изменены). Это актуальный контракт для продолжения работ; все предыдущие записи ниже — исторические и не отменяют этот срез.
+
+### Проверки и интеграции
+
+- Точный HEAD #374: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49891683497), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49891683450), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49891683974). Targeted road iteration пропущен согласно фильтру.
+- Post-merge runtime MAIN d83a536: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49893742039), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49893741715), [Browser/Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49893741669) выполнялся на момент фиксации. Проверить его окончательный статус в новом чате. Merge не означает окончательную визуальную приёмку всех режимов.
+- #368 — привязка диалога над HUD к реальному viewport, пауза/возобновление при потере фокуса, пропуск недоступной транзакции.
+- #369–#370 — хронология реплик, дополнительное смещение окон к центру, общий HUD-контейнер и единый масштаб кропа персонажей.
+- #371–#372 — нижняя привязка портретов, выступ над панелью, внешний HUD-материал и внутреннее углубление, восстановление переходов и компактного viewport, ответы выровнены по левому краю.
+- #373 — устранение повторных фраз, компактный ползунок с +/- и общий интервал действий; промежуточный масштаб портретов 1.7.
+- #374 — окончательный на этот срез масштаб 0.85 от V3.3 (50% от V3.4), сдвиг центра кропа на 10% его исходного расстояния до собственного внешнего края, объединение последовательных реплик говорящего, удаление внешней focus-рамки, раздельные строки объёма/стоимости и исправление вертикальных отступов панели ответов.
+
+### Действующий UI/логический контракт
+
+- NPC справа, игрок слева; не менять ранее одобренное горизонтальное расположение самих окон. Обычно максимум две последние реплики разных говорящих; порядок сверху вниз хронологический, не привязан к роли. Одиночная реплика центрируется. Последовательные фразы одного говорящего обновляют его существующую панель, без двух одинаковых портретов. Перед ответом другого персонажа остаётся последняя реплика; отказ/успех сохраняет контекст и запускает следующий цикл как продолжение, не возвращая предыдущее приветствие. Выход сохраняет выбранную реплику игрока перед прощанием.
+- Единый нормализованный upper-body crop по непрозрачным границам исходного портрета, одинаковый принцип для игрока и NPC, привязка к нижней линии внутреннего HUD-контейнера, верх портрета выступает над рамкой, ничего не перекрывает интерактивные зоны. Исходные спрайты не изменены. Desktop scale 0.85, compact scale 1 со своими малыми размерами; обычный вертикальный интервал 8 CSS px, динамическое увеличение только при перекрытии содержимого. В режиме узкого desktop LAB (ширина <1024 CSS px) высокая панель ответа может не иметь выступа; при явном 1024×609 оба портрета обязаны выступать. Это известное адаптивное исключение, не новый визуальный канон.
+- Внешняя поверхность/тени HUD и внутренний отступ/рамка dash-cluster (8px recess inset на desktop + 3px border); материальная/геометрическая паритетность проверяется в browser suite. Текст и ответы по левому краю текстовой зоны; не возвращать центрирование кнопок. Общий интервал кнопок 12px по горизонтали desktop / адаптивные 8px и 6px в compact; 44px доступные интерактивные цели. Убрать синюю рамку вокруг целого диалога, но сохранить видимый фокус отдельных интерактивных контролов.
+- Транзакция: компактная зона до 300px, ползунок и +/-; «Подтвердить» и «Отмена» разнесены. Объём и «Стоимость: сумма ₽» отдельными строками, сумма и валюта вместе; аналогичное отображение получения при продаже. Не менять единицы, расчёты экономики, цены, ограничения и транзакционные проверки. Дублирующий вопрос в сообщении о результате удалён.
+- Печать текста, пауза чтения, ручное продолжение, защита от устаревших подтверждений и таймеров, focus lifecycle; при reduced motion сохраняется логика без анимации. Проверить реальный визуальный переход с анимацией при следующей приёмке, не считать автоматический PASS полным визуальным утверждением.
+- Магазин/инвентарь остаются самостоятельными портрет-free HUD-панелями: 32 каталожных слота, 8 player и 3 car, прежние предметы/атлас; звонок/SMS имеют существующие сценарии и спрайт телефона, финальный формат ещё не утверждён.
+
+### Точки входа и продолжение
+
+- [Roadside / Dialogue LAB](https://eznzz.github.io/crime-rush-engine/crime-rush/scene-lab/roadside/) · [fullscreen Dialogue LAB](https://eznzz.github.io/crime-rush-engine/crime-rush/scene-lab/roadside/?dialogueLab=1) (публикация Pages этого SHA отдельно не подтверждена).
+- Runtime: `crime-rush/engine/dialogue/{model.js,view.js,dialogue.css}`, сценарий `crime-rush/project/dialogues/fuelman.js`, интеграция `crime-rush/modules/drive/index.html`. LAB: `crime-rush/scene-lab/roadside/{index.html,dialogue-lab.js,dialogue-workspace.css}`. Тесты: `crime-rush/tests/dialogue-model.test.cjs`, `crime-rush/tests/dialogue-roadside-browser.cjs`; артефакты dialogue PNG и JSON, включая hud-geometry, portrait-scale и portrait-catalog.
+- **Следующий пакет (предложенный порядок, без нового утверждения дизайна):** пересобрать текущий Dialogue LAB из редактора движения элементов в стенд сценариев: выбор портретов NPC/player из каталога, количество кнопок, режимы Standard / Overflow / Stress с расширенными тестовыми текстами, переключение сценариев и проверка на реальном runtime. Существующие 134 калибровочных контролов пока присутствуют; режимы stress и полноценный отдельный стенд не считать реализованными. Сохранить измерения и возможность диагностики без автоматического изменения production.
+- После визуальной проверки стандартного/длинного диалога на desktop и compact отдельно согласовать дизайн звонка и SMS, включая состояния и кнопки. Не изменять без согласования HUD, физику, калибровки, ресурсы, frozen Legacy, VERSION или стабильную релизную базу. Публичный Stable Release отдельно не подтверждён.
+
+[Актуальные дальнейшие этапы](ROADMAP.md). Для нового чата сначала прочитать этот раздел и верх ROADMAP, проверить MAIN и CI, затем продолжать с согласования/реализации следующего пакета, не повторяя принятые изменения.
+
+---
+
 ## V2 staggered speech composition — 16.12.2026
 
 Owner approved reference: close vertical pair, NPC right/player left, protruding lower portrait outside upper panel; single speech centered. Added explicit single/pair/shop layout state, only opposite-speaker transaction history retained, terminal messages single. Runtime responsive stagger and Lab default pair positions 321/185, 121/265 (legacy 1024x496 basis), 16px gap, seven additional controls (134 visible). Old sliders retained; individual offsets permit manual refinement. Compact runtime uses reduced portrait height and no lateral shift. Added tests for single terminal message and paired collision geometry. Full 16:9 coordinate migration, portrait anatomical scale and final visual acceptance remain open. Previous 5afd41a full CI PASS after retry. New CI pending, MAIN/VERSION unchanged.
