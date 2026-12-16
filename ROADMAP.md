@@ -1,5 +1,47 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## V2 staggered speech composition — 16.12.2026
+
+Owner approved reference: close vertical pair, NPC right/player left, protruding lower portrait outside upper panel; single speech centered. Added explicit single/pair/shop layout state, only opposite-speaker transaction history retained, terminal messages single. Runtime responsive stagger and Lab default pair positions 321/185, 121/265 (legacy 1024x496 basis), 16px gap, seven additional controls (134 visible). Old sliders retained; individual offsets permit manual refinement. Compact runtime uses reduced portrait height and no lateral shift. Added tests for single terminal message and paired collision geometry. Full 16:9 coordinate migration, portrait anatomical scale and final visual acceptance remain open. Previous 5afd41a full CI PASS after retry. New CI pending, MAIN/VERSION unchanged.
+
+---
+
+## V2 owner review: portrait seating and compact square slots — 16.12.2026
+
+Reviewed actual 101078f comparison and JSON: player panel 137.39 vs 98, response grid 103 high, NPC crop x675 extends beyond panel right edge x791; independent absolute crop coordinates cause floating/clip. Candidate anchors both crops to actual panel bottom and opposite inner edges, uses same 170×190 crop dimensions, retains original player image scale and source assets. Desktop calibrated welcome permits overflow for protruding portraits. Smaller font 10–11, button width 76, gap 4, 44px target height retained. Square 32px inventory and car cells, 44px catalog tiles, 32px owned tiles, 32 catalog/8 player/3 car counts preserved; reduced shop padding and common dialogue width. New square and bottom-anchor checks; actual visible anatomical crop and compactness pending CI/owner review. Exact 16:9 migration remains open. MAIN/VERSION unchanged.
+
+---
+
+## V2 HUD material and portrait framing — 16.12.2026
+
+Owner provided portrait/phone reference frames and requested recessed HUD-style shop and inventory sections. Candidate uses original dash-leather and dash-cluster palette, inset shadows, instrument bezels, section/outer padding and spacing; preserves small 16px item artwork, persistent grids and confirmation. Portrait crop bottom anchored, independent artwork offsets retained, decorative regions pointer-transparent. Seven additional Lab controls (127 visible total), tests assert recessed section padding and shadows. Actual anatomical waist crop and non-overlap still require visual calibration against owner references; no asset modifications. Previous HEAD ec7a768 full CI PASS. New CI and visual acceptance open; MAIN/VERSION unchanged.
+
+---
+
+## V2 reading flow — 16.12.2026
+
+Owner approved combined shop layout. HEAD f20c8f8 Unit/Catalog and all browser shards except mission-yaichnitsa PASS; mission failed before test due Microsoft apt HTTP403; rerun requested and in progress when inspected. New candidate: defer answer/transaction controls until full text plus 2500ms configurable reading delay (or explicit click/Enter/tap); manual mode suppresses automatic progression; passive messages retain single reading pause; generation guards and listener cleanup. Shop immediate and reduced-motion behavior retained. Added real-time browser assertions for manual/automatic reveal and 1280x720 screenshot. Exact 16:9 coordinate migration remains open. MAIN/VERSION unchanged; full new CI required.
+
+---
+
+## V2 combined shop window — 16.12.2026
+
+Owner reference: shared dialogue width, independent height, catalog and player inventory inside a single portrait-free shop surface, dedicated confirmation zone. Native shop candidate retains 32 catalog cells and 8 owned cells during quantity selection, sale and trade. Confirmation disabled until selection; actual transaction remains through validated session. Icon artwork remains 16px; small cells and 44px purchase targets retained. Lab binds shop width to npcPanelWidth, adds height, grid gap, owned cell size and footer height; old shopWidth retained for JSON compatibility only (not a visible control); 120 visible sliders. New CI and visual acceptance pending; MAIN/VERSION untouched.
+
+---
+
+## V2 compact inventory/shop — 16.12.2026
+
+Owner clarification: minimal screen footprint. Candidate defaults: 16px icons; shop width 438px, inventory width 244px, compact 2px spacing; shop interactive cells retain at least 44px target height, passive inventory cells 32px. Names and stock retained in accessible DOM and title, prices/counts visible. Four new controls: independent shop width/icon size/cell height and inventory cell height; 117 total. Original sprites unchanged. New CI and visual acceptance pending. Previous HEAD 562971f Unit/Catalog PASS, browser in progress when checked.
+
+---
+
+## Dialogue UI V2 — 16.12.2026
+
+Owner approved eight visual changes. Candidate: ordinary dialog close X hidden, balance only shop/inventory, portrait-free shop surface with 32 cells (3 real goods + 29 placeholders), inventory 8 player + 3 reserved car slots (no new vehicle upgrades or capacity semantics), icons 24px, larger portraits, single-line smaller text/buttons with 44px touch minimum, 2500ms normal passive reading pause and manual continue, lab 1280×720 default plus pause/auto controls. Reduced-motion tests use shortened passive delay; exact 16:9 coordinate migration, choice reveal pacing and actual visual approval still open. Original HUD materials and source assets retained. Full CI required before merge; no VERSION bump.
+
+---
+
 ## D.4.6 — fullscreen CI correction (16.12.2026)
 
 HEAD 3ef3488: Unit/Catalog PASS, browser 49626221407 FAIL exclusively in dialogue-roadside-browser: JSON.parse on innerText of collapsed report. The report remains collapsed by design; tests read textContent, not rendered visibility. HUD shared height token now resolves to numeric CSS px from the actual iframe height for reliable measurement; normal exact-size preview is scrollable, fullscreen scenario changes avoid scrollIntoView. No changes to original HUD assets, gameplay or VERSION. Full CI and owner visual acceptance pending. MAIN ef42a43 unchanged; post-merge runs not returned by connector.

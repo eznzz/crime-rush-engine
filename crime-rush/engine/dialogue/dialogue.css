@@ -135,3 +135,182 @@
  #phoneOverlay .cr-phone-device{flex-basis:64px;transform:translateY(-12px);margin-bottom:-18px}
  #inventoryDialog{width:min(90vw,540px)}
 }
+
+/* V2 candidate: separate system windows, native HUD materials, compact single-line controls. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideClose{display:none!important}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) header{display:none}
+#roadsideDialog.cr-dialogue{font-size:clamp(12px,1.1vw,15px);width:min(64vw,820px);padding-top:clamp(70px,13vh,112px)}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions{gap:clamp(48px,10vh,88px)}
+#roadsideDialog.cr-dialogue .cr-dialogue-panel{padding:8px 16px}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait{flex-basis:clamp(115px,15vw,200px)}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop{height:clamp(145px,19vw,235px)}
+#roadsideDialog.cr-dialogue .cr-dialogue-actions button:not(.cr-shop-item){white-space:nowrap;overflow-wrap:normal;max-width:none;font-size:clamp(11px,1vw,13px);padding:3px 7px;margin:0;min-height:44px;min-width:44px}
+#roadsideDialog.cr-dialogue .cr-dialogue-actions{gap:5px}
+#roadsideDialog.cr-dialogue.cr-shop-window{width:min(88vw,900px);padding:8px 12px;background:var(--cr-panel-surface);border:2px solid var(--cr-panel-border);max-height:90dvh}
+#roadsideDialog.cr-shop-window #roadsideClose{display:block}
+#roadsideDialog.cr-shop-window #roadsideActions{gap:6px}
+.cr-shop-surface h3,#inventoryBody h3{font:inherit;margin:4px 0;color:#c6bba1}
+#roadsideDialog.cr-shop-window .cr-shop-catalog{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:6px 0}
+#roadsideDialog.cr-shop-window .cr-shop-item,.cr-shop-empty,#inventoryBody li{box-sizing:border-box;min-height:44px;border:1px solid #67635a;background:#24231f;box-shadow:inset 0 1px #89847a;padding:3px;min-width:0}
+#roadsideDialog.cr-shop-window .cr-shop-item{font-size:11px;gap:1px}
+.cr-item-icon{width:24px;height:24px;margin:1px auto;scale:1}
+#inventoryBody .cr-player-slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+#inventoryBody .cr-car-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+#inventoryBody ul{gap:4px;margin:4px 0}
+#inventoryBody li{font-size:12px;gap:2px;min-height:52px}
+#inventoryBody .cr-empty-slot,.cr-shop-empty{background:#171816}
+#inventoryDialog{width:min(62vw,650px)}
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue{width:94vw;padding-top:32px;max-height:calc(100dvh - 12px)}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions{gap:18px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait{flex-basis:80px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop{height:95px}
+ #roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #inventoryDialog{width:min(94vw,540px)}
+}
+
+/* V2 owner compact item windows: small artwork, tight tiles, usable purchase targets. */
+#roadsideDialog.cr-dialogue.cr-shop-window{width:min(94vw,438px);padding:6px 8px}
+#roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;margin:4px 0}
+#roadsideDialog.cr-shop-window .cr-shop-item{padding:2px 1px;min-height:44px;font-size:10px;line-height:1.1}
+#roadsideDialog.cr-shop-window .cr-shop-item .cr-item-name,#roadsideDialog.cr-shop-window .cr-shop-item .cr-item-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#roadsideDialog.cr-shop-window .cr-shop-item .cr-shop-price{font-size:10px;white-space:nowrap}
+#roadsideDialog.cr-shop-window .cr-shop-empty{min-height:32px}
+#roadsideDialog.cr-shop-window .cr-item-icon,#inventoryDialog .cr-item-icon{width:16px;height:16px;margin:0 auto}
+#inventoryDialog{width:min(94vw,244px);padding:6px 8px}
+#inventoryBody ul{gap:2px;margin:3px 0;padding:0}
+#inventoryBody li{position:relative;min-height:32px;padding:2px;font-size:10px;gap:1px}
+#inventoryBody li .cr-item-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#inventoryBody .cr-item-count{font-size:10px}
+@media(max-width:460px){#roadsideDialog.cr-dialogue.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* V2 shared dialogue width and persistent compact shop grids. */
+#roadsideDialog.cr-dialogue.cr-shop-window{width:min(64vw,820px);box-sizing:border-box;max-height:90dvh}
+#roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(8,minmax(0,44px));justify-content:center}
+#roadsideDialog.cr-shop-window .cr-shop-item{display:grid;position:relative;justify-items:center;align-content:center;min-height:44px;border:1px solid #67635a;background:#24231f;box-sizing:border-box;font-size:10px;gap:1px}
+#roadsideDialog.cr-shop-window .cr-shop-item[data-selected=true]{outline:2px solid #f4c37d;outline-offset:-2px}
+.cr-shop-owned{display:grid;grid-template-columns:repeat(8,minmax(0,32px));justify-content:center;gap:2px}
+.cr-shop-owned-slot{position:relative;display:grid;justify-items:center;align-content:center;min-height:32px;border:1px solid #67635a;background:#24231f;font-size:10px;box-sizing:border-box}
+.cr-shop-inventory h4{font:inherit;font-size:11px;margin:4px 0;text-align:center}
+.cr-shop-footer{min-height:44px;justify-content:center;margin-top:4px}
+.cr-shop-amount{display:flex;align-items:center;gap:8px;margin:4px 0}
+.cr-shop-amount input{min-width:0;flex:1}
+.cr-shop-amount output{font-size:12px}
+@media(max-width:800px),(max-height:500px){#roadsideDialog.cr-dialogue.cr-shop-window{width:94vw}}
+@media(max-width:460px){#roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(4,minmax(0,44px))}.cr-shop-owned{grid-template-columns:repeat(4,minmax(0,32px))}}
+
+/* V2 HUD finish: same leather, bezel and recessed instrument construction as dash-cluster. */
+#roadsideDialog.cr-dialogue,#inventoryDialog,#phoneOverlay{
+ --cr-recess:#151816;--cr-recess-edge:#67635a;--cr-recess-depth:3px;
+ --cr-section-pad:8px;--cr-section-gap:8px;--cr-portrait-bottom:0px;
+ --cr-recess-shadow:inset 0 0 0 2px #101310,inset 0 var(--cr-recess-depth) 5px #080a08b3,inset 0 -1px #89847a55;
+}
+#roadsideDialog.cr-dialogue.cr-shop-window,#inventoryDialog{
+ background:var(--cr-panel-surface);background-size:256px 128px,100% 100%;background-repeat:repeat,no-repeat;
+ border:3px solid #67635a;box-shadow:inset 0 1px #a0937b80,inset 0 0 0 2px #101310,inset 0 -3px #151410;
+ padding:12px;box-sizing:border-box;
+}
+#roadsideDialog.cr-dialogue.cr-shop-window #roadsideActions{gap:var(--cr-section-gap)!important}
+#roadsideDialog.cr-dialogue.cr-shop-window .cr-dialogue-body{display:flex;flex-direction:column;gap:var(--cr-section-gap)}
+#roadsideDialog.cr-shop-window .cr-shop-catalog,.cr-shop-inventory,.cr-shop-footer,.cr-shop-amount,#inventoryBody ul{
+ box-sizing:border-box;background:var(--cr-recess);border:2px solid var(--cr-recess-edge);box-shadow:var(--cr-recess-shadow);
+ padding:var(--cr-section-pad);margin:0;min-width:0;
+}
+#roadsideDialog.cr-shop-window .cr-shop-catalog{width:100%;justify-content:center;grid-template-columns:repeat(8,minmax(0,44px))}
+.cr-shop-inventory h4{margin:0 0 6px;color:var(--cr-panel-ink)}
+#roadsideDialog.cr-shop-window .cr-shop-item,#roadsideDialog.cr-shop-window .cr-shop-catalog .cr-shop-empty,.cr-shop-owned-slot,#inventoryBody li{
+ background:linear-gradient(#101310,#22231e);border:1px solid #555348;box-shadow:inset 0 2px #080a08,inset 0 -1px #89847a55;
+}
+#roadsideDialog.cr-shop-window .cr-shop-item[data-selected=true]{outline:2px solid #f4c37d;outline-offset:-2px}
+#roadsideDialog.cr-shop-window .cr-dialogue-wallet,#inventoryBody>p{margin:0;padding:6px 8px;background:#151816;border:2px solid #555348;box-shadow:inset 0 2px #080a08;color:#f4c37d}
+#inventoryBody{display:flex;flex-direction:column;gap:var(--cr-section-gap)}
+#inventoryBody h3{margin:0}
+#inventoryDialog header{margin-bottom:8px}
+#roadsideDialog.cr-dialogue .cr-dialogue-panel{overflow:visible;align-items:end;box-shadow:inset 0 0 0 2px #101310,inset 0 3px #080a08,inset 0 -1px #89847a55}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait{align-self:stretch;min-height:0;margin:0;overflow:visible}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop{bottom:calc(-1 * var(--cr-portrait-bottom));left:0;overflow:hidden;pointer-events:none}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop img{height:auto;object-fit:initial;image-rendering:pixelated}
+#roadsideDialog.cr-dialogue .cr-dialogue-panel:not(.player) .cr-dialogue-body{padding-right:4px}
+#roadsideDialog.cr-dialogue .cr-dialogue-panel.player .cr-dialogue-body{padding-left:4px}
+@media(max-height:500px){#roadsideDialog.cr-dialogue.cr-shop-window,#inventoryDialog{padding:8px}#roadsideDialog.cr-dialogue,#inventoryDialog{--cr-section-pad:4px;--cr-section-gap:4px}}
+@media(max-width:460px){#roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(4,minmax(0,44px))}}
+
+/* Owner review: compact V2, common panel width, bottom-seated portraits. */
+#roadsideDialog.cr-dialogue{--cr-dialogue-width:min(56vw,760px);width:calc(var(--cr-dialogue-width) + 16px);font-size:clamp(10px,.95vw,12px)}
+#roadsideDialog.cr-dialogue.cr-shop-window{width:var(--cr-dialogue-width);padding:8px;--cr-section-pad:5px;--cr-section-gap:4px}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel{position:relative;padding:6px 12px;gap:6px;align-items:center;min-height:64px}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.player{min-height:98px}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-portrait{position:static;flex:0 0 clamp(100px,13.5vw,170px);align-self:stretch;margin:0;min-height:0}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-portrait-crop{left:auto;right:2px;bottom:calc(-1 * var(--cr-portrait-bottom));width:clamp(100px,13.5vw,170px);height:clamp(112px,15vw,190px)}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .player .cr-portrait-crop{right:auto;left:2px}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-words{font-size:inherit;line-height:1.12;margin:0 0 3px}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions{gap:4px}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions button{font-size:clamp(10px,.85vw,11px);padding:1px 4px;line-height:1.05;white-space:nowrap;min-height:44px;min-width:44px}
+#roadsideDialog.cr-shop-window .cr-dialogue-wallet{padding:3px 6px;font-size:11px}
+#roadsideDialog.cr-shop-window .cr-shop-surface h3{margin:0;font-size:11px}
+#roadsideDialog.cr-shop-window .cr-shop-surface .cr-dialogue-words{margin:0;font-size:11px;line-height:1.12}
+#roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(8,44px);grid-auto-rows:44px;gap:2px}
+#roadsideDialog.cr-shop-window .cr-shop-catalog .cr-shop-item,#roadsideDialog.cr-shop-window .cr-shop-catalog .cr-shop-empty{width:100%;height:100%;min-height:0;aspect-ratio:1;min-width:0}
+#roadsideDialog.cr-shop-window .cr-shop-owned{grid-template-columns:repeat(8,32px);grid-auto-rows:32px}
+#roadsideDialog.cr-shop-window .cr-shop-owned-slot{width:32px;height:32px;min-height:0;aspect-ratio:1}
+#roadsideDialog.cr-shop-window .cr-shop-footer{margin:0;gap:3px;padding:4px}
+#roadsideDialog.cr-shop-window .cr-shop-footer button{font-size:10px;padding:2px 4px}
+#inventoryBody .cr-player-slots{grid-template-columns:repeat(4,32px);grid-auto-rows:32px;justify-content:center}
+#inventoryBody .cr-car-slots{grid-template-columns:repeat(3,32px);grid-auto-rows:32px;justify-content:center}
+#inventoryBody li{width:32px;height:32px;min-height:0;aspect-ratio:1;overflow:hidden;box-sizing:border-box}
+@media(min-width:801px) and (min-height:501px){#roadsideDialog.cr-dialogue.dl-reference-welcome{overflow:visible}}
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue{--cr-dialogue-width:calc(94vw - 16px)}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-portrait{flex-basis:80px}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-portrait-crop{width:80px;height:95px}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.player{min-height:64px}
+}
+@media(max-width:460px){#roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(4,44px)}#roadsideDialog.cr-shop-window .cr-shop-owned{grid-template-columns:repeat(4,32px)}}
+
+/* V2 alternating speech layout. Lower portrait must clear the upper panel. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window){
+ --cr-pair-shift:clamp(88px,9vw,116px);--cr-pair-gap:16px;
+ --cr-pair-width:min(56vw,760px);--cr-single-width:var(--cr-pair-width);
+ width:min(calc(var(--cr-pair-width) + 2 * var(--cr-pair-shift) + 16px),96vw);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]{gap:var(--cr-pair-gap);align-items:center}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel{width:var(--cr-pair-width);max-width:100%;flex:none}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel:first-of-type{margin-left:calc(2 * var(--cr-pair-shift))}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel:last-of-type{margin-right:calc(2 * var(--cr-pair-shift))}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="single"]{align-items:center}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="single"]>.cr-dialogue-panel{width:var(--cr-single-width);max-width:100%;margin-inline:auto}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]:has(>.player:first-of-type)>.cr-dialogue-panel:first-of-type{margin-left:0;margin-right:calc(2 * var(--cr-pair-shift))}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]:has(>.player:first-of-type)>.cr-dialogue-panel:last-of-type{margin-right:0;margin-left:calc(2 * var(--cr-pair-shift))}
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window){--cr-pair-shift:0px;--cr-pair-gap:28px;--cr-pair-width:100%;width:94vw}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel:last-of-type .cr-portrait-crop{height:88px}
+}
+
+/* Dialogue inset: 3% of each panel's outer width, including its 2px border.
+   Keep the portrait crop flush with the outer bottom edge. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel{
+ container-type:inline-size;
+ padding:0!important;
+ gap:0!important;
+ align-items:start;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-body{
+ padding:0;
+ margin:calc(3cqw - 1.88px);
+ align-self:start;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-portrait{
+ margin-inline-end:calc(3cqw - 1.88px);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.player .cr-dialogue-portrait{
+ margin-inline-end:0;
+ margin-inline-start:calc(3cqw - 1.88px);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-portrait-crop{
+ right:calc(3% - 1.88px);
+ bottom:-2px;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.player .cr-portrait-crop{
+ right:auto;
+ left:calc(3% - 1.88px);
+}
