@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## Dialogue UI V2 — 16.12.2026
+
+Owner approved eight visual changes. Candidate: ordinary dialog close X hidden, balance only shop/inventory, portrait-free shop surface with 32 cells (3 real goods + 29 placeholders), inventory 8 player + 3 reserved car slots (no new vehicle upgrades or capacity semantics), icons 24px, larger portraits, single-line smaller text/buttons with 44px touch minimum, 2500ms normal passive reading pause and manual continue, lab 1280×720 default plus pause/auto controls. Reduced-motion tests use shortened passive delay; exact 16:9 coordinate migration, choice reveal pacing and actual visual approval still open. Original HUD materials and source assets retained. Full CI required before merge; no VERSION bump.
+
+---
+
 ## D.4.6 — fullscreen CI correction (16.12.2026)
 
 HEAD 3ef3488: Unit/Catalog PASS, browser 49626221407 FAIL exclusively in dialogue-roadside-browser: JSON.parse on innerText of collapsed report. The report remains collapsed by design; tests read textContent, not rendered visibility. HUD shared height token now resolves to numeric CSS px from the actual iframe height for reliable measurement; normal exact-size preview is scrollable, fullscreen scenario changes avoid scrollIntoView. No changes to original HUD assets, gameplay or VERSION. Full CI and owner visual acceptance pending. MAIN ef42a43 unchanged; post-merge runs not returned by connector.

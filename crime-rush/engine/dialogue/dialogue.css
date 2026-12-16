@@ -135,3 +135,36 @@
  #phoneOverlay .cr-phone-device{flex-basis:64px;transform:translateY(-12px);margin-bottom:-18px}
  #inventoryDialog{width:min(90vw,540px)}
 }
+
+/* V2 candidate: separate system windows, native HUD materials, compact single-line controls. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideClose{display:none!important}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) header{display:none}
+#roadsideDialog.cr-dialogue{font-size:clamp(12px,1.1vw,15px);width:min(64vw,820px);padding-top:clamp(70px,13vh,112px)}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions{gap:clamp(48px,10vh,88px)}
+#roadsideDialog.cr-dialogue .cr-dialogue-panel{padding:8px 16px}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait{flex-basis:clamp(115px,15vw,200px)}
+#roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop{height:clamp(145px,19vw,235px)}
+#roadsideDialog.cr-dialogue .cr-dialogue-actions button:not(.cr-shop-item){white-space:nowrap;overflow-wrap:normal;max-width:none;font-size:clamp(11px,1vw,13px);padding:3px 7px;margin:0;min-height:44px;min-width:44px}
+#roadsideDialog.cr-dialogue .cr-dialogue-actions{gap:5px}
+#roadsideDialog.cr-dialogue.cr-shop-window{width:min(88vw,900px);padding:8px 12px;background:var(--cr-panel-surface);border:2px solid var(--cr-panel-border);max-height:90dvh}
+#roadsideDialog.cr-shop-window #roadsideClose{display:block}
+#roadsideDialog.cr-shop-window #roadsideActions{gap:6px}
+.cr-shop-surface h3,#inventoryBody h3{font:inherit;margin:4px 0;color:#c6bba1}
+#roadsideDialog.cr-shop-window .cr-shop-catalog{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:6px 0}
+#roadsideDialog.cr-shop-window .cr-shop-item,.cr-shop-empty,#inventoryBody li{box-sizing:border-box;min-height:44px;border:1px solid #67635a;background:#24231f;box-shadow:inset 0 1px #89847a;padding:3px;min-width:0}
+#roadsideDialog.cr-shop-window .cr-shop-item{font-size:11px;gap:1px}
+.cr-item-icon{width:24px;height:24px;margin:1px auto;scale:1}
+#inventoryBody .cr-player-slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+#inventoryBody .cr-car-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+#inventoryBody ul{gap:4px;margin:4px 0}
+#inventoryBody li{font-size:12px;gap:2px;min-height:52px}
+#inventoryBody .cr-empty-slot,.cr-shop-empty{background:#171816}
+#inventoryDialog{width:min(62vw,650px)}
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue{width:94vw;padding-top:32px;max-height:calc(100dvh - 12px)}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions{gap:18px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait{flex-basis:80px}
+ #roadsideDialog.cr-dialogue .cr-dialogue-portrait .cr-portrait-crop{height:95px}
+ #roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #inventoryDialog{width:min(94vw,540px)}
+}
