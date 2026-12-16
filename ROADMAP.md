@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## D.4.6 — fullscreen CI correction (16.12.2026)
+
+HEAD 3ef3488: Unit/Catalog PASS, browser 49626221407 FAIL exclusively in dialogue-roadside-browser: JSON.parse on innerText of collapsed report. The report remains collapsed by design; tests read textContent, not rendered visibility. HUD shared height token now resolves to numeric CSS px from the actual iframe height for reliable measurement; normal exact-size preview is scrollable, fullscreen scenario changes avoid scrollIntoView. No changes to original HUD assets, gameplay or VERSION. Full CI and owner visual acceptance pending. MAIN ef42a43 unchanged; post-merge runs not returned by connector.
+
+---
+
 ## D.4.6 — полноэкранное рабочее место (15.12.2026)
 
 PR #363 объединён по решению владельца: MAIN ef42a43; pre-merge CI 4d57ecf PASS. Визуальная приёмка выявила неудобство вертикального редактора и некорректный HUD. Новый пакет: двухколоночное рабочее место, отдельный скролл правой панели, полноэкранный режим и скрытие меню, сохранение исходного iframe без перезагрузки, пропорциональное масштабирование полного кадра при фиксированном CSS viewport, согласование переменной --cluster-height с высотой штатного HUD. Прямая ссылка dialogueLab=1 открывает полноэкранный эталон 1024×609 с HUD и рабочей калибровкой. Добавлены проверки fit, HUD token, меню, возврата из полного экрана. Новый CI и визуальная проверка владельцем открыты. VERSION не изменён.

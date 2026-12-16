@@ -21,3 +21,6 @@ html.dl-workspace-open{overflow:hidden}
 #dialogueWorkspace.dl-side-hidden #dlSide{display:none}
 #dialogueWorkspace.dl-fit #scene{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--dl-fit,1));transform-origin:center;max-width:none!important}
 @media(max-width:760px){#dialogueWorkspace{grid-template-columns:1fr}#dlStage{position:static}#dlSide{max-height:60dvh}#dialogueWorkspace.dl-full{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,42%)}#dialogueWorkspace.dl-full.dl-side-hidden{grid-template-rows:minmax(0,1fr)}}
+
+/* Outside fullsize keep exact reference captures scrollable rather than crop. */
+#dialogueWorkspace:not(.dl-fit) #dlPreview{overflow:auto;place-items:start}
