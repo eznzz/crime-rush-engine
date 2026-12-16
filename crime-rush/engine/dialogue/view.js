@@ -24,6 +24,7 @@ function mount(container,session,{playerId,portrait,label=id=>id,onEnd=()=>{},on
  function fitPortraits(){
   container.style.removeProperty('--cr-dialogue-dynamic-gap');
   modal?.style.removeProperty('--cr-dialogue-fit-height');
+  modal?.style.removeProperty('--cr-dialogue-lift');
   if(!modal||modal.classList.contains('dl-reference-welcome')||container.dataset.dialogueLayout==='shop')return;
   const panels=[...container.querySelectorAll('.cr-dialogue-panel')];
   const crops=panels.map(p=>p.querySelector('.cr-portrait-crop')).filter(Boolean);if(!crops.length)return;
@@ -40,20 +41,27 @@ function mount(container,session,{playerId,portrait,label=id=>id,onEnd=()=>{},on
   }
   fitGap();
   const scale=Number(getComputedStyle(modal).getPropertyValue('--cr-portrait-scale'));
-  if(!(scale>1))return; // Preserve the approved compact dimensions.
   const sceneBottom=parseFloat(modal.style.getPropertyValue('--cr-scene-bottom')),sceneHeight=parseFloat(modal.style.getPropertyValue('--cr-scene-height'));
   const boundary=Number.isFinite(sceneBottom)&&Number.isFinite(sceneHeight)?Math.max(0,root.innerHeight-sceneBottom-sceneHeight+12)+2:2;
   const top=()=>Math.min(modal.getBoundingClientRect().top,...crops.map(c=>c.getBoundingClientRect().top));
-  if(top()>=boundary)return;
-  const target=crops[0].getBoundingClientRect().height;
-  const apply=h=>{modal.style.setProperty('--cr-dialogue-fit-height',h+'px');fitGap();};
-  let min=Math.ceil(target/scale),max=Math.floor(target),best=min;
-  apply(min);if(top()<boundary)return; // Existing baseline is the lower bound.
-  while(min<=max){const mid=Math.floor((min+max)/2);apply(mid);if(top()>=boundary){best=mid;min=mid+1;}else max=mid-1;}
-  apply(best);
+  // Prioritize legible controls and equal portraits. Drop only the extra lift
+  // when the scene is short; reduce the new portrait enlargement only if necessary.
+  if(top()<boundary&&scale>1){
+   const target=crops[0].getBoundingClientRect().height;
+   const apply=h=>{modal.style.setProperty('--cr-dialogue-fit-height',h+'px');fitGap();};
+   let min=Math.ceil(target/1.3),max=Math.floor(target),best=min;
+   apply(min);
+   if(top()>=boundary){
+    while(min<=max){const mid=Math.floor((min+max)/2);apply(mid);if(top()>=boundary){best=mid;min=mid+1;}else max=mid-1;}
+    apply(best);
+   }
+  }
+  const requested=(Number.isFinite(sceneHeight)?sceneHeight:root.innerHeight)*.15;
+  const lift=Math.max(0,Math.min(requested,top()-boundary));
+  modal.style.setProperty('--cr-dialogue-lift',lift+'px');
  }
  root.addEventListener('resize',fitPortraits);
- function dispose(){root.removeEventListener('resize',fitPortraits);container.style.removeProperty('--cr-dialogue-dynamic-gap');modal?.style.removeProperty('--cr-dialogue-fit-height');if(continueHandler)modal?.removeEventListener('keydown',continueHandler);continueHandler=null;disposed=true;activeSpeech=null;generation++;stopTimer();container.replaceChildren();}
+ function dispose(){root.removeEventListener('resize',fitPortraits);container.style.removeProperty('--cr-dialogue-dynamic-gap');modal?.style.removeProperty('--cr-dialogue-fit-height');modal?.style.removeProperty('--cr-dialogue-lift');if(continueHandler)modal?.removeEventListener('keydown',continueHandler);continueHandler=null;disposed=true;activeSpeech=null;generation++;stopTimer();container.replaceChildren();}
  function render(){if(disposed)return;const before=lastSpeech&&!reducedMotion()?Array.from(container.querySelectorAll('.cr-dialogue-panel')).map(e=>({element:e,id:e.dataset.speechKey,choiceFor:e.dataset.choiceFor,y:e.getBoundingClientRect().top})):[];transitioning=false;if(continueHandler)modal?.removeEventListener('keydown',continueHandler);continueHandler=null;stopTimer();const gen=++generation;let s=session.snapshot();if(!s.closed&&!shopNode(s.id)&&s.transaction&&!session.quote()){const next=session.confirm(0,s.revision);if(next)s=next;}if(s.closed){dispose();onEnd();return;}onNode(s);const shop=shopNode(s.id),reuse=!shop&&continues(s)?activeSpeech:null;container.replaceChildren();if(s.id==='shop'||s.id==='sell-menu'){shopMode=s.id;shopSelection=null;}if(!shop)shopSelection=null;modal?.classList.toggle('cr-shop-window',shop);const close=modal?.querySelector('#roadsideClose');if(close)close.hidden=!shop;const money=wallet();if(money&&shop){const summary=Object.entries(money.inventory).map(([id,n])=>itemLabel(id)+' × '+n).join(' · ');container.append(el('div','cr-dialogue-wallet','Баланс: '+money.balance+' ₽ · Инвентарь: '+(summary||'пуст')));}const prior=!shop?previousSpeaker(s):null;const responseNeeded=!shop&&!s.end&&s.choices.length>0&&!isPlayer(s);const paired=!!(responseNeeded||prior);container.dataset.dialogueLayout=shop?'shop':paired?'pair':'single';const priorPanel=prior?panel(prior,true).p:null;if(priorPanel)container.append(priorPanel);const {p,body,words}=shop?(()=>{const p=el('section','cr-shop-surface'),body=el('div','cr-dialogue-body'),words=el('p','cr-dialogue-words');p.append(el('h3','','МАГАЗИН'),body);body.append(words);return {p,body,words};})():reuse?refreshPanel(reuse,s):panel(s,false);container.append(p);activeSpeech=shop?null:{snapshot:s,p,body,words};const line=format(s),chars=Array.from(line),actions=el('div','cr-dialogue-actions');if(shop)actions.classList.add('cr-shop-footer');else if(s.choices.length)actions.classList.add('cr-dialogue-choices');body.append(actions);let index=0,complete=false,revealed=false;const liveText=shop?words:el('span','cr-dialogue-live-text');if(!shop)words.append(liveText);const controls=[];let prepared=false,advanceAction=null;let response=null;if(responseNeeded){response=panel({speaker:playerId,isPlayer:true,text:'Выберите вариант ответа:'},false);response.p.classList.add('cr-dialogue-pending');response.p.dataset.choiceFor=String(s.revision);response.words.textContent='Выберите вариант ответа:';response.body.append(actions);response.p.setAttribute('aria-hidden','true');if(!priorPanel)container.append(response.p);}const speed=document.getElementById('hudSpeed');if(speed&&modal){const size=parseFloat(getComputedStyle(speed).fontSize);if(Number.isFinite(size))modal.style.setProperty('--cr-speech-font',Math.max(13,size)+'px');}
  const live=()=>!disposed&&gen===generation;
  const transition=fn=>{if(!live()||transitioning)return;const next=fn();if(!next)return;stopTimer();const oldTop=container.querySelector('.cr-dialogue-panel'),previous=previousSpeaker(next);const retain=(previous&&oldTop?.dataset.speechKey===speechKey(previous))||(continues(next)&&oldTop===activeSpeech?.p);if(!reducedMotion()&&oldTop&&!retain&&!shopNode(next.id||'')&&!next.closed&&typeof oldTop.animate==='function'){transitioning=true;oldTop.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-16px)',opacity:0}],{duration:80,easing:'ease-in',fill:'forwards'}).finished.then(()=>{if(live())render();},()=>{if(live())render();});}else render();};
