@@ -665,3 +665,9 @@
 
 #phoneOverlay .cr-dialogue-words{font-size:inherit;line-height:1.12;margin:0 0 3px}
 #phoneOverlay .cr-dialogue-actions button{box-sizing:border-box;line-height:1.2;padding-block:4px;text-transform:none;font:inherit;line-height:1.2}
+
+/* Non-modal phone actions must sit above roadside HUD controls while
+   transparent areas continue to pass pointer events to the driving scene. */
+#phoneOverlay{z-index:100;pointer-events:none}
+#phoneOverlay .cr-phone-panel{pointer-events:none}
+#phoneOverlay .cr-dialogue-actions button{pointer-events:auto}
