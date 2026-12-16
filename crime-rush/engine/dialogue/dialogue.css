@@ -714,7 +714,7 @@ body:has(#phoneOverlay:not([hidden])) > #roadsideMenu{visibility:hidden;pointer-
 #roadsideDialog.cr-shop-window .cr-shop-catalog .cr-shop-item,#roadsideDialog.cr-shop-window .cr-shop-catalog .cr-shop-empty{display:grid;place-content:center;justify-items:center;position:relative;margin:0;padding:4px;width:100%;height:auto;min-height:76px;aspect-ratio:1;transform:none;box-sizing:border-box}
 #roadsideDialog.cr-shop-window .cr-shop-item .cr-item-count{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font-size:10px}
 #roadsideDialog.cr-shop-window .cr-shop-owned,#inventoryBody .cr-player-slots{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:6px}
-#inventoryBody .cr-car-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#inventoryBody .cr-car-slots{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:6px}
 #roadsideDialog.cr-shop-window .cr-shop-owned-slot,#inventoryBody li{width:100%;height:auto;min-height:64px;aspect-ratio:1;box-sizing:border-box}
 #roadsideDialog.cr-shop-window .cr-item-icon,#inventoryDialog .cr-item-icon{width:48px;height:48px;scale:1;margin:0 auto}
 #roadsideDialog.cr-shop-window .cr-shop-surface,#inventoryBody{display:grid;gap:8px;min-width:0}
