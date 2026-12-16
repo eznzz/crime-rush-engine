@@ -490,3 +490,29 @@
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-panel .cr-dialogue-body{
  align-self:center;min-width:0;margin:calc(3cqw - 1.88px);
 }
+
+/* V3.1 shared portrait scale: no NPC/player multiplier. All roles use the
+   same image width, crop ratio and viewport-dependent size. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window){
+ --cr-portrait-width:clamp(155px,20.925vw,263.5px);
+ --cr-portrait-height:clamp(173.6px,23.25vw,294.5px);
+ --cr-player-art-width:var(--cr-portrait-width);
+ --cr-npc-art-width:var(--cr-portrait-width);
+ --cr-player-crop-height:var(--cr-portrait-height);
+ --cr-npc-crop-height:var(--cr-portrait-height);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel:is(.player,:not(.player)){
+ --cr-art-width:var(--cr-portrait-width);
+ --cr-crop-height:var(--cr-portrait-height);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel:is(.player,:not(.player)) .cr-dialogue-portrait{
+ flex:0 0 min(var(--cr-portrait-width),30%);margin:0;align-self:stretch;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel:is(.player,:not(.player)) .cr-portrait-crop{
+ inset:auto 0 0;width:100%;height:100%;max-height:var(--cr-portrait-height);
+}
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window){
+  --cr-portrait-width:96px;--cr-portrait-height:105px;
+ }
+}
