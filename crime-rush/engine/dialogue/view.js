@@ -15,22 +15,41 @@ function mount(container,session,{playerId,portrait,label=id=>id,onEnd=()=>{},on
  const isPlayer=n=>n.isPlayer??n.speaker===playerId;
  const speechKey=n=>n.choice?'choice:'+n.revision:String(n.revision);
  function panel(n,previous){const p=el('section','cr-dialogue-panel'+(isPlayer(n)?' player':'')+(previous?' previous':'')),pic=el('div','cr-dialogue-portrait'),body=el('div','cr-dialogue-body'),words=el('p','cr-dialogue-words',previous?format(n):'');if(n.id)p.dataset.speechId=n.id;if(Number.isInteger(n.revision)){p.dataset.speechEvent=String(n.revision);p.dataset.speechKey=speechKey(n);}p.dataset.speaker=n.speaker;const src=portrait(n.speaker);if(src){const img=el('img');img.src=src;img.alt='';const crop=el('div','cr-portrait-crop');crop.append(img);pic.append(crop);normalizePortrait(img);}body.append(el('div','cr-dialogue-speaker',label(n.speaker)),words);p.append(pic,body);return {p,body,words};}
- // Keep the 8px gap where the stagger makes it safe. On the same side (or
- // compact screens), add only the clearance needed by the protruding crop.
+ // Keep 8px between bays unless the protruding crop would cover the
+ // previous text or portrait. Fit both characters together, never separately.
  function fitPortraits(){
   container.style.removeProperty('--cr-dialogue-dynamic-gap');
-  if(!modal||modal.classList.contains('dl-reference-welcome')||container.dataset.dialogueLayout!=='pair')return;
-  const [upper,lower]=container.querySelectorAll('.cr-dialogue-panel');if(!upper||!lower)return;
-  const lowerCrop=lower.querySelector('.cr-portrait-crop');if(!lowerCrop)return;
-  const b=lowerCrop.getBoundingClientRect();let extra=0;
-  for(const target of upper.querySelectorAll('.cr-dialogue-body,.cr-portrait-crop')){
-   const a=target.getBoundingClientRect();
-   if(a.width&&a.height&&b.width&&b.height&&b.left<a.right&&b.right>a.left&&b.top<a.bottom+4&&b.bottom>a.top)extra=Math.max(extra,a.bottom+4-b.top);
+  modal?.style.removeProperty('--cr-dialogue-fit-height');
+  if(!modal||modal.classList.contains('dl-reference-welcome')||container.dataset.dialogueLayout==='shop')return;
+  const panels=[...container.querySelectorAll('.cr-dialogue-panel')];
+  const crops=panels.map(p=>p.querySelector('.cr-portrait-crop')).filter(Boolean);if(!crops.length)return;
+  function fitGap(){
+   container.style.removeProperty('--cr-dialogue-dynamic-gap');
+   if(panels.length!==2)return;
+   const [upper,lower]=panels,lowerCrop=lower.querySelector('.cr-portrait-crop');if(!lowerCrop)return;
+   const b=lowerCrop.getBoundingClientRect();let extra=0;
+   for(const target of upper.querySelectorAll('.cr-dialogue-body,.cr-portrait-crop')){
+    const a=target.getBoundingClientRect();
+    if(a.width&&a.height&&b.width&&b.height&&b.left<a.right&&b.right>a.left&&b.top<a.bottom+4&&b.bottom>a.top)extra=Math.max(extra,a.bottom+4-b.top);
+   }
+   if(extra>0)container.style.setProperty('--cr-dialogue-dynamic-gap',Math.ceil(8+extra)+'px');
   }
-  if(extra>0)container.style.setProperty('--cr-dialogue-dynamic-gap',Math.ceil(8+extra)+'px');
+  fitGap();
+  const scale=Number(getComputedStyle(modal).getPropertyValue('--cr-portrait-scale'));
+  if(!(scale>1))return; // Preserve the approved compact dimensions.
+  const sceneBottom=parseFloat(modal.style.getPropertyValue('--cr-scene-bottom')),sceneHeight=parseFloat(modal.style.getPropertyValue('--cr-scene-height'));
+  const boundary=Number.isFinite(sceneBottom)&&Number.isFinite(sceneHeight)?Math.max(0,root.innerHeight-sceneBottom-sceneHeight+12)+2:2;
+  const top=()=>Math.min(modal.getBoundingClientRect().top,...crops.map(c=>c.getBoundingClientRect().top));
+  if(top()>=boundary)return;
+  const target=crops[0].getBoundingClientRect().height;
+  const apply=h=>{modal.style.setProperty('--cr-dialogue-fit-height',h+'px');fitGap();};
+  let min=Math.ceil(target/scale),max=Math.floor(target),best=min;
+  apply(min);if(top()<boundary)return; // Existing baseline is the lower bound.
+  while(min<=max){const mid=Math.floor((min+max)/2);apply(mid);if(top()>=boundary){best=mid;min=mid+1;}else max=mid-1;}
+  apply(best);
  }
  root.addEventListener('resize',fitPortraits);
- function dispose(){root.removeEventListener('resize',fitPortraits);container.style.removeProperty('--cr-dialogue-dynamic-gap');if(continueHandler)modal?.removeEventListener('keydown',continueHandler);continueHandler=null;disposed=true;generation++;stopTimer();container.replaceChildren();}
+ function dispose(){root.removeEventListener('resize',fitPortraits);container.style.removeProperty('--cr-dialogue-dynamic-gap');modal?.style.removeProperty('--cr-dialogue-fit-height');if(continueHandler)modal?.removeEventListener('keydown',continueHandler);continueHandler=null;disposed=true;generation++;stopTimer();container.replaceChildren();}
  function render(){if(disposed)return;const before=lastSpeech&&!reducedMotion()?Array.from(container.querySelectorAll('.cr-dialogue-panel')).map(e=>({id:e.dataset.speechKey,choiceFor:e.dataset.choiceFor,y:e.getBoundingClientRect().top})):[];transitioning=false;if(continueHandler)modal?.removeEventListener('keydown',continueHandler);continueHandler=null;stopTimer();const gen=++generation;let s=session.snapshot();if(!s.closed&&!shopNode(s.id)&&s.transaction&&!session.quote()){const next=session.confirm(0,s.revision);if(next)s=next;}if(s.closed){dispose();onEnd();return;}onNode(s);container.replaceChildren();const shop=shopNode(s.id);if(s.id==='shop'||s.id==='sell-menu'){shopMode=s.id;shopSelection=null;}if(!shop)shopSelection=null;modal?.classList.toggle('cr-shop-window',shop);const close=modal?.querySelector('#roadsideClose');if(close)close.hidden=!shop;const money=wallet();if(money&&shop){const summary=Object.entries(money.inventory).map(([id,n])=>itemLabel(id)+' × '+n).join(' · ');container.append(el('div','cr-dialogue-wallet','Баланс: '+money.balance+' ₽ · Инвентарь: '+(summary||'пуст')));}const last=s.history.at(-1);const prior=!shop&&last&&(last.choice||!shopNode(last.id))?last:null;const responseNeeded=!shop&&!prior&&!s.end&&s.choices.length>0&&!isPlayer(s);const paired=!!(responseNeeded||prior);container.dataset.dialogueLayout=shop?'shop':paired?'pair':'single';if(prior)container.append(panel(prior,true).p);const {p,body,words}=shop?(()=>{const p=el('section','cr-shop-surface'),body=el('div','cr-dialogue-body'),words=el('p','cr-dialogue-words');p.append(el('h3','','МАГАЗИН'),body);body.append(words);return {p,body,words};})():panel(s,false);container.append(p);const line=format(s),chars=Array.from(line),actions=el('div','cr-dialogue-actions');if(shop)actions.classList.add('cr-shop-footer');else if(s.choices.length)actions.classList.add('cr-dialogue-choices');body.append(actions);let index=0,complete=false,revealed=false;const liveText=shop?words:el('span','cr-dialogue-live-text');if(!shop)words.append(liveText);const controls=[];let prepared=false,advanceAction=null;let response=null;if(responseNeeded){response=panel({speaker:playerId,isPlayer:true,text:'Выберите вариант ответа:'},false);response.p.classList.add('cr-dialogue-pending');response.p.dataset.choiceFor=String(s.revision);response.words.textContent='Выберите вариант ответа:';response.body.append(actions);response.p.setAttribute('aria-hidden','true');container.append(response.p);}const speed=document.getElementById('hudSpeed');if(speed&&modal){const size=parseFloat(getComputedStyle(speed).fontSize);if(Number.isFinite(size))modal.style.setProperty('--cr-speech-font',Math.max(13,size)+'px');}
  const live=()=>!disposed&&gen===generation;
  const transition=fn=>{if(!live()||transitioning)return;const next=fn();if(!next)return;stopTimer();const oldTop=container.querySelector('.cr-dialogue-panel'),previous=next.history?.at(-1);const retain=previous&&(previous.choice||!shopNode(previous.id))&&oldTop?.dataset.speechKey===speechKey(previous);if(!reducedMotion()&&oldTop&&!retain&&!shopNode(next.id||'')&&!next.closed&&typeof oldTop.animate==='function'){transitioning=true;oldTop.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-16px)',opacity:0}],{duration:80,easing:'ease-in',fill:'forwards'}).finished.then(()=>{if(live())render();},()=>{if(live())render();});}else render();};

@@ -463,12 +463,18 @@
  #roadsideDialog.cr-dialogue:not(.cr-shop-window){--cr-pair-shift:0px}
 }
 
-/* V3.3: two-layer HUD frame and bottom-anchored, protruding portraits.
+/* V3.4: two-layer HUD frame and bottom-anchored, 170% portraits.
    Outer bounds and the approved horizontal stagger stay unchanged. */
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){
  --cr-portrait-slot-height:clamp(96px,12.5vh,156px);
- --cr-portrait-width:clamp(155px,18vw,220px);
- --cr-portrait-height:min(clamp(178px,23vh,220px),var(--cr-portrait-width),calc(var(--cr-pair-width)*.30 - 10px));
+ --cr-portrait-base-width:clamp(155px,18vw,220px);
+ --cr-portrait-base-height:min(clamp(178px,23vh,220px),var(--cr-portrait-base-width),calc(var(--cr-pair-width)*.30 - 10px));
+ --cr-portrait-scale:1.7;
+ --cr-portrait-target-height:calc(var(--cr-portrait-base-height) * var(--cr-portrait-scale));
+ --cr-portrait-height:var(--cr-dialogue-fit-height,var(--cr-portrait-target-height));
+ --cr-portrait-width:min(calc(var(--cr-portrait-base-width) * var(--cr-portrait-scale)),calc(var(--cr-portrait-height) * 1.12));
+ --cr-portrait-column-limit:50%;
+ --cr-portrait-crop-width:max(100%,var(--cr-portrait-height));
  --cr-speech-frame:var(--cr-hud-frame-inset,8px);
  --cr-speech-recess-border:3px;
 }
@@ -497,11 +503,14 @@
  border-radius:var(--cr-hud-recess-radius,5px);box-shadow:var(--cr-hud-recess-edge);
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-portrait{
- position:relative;z-index:4;align-self:stretch;flex:0 0 min(var(--cr-portrait-width),30%);
+ position:relative;z-index:4;align-self:stretch;flex:0 0 min(var(--cr-portrait-width),var(--cr-portrait-column-limit));
  min-height:var(--cr-portrait-slot-height);height:auto;margin:0;overflow:visible;
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-portrait-crop{
- position:absolute;inset:auto 0 0;width:100%;height:var(--cr-portrait-height);max-height:none;overflow:hidden;
+ position:absolute;inset:auto 0 0 auto;width:var(--cr-portrait-crop-width);height:var(--cr-portrait-height);max-height:none;overflow:hidden;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel.player .cr-portrait-crop{
+ inset:auto auto 0 0;
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-portrait-crop img{
  position:absolute;width:auto;height:calc(var(--cr-portrait-height) * var(--cr-image-ratio,2.1));max-width:none;max-height:none;
@@ -518,7 +527,7 @@
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-choice::before{content:none}
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions button:not(:disabled):is(:hover,:focus-visible){color:#f4c37d;background:#c6bba112}
 @media(max-width:800px),(max-height:500px){
- #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){--cr-portrait-width:104px;--cr-portrait-slot-height:clamp(56px,16vh,82px);--cr-portrait-height:clamp(82px,23vh,104px);--cr-speech-frame:4px}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){--cr-portrait-scale:1;--cr-portrait-column-limit:30%;--cr-portrait-crop-width:100%;--cr-portrait-width:104px;--cr-portrait-slot-height:clamp(56px,16vh,82px);--cr-portrait-height:clamp(82px,23vh,104px);--cr-speech-frame:4px}
  #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body{margin:8px 10px}
 }
 /* Very short embedded road viewport: reserve room for the protruding head
