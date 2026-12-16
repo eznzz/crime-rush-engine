@@ -277,11 +277,8 @@
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel{width:var(--cr-pair-width);max-width:100%;flex:none}
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="single"]{align-items:center}
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="single"]>.cr-dialogue-panel{width:var(--cr-single-width);max-width:100%;margin-inline:auto}
-#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]:has(>.player:first-of-type)>.cr-dialogue-panel:first-of-type{margin-left:0;margin-right:calc(2 * var(--cr-pair-shift))}
-#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]:has(>.player:first-of-type)>.cr-dialogue-panel:last-of-type{margin-right:0;margin-left:calc(2 * var(--cr-pair-shift))}
 @media(max-width:800px),(max-height:500px){
  #roadsideDialog.cr-dialogue:not(.cr-shop-window){--cr-pair-shift:0px;--cr-pair-gap:28px;--cr-pair-width:100%;width:94vw}
- #roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel:last-of-type .cr-portrait-crop{height:88px}
 }
 
 /* Dialogue inset: 3% of each panel's outer width, including its 2px border.
