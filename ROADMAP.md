@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## V2 owner review: portrait seating and compact square slots — 16.12.2026
+
+Reviewed actual 101078f comparison and JSON: player panel 137.39 vs 98, response grid 103 high, NPC crop x675 extends beyond panel right edge x791; independent absolute crop coordinates cause floating/clip. Candidate anchors both crops to actual panel bottom and opposite inner edges, uses same 170×190 crop dimensions, retains original player image scale and source assets. Desktop calibrated welcome permits overflow for protruding portraits. Smaller font 10–11, button width 76, gap 4, 44px target height retained. Square 32px inventory and car cells, 44px catalog tiles, 32px owned tiles, 32 catalog/8 player/3 car counts preserved; reduced shop padding and common dialogue width. New square and bottom-anchor checks; actual visible anatomical crop and compactness pending CI/owner review. Exact 16:9 migration remains open. MAIN/VERSION unchanged.
+
+---
+
 ## V2 HUD material and portrait framing — 16.12.2026
 
 Owner provided portrait/phone reference frames and requested recessed HUD-style shop and inventory sections. Candidate uses original dash-leather and dash-cluster palette, inset shadows, instrument bezels, section/outer padding and spacing; preserves small 16px item artwork, persistent grids and confirmation. Portrait crop bottom anchored, independent artwork offsets retained, decorative regions pointer-transparent. Seven additional Lab controls (127 visible total), tests assert recessed section padding and shadows. Actual anatomical waist crop and non-overlap still require visual calibration against owner references; no asset modifications. Previous HEAD ec7a768 full CI PASS. New CI and visual acceptance open; MAIN/VERSION unchanged.
