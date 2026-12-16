@@ -445,3 +445,20 @@
  #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-portrait-crop{width:min(var(--cr-art-width),25vw);right:0}
  #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.player .cr-portrait-crop{left:0;right:auto}
 }
+
+/* V3: chronological order; speaker controls only horizontal alignment. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window){
+ --cr-pair-shift:clamp(68.904px,7.047vw,90.828px);
+ --cr-pair-gap:8px;
+ --cr-panel-limit:calc(var(--cr-scene-height,100dvh)*.35);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel:is(.player,:not(.player)){
+ order:0;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) #roadsideActions[data-dialogue-layout="pair"]{gap:8px}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-body{min-width:0}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-page-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-page-nav button{min-width:44px;min-height:44px}
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window){--cr-pair-shift:0px}
+}
