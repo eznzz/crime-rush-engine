@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## V2 staggered speech composition — 16.12.2026
+
+Owner approved reference: close vertical pair, NPC right/player left, protruding lower portrait outside upper panel; single speech centered. Added explicit single/pair/shop layout state, only opposite-speaker transaction history retained, terminal messages single. Runtime responsive stagger and Lab default pair positions 321/185, 121/265 (legacy 1024x496 basis), 16px gap, seven additional controls (134 visible). Old sliders retained; individual offsets permit manual refinement. Compact runtime uses reduced portrait height and no lateral shift. Added tests for single terminal message and paired collision geometry. Full 16:9 coordinate migration, portrait anatomical scale and final visual acceptance remain open. Previous 5afd41a full CI PASS after retry. New CI pending, MAIN/VERSION unchanged.
+
+---
+
 ## V2 owner review: portrait seating and compact square slots — 16.12.2026
 
 Reviewed actual 101078f comparison and JSON: player panel 137.39 vs 98, response grid 103 high, NPC crop x675 extends beyond panel right edge x791; independent absolute crop coordinates cause floating/clip. Candidate anchors both crops to actual panel bottom and opposite inner edges, uses same 170×190 crop dimensions, retains original player image scale and source assets. Desktop calibrated welcome permits overflow for protruding portraits. Smaller font 10–11, button width 76, gap 4, 44px target height retained. Square 32px inventory and car cells, 44px catalog tiles, 32px owned tiles, 32 catalog/8 player/3 car counts preserved; reduced shop padding and common dialogue width. New square and bottom-anchor checks; actual visible anatomical crop and compactness pending CI/owner review. Exact 16:9 migration remains open. MAIN/VERSION unchanged.
