@@ -573,3 +573,6 @@
 }
 @media(max-width:800px),(max-height:500px){:root{--cr-dialogue-button-x-gap:8px;--cr-dialogue-button-y-gap:2px}}
 @media(max-height:360px){:root{--cr-dialogue-button-x-gap:6px}}
+/* Native modal focus must not draw a rectangle around both speech bays.
+   Individual interactive controls retain their existing focus-visible style. */
+#roadsideDialog.cr-dialogue:focus,#roadsideDialog.cr-dialogue:focus-visible{outline:none}
