@@ -408,3 +408,40 @@
 @media(prefers-reduced-motion:reduce){
  #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel{animation:none}
 }
+
+/* Reference fit: dialogue frames use the road viewport, not a scrollable modal. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){
+ --cr-pair-gap:8px;
+ --cr-pair-width:min(64vw,900px);
+ --cr-single-width:var(--cr-pair-width);
+ position:fixed;
+ inset:auto auto var(--cr-scene-bottom,12px) var(--cr-scene-center,50%);
+ margin:0;transform:translateX(-50%);
+ max-height:none;overflow:visible;padding:0 8px;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions[data-dialogue-layout="pair"]{gap:8px}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-portrait{
+ flex-basis:min(calc(var(--cr-art-width)*.66),30%);margin-inline:0;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-portrait-crop{
+ width:var(--cr-art-width);right:calc(-1 * var(--cr-art-width)*.22);left:auto;bottom:-2px;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.player .cr-portrait-crop{
+ left:calc(-1 * var(--cr-art-width)*.22);right:auto;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel,
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-response{
+ animation:none!important;opacity:1;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-body{
+ min-width:0;overflow-wrap:anywhere;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-actions button:not(.cr-shop-item){
+ background:none;border:0;box-shadow:none;text-align:left;text-transform:none;
+}
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){--cr-pair-width:100%;width:90vw}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-portrait{flex-basis:24%}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-portrait-crop{width:min(var(--cr-art-width),25vw);right:0}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel.player .cr-portrait-crop{left:0;right:auto}
+}
