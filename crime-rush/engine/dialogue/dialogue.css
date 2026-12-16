@@ -576,3 +576,8 @@
 /* Native modal focus must not draw a rectangle around both speech bays.
    Individual interactive controls retain their existing focus-visible style. */
 #roadsideDialog.cr-dialogue:focus,#roadsideDialog.cr-dialogue:focus-visible{outline:none}
+/* Transaction readout: volume and price are distinct rows, with the
+   numeric amount and currency kept together wherever space permits. */
+#roadsideDialog.cr-dialogue output .cr-amount-volume,
+#roadsideDialog.cr-dialogue output .cr-amount-price{display:block;line-height:1.15}
+#roadsideDialog.cr-dialogue output .cr-amount-price{white-space:normal;overflow-wrap:normal}

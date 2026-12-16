@@ -73,7 +73,8 @@ function mount(container,session,{playerId,portrait,label=id=>id,onEnd=()=>{},on
  amount.append(minus,range,plus,output);
  }
  body.insertBefore(amount,actions);output.setAttribute('aria-live','polite');range.setAttribute('aria-describedby','roadsideAmountValue');output.id='roadsideAmountValue';output.setAttribute('for','roadsideAmount');
- const sync=()=>{const value=Number(range.value);output.textContent='+'+Number(value.toFixed(2))+q.unit+(q.rate?' · '+(q.kind==='sale'?'Получите ':'Стоимость ')+Math.max(0,Math.ceil(value*q.rate-1e-8))+' ₽':'');confirm.disabled=value<=0;if(minus)minus.disabled=value<=0;if(plus)plus.disabled=value>=q.max-1e-9;};range.oninput=sync;sync();}
+ const volumeLine=el('span','cr-amount-volume'),priceLine=q.rate?el('span','cr-amount-price'):null;output.append(volumeLine);if(priceLine)output.append(document.createTextNode('\n'),priceLine);
+ const sync=()=>{const value=Number(range.value);volumeLine.textContent='+'+Number(value.toFixed(2))+q.unit;if(priceLine)priceLine.textContent=(q.kind==='sale'?'Получите: ':'Стоимость: ')+Math.max(0,Math.ceil(value*q.rate-1e-8))+'\u00a0₽';confirm.disabled=value<=0;if(minus)minus.disabled=value<=0;if(plus)plus.disabled=value>=q.max-1e-9;};range.oninput=sync;sync();}
  else{if(shop)shopTiles();const advance=()=>transition(()=>session.advance(s.revision));advanceAction=advance;button(s.end?'Закрыть':'Продолжить',advance);}
  }
  function reveal(){if(!live()||revealed)return;revealed=true;stopTimer();words.onclick=null;words.removeAttribute('tabindex');words.onkeydown=null;if(shop)prepareControls();for(const e of controls){e.classList.remove('cr-dialogue-reserved');e.inert=false;e.removeAttribute('aria-hidden');}if(response){
