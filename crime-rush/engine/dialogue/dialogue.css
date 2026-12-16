@@ -448,7 +448,7 @@
 
 /* V3: chronological order; speaker controls only horizontal alignment. */
 #roadsideDialog.cr-dialogue:not(.cr-shop-window){
- --cr-pair-shift:clamp(68.904px,7.047vw,90.828px);
+ --cr-pair-shift:clamp(58.5684px,5.98995vw,77.2038px);
  --cr-pair-gap:8px;
  --cr-panel-limit:calc(var(--cr-scene-height,100dvh)*.35);
 }
@@ -462,3 +462,7 @@
 @media(max-width:800px),(max-height:500px){
  #roadsideDialog.cr-dialogue:not(.cr-shop-window){--cr-pair-shift:0px}
 }
+
+/* V3 stage 2: center the answer grid in the usable speech body. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions.cr-dialogue-choices{width:100%;margin-inline:auto;justify-items:stretch}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-panel .cr-dialogue-choices button.cr-dialogue-choice{text-align:center;justify-content:center;min-height:44px}
