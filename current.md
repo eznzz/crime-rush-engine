@@ -1,5 +1,11 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## V2 combined shop window — 16.12.2026
+
+Owner reference: shared dialogue width, independent height, catalog and player inventory inside a single portrait-free shop surface, dedicated confirmation zone. Native shop candidate retains 32 catalog cells and 8 owned cells during quantity selection, sale and trade. Confirmation disabled until selection; actual transaction remains through validated session. Icon artwork remains 16px; small cells and 44px purchase targets retained. Lab binds shop width to npcPanelWidth, adds height, grid gap, owned cell size and footer height; old shopWidth retained for JSON compatibility only (not a visible control); 120 visible sliders. New CI and visual acceptance pending; MAIN/VERSION untouched.
+
+---
+
 ## V2 compact inventory/shop — 16.12.2026
 
 Owner clarification: minimal screen footprint. Candidate defaults: 16px icons; shop width 438px, inventory width 244px, compact 2px spacing; shop interactive cells retain at least 44px target height, passive inventory cells 32px. Names and stock retained in accessible DOM and title, prices/counts visible. Four new controls: independent shop width/icon size/cell height and inventory cell height; 117 total. Original sprites unchanged. New CI and visual acceptance pending. Previous HEAD 562971f Unit/Catalog PASS, browser in progress when checked.

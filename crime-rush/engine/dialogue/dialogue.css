@@ -183,3 +183,18 @@
 #inventoryBody li .cr-item-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #inventoryBody .cr-item-count{font-size:10px}
 @media(max-width:460px){#roadsideDialog.cr-dialogue.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* V2 shared dialogue width and persistent compact shop grids. */
+#roadsideDialog.cr-dialogue.cr-shop-window{width:min(64vw,820px);box-sizing:border-box;max-height:90dvh}
+#roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(8,minmax(0,44px));justify-content:center}
+#roadsideDialog.cr-shop-window .cr-shop-item{display:grid;position:relative;justify-items:center;align-content:center;min-height:44px;border:1px solid #67635a;background:#24231f;box-sizing:border-box;font-size:10px;gap:1px}
+#roadsideDialog.cr-shop-window .cr-shop-item[data-selected=true]{outline:2px solid #f4c37d;outline-offset:-2px}
+.cr-shop-owned{display:grid;grid-template-columns:repeat(8,minmax(0,32px));justify-content:center;gap:2px}
+.cr-shop-owned-slot{position:relative;display:grid;justify-items:center;align-content:center;min-height:32px;border:1px solid #67635a;background:#24231f;font-size:10px;box-sizing:border-box}
+.cr-shop-inventory h4{font:inherit;font-size:11px;margin:4px 0;text-align:center}
+.cr-shop-footer{min-height:44px;justify-content:center;margin-top:4px}
+.cr-shop-amount{display:flex;align-items:center;gap:8px;margin:4px 0}
+.cr-shop-amount input{min-width:0;flex:1}
+.cr-shop-amount output{font-size:12px}
+@media(max-width:800px),(max-height:500px){#roadsideDialog.cr-dialogue.cr-shop-window{width:94vw}}
+@media(max-width:460px){#roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(4,minmax(0,44px))}.cr-shop-owned{grid-template-columns:repeat(4,minmax(0,32px))}}
