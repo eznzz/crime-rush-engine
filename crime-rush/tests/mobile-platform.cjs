@@ -52,7 +52,7 @@ async function speechFont(target,selector){
   const panels=selector==='#roadsideDialog'?[...root.querySelectorAll('.cr-dialogue-panel')].filter(p=>p.getClientRects().length).map(p=>p.getBoundingClientRect().height):[];
   return {speed,items,groups,panels};
  },selector);
- assert.ok(v.items.length&&v.items.every(e=>Math.abs(e.font-(e.button?7.8:8.4))<.1&&(!e.button||(e.w>=43&&e.h>=30&&e.h<=32))&&e.overflow<=2),JSON.stringify(v));
+ assert.ok(v.items.length&&v.items.every(e=>Math.abs(e.font-(e.button?7.8:8.4))<.1&&(!e.button||(e.w>=43&&(selector==='#phoneOverlay'?(e.h>=43&&e.h<=45):(e.h>=30&&e.h<=32))))&&e.overflow<=2),JSON.stringify(v));
  assert.ok(v.groups.every(g=>g.rows<=1&&g.gaps.every(gap=>gap>=7.5)),JSON.stringify(v.groups));
  if(selector==='#roadsideDialog')assert.ok(v.panels.every(h=>Math.abs(h-120)<=1),JSON.stringify(v.panels));
 }
@@ -78,6 +78,7 @@ async function mobileDialogue(page){
   assert.equal(await page.evaluate(scenario=>CrimeRushRoadsideLive.openLabFixture({npc:'fuelman',player:'muscle-bob',scenario,mode:'overflow',count:4}),scenario),true);
   await page.locator('#phoneOverlay').waitFor();await speechFont(page,'#phoneOverlay');
   if(scenario==='call'){await page.locator('#phoneOverlay').getByRole('button',{name:'Принять'}).click();await speechFont(page,'#phoneOverlay');}
+  await page.waitForFunction(()=>{const words=document.querySelector('#phoneOverlay .cr-dialogue-words');return words&&words.scrollHeight>words.clientHeight&&words.scrollTop>0;},{},{timeout:15000});
   await page.setViewportSize(sizes[3]);await speechFont(page,'#phoneOverlay');await page.evaluate(()=>CrimeRushRoadsideLive.closeLabFixture());await page.setViewportSize(sizes[2]);
  }
 }
