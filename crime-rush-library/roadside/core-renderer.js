@@ -61,11 +61,22 @@ function drawGroundDetails(c,L,frame){c.save();try{const roof=L.station;if(roof)
  if(L.safetyMarking){const b=L.safetyMarking,a=b.world-b.halfLength,z=b.world+b.halfLength,left=b.offset-b.halfWidth,right=b.offset+b.halfWidth,t=.023,bevel=Math.min(24,b.length*.12),tip=left+.09,edge=w=>right-(right-tip)*Math.max(0,1-Math.min(w-a,z-w)/bevel),p=(w,o)=>[w,o,.04];const outline=[[a,left],[a,tip],[a+bevel,right],[z-bevel,right],[z,tip],[z,left]];for(let i=0;i<outline.length;i++){const [u,o]=outline[i],[v,r]=outline[(i+1)%outline.length];if(u===v){const n=u===a?u+2.8:u-2.8;groundPolygon(c,frame,[p(u,o),p(u,r),p(n,r),p(n,o)],paint);}else{const inward=i===5?1:-1;groundPolygon(c,frame,[p(u,o),p(v,r),p(v,r+inward*t),p(u,o+inward*t)],paint,true);}}for(let w=a+bevel+5;w+25<z-bevel;w+=26)groundPolygon(c,frame,[p(w,left+t),p(w+5,left+t),p(w+25,edge(w+25)-t),p(w+20,edge(w+20)-t)],paint,true);}
  for(const b of L.gardens??[]){drawIsland(c,{...b,id:'foundation-'+b.id,bottom:0},frame);groundPolygon(c,frame,footprint(b.world,b.offset,b.halfLength-4,b.halfWidth-.035,b.height+.05),'#687b45');}
 }finally{c.restore();}}
-function queueCore(c,queue,L,frame,W){const plan=R.plan(L),near=frame.nearDepth??R.units.nearDepth;for(const b of plan.objects){if(b.id==='pylon'&&(!L.release||!isActivePack(frame.assetPack))||frame.groundDetails&&(b.id.startsWith('island-')||b.id.startsWith('foundation-garden-')))continue;if(b.world+b.length/2<frame.distance+near||b.world-b.length/2>2600+frame.distance)continue;
+function queueCore(c,enqueue,L,frame,W){const plan=R.plan(L),near=frame.nearDepth??R.units.nearDepth;for(const b of plan.objects){if(b.id==='pylon'&&(!L.release||!isActivePack(frame.assetPack))||frame.groundDetails&&(b.id.startsWith('island-')||b.id.startsWith('foundation-garden-')))continue;if(b.world+b.length/2<frame.distance+near||b.world-b.length/2>2600+frame.distance)continue;
+ // Fade from the nearest edge, keeping all faces of one object together.
+ const range=b.world-b.length/2-frame.distance;
+ const t=frame.nativeViewport?Math.max(0,Math.min(1,(2600-range)/500)):1;
+ if(!t)continue;
+ const opacity=t*t*(3-2*t);
+ const queue=t===1?enqueue:(depth,draw,layer)=>enqueue(depth,()=>{
+   c.save();
+   try{c.globalAlpha*=opacity;draw();}finally{c.restore();}
+ },layer);
+ // Subdivision cost grows quadratically. Keep full precision near the car.
+ const divisions=!frame.nativeViewport||range<850?4:range<1600?2:1;
  if(/^(island-|foundation-|bollard-)/.test(b.id)){for(const f of solidFaces(b,frame))queue(f.depth,()=>drawFlat(c,f.p,f.color,frame),2);continue;}
  // Pump uses the same face projection as every other core object.
  // Geometry-only fallback stays visible if candidate WebP is not uploaded.
- for(const face of R.faces(b)){if(face.id==='underside'&&b.bottom===0)continue;const ts=T.mesh(face,frame,b.id.startsWith('bollard-')?1:4).filter(t=>visible(face.id,t)&&(frame.nativeViewport||!(t.every(v=>v.x<0)||t.every(v=>v.x>W))));if(!ts.length)continue;const file=isActivePack(frame.assetPack)?activeFileFor(b,face.id,L):fileFor(b,face.id),raw=texture(file),im=isActivePack(frame.assetPack)&&b.id.startsWith('pump')?numberedTexture(raw,face.id,pumpNumber(b,L)):isActivePack(frame.assetPack)&&b.id==='canopy'&&face.id==='underside'?shadedTexture(raw):raw,color=face.color??shade(b,face.id);
+ for(const face of R.faces(b)){if(face.id==='underside'&&b.bottom===0)continue;const ts=T.mesh(face,frame,b.id.startsWith('bollard-')?1:divisions).filter(t=>visible(face.id,t)&&(frame.nativeViewport||!(t.every(v=>v.x<0)||t.every(v=>v.x>W))));if(!ts.length)continue;const file=isActivePack(frame.assetPack)?activeFileFor(b,face.id,L):fileFor(b,face.id),raw=texture(file),im=isActivePack(frame.assetPack)&&b.id.startsWith('pump')?numberedTexture(raw,face.id,pumpNumber(b,L)):isActivePack(frame.assetPack)&&b.id==='canopy'&&face.id==='underside'?shadedTexture(raw):raw,color=face.color??shade(b,face.id);
  for(const tri of ts){const depth=tri.reduce((n,v)=>n+v.z,0)/3;queue(depth,()=>{c.save();try{if(im){T.drawTriangle(c,fogTexture(im,frame,depth),tri,frame.nativeViewport?1:0);}else{drawFlat(c,tri,color,frame);}}finally{c.restore();}},2);}
  }
 }}
