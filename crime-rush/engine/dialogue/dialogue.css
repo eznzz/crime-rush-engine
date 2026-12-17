@@ -952,3 +952,15 @@ html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-
 #inventoryBody>h3{
  margin:8px 0 0;padding-top:8px;border-top:1px solid #555348;
 }
+
+
+/* Mobile refuel/repair control: use the range alone and shorten it by 30%. */
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount .cr-dialogue-step{
+ display:none!important;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount{
+ grid-template-columns:minmax(0,1fr);
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount input[type=range]{
+ width:70%;justify-self:center;
+}
