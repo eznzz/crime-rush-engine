@@ -85,6 +85,6 @@ async function mobileDialogue(page){
   }
   console.log(engine.name()+' mobile layout PASS '+path);
  }
- await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic',{waitUntil:'domcontentloaded',timeout:60000});await page.locator('#crimeRushOrientation').waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});const garage=await page.locator('iframe').elementHandle().then(e=>e.contentFrame());await garage.locator('#cv').waitFor({state:'attached'});await fieldFit(garage,false);await mobileDialogue(page);await context.close();
+ await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic',{waitUntil:'domcontentloaded',timeout:60000});await page.locator('#crimeRushOrientation').waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});const garage=await page.locator('iframe').elementHandle().then(e=>e.contentFrame());await garage.locator('#cv').waitFor({state:'attached'});await fieldFit(garage,false);await page.setViewportSize(sizes[2]);await fieldFit(garage,false);await page.setViewportSize(sizes[3]);await fieldFit(garage,false);await mobileDialogue(page);await context.close();
  }finally{await browser.close();}}
 })().catch(e=>{console.error(e);process.exitCode=1});
