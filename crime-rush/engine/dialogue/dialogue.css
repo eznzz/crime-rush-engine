@@ -880,3 +880,9 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-actions button:not(.cr-shop-item){
  box-sizing:border-box;height:31px;min-height:31px!important;
 }
+
+
+/* Keep automatic reveal-following immediate so the visible line never lags. */
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay) .cr-dialogue-words{
+ scroll-behavior:auto;
+}
