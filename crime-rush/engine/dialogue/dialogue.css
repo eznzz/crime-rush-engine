@@ -753,3 +753,20 @@ body:has(#phoneOverlay:not([hidden])) > #roadsideMenu{visibility:hidden;pointer-
    the lower part is clipped, rather than lifting the whole phone off the sill. */
 #phoneOverlay .cr-phone-device{pointer-events:none;aspect-ratio:auto;background-size:300% auto}
 #phoneOverlay .cr-phone-heading{display:block;color:inherit;font:inherit;margin:0}
+
+/* DIALOGUE-03: the catalog ID is canonical. Translate only the crop,
+   relative to the inner panel (the query container), not its own width. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel.player[data-speaker="muscle-bob"] .cr-portrait-crop{
+ translate:7cqw 0;
+}
+/* Use the shared live CSS HUD token, including on viewport changes while
+   a dialogue is open. Keep the desktop runtime's existing 13px floor. */
+@media(max-width:820px),(any-pointer:coarse),(hover:none),(orientation:portrait){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window),
+ #phoneOverlay{font-size:var(--cr-mobile-speed-font,clamp(8px,2.3vw,14px))}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-words,
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-actions button,
+ #phoneOverlay .cr-dialogue-words,#phoneOverlay .cr-dialogue-actions button{
+  font-size:var(--cr-mobile-speed-font,clamp(8px,2.3vw,14px));
+ }
+}

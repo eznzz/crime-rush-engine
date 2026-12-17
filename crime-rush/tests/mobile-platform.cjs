@@ -18,6 +18,42 @@ async function geometry(page,path,selector,kind){
  assert.equal(v.gate,false,path+' landscape or navigation blocked');assert.ok(v.button&&v.button.left>=-1&&v.button.right<=v.width+1,path+' unreachable '+JSON.stringify(v));
  if(v.tag==='BUTTON'||String(v.cls).split(' ').includes('cr-button'))assert.ok(v.button.height>=43,path+' touch target '+JSON.stringify(v));
 }
+// Read actual CSS boxes on the next frame, not after a timed settling delay.
+async function fieldFit(target,withHud){
+ const v=await target.evaluate(async()=>{await new Promise(requestAnimationFrame);const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};const cv=document.getElementById('cv'),hud=document.querySelector('.drive-hud');return {canvas:box(cv),hud:hud&&getComputedStyle(hud).display!=='none'?box(hud):null,ratio:cv.width/cv.height,w:innerWidth,h:innerHeight,fit:getComputedStyle(cv).objectFit};});
+ const c=v.canvas;assert.ok(c.width>0&&c.height>0&&c.left>=-1&&c.top>=-1&&c.right<=v.w+1&&c.bottom<=v.h+1,JSON.stringify(v));
+ assert.ok(Math.abs(c.width/c.height-v.ratio)<.02&&v.fit==='contain',JSON.stringify(v));
+ if(withHud){const h=v.hud;assert.ok(h&&Math.abs(h.left-c.left)<=1&&Math.abs(h.width-c.width)<=1&&Math.abs(h.top-c.bottom)<=1&&h.bottom<=v.h+1,JSON.stringify(v));}
+}
+async function speechFont(target,selector){
+ const v=await target.evaluate(selector=>{const root=document.querySelector(selector),speed=parseFloat(getComputedStyle(document.getElementById('hudSpeed')).fontSize);return {speed,items:[...root.querySelectorAll('.cr-dialogue-words,.cr-dialogue-actions button')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>({font:parseFloat(getComputedStyle(e).fontSize),button:e.tagName==='BUTTON',w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,overflow:e.scrollWidth-e.clientWidth}))};},selector);
+ assert.ok(v.items.length&&v.items.every(e=>Math.abs(e.font-v.speed)<.1&&(!e.button||(e.w>=43&&e.h>=43))&&e.overflow<=2),JSON.stringify(v));
+}
+async function mobileDialogue(page){
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.setViewportSize(sizes[3]);
+ await page.goto(base+'/crime-rush/modules/drive/?roadLab=1&vehicleLab=1&drivingLab=1&testDrive=1',{waitUntil:'domcontentloaded'});
+ await fieldFit(page,true);
+ await page.waitForFunction(()=>['started','failed'].includes(window.CrimeRushDriveInitialization?.status),{},{timeout:120000});
+ assert.equal(await page.evaluate(()=>CrimeRushDriveInitialization.status),'started');
+ for(const size of [sizes[2],sizes[3],{width:1024,height:400}]){await page.setViewportSize(size);await fieldFit(page,true);}
+ await page.setViewportSize(sizes[2]);
+ for(const mode of ['standard','overflow','stress']){
+  assert.equal(await page.evaluate(mode=>CrimeRushRoadsideLive.openLabFixture({npc:'fuelman',player:'muscle-bob',scenario:'welcome',mode,count:4}),mode),true);
+  await page.locator('#roadsideDialog .cr-dialogue-response button').first().waitFor();
+  await speechFont(page,'#roadsideDialog');
+  const bob=await page.locator('#roadsideDialog .cr-dialogue-panel.player').evaluate(p=>{const crop=p.querySelector('.cr-portrait-crop'),style=getComputedStyle(p),width=p.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);const b=crop.getBoundingClientRect();p.dataset.speaker='no-face';const a=crop.getBoundingClientRect();p.dataset.speaker='muscle-bob';return {dx:b.left-a.left,expected:width*.07,dy:b.top-a.top,dw:b.width-a.width,dh:b.height-a.height};});
+  assert.ok(Math.abs(bob.dx-bob.expected)<=1&&Math.abs(bob.dy)+Math.abs(bob.dw)+Math.abs(bob.dh)<=1,JSON.stringify(bob));
+  await page.setViewportSize(sizes[3]);await fieldFit(page,true);await speechFont(page,'#roadsideDialog');
+  await page.evaluate(()=>CrimeRushRoadsideLive.closeLabFixture());await page.setViewportSize(sizes[2]);
+ }
+ for(const scenario of ['call','sms']){
+  assert.equal(await page.evaluate(scenario=>CrimeRushRoadsideLive.openLabFixture({npc:'fuelman',player:'muscle-bob',scenario,mode:'overflow',count:4}),scenario),true);
+  await page.locator('#phoneOverlay').waitFor();await speechFont(page,'#phoneOverlay');
+  if(scenario==='call'){await page.locator('#phoneOverlay').getByRole('button',{name:'Принять'}).click();await speechFont(page,'#phoneOverlay');}
+  await page.setViewportSize(sizes[3]);await speechFont(page,'#phoneOverlay');await page.evaluate(()=>CrimeRushRoadsideLive.closeLabFixture());await page.setViewportSize(sizes[2]);
+ }
+}
 (async()=>{for(const engine of [chromium,webkit]){const browser=await engine.launch(engine===chromium?{args:['--no-sandbox']}:{});
  try{const context=await browser.newContext({viewport:sizes[0],isMobile:true,hasTouch:true,deviceScaleFactor:2});
  const page=await context.newPage();
@@ -49,6 +85,6 @@ async function geometry(page,path,selector,kind){
   }
   console.log(engine.name()+' mobile layout PASS '+path);
  }
- await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic',{waitUntil:'domcontentloaded',timeout:60000});await page.locator('#crimeRushOrientation').waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});await context.close();
+ await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic',{waitUntil:'domcontentloaded',timeout:60000});await page.locator('#crimeRushOrientation').waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});const garage=await page.locator('iframe').elementHandle().then(e=>e.contentFrame());await garage.locator('#cv').waitFor({state:'attached'});await fieldFit(garage,false);await page.setViewportSize(sizes[2]);await fieldFit(garage,false);await page.setViewportSize(sizes[3]);await fieldFit(garage,false);await mobileDialogue(page);await context.close();
  }finally{await browser.close();}}
 })().catch(e=>{console.error(e);process.exitCode=1});
