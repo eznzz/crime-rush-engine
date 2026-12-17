@@ -907,3 +907,17 @@ html.cr-mobile-device[data-cr-mobile="drive"] #inventoryDialog .cr-item-icon,
 /* Compact store product artwork to the same 24px scale as inventory icons. */
 #roadsideDialog.cr-shop-window .cr-item-icon{width:24px;height:24px}
 #roadsideDialog.cr-shop-window #roadsideClose{display:none!important}
+
+
+/* Mobile text inset, fixed speech-bay sizing and compact action rows. */
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-words{
+ box-sizing:border-box;padding:5%!important;scroll-behavior:auto;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-actions,
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-shop-window .cr-shop-footer{
+ row-gap:0!important;column-gap:4px!important;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-dialogue-words{
+ height:3lh;min-height:0;max-height:3lh;overflow-x:hidden;overflow-y:auto;
+ overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;
+}
