@@ -845,3 +845,25 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideMenu,#inventoryMenu){
   content:none;
  }
 }
+
+
+/* Final mobile layout correction: bottom-align the enlarged sprite to the
+   lower inner edge of the recessed frame and normalize paired speech insets. */
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait{
+ flex:0 0 176px;min-height:80px;height:160px;align-self:flex-end;margin:0;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-crop{
+ width:176px;height:160px;inset:auto 0 0 0;transform:none;translate:none;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay) .cr-dialogue-panel .cr-dialogue-body{
+ box-sizing:border-box;margin:0 4px!important;padding:0 4px;min-width:0;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-actions{
+ gap:2px 4px!important;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-actions button{
+ box-sizing:border-box;margin:0!important;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions[data-dialogue-layout="pair"]{
+ gap:4px!important;
+}
