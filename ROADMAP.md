@@ -761,3 +761,10 @@ Owner correction: character `juls` (Джулс), formerly incorrectly named `old
 Canvas2D, Vehicle Lab Standard v1, общий T1-R13 compositor. ENGINE `crime-rush/`, LIBRARY `crime-rush-library/`, frozen `stance-rush/` и `final-games/stance-rush/` не изменять. Нет переноса ENGINE 2.0 в Legacy, нет 3D. Не публиковать локальную калибровку без владельца; не ослаблять тесты. Работать через отдельные ветки/PR, проверять exact HEAD 3/3 перед merge и итоговый main после merge. Исторические и отменённые планы — в Git history.
 
 [Текущий срез](current.md) · [LAB Visual Standard](crime-rush/docs/LAB-VISUAL-STANDARD.md) · [Final acceptance](crime-rush/docs/FINAL-ACCEPTANCE.md) · [T1](crime-rush-library/docs/VEHICLE-T1-STANDARD.md) · [TRFC](crime-rush-library/docs/VEHICLE-TRFC-STANDARD.md)
+
+
+## Dialogue interaction controls — 2026-12-17
+
+- Mobile dialogue and phone interaction buttons align their left edge with the text line after its 5% inset.
+- Interaction buttons remain in one horizontal row on mobile and desktop; overflow is horizontally scrollable when the row exceeds the available width.
+- Button spacing is increased by 9% from the prior 8px mobile interval and 5px desktop interval.
