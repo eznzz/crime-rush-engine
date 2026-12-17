@@ -16,13 +16,13 @@
     "front": {
       "rimDiameterInch": 16,
       "tireOuterDiameterMm": 520,
-      "tireWidthMm": 300,
+      "tireWidthMm": 270,
       "outwardOffsetMm": 0
     },
     "rear": {
       "rimDiameterInch": 16,
       "tireOuterDiameterMm": 530,
-      "tireWidthMm": 300,
+      "tireWidthMm": 270,
       "outwardOffsetMm": 0
     }
   },
@@ -32,7 +32,7 @@
       "wheels": [
         {
           "id": "FL",
-          "x": 97.97,
+          "x": 102,
           "ground": 240,
           "face": 1,
           "dir": 0,
@@ -41,7 +41,7 @@
         },
         {
           "id": "RL",
-          "x": 449.976,
+          "x": 445,
           "ground": 240,
           "face": 1,
           "dir": 0,
@@ -56,8 +56,8 @@
       "wheels": [
         {
           "id": "FR",
-          "x": 193.084,
-          "ground": 244,
+          "x": 216,
+          "ground": 237,
           "face": 0,
           "dir": -1,
           "depth": 0,
@@ -65,8 +65,8 @@
         },
         {
           "id": "FL",
-          "x": 407.57,
-          "ground": 244,
+          "x": 387,
+          "ground": 237,
           "face": 0,
           "dir": 1,
           "depth": 0,
@@ -81,30 +81,30 @@
       "wheels": [
         {
           "id": "RL",
-          "x": 434.333,
+          "x": 404.432,
           "ground": 221.4,
           "face": 0.16,
           "dir": 1,
           "depth": -1,
-          "referenceRadius": 40.2
+          "referenceRadius": 34.8
         },
         {
           "id": "FR",
-          "x": 160.707,
-          "ground": 241,
+          "x": 192.136,
+          "ground": 237,
           "face": 0.21,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 48
+          "referenceRadius": 40.7
         },
         {
           "id": "FL",
-          "x": 374.048,
-          "ground": 241.6,
-          "face": 0.16,
+          "x": 359,
+          "ground": 237,
+          "face": 0.23,
           "dir": 1,
           "depth": 0,
-          "referenceRadius": 48.5
+          "referenceRadius": 40.7
         }
       ],
       "brakes": [],
@@ -114,8 +114,8 @@
       "wheels": [
         {
           "id": "RR",
-          "x": 191.776,
-          "ground": 244,
+          "x": 208,
+          "ground": 232,
           "face": 0,
           "dir": -1,
           "depth": 0,
@@ -123,8 +123,8 @@
         },
         {
           "id": "RL",
-          "x": 409.368,
-          "ground": 244,
+          "x": 389.791,
+          "ground": 232,
           "face": 0,
           "dir": 1,
           "depth": 0,
@@ -148,27 +148,27 @@
       "outwardOffsetMm": 0,
       "manualArchMask": [],
       "plateRect": [
-        276,
-        143,
+        273,
+        140,
         52,
-        30
+        26
       ]
     },
     "rear-turn-01": {
       "wheels": [
         {
           "id": "FL",
-          "x": 437.767,
-          "ground": 222,
+          "x": 409,
+          "ground": 217.1,
           "face": 0.14,
           "dir": 1,
           "depth": -1,
-          "referenceRadius": 40
+          "referenceRadius": 40.7
         },
         {
           "id": "RR",
-          "x": 166.049,
-          "ground": 240.1,
+          "x": 180,
+          "ground": 232,
           "face": 0.15,
           "dir": 1,
           "depth": 0,
@@ -176,8 +176,8 @@
         },
         {
           "id": "RL",
-          "x": 381.406,
-          "ground": 241,
+          "x": 360.509,
+          "ground": 232,
           "face": 0.2,
           "dir": 1,
           "depth": 0,
@@ -200,10 +200,10 @@
       ],
       "manualArchMask": [],
       "plateRect": [
-        228,
-        143,
+        231,
+        140,
         49,
-        30
+        25
       ]
     }
   },
