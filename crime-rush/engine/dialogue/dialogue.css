@@ -821,3 +821,26 @@ html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-device{bac
 
 /* Mobile interaction labels only; retain the original hit targets. */
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideMenu,#inventoryMenu){font-size:8.4px;min-height:44px;min-width:44px;}
+
+
+/* Mobile speech repair: clamp the text viewport and keep portraits on the
+   panel's outer lower edge, independent of the text's total length. */
+@media(max-width:800px),(max-height:500px){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-panel{
+  align-items:stretch!important;
+ }
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-panel .cr-portrait-crop{
+  bottom:calc(-1 * var(--cr-speech-frame,4px) - var(--cr-speech-recess-border,3px))!important;
+ }
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-words{
+  box-sizing:border-box;min-height:0;max-height:calc(var(--cr-scene-height,100dvh)*.16);
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:#77746a #151816;
+ }
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-measured-words{
+  display:block;
+ }
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-measured-words::before{
+  content:none;
+ }
+}
