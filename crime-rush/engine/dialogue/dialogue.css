@@ -979,3 +979,11 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue,#p
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-shop-window .cr-shop-footer>button{
  flex:0 0 auto;white-space:nowrap;max-width:none;
 }
+
+
+/* Reassert the mobile side gap after the compact action-row rules. */
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-actions,
+html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-dialogue-actions,
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-shop-window #roadsideActions .cr-shop-footer{
+ column-gap:8px!important;
+}
