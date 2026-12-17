@@ -20,9 +20,9 @@ async function geometry(page,path,selector,kind){
 }
 // Read actual CSS boxes on the next frame, not after a timed settling delay.
 async function fieldFit(target,withHud){
- const v=await target.evaluate(async()=>{await new Promise(requestAnimationFrame);const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};const cv=document.getElementById('cv'),hud=document.querySelector('.drive-hud');return {canvas:box(cv),hud:hud&&getComputedStyle(hud).display!=='none'?box(hud):null,ratio:cv.width/cv.height,w:innerWidth,h:innerHeight,fit:getComputedStyle(cv).objectFit};});
+ const v=await target.evaluate(async()=>{await new Promise(requestAnimationFrame);const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};const cv=document.getElementById('cv'),hud=document.querySelector('.drive-hud');return {canvas:box(cv),hud:hud&&getComputedStyle(hud).display!=='none'?box(hud):null,ratio:cv.width/cv.height,w:innerWidth,h:innerHeight,fit:getComputedStyle(cv).objectFit,mobile:document.documentElement.dataset.crMobile};});
  const c=v.canvas;assert.ok(c.width>0&&c.height>0&&c.left>=-1&&c.top>=-1&&c.right<=v.w+1&&c.bottom<=v.h+1,JSON.stringify(v));
- assert.ok(Math.abs(c.width/c.height-v.ratio)<.02&&v.fit==='contain',JSON.stringify(v));
+ if(v.mobile==='drive'||v.mobile==='garage')assert.equal(v.fit,'cover',JSON.stringify(v));else assert.ok(Math.abs(c.width/c.height-v.ratio)<.02&&v.fit==='contain',JSON.stringify(v));
  if(withHud){const h=v.hud;assert.ok(h&&Math.abs(h.left-c.left)<=1&&Math.abs(h.width-c.width)<=1&&Math.abs(h.top-c.bottom)<=1&&h.bottom<=v.h+1,JSON.stringify(v));}
 }
 async function speechFont(target,selector){
