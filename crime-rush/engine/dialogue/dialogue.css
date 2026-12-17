@@ -987,3 +987,9 @@ html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-shop-window #roadsideActions .cr-shop-footer{
  column-gap:8px!important;
 }
+
+
+/* Preserve the approved 7% inner-panel anchor for mobile muscle-bob portraits. */
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel.player[data-speaker="muscle-bob"] .cr-portrait-crop{
+ translate:7cqw 0!important;
+}
