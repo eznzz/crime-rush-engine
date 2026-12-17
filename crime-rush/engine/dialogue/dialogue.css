@@ -850,10 +850,10 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideMenu,#inventoryMenu){
 /* Final mobile layout correction: bottom-align the enlarged sprite to the
    lower inner edge of the recessed frame and normalize paired speech insets. */
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait{
- flex:0 0 176px;min-height:80px;height:160px;align-self:flex-end;margin:0;
+ flex:0 0 211.2px;min-height:80px;height:192px;align-self:flex-end;margin:0;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-crop{
- width:176px;height:160px;inset:auto 0 0 0;transform:none;translate:none;
+ width:211.2px;height:192px;inset:auto 0 0 0;transform:none;translate:none;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay) .cr-dialogue-panel .cr-dialogue-body{
  box-sizing:border-box;margin:0 4px!important;padding:0 4px;min-width:0;
