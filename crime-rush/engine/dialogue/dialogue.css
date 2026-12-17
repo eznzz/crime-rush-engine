@@ -964,3 +964,18 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount input[type=range]{
  width:70%;justify-self:center;
 }
+
+
+/* Mobile interaction rule: keep each action group on one horizontal row.
+   Extra actions remain reachable by horizontal scrolling. */
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-actions,
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-shop-window .cr-shop-footer{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center;
+ justify-content:flex-start;gap:0 8px!important;padding-inline:4px;
+ box-sizing:border-box;max-width:100%;overflow-x:auto;overflow-y:hidden;
+ overscroll-behavior-x:contain;scrollbar-width:thin;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-actions>button,
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-shop-window .cr-shop-footer>button{
+ flex:0 0 auto;white-space:nowrap;max-width:none;
+}
