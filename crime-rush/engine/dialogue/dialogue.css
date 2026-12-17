@@ -1080,3 +1080,13 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-mobile-history 
 
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) * ,
 html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay * {font-size:13px!important}
+
+/* Complete the desktop reset over legacy mobile action selectors. */
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-actions,
+html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-dialogue-actions{
+ gap:5.45px!important;padding:0!important;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-actions>button:not(.cr-shop-item),
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-history-nav>button{
+ height:auto!important;min-height:44px!important;min-width:44px!important;white-space:nowrap;overflow-wrap:normal;
+}
