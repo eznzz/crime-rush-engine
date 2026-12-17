@@ -1108,3 +1108,8 @@ html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-actions>button,
 #phoneOverlay .cr-phone-panel .cr-dialogue-actions>button{flex:0 0 auto!important;white-space:nowrap}
+
+/* Preserve the wider PC spacing for transaction controls inside the single row. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-actions:not(.cr-dialogue-choices){
+ column-gap:12px!important;row-gap:4px!important;
+}
