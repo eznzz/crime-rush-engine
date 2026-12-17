@@ -100,3 +100,7 @@ At the existing stationary service prompt: greeting, refuel / service / shop / l
 ## Delivery
 
 D.1a: pure graph model, Fuelman scenario and unit CI (this PR). D.1b: portrait resolver, DOM/CSS view, text animation, adapter and active native Drive / Roadside Lab integration; verify actual character selection and unit conversion. D.2: Scene Lab preview, all five complex configurations, actual browser transactions and keyboard/mobile safety, visual acceptance. Future passive telephone and interactive driving dialogues share model; no new gameplay content in foundation. Existing mission dialogue stage remains unchanged until explicit integration. No new VERSION bump or publication.
+
+
+### Адаптивные текстовые варианты взаимодействия — эксперимент
+Единый runtime для ПК и мобильных: текстовые действия без индивидуальных рамок и заливки, максимум два столбца; длинная фраза, не помещающаяся в половину доступной ширины, занимает отдельную строку. Новые подписи — до трёх коротких слов; существующие длинные подписи безопасно переносятся. Выравнивание по началу текста, сенсорная область не менее 44×44 CSS px, мобильный шрифт 13 px. Нативные button, фокус и disabled сохранены. Товарные ячейки, шкалы, калиброванный reference и физика не изменяются. Предыдущий контракт одного ряда заменён. CI и визуальная приёмка ожидаются.

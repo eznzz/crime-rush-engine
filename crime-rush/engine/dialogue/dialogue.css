@@ -1113,3 +1113,22 @@ html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-actions:not(.cr-dialogue-choices){
  column-gap:12px!important;row-gap:4px!important;
 }
+
+/* Shared adaptive text choices: at most two per row; intrinsic label width
+   decides whether a choice needs its own row. Preserve native button semantics. */
+:is(html.cr-mobile-device[data-cr-mobile="drive"],html) :is(#roadsideDialog.cr-dialogue:not(.dl-reference-welcome) #roadsideActions,#phoneOverlay .cr-phone-panel) .cr-dialogue-actions, :is(html.cr-mobile-device[data-cr-mobile="drive"],html) :is(#roadsideDialog.cr-dialogue:not(.dl-reference-welcome) #roadsideActions,#phoneOverlay .cr-phone-panel) .cr-dialogue-history-nav{
+ display:flex!important;flex-flow:row wrap!important;align-items:stretch!important;justify-content:flex-start!important;
+ column-gap:var(--cr-choice-gap,5.45px)!important;row-gap:0!important;
+ width:100%;min-width:0;max-width:100%;padding-inline:0!important;overflow:visible!important;box-sizing:border-box;
+}
+:is(html.cr-mobile-device[data-cr-mobile="drive"],html) :is(#roadsideDialog.cr-dialogue:not(.dl-reference-welcome) #roadsideActions,#phoneOverlay .cr-phone-panel) .cr-dialogue-actions:not(.cr-dialogue-choices):not(.cr-shop-footer){--cr-choice-gap:12px}
+:is(html.cr-mobile-device[data-cr-mobile="drive"],html) :is(#roadsideDialog.cr-dialogue:not(.dl-reference-welcome) #roadsideActions,#phoneOverlay .cr-phone-panel) :is(.cr-dialogue-actions,.cr-dialogue-history-nav)>button:not(.cr-shop-item):not(.cr-dialogue-step){
+ box-sizing:border-box;flex:1 0 auto!important;width:max-content!important;
+ min-width:max(44px,calc((100% - var(--cr-choice-gap,5.45px))/2))!important;max-width:100%!important;
+ min-height:44px!important;height:auto!important;margin:0!important;padding:1px 0!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;text-align:left!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;
+}
+:is(html.cr-mobile-device[data-cr-mobile="drive"],html) :is(#roadsideDialog.cr-dialogue:not(.dl-reference-welcome) #roadsideActions,#phoneOverlay .cr-phone-panel) :is(.cr-dialogue-actions,.cr-dialogue-history-nav)>button:not(:disabled):is(:hover,:focus-visible,:active){color:#f4c37d!important;background:transparent!important}
+:is(html.cr-mobile-device[data-cr-mobile="drive"],html) :is(#roadsideDialog.cr-dialogue:not(.dl-reference-welcome) #roadsideActions,#phoneOverlay .cr-phone-panel) :is(.cr-dialogue-actions,.cr-dialogue-history-nav)>button:focus-visible{text-decoration:underline}
+:is(html.cr-mobile-device[data-cr-mobile="drive"],html) :is(#roadsideDialog.cr-dialogue:not(.dl-reference-welcome) #roadsideActions,#phoneOverlay .cr-phone-panel) :is(.cr-dialogue-actions,.cr-dialogue-history-nav)>button:disabled{opacity:.5}

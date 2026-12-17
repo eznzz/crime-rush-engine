@@ -768,3 +768,7 @@ Canvas2D, Vehicle Lab Standard v1, общий T1-R13 compositor. ENGINE `crime-r
 - Mobile roadside dialogue and phone panels now reuse the desktop window geometry, spacing, borders, portrait sizing, and HUD surface styling; dialogue typography is fixed at 13px.
 - Roadside conversations display one centered panel at a time. A message history control switches to earlier dialogue for reading and returns to the current message without advancing the conversation.
 - Mobile browser coverage checks the centered panel, 13px type, one-panel visibility, history navigation, and phone behavior.
+
+
+### Адаптивные текстовые варианты взаимодействия — эксперимент
+Единый runtime для ПК и мобильных: текстовые действия без индивидуальных рамок и заливки, максимум два столбца; длинная фраза, не помещающаяся в половину доступной ширины, занимает отдельную строку. Новые подписи — до трёх коротких слов; существующие длинные подписи безопасно переносятся. Выравнивание по началу текста, сенсорная область не менее 44×44 CSS px, мобильный шрифт 13 px. Нативные button, фокус и disabled сохранены. Товарные ячейки, шкалы, калиброванный reference и физика не изменяются. Предыдущий контракт одного ряда заменён. CI и визуальная приёмка ожидаются.
