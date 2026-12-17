@@ -1,6 +1,20 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
-## Актуальный срез — 17.12.2026 · MOBILE-01, повторная приёмка
+## Актуальный срез — 17.12.2026 · мобильный стандарт и Test Mission
+
+**Runtime MAIN:** [aa530b5](https://github.com/eznzz/crime-rush-engine/commit/aa530b5eed66e6e8af1a24d17b12fefbfb9e509f) до обновления документации. ENGINE 2.0.0 / LIBRARY 1.0.0; версии не изменялись в данном пакете. CI, Pages и физическая приёмка этого SHA не подтверждены; прежние PASS относятся только к указанным историческим SHA.
+
+- **MOBILE-01:** владелец принял архитектуру width-first / Landscape First как эталон ([f7e77e0](https://github.com/eznzz/crime-rush-engine/commit/f7e77e0f13536c45d4ff36e0cafdb5d5e7db5aa5)). Дорога 864×432, гараж 864×486, равномерный масштаб по доступной ширине, нижняя привязка, обрезка сверху, независимый HUD, safe area. Рабочие экраны landscape, навигация в обеих ориентациях. Не менять физику, калибровки и исходные ассеты.
+- **Управление:** 64–96 CSS px по ширине с ограничением для узкого viewport (068fcc9), минимум 44px; подавление выделения/жестов на игровой поверхности (f7e77e0). Системный Accessibility Zoom не контролируется сайтом; отдельная кнопка лупы не идентифицирована.
+- **Мобильные диалоги:** eae7383, 9d34bd6, ee6d95d; актуальная типографика 3d1344f / aa530b5: BeetlePixel 8.4px реплики (−40% от 14px), 7.8px ответы (−40% от 13px), 8.4px roadsideMenu/inventoryMenu. Цели ≥44×44px. Кроп 88×80px, фиксированный размер, align-self:flex-end относительно панели, не физического экрана; панель ≥94px, ширина ≤680px, зазор 6px. Три строки с ручной прокруткой и автоследованием печати; длинные реплики не должны автоматически пропускаться. Native Drive; desktop не менялся. Геометрия и читаемость — кандидат, не утверждённый визуальный эталон. [Dialogue Standard](crime-rush/docs/DIALOGUE-STANDARD.md) содержит предыдущие размеры 14/13px, данный срез их заменяет для мобильного Drive.
+- **Fullscreen:** 9bcb11e, fa464b3, 6518225 — перенос владельца fullscreen на постоянный Mission Host вместо сменяемого iframe гаража. Проверить переход гараж → выезд → поездка → результат, ручной выход и ограничения iOS Safari.
+- **Roadside:** 71d4e2b, 51e590b, 766e808 — экспорт физических координат и состояния камеры в native mission, сокращение покадрового позиционирования overlay. Просадка FPS у АЗС на выезде из города и рассинхронизация машины/камеры при заезде на АЗС/сервис автомагистрали остаются открытыми до воспроизведения, профилирования и проверки. Причина FPS не доказана.
+
+**Следующий этап:** проверить актуальный MAIN, Unit/Catalog/Browser/Release и Pages; затем реальные iOS/Android, короткие landscape viewport 568×320 и 844×390, desktop regression. Приоритеты и критерии — [ROADMAP](ROADMAP.md). Ниже исторические записи; при конфликте действует этот срез.
+
+---
+
+## Исторический раздел — Актуальный срез — 17.12.2026 · MOBILE-01, повторная приёмка
 
 **База MAIN:** `91d243146ff9c6529cacb0ff5cf5db04670d37d6` после [#392](https://github.com/eznzz/crime-rush-engine/pull/392). Post-merge [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/50010742504), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/50010742591), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/50010742512). ENGINE 2.0.0 / LIBRARY 1.0.0 без изменения.
 
