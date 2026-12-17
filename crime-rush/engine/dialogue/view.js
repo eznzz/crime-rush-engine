@@ -65,7 +65,7 @@ function mount(container,session,{playerId,portrait,label=id=>id,onEnd=()=>{},on
   const lift=Math.max(0,Math.min(requested,top()-boundary));
   modal.style.setProperty('--cr-dialogue-lift',lift+'px');
  }
- function syncSpeechFont(){const speed=document.getElementById('hudSpeed');if(speed&&modal){const size=parseFloat(getComputedStyle(speed).fontSize);if(Number.isFinite(size))modal.style.setProperty('--cr-speech-font',Math.max(13,size)+'px');}}
+ function syncSpeechFont(){const speed=document.getElementById('hudSpeed');if(speed&&modal){const size=parseFloat(getComputedStyle(speed).fontSize);if(Number.isFinite(size)){const px=Math.max(13,size)+'px';modal.style.setProperty('--cr-speech-font',px);modal.style.setProperty('--cr-mobile-speed-font',px);}}}
  function refitOnResize(){syncSpeechFont();for(const p of container.querySelectorAll('.cr-dialogue-panel'))p.style.removeProperty('--cr-active-speech-min-height');fitPortraits();}
  root.addEventListener('resize',refitOnResize);root.addEventListener('crime-rush-dialogue-layout',refitOnResize);
  function dispose(){root.removeEventListener('resize',refitOnResize);root.removeEventListener('crime-rush-dialogue-layout',refitOnResize);container.style.removeProperty('--cr-dialogue-dynamic-gap');modal?.style.removeProperty('--cr-dialogue-fit-height');modal?.style.removeProperty('--cr-dialogue-lift');if(continueHandler)modal?.removeEventListener('keydown',continueHandler);continueHandler=null;disposed=true;activeSpeech=null;generation++;stopTimer();container.replaceChildren();}
