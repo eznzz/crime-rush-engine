@@ -70,8 +70,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 51134,
-      "gitBlobSHA1": "17bd83ed993ca2e39afdb0fcd0d77b9c49da7d4e"
+      "bytes": 40672,
+      "gitBlobSHA1": "0dc275573654e4d7be89151e0de74e434d02b176"
     },
     {
       "id": "front-turn-01",
@@ -80,8 +80,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 40672,
-      "gitBlobSHA1": "0dc275573654e4d7be89151e0de74e434d02b176"
+      "bytes": 51134,
+      "gitBlobSHA1": "17bd83ed993ca2e39afdb0fcd0d77b9c49da7d4e"
     },
     {
       "id": "rear-00",

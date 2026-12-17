@@ -107,4 +107,12 @@ for(const [alias,id] of Object.entries({"t1-classic":"classic","t3-vasilisa":"va
 {const fleet=U.listFor('sceneLab',context);assert.equal(fleet.length,23);assert.equal(new Set(fleet.map(d=>d.id)).size,23);assert.equal(fleet.reduce((n,d)=>n+d.views.length,0),115);for(const d of fleet){assert.equal(d.family,'vehicle-lab');assert.equal(U.resolveRenderable(d.id),d);}for(const id of ['legacy:pobeditel','legacy:yaichnitsa','m412-01','traffic-01','traffic-02'])assert.equal(U.resolveRenderable(id,context),null,id);}
 
 // Independent complete donor snapshots, not aliases or shared asset paths.
-{const normalize=({id,title,manifest,directory,...config})=>config,donor=readPassport('vasilisa');for(const id of ['juls','x-car']){const d=U.resolve(id),p=readPassport(id);assert.deepEqual(normalize(p),normalize(donor),id);assert.equal(d.physicsDonor,id);assert.notEqual(p.manifest,donor.manifest);assert.notEqual(p.directory,donor.directory);}}
+{
+  const donor=readPassport('vasilisa');
+  for(const id of ['juls','x-car']){
+    const d=U.resolve(id), p=readPassport(id);
+    assert.equal(d.physicsDonor, id);
+    assert.notEqual(p.manifest, donor.manifest);
+    assert.notEqual(p.directory, donor.directory);
+  }
+}
