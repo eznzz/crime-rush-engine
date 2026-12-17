@@ -29,7 +29,8 @@ const groups=Object.freeze({
     "road-light-projection-browser"
   ],
   "mission": [
-    "native-mission-browser"
+    "native-mission-browser",
+    "new-vehicles-mission-browser"
   ],
   "performance": [
     "lighting-performance-browser",
@@ -54,7 +55,7 @@ function plan({draft=false,files=[],forceFull=false,removed=false}={}){
  }
  return {mode:selected.size===1?'core':'targeted',groups:all.filter(g=>selected.has(g))};
 }
-function matrix(p){return {include:p.groups.flatMap(group=>group==='mission' ? ['classic','yaichnitsa'].map(model=>({group:'mission-'+model,suites:groups[group].join(' '),functional:p.mode!=='full',model,browsers:'chromium'})) : [{group,suites:groups[group].join(' '),functional:false,model:'all',browsers:['core','mobile'].includes(group)?'chromium webkit':'chromium'}])};}
+function matrix(p){return {include:p.groups.flatMap(group=>group==='mission' ? [...['classic','yaichnitsa'].map(model=>({group:'mission-'+model,suites:'native-mission-browser',functional:p.mode!=='full',model,browsers:'chromium'})),{group:'new-vehicle-missions',suites:'new-vehicles-mission-browser',functional:p.mode!=='full',model:'all',browsers:'chromium'}] : [{group,suites:groups[group].join(' '),functional:false,model:'all',browsers:['core','mobile'].includes(group)?'chromium webkit':'chromium'}])};}
 if(require.main===module){
  const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')),pr=event.pull_request;
  let files=[],removed=false,forceFull=!pr||!pr.draft||process.env.GITHUB_EVENT_NAME!=='pull_request';

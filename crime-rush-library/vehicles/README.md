@@ -9,3 +9,10 @@ Original shared sprites and archive bytes must be preserved. Automated checkpoin
 ### Native-only runtime discovery (L.4 candidate)
 
 The runtime registry no longer discovers precomposed sprite vehicles. The retired R11 registration API and empty published roster are removed; historical passport import aliases remain supported. Scene import maps known historical IDs and four historical view names explicitly; unknown identities and unsupported angles are rejected. The physical sprite inventory is unchanged pending L.5.
+
+
+## Jules / X-Car — independent calibration candidates
+
+- `juls` (Джулс) is the sole vehicle owned by character `juls`; `classic` remains a selectable test vehicle without an assigned owner. `x-car` (X-Car) belongs to `no-face`.
+- Both use their own `vehicle.json`, `artwork.json`, five original owner-uploaded WebP views in `sprites/`, and individual physics keys. All initial calibration values are snapshots of Vasilisa, not runtime references to it. Do not edit Vasilisa to calibrate these models.
+- Enabled for Vehicle, Scene, Driving and Physics LABs, Garage and the native test mission; not traffic or production. Exact blob integrity and initial functional behavior are automated checks; visual acceptance of the copied wheel, light, plate and body calibration remains pending.

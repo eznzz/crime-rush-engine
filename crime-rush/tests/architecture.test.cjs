@@ -14,8 +14,8 @@ const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.te
  const ids=new Set(),lib=path.join(root,'crime-rush-library'),manifest=new Set(ctx.CrimeRushResourceManifest);
  const resource=p=>{assert.equal(typeof p,'string');const resolved=path.resolve(lib,p);assert.ok(resolved.startsWith(lib+path.sep),p);assert.ok(fs.statSync(resolved).isFile(),p);assert.ok(manifest.has(p),'Unregistered native resource: '+p);return resolved;};
  for(const model of models){assert.ok(!ids.has(model.id),'Duplicate model: '+model.id);ids.add(model.id);assert.equal(registry.resolveCalibration(model.id),model);const passport=JSON.parse(fs.readFileSync(resource(model.passport),'utf8'));const art=JSON.parse(fs.readFileSync(resource(model.artwork),'utf8'));assert.equal(passport.id,model.id);assert.equal(art.id,model.id);assert.deepEqual(Object.keys(model.bodyPaths).sort(),[...model.views].sort());for(const p of Object.values(model.bodyPaths))resource(p);}
- assert.equal(models.length,21,'Preserve native roster during migration');
- assert.equal(models.filter(m=>m.capabilities.mission).length,12);assert.equal(models.filter(m=>m.capabilities.traffic).length,9);
+ assert.equal(models.length,23,'Preserve native roster during migration');
+ assert.equal(models.filter(m=>m.capabilities.mission).length,14);assert.equal(models.filter(m=>m.capabilities.traffic).length,9);
  for(const [alias,id] of Object.entries(registry.compatibilityAliases)){assert.ok(!ids.has(alias));assert.ok(ids.has(id));assert.equal(registry.resolveCalibration(alias),registry.resolveCalibration(id));}
  assert.equal(registry.canonicalId('t1-master-white-r13'),'classic');assert.equal(registry.canonicalId('t1-yaichnitsa-r5'),'yaichnitsa');
  for(const id of ['constructor','__proto__','toString','unknown-vehicle']){assert.equal(registry.canonicalId(id),id);assert.equal(registry.resolveCalibration(id),null);}

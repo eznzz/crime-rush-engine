@@ -12,7 +12,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await page.waitForURL('**/crime-rush-library/?standalone=1');
   await page.waitForFunction(()=>Array.isArray(window.CrimeRushResourceManifest)&&document.querySelectorAll('#grid article').length===window.CrimeRushResourceManifest.length);
   const manifest=await page.evaluate(()=>[...CrimeRushResourceManifest]);
-  assert.equal(manifest.length,569,'complete manifest including non-visual resources');
+  assert.equal(manifest.length,583,'complete manifest including non-visual resources');
   assert.equal(new Set(manifest).size,manifest.length,'unique manifest paths');
   assert.deepEqual(await page.evaluate(()=>CrimeRushResourceManifest.filter(p=>/^assets\/sprites\/(vehicles|traffic)\//.test(p))),[]);
   assert.equal(await page.locator('#engineLink').isVisible(),false);
