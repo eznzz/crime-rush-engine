@@ -891,7 +891,7 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:no
 /* Mobile speech panels share one frame height: 15% above the 94px baseline.
    Keep the enlarged portrait crop out of normal flow so it cannot resize a bay. */
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions>.cr-dialogue-panel{
- box-sizing:border-box;height:108.1px;min-height:108.1px;max-height:108.1px;flex:0 0 108.1px;
+ box-sizing:border-box;height:124px;min-height:124px;max-height:124px;flex:0 0 124px;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions>.cr-dialogue-panel .cr-dialogue-portrait{
  height:80px;min-height:80px;align-self:flex-end;
