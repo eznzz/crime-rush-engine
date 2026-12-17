@@ -788,3 +788,8 @@ ENGINE: crime-rush/; LIBRARY: crime-rush-library/. Canvas 2D, единый T1-R1
 - [ ] Stable только после явной визуальной и звуковой приёмки владельцем.
 
 Точки входа: [Sandbox](https://eznzz.github.io/crime-rush-engine/crime-rush/sandbox/), [Mission Lab](https://eznzz.github.io/crime-rush-engine/crime-rush/mission-lab/), [Vehicle Lab](https://eznzz.github.io/crime-rush-engine/crime-rush/vehicle-lab/), [Driving Lab](https://eznzz.github.io/crime-rush-engine/crime-rush/scene-lab/driving/), [Scene Lab](https://eznzz.github.io/crime-rush-engine/crime-rush/scene-lab/), [Roadmap](ROADMAP.md), [Final acceptance](crime-rush/docs/FINAL-ACCEPTANCE.md).
+
+
+## Latest dialogue interaction adjustment — 2026-12-17
+
+Dialogue and phone interaction buttons now use a single horizontal row on mobile and desktop. Mobile button rows align with the beginning of the text after its 5% inset. The existing 8px mobile and 5px desktop gaps are increased by 9% (8.72px and 5.45px). Longer rows remain reachable through horizontal scrolling. Browser tests now assert mobile alignment and spacing and desktop single-row layout.
