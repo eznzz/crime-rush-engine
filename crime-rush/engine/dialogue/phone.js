@@ -28,7 +28,7 @@ function mount(container,{onResult=()=>{},canShow=()=>true}={}){
  }
  function show(input){if(state||!canShow()||!input||!['call','sms'].includes(input.kind)||typeof input.id!=='string'||!input.id||typeof input.sender!=='string'||!input.sender||typeof input.text!=='string'||!input.text||input.text.length>4096)return false;const choices=input.choices??[];if(!Array.isArray(choices)||choices.length>4||choices.some(c=>!c||typeof c.id!=='string'||!c.id||['closed','declined','reset','blocked'].includes(c.id)||typeof c.label!=='string'||!c.label)||new Set(choices.map(c=>c.id)).size!==choices.length)return false;state={id:input.id,kind:input.kind,sender:input.sender,text:input.text,choices:choices.map(c=>({...c})),phase:'incoming'};revision++;render();return true;}
  function update(){if(state&&!canShow())close('blocked');else if(state)fit();}
- root.addEventListener('resize',()=>{if(state)fit();});
+ root.addEventListener('resize',()=>{if(state)fit();});root.addEventListener('crime-rush-dialogue-layout',()=>{if(state)fit();});
  container.hidden=true;container.setAttribute('aria-label','Телефон');return Object.freeze({show,close,update,snapshot:()=>state?{...state,choices:state.choices.map(c=>({...c}))}:null});
 }
 root.CrimeRushPhone=Object.freeze({mount});
