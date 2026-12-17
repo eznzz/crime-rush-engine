@@ -902,3 +902,8 @@ html.cr-mobile-device[data-cr-mobile="drive"] #inventoryDialog .cr-item-icon,
 #roadsideDialog.cr-shop-window .cr-shop-inventory .cr-item-icon{
  width:24px;height:24px;
 }
+
+
+/* Compact store product artwork to the same 24px scale as inventory icons. */
+#roadsideDialog.cr-shop-window .cr-item-icon{width:24px;height:24px}
+#roadsideDialog.cr-shop-window #roadsideClose{display:none!important}
