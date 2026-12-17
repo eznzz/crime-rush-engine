@@ -763,8 +763,8 @@ Canvas2D, Vehicle Lab Standard v1, общий T1-R13 compositor. ENGINE `crime-r
 [Текущий срез](current.md) · [LAB Visual Standard](crime-rush/docs/LAB-VISUAL-STANDARD.md) · [Final acceptance](crime-rush/docs/FINAL-ACCEPTANCE.md) · [T1](crime-rush-library/docs/VEHICLE-T1-STANDARD.md) · [TRFC](crime-rush-library/docs/VEHICLE-TRFC-STANDARD.md)
 
 
-## Dialogue interaction controls — 2026-12-17
+## Mobile dialogue profile — 2026-12-17
 
-- Mobile dialogue and phone interaction buttons align their left edge with the text line after its 5% inset.
-- Interaction buttons remain in one horizontal row on mobile and desktop; overflow is horizontally scrollable when the row exceeds the available width.
-- Button spacing is increased by 9% from the prior 8px mobile interval and 5px desktop interval.
+- Mobile roadside dialogue and phone panels now reuse the desktop window geometry, spacing, borders, portrait sizing, and HUD surface styling; dialogue typography is fixed at 13px.
+- Roadside conversations display one centered panel at a time. A message history control switches to earlier dialogue for reading and returns to the current message without advancing the conversation.
+- Mobile browser coverage checks the centered panel, 13px type, one-panel visibility, history navigation, and phone behavior.
