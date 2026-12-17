@@ -786,7 +786,7 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:no
  --cr-speech-content-inset:0px;
  --cr-speech-frame:4px;
  width:var(--cr-pair-width);max-width:none;
- font:14px/1.35 BeetlePixel,monospace;
+ font:8.4px/1.35 BeetlePixel,monospace;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome){
  padding:4px;max-height:calc(min(var(--cr-scene-height,100dvh),100dvh) - 12px);
@@ -799,7 +799,7 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:no
 }
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel.player{min-height:94px}
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait{
- flex:0 0 88px;min-height:80px;height:80px;margin:0;align-self:center;
+ flex:0 0 88px;min-height:80px;height:80px;margin:0;align-self:flex-end;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-crop{
  width:88px;height:80px;inset:auto 0 0 0;transform:none;translate:none;
@@ -809,12 +809,15 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:no
 }
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay) .cr-dialogue-panel .cr-dialogue-words{
  display:block;box-sizing:border-box;height:3lh;min-height:0;max-height:3lh;
- margin:0 0 4px;padding:0 4px 0 0;font:14px/1.35 BeetlePixel,monospace;
+ margin:0 0 4px;padding:0 4px 0 0;font:8.4px/1.35 BeetlePixel,monospace;
  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
  scrollbar-width:thin;scrollbar-color:#a99b82 transparent;pointer-events:auto;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-measured-words::before{display:none}
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay) .cr-dialogue-actions button{
- font:13px/1.3 BeetlePixel,monospace;min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere;
+ font:7.8px/1.3 BeetlePixel,monospace;min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-device{background-size:300% auto}
+
+/* Mobile interaction labels only; retain the original hit targets. */
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideMenu,#inventoryMenu){font-size:8.4px;min-height:44px;min-width:44px;}
