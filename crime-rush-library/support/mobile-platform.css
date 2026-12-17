@@ -92,18 +92,18 @@ html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive button { min-width:44
   html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive .gas-pedal { height:clamp(50px,19vh,74px); width:clamp(44px,12vh,56px); }
 }
 
-/* Runtime viewport contract. Measure in CSS pixels in the current frame.
+/* Runtime viewport contract. Artwork bleeds under the safe areas in CSS pixels.
    The rendered canvas keeps its original ratio and is anchored at the bottom.
    Its parent clips only the top; the HUD and interactive overlays retain their
    own layout, independently of the size of the artwork. */
 html.cr-mobile-device:is([data-cr-mobile="mission"],[data-cr-mobile="garage"],[data-cr-mobile="drive"]) {
-  --cr-fit-width:calc(var(--cr-viewport-width,100vw) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
-  --cr-fit-height:calc(var(--cr-viewport-height,100vh) - env(safe-area-inset-top,0px));
+  --cr-fit-width:var(--cr-viewport-width,100vw);
+  --cr-fit-height:var(--cr-viewport-height,100vh);
 }
 html.cr-mobile-device[data-cr-mobile="mission"] #stage:has(>iframe:only-child) {
   position:fixed;inset:0;box-sizing:border-box;min-height:0;max-width:none;margin:0;
   width:var(--cr-viewport-width,100vw);height:var(--cr-viewport-height,100vh);
-  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  padding:0;
   gap:0;overflow:hidden;
 }
 html.cr-mobile-device[data-cr-mobile="mission"] #stage:has(>iframe:only-child)>iframe {
@@ -116,11 +116,11 @@ html.cr-mobile-device:is([data-cr-mobile="drive"],[data-cr-mobile="garage"]) mai
 }
 html.cr-mobile-device[data-cr-mobile="drive"].road-lab-mode:not(.dialogue-lab-hud) main {
   --cluster-height:0px!important;
-  --cr-fit-height:calc(var(--cr-viewport-height,100vh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  --cr-fit-height:var(--cr-viewport-height,100vh);
 }
 html.cr-mobile-device[data-cr-mobile="drive"] main .drive-stage {
   position:absolute!important;
-  inset:auto auto 0 env(safe-area-inset-left,0px)!important;
+  inset:auto auto 0 0!important;
   transform:none!important;width:var(--cr-fit-width)!important;
   /* Full width even on ultrawide phones. Never reserve extra space for the sky. */
   height:min(var(--cr-fit-height),calc(var(--cr-fit-width)/2 + var(--cluster-height,0px)))!important;
@@ -128,7 +128,7 @@ html.cr-mobile-device[data-cr-mobile="drive"] main .drive-stage {
   display:grid!important;grid-template-rows:minmax(0,1fr) var(--cluster-height,0px)!important;
 }
 html.cr-mobile-device[data-cr-mobile="drive"].road-lab-mode:not(.dialogue-lab-hud) main .drive-stage {
-  bottom:env(safe-area-inset-bottom,0px)!important;
+  bottom:0!important;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] main .drive-stage>.drive-viewport {
   position:relative!important;inset:auto!important;width:100%!important;height:100%!important;
@@ -145,7 +145,7 @@ html.cr-mobile-device[data-cr-mobile="drive"].road-lab-manual main #mobileDrive 
 }
 html.cr-mobile-device[data-cr-mobile="garage"] main[data-static-scene] #cv,
 html.cr-mobile-device[data-cr-mobile="mission"] #stage>canvas.cr-departure-scene {
-  position:absolute!important;inset:auto auto env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)!important;
+  position:absolute!important;inset:auto auto 0 0!important;
   width:var(--cr-fit-width)!important;height:calc(var(--cr-fit-width)*9/16)!important;
   max-width:none!important;max-height:none!important;
   aspect-ratio:16/9!important;object-fit:cover!important;object-position:center bottom!important;
