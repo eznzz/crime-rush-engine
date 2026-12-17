@@ -163,3 +163,18 @@ html.cr-mobile-device:is([data-cr-mobile="drive"],[data-cr-mobile="garage"]) #fa
   width:var(--cr-viewport-width,100vw);height:var(--cr-viewport-height,100vh);
   background-size:100% auto;background-position:center bottom;
 }
+
+/* Native mobile driving: suppress browser zoom/selection gestures on the
+   driving surface, without disabling zoom or editing in menus and dialogs. */
+html.cr-mobile-device[data-cr-mobile="drive"] :is(.drive-stage,#mobileDrive) {
+  touch-action:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] :is(.drive-stage,#mobileDrive) :is(canvas,button,svg) {
+  touch-action:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
