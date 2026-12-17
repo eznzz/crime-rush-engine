@@ -53,7 +53,7 @@ async function speechFont(target,selector){
   return {speed,items,groups,panels};
  },selector);
  assert.ok(v.items.length&&v.items.every(e=>Math.abs(e.font-(e.button?7.8:8.4))<.1&&(!e.button||(e.w>=43&&e.h>=30&&e.h<=32))&&e.overflow<=2),JSON.stringify(v));
- assert.ok(v.groups.every(g=>g.rows<=1&&g.gaps.every(gap=>gap>=7)),JSON.stringify(v.groups));
+ assert.ok(v.groups.every(g=>g.rows<=1&&g.gaps.every(gap=>gap>=7.5)),JSON.stringify(v.groups));
  if(selector==='#roadsideDialog')assert.ok(v.panels.every(h=>Math.abs(h-120)<=1),JSON.stringify(v.panels));
 }
 async function mobileDialogue(page){
