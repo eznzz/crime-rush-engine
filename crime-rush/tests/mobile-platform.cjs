@@ -20,10 +20,29 @@ async function geometry(page,path,selector,kind){
 }
 // Read actual CSS boxes on the next frame, not after a timed settling delay.
 async function fieldFit(target,withHud){
- const v=await target.evaluate(async()=>{await new Promise(requestAnimationFrame);const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};const cv=document.getElementById('cv'),hud=document.querySelector('.drive-hud');return {canvas:box(cv),hud:hud&&getComputedStyle(hud).display!=='none'?box(hud):null,ratio:cv.width/cv.height,w:innerWidth,h:innerHeight,fit:getComputedStyle(cv).objectFit,mobile:document.documentElement.dataset.crMobile};});
- const c=v.canvas;assert.ok(c.width>0&&c.height>0&&c.left>=-1&&c.top>=-1&&c.right<=v.w+1&&c.bottom<=v.h+1,JSON.stringify(v));
- if(v.mobile==='drive'||v.mobile==='garage')assert.equal(v.fit,'cover',JSON.stringify(v));else assert.ok(Math.abs(c.width/c.height-v.ratio)<.02&&v.fit==='contain',JSON.stringify(v));
- if(withHud){const h=v.hud;assert.ok(h&&Math.abs(h.left-c.left)<=1&&Math.abs(h.width-c.width)<=1&&Math.abs(h.top-c.bottom)<=1&&h.bottom<=v.h+1,JSON.stringify(v));}
+ const v=await target.evaluate(async()=>{await new Promise(requestAnimationFrame);const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};const cv=document.getElementById('cv'),hud=document.querySelector('.drive-hud'),field=cv.closest('.drive-viewport')||cv.closest('main');return {canvas:box(cv),field:box(field),hud:hud&&getComputedStyle(hud).display!=='none'?box(hud):null,ratio:cv.width/cv.height,w:innerWidth,h:innerHeight,fit:getComputedStyle(cv).objectFit,overflow:getComputedStyle(field).overflow,mobile:document.documentElement.dataset.crMobile,device:document.documentElement.classList.contains('cr-mobile-device'),loading:getComputedStyle(document.getElementById('failrunLoading')).backgroundSize};});
+ const {canvas:c,field:f}=v;
+ assert.ok(v.device&&['garage','drive'].includes(v.mobile),JSON.stringify(v));
+ assert.equal(v.fit,'cover',JSON.stringify(v));assert.equal(v.overflow,'hidden',JSON.stringify(v));assert.match(v.loading,/^100%(?: auto)?$/,JSON.stringify(v));
+ // The ART must be the full frame width at the original aspect ratio. A
+ // negative canvas top is intentional; its viewport clips the excess sky.
+ assert.ok(Math.abs(c.width-v.w)<=1&&Math.abs(c.width/c.height-v.ratio)<.02&&Math.abs(c.left-f.left)<=1&&Math.abs(c.right-f.right)<=1&&Math.abs(c.bottom-f.bottom)<=1,JSON.stringify(v));
+ assert.ok(f.width>0&&f.height>0&&f.left>=-1&&f.top>=-1&&f.right<=v.w+1&&f.bottom<=v.h+1,JSON.stringify(v));
+ if(c.height>f.height+1)assert.ok(c.top<f.top,JSON.stringify(v));
+ if(withHud){const h=v.hud;assert.ok(h&&Math.abs(h.left-f.left)<=1&&Math.abs(h.width-f.width)<=1&&Math.abs(h.top-f.bottom)<=1&&h.bottom<=v.h+1,JSON.stringify(v));}
+}
+async function testDriveShell(page){
+ await page.setViewportSize(sizes[3]);
+ await page.goto(base+'/crime-rush/scene-lab/driving/?testDrive=1',{waitUntil:'domcontentloaded'});
+ const iframe=page.locator('#driveFrame');
+ const child=await iframe.elementHandle().then(e=>e.contentFrame());
+ await child.locator('#cv').waitFor({state:'attached'});
+ for(const size of [sizes[3],sizes[2],{width:1024,height:400}]){
+  await page.setViewportSize(size);
+  const r=await iframe.boundingBox();
+  assert.ok(r&&Math.abs(r.x)<=1&&Math.abs(r.y)<=1&&Math.abs(r.width-size.width)<=1&&Math.abs(r.height-size.height)<=1,'test-drive shell frame '+JSON.stringify(r));
+  await fieldFit(child,true);
+ }
 }
 async function speechFont(target,selector){
  const v=await target.evaluate(selector=>{const root=document.querySelector(selector),speed=parseFloat(getComputedStyle(document.getElementById('hudSpeed')).fontSize);return {speed,items:[...root.querySelectorAll('.cr-dialogue-words,.cr-dialogue-actions button')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>({font:parseFloat(getComputedStyle(e).fontSize),button:e.tagName==='BUTTON',w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,overflow:e.scrollWidth-e.clientWidth}))};},selector);
@@ -85,6 +104,6 @@ async function mobileDialogue(page){
   }
   console.log(engine.name()+' mobile layout PASS '+path);
  }
- await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic',{waitUntil:'domcontentloaded',timeout:60000});await page.locator('#crimeRushOrientation').waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});const garage=await page.locator('iframe').elementHandle().then(e=>e.contentFrame());await garage.locator('#cv').waitFor({state:'attached'});await fieldFit(garage,false);await page.setViewportSize(sizes[2]);await fieldFit(garage,false);await page.setViewportSize(sizes[3]);await fieldFit(garage,false);await mobileDialogue(page);await context.close();
+ await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic',{waitUntil:'domcontentloaded',timeout:60000});await page.locator('#crimeRushOrientation').waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});const garage=await page.locator('iframe').elementHandle().then(e=>e.contentFrame());await garage.locator('#cv').waitFor({state:'attached'});await fieldFit(garage,false);await page.setViewportSize(sizes[2]);await fieldFit(garage,false);await page.setViewportSize(sizes[3]);await fieldFit(garage,false);await testDriveShell(page);await mobileDialogue(page);await context.close();
  }finally{await browser.close();}}
 })().catch(e=>{console.error(e);process.exitCode=1});

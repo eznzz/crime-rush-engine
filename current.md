@@ -1,6 +1,16 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
-## Актуальный срез — 17.12.2026
+## Актуальный срез — 17.12.2026 · MOBILE-01, повторная приёмка
+
+**База MAIN:** `91d243146ff9c6529cacb0ff5cf5db04670d37d6` после [#392](https://github.com/eznzz/crime-rush-engine/pull/392). Post-merge [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/50010742504), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/50010742591), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/50010742512). ENGINE 2.0.0 / LIBRARY 1.0.0 без изменения.
+
+- По обратной связи владельца масштабирование #392 не принято: standalone garage после загрузки, тестовая поездка со встроенными LAB и Test Mission (выбор, загрузка и поездка). Отдельная анимация выезда выглядит масштабированной.
+- Новый кандидат: единый расчёт ширины artwork по viewport текущего iframe, устройство определяется на уровне host; исходные 2:1 / 16:9 сохраняются, холст закреплён снизу и обрезается сверху контейнером. Исправлен конфликт ограничения 38dvh обычного предпросмотра с полноэкранной тестовой поездкой. HUD и управляющие слои остаются независимыми. Обновлены версия ссылок на мобильные ресурсы и критерии браузерной проверки.
+- Ожидаются проверки точного HEAD нового PR, Pages после merge и повторная ручная приёмка на реальных телефонах. [Mobile Platform Standard](crime-rush/docs/MOBILE-PLATFORM-STANDARD.md).
+
+---
+
+## Исторический срез — 17.12.2026
 
 **MAIN:** `feaaf671509bc65641454f163cf7445f059d32e9` после объединения [#386](https://github.com/eznzz/crime-rush-engine/pull/386) и [#385](https://github.com/eznzz/crime-rush-engine/pull/385). ENGINE 2.0.0 / LIBRARY 1.0.0; версии не изменены.
 
