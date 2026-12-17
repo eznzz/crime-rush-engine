@@ -777,11 +777,12 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:no
  --cr-pair-shift:0px;
  --cr-pair-width:min(680px,calc(100vw - max(12px,env(safe-area-inset-left,0px)) - max(12px,env(safe-area-inset-right,0px))));
  --cr-single-width:var(--cr-pair-width);
- --cr-portrait-scale:1;
- --cr-portrait-height:80px;
- --cr-portrait-width:88px;
- --cr-portrait-crop-width:88px;
+ --cr-portrait-scale:2;
+ --cr-portrait-height:160px;
+ --cr-portrait-width:176px;
+ --cr-portrait-crop-width:176px;
  --cr-portrait-slot-height:80px;
+ --cr-portrait-column-limit:48%;
  --cr-portrait-edge-shift:0px;
  --cr-speech-content-inset:0px;
  --cr-speech-frame:4px;
