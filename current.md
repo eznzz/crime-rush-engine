@@ -1,17 +1,14 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
-## Актуальный срез / передача в новый чат — 17.12.2026
+## Актуальный срез — 17.12.2026
 
-**MAIN:** [066765a](https://github.com/eznzz/crime-rush-engine/commit/066765a47331736ae19858587be8c53027eadf18) после merge документационного #384. #382 — общий каркас фразы для звонка/SMS, центрированный телефон с нижней привязкой кропа; #383 — широкий магазин, зоны игрока и товаров, индивидуальный сдвиг traffic-police на 3% влево. Оба объединены владельцем. ENGINE 2.0.0 / LIBRARY 1.0.0 без изменения VERSION.
+**MAIN:** `feaaf671509bc65641454f163cf7445f059d32e9` после объединения [#386](https://github.com/eznzz/crime-rush-engine/pull/386) и [#385](https://github.com/eznzz/crime-rush-engine/pull/385). ENGINE 2.0.0 / LIBRARY 1.0.0; версии не изменены.
 
-### Единый пакет MOBILE-01 / MOBILE-02 / DIALOGUE-03 (кандидат, не объединён)
-
-- Аудит MOBILE-01: мобильный canvas имел ширину 100% и авто-высоту при нижней привязке внутри обрезающего viewport; в коротком landscape поле превышало доступную высоту. Кандидат вписывает весь кадр 2:1 и HUD одной CSS-сеткой, учитывает safe-area и dynamic viewport, без изменения растра, мира, физики или спрайтов. Garage использует тот же contain-fit без HUD; desktop layout сохраняется. Геометрия overlay синхронизируется при resize/visualViewport/fullscreen и изменении размеров scene/HUD.
-- MOBILE-02: единый CSS-параметр цифрового спидометра и мобильных реплик/ответов/телефона; desktop-минимум 13px сохранён. Размер текста не меняет 44px цели.
-- DIALOGUE-03: проверен канонический ID `muscle-bob`; только player crop сдвигается на 7% внутренней ширины панели к центру. Не меняются размер и вертикальный anchor; правило traffic-police сохранено. LAB-калибровка учитывает исключение без изменения текстового якоря.
-- Автотесты: Chromium/WebKit mobile geometry, garage/drive, resize, шрифты Standard/Overflow/Stress, call/SMS, Bob и контрольные персонажи. Проверить CI на точном HEAD, ручную приёмку в Chrome/Safari на реальных устройствах и Pages после merge. До этого не заявлять PASS/релиз.
-
-[Активные задачи и критерии приёмки](ROADMAP.md). Исторический срез V3.6 ниже; при противоречии руководствоваться новым разделом.
+- #385: MOBILE-01 — пропорциональное вписывание дороги 2:1 и HUD, гараж 16:9, safe area и resize; MOBILE-02 — мобильный текст диалога, звонка/SMS и электронный спидометр используют общий размер; DIALOGUE-03 — `muscle-bob` в слоте игрока смещён к центру на 7% внутренней ширины панели.
+- #386: автомобили `juls` и `x-car` включены в LAB, гараж и тестовую миссию. Владельцы — соответственно `juls` и `no-face`; у `juls` только автомобиль `juls`, `classic` без назначенного владельца. Отдельные паспорта и физические настройки скопированы с Vasilisa; исходные спрайты сохранены. Физические настройки, положение колёс, оптика и номера требуют отдельной визуальной приёмки на новых кузовах.
+- Pre-merge HEAD #385 `7965dcd`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49947374953), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49947375096), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49947374929). Pre-merge #386 `f5a09e8`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49946064501), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49946064358), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49946064326).
+- На MAIN `feaaf67` [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49948190037), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49948190065); [Browser/Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49948190160) выполнялся при фиксации. Проверить его окончательный результат и Pages, а также CI нового документационного MAIN после merge.
+- Осталось: ручная проверка мобильного масштабирования и диалогов на реальных iOS/Android и desktop, визуальная калибровка обеих машин; дальнейшие задачи и приоритеты — в [ROADMAP](ROADMAP.md).
 
 ---
 
