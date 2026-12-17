@@ -1077,3 +1077,6 @@ html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-
 html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-dialogue-actions{display:flex!important;flex-flow:row nowrap!important;gap:5.45px!important;padding:0!important}
 html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-dialogue-actions>button{flex:0 0 auto!important;min-width:44px!important;min-height:44px!important;white-space:nowrap}
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-mobile-history .cr-dialogue-panel{animation:none}
+
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) * ,
+html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay * {font-size:13px!important}
