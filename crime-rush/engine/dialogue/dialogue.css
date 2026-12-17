@@ -1014,3 +1014,7 @@ html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-dialogue-actions
 #phoneOverlay .cr-dialogue-actions{column-gap:5.45px!important;row-gap:0!important}
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-actions,
 html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-dialogue-actions{column-gap:8.72px!important;padding-inline:5%!important}
+
+/* Match the legacy action container ID so the 9% mobile interval wins the cascade. */
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-actions,
+html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-dialogue-actions{column-gap:8.72px!important;padding-inline:5%!important}
