@@ -50,7 +50,7 @@
   html[data-cr-mobile="editor"] .lab-expanded .lab-telemetry { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 html.cr-mobile-device[data-cr-mobile="mission"] #stage {
-  box-sizing:border-box; min-height:100vh; min-height:100dvh; overflow-wrap:anywhere;
+  box-sizing:border-box; width:var(--cr-viewport-width,100vw); max-width:none; margin:0; min-height:100vh; min-height:100dvh; overflow-wrap:anywhere;
   padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
 }
 html.cr-mobile-device[data-cr-mobile="mission"] #stage:has(>iframe:only-child) { gap:0; }
@@ -101,7 +101,7 @@ html.cr-mobile-device:is([data-cr-mobile="mission"],[data-cr-mobile="garage"],[d
   --cr-fit-height:calc(var(--cr-viewport-height,100vh) - env(safe-area-inset-top,0px));
 }
 html.cr-mobile-device[data-cr-mobile="mission"] #stage:has(>iframe:only-child) {
-  position:fixed;inset:0;box-sizing:border-box;min-height:0;
+  position:fixed;inset:0;box-sizing:border-box;min-height:0;max-width:none;margin:0;
   width:var(--cr-viewport-width,100vw);height:var(--cr-viewport-height,100vh);
   padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
   gap:0;overflow:hidden;
@@ -110,7 +110,7 @@ html.cr-mobile-device[data-cr-mobile="mission"] #stage:has(>iframe:only-child)>i
   flex:1 1 0;width:100%;height:100%;min-height:0;max-height:none;min-width:0;
 }
 html.cr-mobile-device:is([data-cr-mobile="drive"],[data-cr-mobile="garage"]) main {
-  box-sizing:border-box;position:fixed;inset:0;
+  box-sizing:border-box;position:fixed;inset:0;max-width:none;margin:0;padding:0;
   width:var(--cr-viewport-width,100vw);height:var(--cr-viewport-height,100vh);
   overflow:hidden;
 }
@@ -151,7 +151,7 @@ html.cr-mobile-device[data-cr-mobile="mission"] #stage>canvas.cr-departure-scene
   aspect-ratio:16/9!important;object-fit:cover!important;object-position:center bottom!important;
 }
 html.cr-mobile-device[data-cr-mobile="mission"] #stage:has(>canvas.cr-departure-scene) {
-  position:fixed;inset:0;min-height:0;
+  position:fixed;inset:0;min-height:0;max-width:none;margin:0;padding:0;
   width:var(--cr-viewport-width,100vw);height:var(--cr-viewport-height,100vh);overflow:hidden;
 }
 html.cr-mobile-device:is([data-cr-mobile="drive"],[data-cr-mobile="garage"]) #failrunLoading {
