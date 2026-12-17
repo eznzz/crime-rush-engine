@@ -1099,3 +1099,12 @@ html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-
 html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-dialogue-actions>button{
  margin:0!important;height:auto!important;min-height:44px!important;min-width:44px!important;
 }
+
+/* Desktop response controls also remain on a single scrollable row. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-actions,
+#phoneOverlay .cr-phone-panel .cr-dialogue-actions{
+ display:flex!important;flex-flow:row nowrap!important;gap:5.45px!important;
+ max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-actions>button,
+#phoneOverlay .cr-phone-panel .cr-dialogue-actions>button{flex:0 0 auto!important;white-space:nowrap}
