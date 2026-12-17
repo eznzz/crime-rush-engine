@@ -47,14 +47,14 @@ async function testDriveShell(page){
 async function speechFont(target,selector){
  const v=await target.evaluate(selector=>{
   const root=document.querySelector(selector),speed=parseFloat(getComputedStyle(document.getElementById('hudSpeed')).fontSize);
-  const items=[...root.querySelectorAll('.cr-dialogue-words,.cr-dialogue-actions button')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>({font:parseFloat(getComputedStyle(e).fontSize),button:e.tagName==='BUTTON',w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,overflow:e.scrollWidth-e.clientWidth}));
+  const items=[...root.querySelectorAll('.cr-dialogue-words,.cr-dialogue-actions button,.cr-dialogue-history-nav button')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>({font:parseFloat(getComputedStyle(e).fontSize),button:e.tagName==='BUTTON',w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,overflow:e.scrollWidth-e.clientWidth}));
   const groups=[...root.querySelectorAll('.cr-dialogue-actions')].filter(g=>g.getClientRects().length).map(g=>{const buttons=[...g.querySelectorAll('button')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'),rects=buttons.map(b=>b.getBoundingClientRect());const words=g.closest('.cr-dialogue-panel')?.querySelector('.cr-dialogue-words'),wr=words?.getBoundingClientRect(),actionStyle=getComputedStyle(g),actionStart=g.getBoundingClientRect().left+parseFloat(actionStyle.paddingLeft||0),textStart=wr?wr.left+parseFloat(getComputedStyle(words).paddingLeft||0):NaN;return {rows:new Set(rects.map(r=>Math.round(r.top))).size,gaps:rects.slice(1).map((r,i)=>r.left-rects[i].right),alignment:Number.isFinite(textStart)?Math.abs(actionStart-textStart):null};});
-  const panels=selector==='#roadsideDialog'?[...root.querySelectorAll('.cr-dialogue-panel')].filter(p=>p.getClientRects().length).map(p=>p.getBoundingClientRect().height):[];
-  return {speed,items,groups,panels};
+  const visiblePanels=[...root.querySelectorAll('.cr-dialogue-panel')].filter(p=>p.getClientRects().length),panels=selector==='#roadsideDialog'?visiblePanels.map(p=>p.getBoundingClientRect().height):[],r=root.getBoundingClientRect(),centerError=Math.abs((r.top+r.bottom)/2-innerHeight/2);
+  return {speed,items,groups,panels,panelCount:visiblePanels.length,centerError};
  },selector);
- assert.ok(v.items.length&&v.items.every(e=>Math.abs(e.font-(e.button?7.8:8.4))<.1&&(!e.button||(e.w>=43&&(selector==='#phoneOverlay'?(e.h>=43&&e.h<=45):(e.h>=30&&e.h<=32))))&&e.overflow<=2),JSON.stringify(v));
- assert.ok(v.groups.every(g=>g.rows<=1&&g.gaps.every(gap=>gap>=8.7)&&(!Number.isFinite(g.alignment)||g.alignment<=1)),JSON.stringify(v.groups));
- if(selector==='#roadsideDialog')assert.ok(v.panels.every(h=>Math.abs(h-120)<=1),JSON.stringify(v.panels));
+ assert.ok(v.items.length&&v.items.every(e=>Math.abs(e.font-13)<.1&&(!e.button||e.h>=43)&&e.overflow<=2),JSON.stringify(v));
+ assert.ok(v.groups.every(g=>g.rows<=1&&g.gaps.every(gap=>gap>=5.3)&&(!Number.isFinite(g.alignment)||g.alignment<=1)),JSON.stringify(v.groups));
+ assert.ok(v.panelCount===1&&v.centerError<=1,JSON.stringify(v));
 }
 async function mobileDialogue(page){
  await page.emulateMedia({reducedMotion:'reduce'});
@@ -67,10 +67,18 @@ async function mobileDialogue(page){
  await page.setViewportSize(sizes[2]);
  for(const mode of ['standard','overflow','stress']){
   assert.equal(await page.evaluate(mode=>CrimeRushRoadsideLive.openLabFixture({npc:'fuelman',player:'muscle-bob',scenario:'welcome',mode,count:4}),mode),true);
-  await page.locator('#roadsideDialog .cr-dialogue-response button').first().waitFor();
+  await page.locator('#roadsideDialog .cr-dialogue-actions button').first().waitFor();
   await speechFont(page,'#roadsideDialog');
-  const bob=await page.locator('#roadsideDialog .cr-dialogue-panel.player').evaluate(p=>{const crop=p.querySelector('.cr-portrait-crop'),style=getComputedStyle(p),width=p.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);const b=crop.getBoundingClientRect();p.dataset.speaker='no-face';const a=crop.getBoundingClientRect();p.dataset.speaker='muscle-bob';return {dx:b.left-a.left,expected:width*.07,dy:b.top-a.top,dw:b.width-a.width,dh:b.height-a.height};});
-  assert.ok(Math.abs(bob.dx-bob.expected)<=1&&Math.abs(bob.dy)+Math.abs(bob.dw)+Math.abs(bob.dh)<=1,JSON.stringify(bob));
+  const first=await page.locator('#roadsideDialog .cr-dialogue-panel').count();assert.equal(first,1,'Mobile dialogue displays one panel at a time');
+  await page.locator('#roadsideDialog .cr-dialogue-actions button').first().click();
+  const back=page.locator('#roadsideDialog .cr-dialogue-history-nav button').first();await back.waitFor();
+  await page.waitForFunction(()=>document.querySelector('#roadsideActions')?.dataset.dialogueLayout==='single');
+  await back.click();await page.waitForFunction(()=>document.querySelector('#roadsideActions')?.dataset.dialogueLayout==='history');
+  assert.equal(await page.locator('#roadsideDialog .cr-dialogue-panel').count(),1,'History view also displays one panel');
+  assert.ok((await page.locator('#roadsideDialog .cr-dialogue-words').textContent()).length>0,'Previous message is readable');
+  await page.locator('#roadsideDialog .cr-dialogue-history-nav button').last().click();
+  await page.waitForFunction(()=>document.querySelector('#roadsideActions')?.dataset.dialogueLayout==='single');
+  assert.equal(await page.locator('#roadsideDialog .cr-dialogue-panel').count(),1,'Return to current message keeps a single panel');
   await page.setViewportSize(sizes[3]);await fieldFit(page,true);await speechFont(page,'#roadsideDialog');
   await page.evaluate(()=>CrimeRushRoadsideLive.closeLabFixture());await page.setViewportSize(sizes[2]);
  }
