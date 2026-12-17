@@ -71,7 +71,12 @@ html.cr-mobile-device:is([data-cr-mobile="drive"],[data-cr-mobile="garage"]) #se
 }
 html.cr-mobile-device:is([data-cr-mobile="drive"],[data-cr-mobile="garage"]) #settingsDialog label.range input { width:100%; min-width:0; }
 html.cr-mobile-device[data-cr-mobile="drive"] .drive-hud.reference-hud { box-sizing:border-box; padding-left:max(5px,env(safe-area-inset-left,0px)); padding-right:max(5px,env(safe-area-inset-right,0px)); }
-html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive button { min-width:44px; min-height:44px; }
+/* Wider driving hit targets; reserve space for both groups and safe areas. */
+html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive {
+  --cr-drive-button-width:min(clamp(64px,12vw,96px),calc((100vw - max(14px,env(safe-area-inset-left,0px)) - max(14px,env(safe-area-inset-right,0px)) - 44px)/4));
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive button { min-width:44px; min-height:44px; width:var(--cr-drive-button-width); }
+html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive .gas-pedal { width:var(--cr-drive-button-width); }
 @media (max-height:480px) and (orientation:landscape) {
   html.cr-mobile-device[data-cr-mobile="garage"] #stanceRushNav.mission-pair {
     top:max(6px,env(safe-area-inset-top,0px)); width:min(560px,calc(100% - 2 * max(62px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))));
@@ -88,8 +93,8 @@ html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive button { min-width:44
     box-sizing:border-box; min-height:44px; height:44px; width:100%; min-width:44px;
   }
   html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive .drive-steer,html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive .drive-pedals { gap:6px; }
-  html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive button { width:clamp(44px,12vh,60px); height:clamp(44px,14vh,62px); }
-  html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive .gas-pedal { height:clamp(50px,19vh,74px); width:clamp(44px,12vh,56px); }
+  html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive button { width:var(--cr-drive-button-width); height:clamp(44px,14vh,62px); }
+  html.cr-mobile-device[data-cr-mobile="drive"] #mobileDrive .gas-pedal { height:clamp(50px,19vh,74px); width:var(--cr-drive-button-width); }
 }
 
 /* Runtime viewport contract. Artwork bleeds under the safe areas in CSS pixels.
