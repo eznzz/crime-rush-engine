@@ -993,3 +993,18 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-shop-window #ro
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel.player[data-speaker="muscle-bob"] .cr-portrait-crop{
  translate:7cqw 0!important;
 }
+
+
+/* Dialogue action rows: text-aligned mobile start, consistent one-line controls at every viewport. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-actions,
+#phoneOverlay .cr-dialogue-actions{
+ flex-flow:row nowrap;
+ gap:5.45px;
+ max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-actions>button,
+#phoneOverlay .cr-dialogue-actions>button{flex:0 0 auto}
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-actions,
+html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-dialogue-actions{
+ gap:0 8.72px!important;padding-inline:5%;box-sizing:border-box;
+}
