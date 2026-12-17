@@ -17,7 +17,7 @@ function mount(container,{onResult=()=>{},canShow=()=>true}={}){
   const speed=document.getElementById('hudSpeed'),font=speed?Math.max(13,parseFloat(getComputedStyle(speed).fontSize)):null;
   const bottom=parseFloat(container.style.getPropertyValue('--cr-scene-bottom')),height=parseFloat(container.style.getPropertyValue('--cr-scene-height'));
   const key=[root.innerWidth,root.innerHeight,bottom,height,font].join(':');if(key===fitKey)return;fitKey=key;
-  if(Number.isFinite(font)){const px=font+'px';container.style.setProperty('--cr-speech-font',px);container.style.setProperty('--cr-mobile-speed-font',px);}
+  if(Number.isFinite(font)){const px=font+'px';container.style.setProperty('--cr-speech-font',px);container.style.setProperty('--cr-mobile-speed-font',px);root.documentElement.style.setProperty('--cr-mobile-speed-font',px);}
   container.style.removeProperty('--cr-dialogue-lift');container.style.removeProperty('--cr-dialogue-fit-height');
   const crop=container.querySelector('.cr-portrait-crop'),boundary=Number.isFinite(bottom)&&Number.isFinite(height)?Math.max(0,root.innerHeight-bottom-height+12)+2:2;
   const top=()=>Math.min(container.getBoundingClientRect().top,crop.getBoundingClientRect().top);
