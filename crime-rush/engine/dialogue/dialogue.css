@@ -1090,3 +1090,12 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-history-nav>button{
  height:auto!important;min-height:44px!important;min-width:44px!important;white-space:nowrap;overflow-wrap:normal;
 }
+
+/* Phone inherits the same desktop text edge and button spacing on mobile. */
+html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-dialogue-words{padding:0!important}
+html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-dialogue-actions{
+ gap:5.45px!important;padding:0!important;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-dialogue-actions>button{
+ margin:0!important;height:auto!important;min-height:44px!important;min-width:44px!important;
+}
