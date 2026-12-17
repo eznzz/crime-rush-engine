@@ -2,17 +2,17 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const lib=path.resolve(__dirname,'../../crime-rush-library'),V=require(path.join(lib,'vehicles/catalog.js')),U=V.unified;
 const s=vm.createContext({});s.window=s;for(const f of ['assets/sprites/registry.js','assets/sprites/catalog.js','assets/sprites/extended-roster.js','presets/race-pairs.js','manifest.js'])vm.runInContext(fs.readFileSync(path.join(lib,f),'utf8'),s);
 const context={catalog:s.SPRITE_CATALOG,registry:s.CrimeRushSpriteRegistry,pairs:s.CrimeRushRacePairs},before=JSON.stringify(s.SPRITE_CATALOG),all=U.all(context);
-assert.equal(all.length,13);assert.equal(new Set(all.map(d=>d.id)).size,13);assert.equal(V.list().length,13);assert.equal(V.views.length,5);assert.equal(U.standards['T1-SG-1.8'].views.length,5);
+assert.equal(all.length,15);assert.equal(new Set(all.map(d=>d.id)).size,15);assert.equal(V.list().length,15);assert.equal(V.views.length,5);assert.equal(U.standards['T1-SG-1.8'].views.length,5);
 for(const p of s.CrimeRushRacePairs){assert.equal(U.resolve('legacy:'+p.car,context),null);assert.ok(s.SPRITE_CATALOG.characters[p.man]);}
 assert.equal(U.legacyModels,undefined);assert.equal(V.createRegistry,undefined);assert.equal(V.definitionFor,undefined);assert.equal(U.standards['T1-SG-1.6'],undefined);
-assert.deepEqual(U.nativeModels.map(d=>d.id),["classic","yaichnitsa","surfer","pobeditel","vasilisa","sputnik","kosmich","police1","niva","kremovaya","kosmich-u","zazik","solyanka"]);
+assert.deepEqual(U.nativeModels.map(d=>d.id),["classic","yaichnitsa","surfer","pobeditel","vasilisa","sputnik","kosmich","police1","niva","kremovaya","kosmich-u","zazik","solyanka","juls","x-car"]);
 for(const d of U.nativeModels){assert.ok(fs.existsSync(path.join(lib,d.passport)));for(const view of d.views){assert.ok(fs.existsSync(path.join(lib,d.bodyPaths[view])));assert.ok(s.CrimeRushResourceManifest.includes(d.bodyPaths[view]));}if(d.renderer==='t1-r13'){const model=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));assert.ok(model);assert.deepEqual(Object.keys(model.views),d.views);assert.equal(d.rearNose,model.rearNose);assert.equal(d.artwork,model.manifest);assert.ok(fs.existsSync(path.join(lib,d.artwork)));assert.equal(d.capabilities.production,false);assert.equal(d.capabilities.mission,!d.police);assert.equal(d.capabilities.sceneLab,true);}}
-assert.equal(U.listFor('physicsLab',context).length,12);assert.equal(U.listFor('drivingLab',context).length,12);assert.equal(U.listFor('production',context).length,0);assert.equal(U.listFor('vehicleLab',context).length,12);assert.equal(U.resolve('unknown',context),null);assert.equal(JSON.stringify(s.SPRITE_CATALOG),before);
-console.log('Vehicle Registry: thirteen personal/native models, four reference character pairs, revision-specific views, resource paths and capability gates OK');
+assert.equal(U.listFor('physicsLab',context).length,14);assert.equal(U.listFor('drivingLab',context).length,14);assert.equal(U.listFor('production',context).length,0);assert.equal(U.listFor('vehicleLab',context).length,14);assert.equal(U.resolve('unknown',context),null);assert.equal(JSON.stringify(s.SPRITE_CATALOG),before);
+console.log('Vehicle Registry: fifteen personal/native models, four reference character pairs, revision-specific views, resource paths and capability gates OK');
 
 const contract=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/standards/vehicle-standard.json'))),t1=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/standards/t1.json')));
 assert.equal(U.vehicleLabStandard.id,contract.id);assert.equal(U.vehicleLabStandard.version,contract.version);assert.equal(U.vehicleStandard.version,contract.version);assert.equal(U.vehicleStandard.referenceHeight,t1.referenceHeight);assert.deepEqual(U.vehicleStandard.rearYaw,t1.geometry.rearYaw);assert.deepEqual(U.vehicleStandard.views.map(v=>'body-'+v+'.webp'),t1.generationArchive.files);assert.deepEqual(Object.keys(U.typeProfiles).sort(),['traffic','vehicles']);
-assert.equal(U.listByFamily('legacy',context).length,0);assert.equal(U.listByFamily('vehicle-lab',context).length,13);for(const d of U.nativeModels){assert.equal(d.standard,contract.id);assert.equal(d.standardVersion,contract.version);assert.ok(['vehicles','traffic'].includes(d.type));assert.equal(d.typeVersion,undefined);}
+assert.equal(U.listByFamily('legacy',context).length,0);assert.equal(U.listByFamily('vehicle-lab',context).length,15);for(const d of U.nativeModels){assert.equal(d.standard,contract.id);assert.equal(d.standardVersion,contract.version);assert.ok(['vehicles','traffic'].includes(d.type));assert.equal(d.typeVersion,undefined);}
 const envelope={schemaVersion:1,standard:contract.id,standardVersion:1,type:'vehicles',id:'classic',sourceId:'classic'};assert.ok(U.acceptsPassportEnvelope(envelope));assert.ok(U.acceptsPassportEnvelope({schemaVersion:1,standard:'T1-SG-1.8'}));for(const invalid of [{type:'traffic'},{standardVersion:2},{standard:'unknown'},{schemaVersion:2}])assert.equal(U.acceptsPassportEnvelope({...envelope,...invalid}),false);console.log('Vehicle Lab Standard contract, legacy family and T1 compatibility OK');
 
 assert.equal(U.resolve('traffic-01',context),null,'traffic must not enter personal roster');assert.equal(U.resolveRenderable('traffic-01',context),null);assert.equal(U.resolveRenderable('classic',context).family,'vehicle-lab');assert.equal(U.resolveRenderable('missing',context),null);
@@ -49,7 +49,7 @@ assert.equal(readPassport('pobeditel').engineTone,'deep-bass');assert.equal(read
 // Owner-approved wheel-specific arch polygons for Surfer.
 
 // Personal candidates are test-enabled, never production; police may also serve as traffic.
-for(const id of ["police1","niva","kremovaya","kosmich-u","zazik","solyanka"]){const d=U.resolve(id,context);assert.ok(d,id);for(const capability of ['mission','garage','drivingLab','physicsLab','sceneLab','vehicleLab'])assert.equal(d.capabilities[capability],id!=='police1'||!['drivingLab','physicsLab','vehicleLab','garage','mission'].includes(capability),id+' '+capability);assert.equal(d.capabilities.production,false,id);assert.equal(d.capabilities.traffic,id==='police1',id);}
+for(const id of ["police1","niva","kremovaya","kosmich-u","zazik","solyanka","juls","x-car"]){const d=U.resolve(id,context);assert.ok(d,id);for(const capability of ['mission','garage','drivingLab','physicsLab','sceneLab','vehicleLab'])assert.equal(d.capabilities[capability],id!=='police1'||!['drivingLab','physicsLab','vehicleLab','garage','mission'].includes(capability),id+' '+capability);assert.equal(d.capabilities.production,false,id);assert.equal(d.capabilities.traffic,id==='police1',id);}
 assert.equal(U.resolve('bychok',context),null);assert.equal(U.resolveRenderable('bychok',context).capabilities.traffic,true);
 
 assert.ok(!s.SPRITE_CATALOG.characters['redjacket-01']);
@@ -66,15 +66,15 @@ for(const d of U.listFor('traffic',context)){assert.equal(d.capabilities.sceneLa
 
 {const policy=require('./vehicle-policy.cjs');for(const cap of ['vehicleLab','drivingLab','physicsLab','garage','mission','sceneLab','traffic']){const expected=cap==='sceneLab'?[...policy.personal,...policy.traffic]:cap==='traffic'?policy.traffic:policy.personal;assert.deepEqual(U.listFor(cap,context).filter(d=>d.family==='vehicle-lab').map(d=>d.id).sort(),[...expected].sort(),cap);}}
 
-{const ids=["niva","zazik","kosmich-u","solyanka","kremovaya","surfer","pobeditel","sputnik","vasilisa","kosmich","bychok"];for(const id of ids){const d=U.resolveCalibration(id),p=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));for(const v of d.views)assert.deepEqual(p.views[v].manualArchMask,[],id+' '+v);}}
+{const ids=["niva","zazik","kosmich-u","solyanka","kremovaya","surfer","pobeditel","sputnik","vasilisa","kosmich","bychok","juls","x-car"];for(const id of ids){const d=U.resolveCalibration(id),p=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));for(const v of d.views)assert.deepEqual(p.views[v].manualArchMask,[],id+' '+v);}}
 
 {const stage=JSON.parse(fs.readFileSync(path.join(vehicleRoot,'trfc/trfc-staging.json'),'utf8'));for(const m of stage.models){const d=U.resolveCalibration(m.id);assert.ok(d);for(const v of m.views){assert.ok(Object.values(d.bodyPaths).includes(v.path),v.path);const b=fs.readFileSync(path.join(lib,v.path));assert.equal(b.length,v.bytes);assert.equal(require('node:crypto').createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),v.gitBlobSHA1);}}}
 
 // Unified projection contract and canonical identity.
 for(const key of ['wheelProjection','suspensionProjection','contactProjection','lighting'])assert.deepEqual(U.vehicleStandard[key],contract[key],key);
 const models=[...U.nativeModels,...U.calibrationModels];
-assert.equal(models.length,21);
-assert.equal(models.filter(d=>d.type==='vehicles').length,12);
+assert.equal(models.length,23);
+assert.equal(models.filter(d=>d.type==='vehicles').length,14);
 assert.equal(models.filter(d=>d.type==='traffic').length,9);
 for(const d of models){assert.equal(d.storageDirectory,'vehicles/models/'+d.id);assert.equal(d.physicsProfile,d.id);assert.deepEqual(d.views,U.vehicleStandard.views);assert.equal(d.standard,contract.id);}
 for(const [alias,id] of Object.entries(U.compatibilityAliases)){assert.equal(U.canonicalId(alias),id);assert.equal(U.resolveCalibration(alias),U.resolveCalibration(id));}
@@ -95,11 +95,16 @@ for(const id of ['pobeditel','yaichnitsa','sputnik']){assert.equal(U.resolve(id,
 console.log('Complete TRFC roster and T6 calibration/production metadata verified');
 
 // Owner-approved native identity mapping; ownership does not narrow mission combinations.
-const expectedNativeOwners={"classic":["juls"],"yaichnitsa":["schoolboy"],"surfer":["volodya"],"pobeditel":["governor"],"vasilisa":["alex"],"sputnik":["tosha"],"kosmich":["danzel"],"niva":["oldie"],"kremovaya":["alex-vo"],"kosmich-u":["gorry"],"zazik":["jaffrey"],"solyanka":["muscle-bob"],"police1":["traffic-police","traffic-police-2"]};
-for(const [id,owners] of Object.entries(expectedNativeOwners)){const d=U.resolveCalibration(id);assert.deepEqual(d.ownerIds,owners,id);assert.equal(d.owner,owners[0]);for(const owner of owners){assert.ok(s.SPRITE_CATALOG.characters[owner],owner);assert.ok(U.vehiclesForOwner(owner).some(v=>v.id===id));}}
-assert.deepEqual(U.vehiclesForOwner('oldie-2').map(d=>d.id),['classic']);
+const expectedNativeOwners={"classic":[],"yaichnitsa":["schoolboy"],"surfer":["volodya"],"pobeditel":["governor"],"vasilisa":["alex"],"sputnik":["tosha"],"kosmich":["danzel"],"niva":["oldie"],"kremovaya":["alex-vo"],"kosmich-u":["gorry"],"zazik":["jaffrey"],"solyanka":["muscle-bob"],"police1":["traffic-police","traffic-police-2"],"juls":["juls"],"x-car":["no-face"]};
+for(const [id,owners] of Object.entries(expectedNativeOwners)){const d=U.resolveCalibration(id);assert.deepEqual(d.ownerIds,owners,id);assert.equal(d.owner,owners[0]??null);for(const owner of owners){assert.ok(s.SPRITE_CATALOG.characters[owner],owner);assert.ok(U.vehiclesForOwner(owner).some(v=>v.id===id));}}
+assert.deepEqual(U.vehiclesForOwner('oldie-2').map(d=>d.id),['juls']);
+assert.deepEqual(U.vehiclesForOwner('juls').map(d=>d.id),['juls']);
+assert.deepEqual(U.vehiclesForOwner('no-face').map(d=>d.id),['x-car']);
 assert.equal(U.resolveCalibration('police1').capabilities.mission,false);
 for(const [alias,id] of Object.entries({"t1-classic":"classic","t3-vasilisa":"vasilisa","t3-kremovaya":"kremovaya","kosmich-u":"kosmich-u"})){assert.equal(U.canonicalId(alias),id);assert.equal(U.resolveCalibration(alias),U.resolveCalibration(id));}
 
 // L.4: no legacy or arbitrary sprite catalog can enter runtime discovery.
-{const fleet=U.listFor('sceneLab',context);assert.equal(fleet.length,21);assert.equal(new Set(fleet.map(d=>d.id)).size,21);assert.equal(fleet.reduce((n,d)=>n+d.views.length,0),105);for(const d of fleet){assert.equal(d.family,'vehicle-lab');assert.equal(U.resolveRenderable(d.id),d);}for(const id of ['legacy:pobeditel','legacy:yaichnitsa','m412-01','traffic-01','traffic-02'])assert.equal(U.resolveRenderable(id,context),null,id);}
+{const fleet=U.listFor('sceneLab',context);assert.equal(fleet.length,23);assert.equal(new Set(fleet.map(d=>d.id)).size,23);assert.equal(fleet.reduce((n,d)=>n+d.views.length,0),115);for(const d of fleet){assert.equal(d.family,'vehicle-lab');assert.equal(U.resolveRenderable(d.id),d);}for(const id of ['legacy:pobeditel','legacy:yaichnitsa','m412-01','traffic-01','traffic-02'])assert.equal(U.resolveRenderable(id,context),null,id);}
+
+// Independent complete donor snapshots, not aliases or shared asset paths.
+{const normalize=({id,title,manifest,directory,...config})=>config,donor=readPassport('vasilisa');for(const id of ['juls','x-car']){const d=U.resolve(id),p=readPassport(id);assert.deepEqual(normalize(p),normalize(donor),id);assert.equal(d.physicsDonor,id);assert.notEqual(p.manifest,donor.manifest);assert.notEqual(p.directory,donor.directory);}}
