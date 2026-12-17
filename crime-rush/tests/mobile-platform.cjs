@@ -86,7 +86,7 @@ async function mobileDialogue(page){
   assert.equal(await page.evaluate(scenario=>CrimeRushRoadsideLive.openLabFixture({npc:'fuelman',player:'muscle-bob',scenario,mode:'overflow',count:4}),scenario),true);
   await page.locator('#phoneOverlay').waitFor();await speechFont(page,'#phoneOverlay');
   if(scenario==='call'){await page.locator('#phoneOverlay').getByRole('button',{name:'Принять'}).click();await speechFont(page,'#phoneOverlay');}
-  await page.waitForFunction(()=>{const words=document.querySelector('#phoneOverlay .cr-dialogue-words');return words&&words.scrollHeight>words.clientHeight&&words.scrollTop>0;},{},{timeout:15000});
+  await page.waitForFunction(()=>{const body=document.querySelector('#phoneOverlay .cr-dialogue-content');return body&&body.scrollHeight>body.clientHeight&&body.scrollTop>0;},{},{timeout:15000});
   await page.setViewportSize(sizes[3]);await speechFont(page,'#phoneOverlay');await page.evaluate(()=>CrimeRushRoadsideLive.closeLabFixture());await page.setViewportSize(sizes[2]);
  }
 }
