@@ -15,13 +15,18 @@
  document.addEventListener('visibilitychange',()=>{audio.setMusicAllowed(!document.hidden);if(document.hidden)audio.stop();else unlock();});
  window.addEventListener('pagehide',()=>{audio.setMusicAllowed(false);audio.stop();});
  window.addEventListener('pageshow',()=>{audio.setMusicAllowed(!document.hidden);unlock();});
- function active(){return Boolean(document.fullscreenElement||document.webkitFullscreenElement);}
+ // Mission host survives garage, departure and drive frame replacement.
+ let screenDocument=document;try{if(window.parent!==window&&params.has('mission')&&window.parent.document.documentElement.dataset.crMobile==='mission')screenDocument=window.parent.document;}catch(e){}
+ function active(){return Boolean(screenDocument.fullscreenElement||screenDocument.webkitFullscreenElement);}
  function syncFull(){const on=active();full.setAttribute('aria-pressed',String(on));full.setAttribute('aria-label',on?'Выйти из полноэкранного режима':'Полноэкранный режим');full.title=full.getAttribute('aria-label');}
  function clear(){window.dispatchEvent(new Event('previewfullscreenchange'));}
  full.addEventListener('click',async()=>{audio.play('menu');clear();try{
-  if(active()){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document);}
-  else{const root=document.documentElement,request=root.requestFullscreen||root.webkitRequestFullscreen;if(!request)throw Error('fullscreen unavailable');await request.call(root);}
+  if(active()){const exit=screenDocument.exitFullscreen||screenDocument.webkitExitFullscreen;if(exit)await exit.call(screenDocument);}
+  else{const root=screenDocument.documentElement,request=root.requestFullscreen||root.webkitRequestFullscreen;if(!request)throw Error('fullscreen unavailable');await request.call(root);}
  }catch(e){notice('Полноэкранный режим недоступен. На iPhone: Поделиться → На экран Домой.');}finally{full.blur();syncFull();}});
- for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{clear();syncFull();});
+ for(const event of ['fullscreenchange','webkitfullscreenchange'])screenDocument.addEventListener(event,onFullscreenChange);
+ function onFullscreenChange(){clear();syncFull();}
+ window.addEventListener('pagehide',()=>{for(const event of ['fullscreenchange','webkitfullscreenchange'])screenDocument.removeEventListener(event,onFullscreenChange);});
+ window.addEventListener('pageshow',()=>{for(const event of ['fullscreenchange','webkitfullscreenchange'])screenDocument.addEventListener(event,onFullscreenChange);syncFull();});
  syncSound();syncFull();audio.setMusicAllowed(!document.hidden);
 })();
