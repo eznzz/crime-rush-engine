@@ -790,6 +790,6 @@ ENGINE: crime-rush/; LIBRARY: crime-rush-library/. Canvas 2D, единый T1-R1
 Точки входа: [Sandbox](https://eznzz.github.io/crime-rush-engine/crime-rush/sandbox/), [Mission Lab](https://eznzz.github.io/crime-rush-engine/crime-rush/mission-lab/), [Vehicle Lab](https://eznzz.github.io/crime-rush-engine/crime-rush/vehicle-lab/), [Driving Lab](https://eznzz.github.io/crime-rush-engine/crime-rush/scene-lab/driving/), [Scene Lab](https://eznzz.github.io/crime-rush-engine/crime-rush/scene-lab/), [Roadmap](ROADMAP.md), [Final acceptance](crime-rush/docs/FINAL-ACCEPTANCE.md).
 
 
-## Latest dialogue interaction adjustment — 2026-12-17
+## Latest mobile dialogue revision — 2026-12-17
 
-Dialogue and phone interaction buttons now use a single horizontal row on mobile and desktop. Mobile button rows align with the beginning of the text after its 5% inset. The existing 8px mobile and 5px desktop gaps are increased by 9% (8.72px and 5.45px). Longer rows remain reachable through horizontal scrolling. Browser tests now assert mobile alignment and spacing and desktop single-row layout.
+Mobile roadside dialogue and phone windows now reuse desktop geometry, spacing, portrait size, borders, and HUD material, with dialogue text and controls set to 13px. Roadside messages appear one at a time in a centered window. The history control opens earlier messages for reading and returns to the active message without changing the dialogue state. Mobile browser tests cover centering, panel count, font size, navigation, and phone layout.
