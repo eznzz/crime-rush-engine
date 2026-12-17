@@ -27,3 +27,7 @@ Status of this change: implementation and new automated checks submitted; CI and
 The native mission browser regression also exercises the small-landscape garage button geometry, host-owned portrait orientation prompt, inherited child pause, departure animation freeze, mobile steering/pedal clearance above the HUD, drive pause/resume and result screen orientation. Manual Lab mode must not reserve space for its intentionally hidden HUD.
 
 The rotate-device dialog must use the original BeetlePixel font from the shared `crime-rush-library/support/preview-font.css`, including Vehicle Lab. The browser regression verifies the font face is loaded, not merely named in CSS; no system-font substitution is intended.
+
+
+### Утверждённый контракт диалогов — ПК / mobile (17.12.2026)
+Единый контентный компонент `.cr-dialogue-content`: текст реплики и действия в общей области, одинаковая типографика, отступы и оформление, действия выделены цветом. ПК: текущая и непосредственно предыдущая реплики (до двух, первая — одна). Mobile: тот же компонент, одна реплика по центру, 13px, навигация назад/вперёд по истории; возврат восстанавливает исходный DOM и таймер, не вызывает onNode и не повторяет транзакции. Действия появляются после текста; адаптивно 1–2 столбца. Калиброванный reference и товарные ячейки вне изменения. Утверждение дизайна владельцем не означает PASS CI; проверка runtime и физических устройств открыта.

@@ -48,12 +48,12 @@ async function speechFont(target,selector){
  const v=await target.evaluate(selector=>{
   const root=document.querySelector(selector),speed=parseFloat(getComputedStyle(document.getElementById('hudSpeed')).fontSize);
   const items=[...root.querySelectorAll('.cr-dialogue-words,.cr-dialogue-actions button,.cr-dialogue-history-nav button')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>({font:parseFloat(getComputedStyle(e).fontSize),button:e.tagName==='BUTTON',w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,overflow:e.scrollWidth-e.clientWidth}));
-  const groups=[...root.querySelectorAll('.cr-dialogue-actions')].filter(g=>g.getClientRects().length).map(g=>{const buttons=[...g.querySelectorAll('button')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'),rects=buttons.map(b=>b.getBoundingClientRect());const words=g.closest('.cr-dialogue-panel')?.querySelector('.cr-dialogue-words'),wr=words?.getBoundingClientRect(),actionStyle=getComputedStyle(g),actionStart=g.getBoundingClientRect().left+parseFloat(actionStyle.paddingLeft||0),textStart=wr?wr.left+parseFloat(getComputedStyle(words).paddingLeft||0):NaN;const rows=[...new Set(rects.map(r=>Math.round(r.top)))].map(y=>rects.filter(r=>Math.abs(r.top-y)<=1));const bounds=g.getBoundingClientRect();return {columns:Math.max(0,...rows.map(row=>row.length)),gaps:rows.flatMap(row=>row.slice(1).map((r,i)=>r.left-row[i].right)),inside:rects.every(r=>r.left>=bounds.left-1&&r.right<=bounds.right+1),alignment:Number.isFinite(textStart)?Math.abs(actionStart-textStart):null};});
+  const groups=[...root.querySelectorAll('.cr-dialogue-actions')].filter(g=>g.getClientRects().length).map(g=>{const buttons=[...g.querySelectorAll('button')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'),rects=buttons.map(b=>b.getBoundingClientRect());const words=g.closest('.cr-dialogue-panel')?.querySelector('.cr-dialogue-words'),wr=words?.getBoundingClientRect(),actionStyle=getComputedStyle(g),actionStart=g.getBoundingClientRect().left+parseFloat(actionStyle.paddingLeft||0),textStart=wr?wr.left+parseFloat(getComputedStyle(words).paddingLeft||0):NaN;const rows=[...new Set(rects.map(r=>Math.round(r.top)))].map(y=>rects.filter(r=>Math.abs(r.top-y)<=1));const bounds=g.getBoundingClientRect();return {columns:Math.max(0,...rows.map(row=>row.length)),gaps:rows.flatMap(row=>row.slice(1).map((r,i)=>r.left-row[i].right)),unified:!!words&&g.parentElement===words.parentElement&&g.parentElement.classList.contains('cr-dialogue-content'),inside:rects.every(r=>r.left>=bounds.left-1&&r.right<=bounds.right+1),alignment:Number.isFinite(textStart)?Math.abs(actionStart-textStart):null};});
   const visiblePanels=[...root.querySelectorAll('.cr-dialogue-panel')].filter(p=>p.getClientRects().length),panels=selector==='#roadsideDialog'?visiblePanels.map(p=>p.getBoundingClientRect().height):[],r=root.getBoundingClientRect(),centerError=Math.abs((r.top+r.bottom)/2-innerHeight/2);
   return {speed,items,groups,panels,panelCount:visiblePanels.length,centerError};
  },selector);
  assert.ok(v.items.length&&v.items.every(e=>Math.abs(e.font-13)<.1&&(!e.button||e.h>=43)&&e.overflow<=2),JSON.stringify(v));
- assert.ok(v.groups.every(g=>g.columns<=2&&g.inside&&g.gaps.every(gap=>gap>=5.3)&&(!Number.isFinite(g.alignment)||g.alignment<=1)),JSON.stringify(v.groups));
+ assert.ok(v.groups.every(g=>g.columns<=2&&g.unified&&g.inside&&g.gaps.every(gap=>gap>=5.3)&&(!Number.isFinite(g.alignment)||g.alignment<=1)),JSON.stringify(v.groups));
  assert.ok(v.panelCount===1&&v.centerError<=1,JSON.stringify(v));
 }
 async function mobileDialogue(page){
@@ -73,12 +73,12 @@ async function mobileDialogue(page){
   await page.locator('#roadsideDialog .cr-dialogue-actions button').first().click();
   const back=page.locator('#roadsideDialog .cr-dialogue-history-nav button').first();await back.waitFor();
   await page.waitForFunction(()=>document.querySelector('#roadsideActions')?.dataset.dialogueLayout==='single');
-  await back.click();await page.waitForFunction(()=>document.querySelector('#roadsideActions')?.dataset.dialogueLayout==='history');
+  await page.evaluate(()=>window.__activeDialoguePanel=document.querySelector('#roadsideActions .cr-dialogue-panel'));await back.click();await page.waitForFunction(()=>document.querySelector('#roadsideActions')?.dataset.dialogueLayout==='history');
   assert.equal(await page.locator('#roadsideDialog .cr-dialogue-panel').count(),1,'History view also displays one panel');
   assert.ok((await page.locator('#roadsideDialog .cr-dialogue-words').textContent()).length>0,'Previous message is readable');
   await page.locator('#roadsideDialog .cr-dialogue-history-nav button').last().click();
   await page.waitForFunction(()=>document.querySelector('#roadsideActions')?.dataset.dialogueLayout==='single');
-  assert.equal(await page.locator('#roadsideDialog .cr-dialogue-panel').count(),1,'Return to current message keeps a single panel');
+  assert.equal(await page.locator('#roadsideDialog .cr-dialogue-panel').count(),1,'Return to current message keeps a single panel');assert.ok(await page.evaluate(()=>window.__activeDialoguePanel===document.querySelector('#roadsideActions .cr-dialogue-panel')),'History restores the same live panel without rerendering');
   await page.setViewportSize(sizes[3]);await fieldFit(page,true);await speechFont(page,'#roadsideDialog');
   await page.evaluate(()=>CrimeRushRoadsideLive.closeLabFixture());await page.setViewportSize(sizes[2]);
  }
