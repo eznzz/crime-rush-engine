@@ -1,6 +1,13 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
-## Активная дорожная карта — Mobile scaling / Dialogue LAB (17.12.2026)
+## Активная дорожная карта — MOBILE-01: повторная приёмка (17.12.2026)
+
+**База:** MAIN `91d243146ff9c6529cacb0ff5cf5db04670d37d6`, [#392](https://github.com/eznzz/crime-rush-engine/pull/392) объединён, post-merge Unit, Catalog, Browser/Release PASS. Владелец подтвердил, что мобильное масштабирование ещё некорректно. См. [CURRENT](current.md) и [Mobile Platform Standard](crime-rush/docs/MOBILE-PLATFORM-STANDARD.md).
+
+- [ ] Принять единый пропорциональный масштаб по ширине в standalone garage, тестовой поездке со встроенными LAB, Test Mission: выбор, загрузка, выезд из гаража, поездка. На широких мобильных экранах обрезается только верх изображения; HUD, меню управления, инвентарь остаются на своих местах.
+- [ ] Проверить новый PR на точном HEAD (Unit / Catalog / Browser/Release), затем Pages и фактическую визуальную приёмку на iOS/Android с учётом safe area, поворота и полноэкранного режима.
+
+## Историческая дорожная карта — Mobile scaling / Dialogue LAB (17.12.2026)
 
 **Актуальная база:** MAIN `feaaf671509bc65641454f163cf7445f059d32e9`, после объединения [#386](https://github.com/eznzz/crime-rush-engine/pull/386) и [#385](https://github.com/eznzz/crime-rush-engine/pull/385). На pre-merge HEAD #385 `7965dcd` Unit, Catalog и Browser/Release прошли; post-merge Unit и Catalog прошли, Browser/Release выполняется. Ручная приёмка и Pages остаются отдельными проверками.
 
