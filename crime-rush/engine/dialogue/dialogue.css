@@ -921,3 +921,25 @@ html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-
  height:3lh;min-height:0;max-height:3lh;overflow-x:hidden;overflow-y:auto;
  overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;
 }
+
+
+/* Inventory categories use horizontal slot rows with a clear category gap. */
+#inventoryBody .cr-item-icon,#inventoryDialog .cr-item-icon,
+#roadsideDialog.cr-shop-window .cr-shop-inventory .cr-item-icon{
+ width:30px;height:30px;
+}
+#inventoryBody .cr-player-slots,#inventoryBody .cr-car-slots{
+ display:flex;flex-flow:row nowrap;align-items:flex-start;justify-content:flex-start;
+ gap:12px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;
+}
+#inventoryBody .cr-player-slots>li,#inventoryBody .cr-car-slots>li{
+ box-sizing:border-box;flex:0 0 70px;width:70px;height:70px;min-height:70px;
+ aspect-ratio:auto;display:grid;justify-items:center;align-content:center;gap:3px;
+ padding:5px 3px;overflow:hidden;
+}
+#inventoryBody .cr-player-slots .cr-item-icon,#inventoryBody .cr-car-slots .cr-item-icon{
+ display:block;width:30px;height:30px;margin:0 auto;flex:none;
+}
+#inventoryBody>h3{
+ margin:8px 0 0;padding-top:8px;border-top:1px solid #555348;
+}
