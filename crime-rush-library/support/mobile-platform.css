@@ -140,3 +140,24 @@
     object-fit:contain;
   }
 }
+
+/* Keep overlay coordinates in the visible viewport. Crop only the artwork. */
+@media (orientation:landscape) and (any-pointer:coarse),
+       (orientation:landscape) and (hover:none),
+       (orientation:landscape) and (max-width:820px) {
+  html[data-cr-mobile="drive"]:not(.road-lab-mode) main .drive-stage {
+    --cr-field-width:min(var(--cr-fit-width),calc((var(--cr-fit-height) - var(--cluster-height)) * 2.9));
+    height:min(var(--cr-fit-height),calc(var(--cr-field-width) / 2 + var(--cluster-height)))!important;
+  }
+  html[data-cr-mobile="drive"]:not(.road-lab-mode) main .drive-stage>.drive-viewport>#cv {
+    object-fit:cover!important;
+    object-position:center bottom!important;
+  }
+  html[data-cr-mobile="garage"] main[data-static-scene] #cv {
+    --available:calc(var(--cr-fit-height) - env(safe-area-inset-bottom,0px));
+    --cr-garage-width:min(var(--cr-fit-width),calc(var(--available) * 2.55));
+    height:min(var(--available),calc(var(--cr-garage-width) * 9 / 16));
+    object-fit:cover;
+    object-position:center bottom;
+  }
+}
