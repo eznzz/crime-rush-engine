@@ -867,3 +867,16 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions[data-dialogue-layout="pair"]{
  gap:4px!important;
 }
+
+
+/* Mobile dialogue geometry: the portrait wrapper ends on the recess inner
+   baseline; paired text uses one shared inset rule in both speech panels. */
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-portrait-crop{
+ bottom:0!important;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions[data-dialogue-layout="pair"]>.cr-dialogue-panel .cr-dialogue-body{
+ box-sizing:border-box;align-self:center;margin-inline:4px!important;padding-inline:4px!important;min-width:0;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) .cr-dialogue-actions button:not(.cr-shop-item){
+ box-sizing:border-box;height:31px;min-height:31px!important;
+}
