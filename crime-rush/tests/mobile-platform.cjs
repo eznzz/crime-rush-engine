@@ -48,12 +48,12 @@ async function speechFont(target,selector){
  const v=await target.evaluate(selector=>{
   const root=document.querySelector(selector),speed=parseFloat(getComputedStyle(document.getElementById('hudSpeed')).fontSize);
   const items=[...root.querySelectorAll('.cr-dialogue-words,.cr-dialogue-actions button')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>({font:parseFloat(getComputedStyle(e).fontSize),button:e.tagName==='BUTTON',w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,overflow:e.scrollWidth-e.clientWidth}));
-  const groups=[...root.querySelectorAll('.cr-dialogue-actions')].filter(g=>g.getClientRects().length).map(g=>{const buttons=[...g.querySelectorAll('button')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'),rects=buttons.map(b=>b.getBoundingClientRect());return {rows:new Set(rects.map(r=>Math.round(r.top))).size,gaps:rects.slice(1).map((r,i)=>r.left-rects[i].right)};});
+  const groups=[...root.querySelectorAll('.cr-dialogue-actions')].filter(g=>g.getClientRects().length).map(g=>{const buttons=[...g.querySelectorAll('button')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'),rects=buttons.map(b=>b.getBoundingClientRect());const words=g.closest('.cr-dialogue-panel')?.querySelector('.cr-dialogue-words'),wr=words?.getBoundingClientRect(),actionStyle=getComputedStyle(g),actionStart=g.getBoundingClientRect().left+parseFloat(actionStyle.paddingLeft||0),textStart=wr?wr.left+parseFloat(getComputedStyle(words).paddingLeft||0):NaN;return {rows:new Set(rects.map(r=>Math.round(r.top))).size,gaps:rects.slice(1).map((r,i)=>r.left-rects[i].right),alignment:Number.isFinite(textStart)?Math.abs(actionStart-textStart):null};});
   const panels=selector==='#roadsideDialog'?[...root.querySelectorAll('.cr-dialogue-panel')].filter(p=>p.getClientRects().length).map(p=>p.getBoundingClientRect().height):[];
   return {speed,items,groups,panels};
  },selector);
  assert.ok(v.items.length&&v.items.every(e=>Math.abs(e.font-(e.button?7.8:8.4))<.1&&(!e.button||(e.w>=43&&(selector==='#phoneOverlay'?(e.h>=43&&e.h<=45):(e.h>=30&&e.h<=32))))&&e.overflow<=2),JSON.stringify(v));
- assert.ok(v.groups.every(g=>g.rows<=1&&g.gaps.every(gap=>gap>=7.5)),JSON.stringify(v.groups));
+ assert.ok(v.groups.every(g=>g.rows<=1&&g.gaps.every(gap=>gap>=8.7)&&(!Number.isFinite(g.alignment)||g.alignment<=1)),JSON.stringify(v.groups));
  if(selector==='#roadsideDialog')assert.ok(v.panels.every(h=>Math.abs(h-120)<=1),JSON.stringify(v.panels));
 }
 async function mobileDialogue(page){
