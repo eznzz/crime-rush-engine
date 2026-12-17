@@ -128,15 +128,25 @@
       "from": "vehicles/t3/t3-solyanka",
       "to": "vehicles/models/solyanka",
       "status": "cleaned"
+    },
+    {
+      "id": "juls",
+      "from": "vehicles/models/juls",
+      "to": "vehicles/models/juls",
+      "status": "native-upload"
+    },
+    {
+      "id": "x-car",
+      "from": "vehicles/models/x-car",
+      "to": "vehicles/models/x-car",
+      "status": "native-upload"
     }
   ],
   "identityMigration": {
-    "status": "ci-verified",
+    "status": "pending-ci",
     "policy": "Canonical ID equals model folder and physics key. Preserve original WebP Git blobs; old IDs and standards are import compatibility only.",
     "owners": {
-      "classic": [
-        "juls"
-      ],
+      "classic": [],
       "yaichnitsa": [
         "schoolboy"
       ],
@@ -173,6 +183,12 @@
       "police1": [
         "traffic-police",
         "traffic-police-2"
+      ],
+      "juls": [
+        "juls"
+      ],
+      "x-car": [
+        "no-face"
       ]
     },
     "aliases": {
@@ -230,7 +246,7 @@
     "manualAcceptance": "pending"
   },
   "targetContract": {
-    "status": "ci-verified",
+    "status": "pending-ci",
     "types": [
       "vehicles",
       "traffic"
@@ -364,6 +380,18 @@
         "id": "solyanka",
         "type": "vehicles",
         "directory": "vehicles/models/solyanka"
+      },
+      {
+        "legacyId": null,
+        "id": "juls",
+        "type": "vehicles",
+        "directory": "vehicles/models/juls"
+      },
+      {
+        "legacyId": null,
+        "id": "x-car",
+        "type": "vehicles",
+        "directory": "vehicles/models/x-car"
       }
     ],
     "verifiedCommit": "3aea40f859b33e3b6b807cf84b3187b4c11e1fcb",

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "x-car",
+  "title": "X-Car",
+  "standard": "vehicle-standard",
+  "standardVersion": 1,
+  "type": "vehicles",
+  "status": "calibration-draft-owner-uploaded",
+  "canvas": {
+    "width": 600,
+    "height": 256,
+    "anchorX": 300,
+    "anchorY": 240,
+    "origin": "top-left",
+    "boundsConvention": "right/bottom exclusive",
+    "rgbaOrder": "row-major RGBA uint8",
+    "alphaOrder": "row-major uint8"
+  },
+  "geometry": {
+    "camera": "orthographic target",
+    "yawStatus": "target only; actual geometry not certified",
+    "widthComparison": "bounding rectangle of dimensional model, not silhouette acceptance",
+    "sideNose": "left",
+    "mirror": "whole assembly; x pixel index = 599-x; bbox x = 600-x-width",
+    "rearYaw": [
+      0,
+      3
+    ],
+    "frontYaw": [
+      0,
+      3
+    ],
+    "roadPositions": 3
+  },
+  "bodyDirectory": "sprites",
+  "generationArchive": {
+    "format": "zip",
+    "rootOnly": true,
+    "files": [
+      "body-side-90.webp",
+      "body-front-00.webp",
+      "body-front-turn-01.webp",
+      "body-rear-00.webp",
+      "body-rear-turn-01.webp"
+    ],
+    "count": 5
+  },
+  "artworkPolicy": {
+    "alpha": "Independent published source: exact Git blob integrity; no new derivative imports enabled.",
+    "master": "Exact owner-uploaded bytes are authoritative; preserve VP8X/VP8L/PSAI on all five current views. No re-encoding.",
+    "optics": "Initial calibration copied from Vasilisa; independent visual review of optics remains pending.",
+    "style": "Owner-uploaded independent artwork; visual review against Vehicle Generation Standard 1.1, including glazing, remains pending. No baked runtime effects.",
+    "runtime": "Independent per-model wheel and lighting calibration required; runtime effects remain separate from body artwork. Artwork acceptance does not certify physical yaw."
+  },
+  "views": [
+    {
+      "id": "side-90",
+      "file": "body-side-90.webp",
+      "targetYaw": 90,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 60408,
+      "gitBlobSHA1": "68188260c49920bd6b784d727f4973763da6e560"
+    },
+    {
+      "id": "front-00",
+      "file": "body-front-00.webp",
+      "targetYaw": 0,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 51134,
+      "gitBlobSHA1": "17bd83ed993ca2e39afdb0fcd0d77b9c49da7d4e"
+    },
+    {
+      "id": "front-turn-01",
+      "file": "body-front-turn-01.webp",
+      "targetYaw": 3,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 40672,
+      "gitBlobSHA1": "0dc275573654e4d7be89151e0de74e434d02b176"
+    },
+    {
+      "id": "rear-00",
+      "file": "body-rear-00.webp",
+      "targetYaw": 0,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 42436,
+      "gitBlobSHA1": "6411a0b62b99dc86af9c5c869ee8fd5504881631"
+    },
+    {
+      "id": "rear-turn-01",
+      "file": "body-rear-turn-01.webp",
+      "targetYaw": 3,
+      "format": "WebP Lossless",
+      "width": 600,
+      "height": 256,
+      "bytes": 50604,
+      "gitBlobSHA1": "0c77f309083b54cdd530f799ddc944b0a1a5b1f2"
+    }
+  ],
+  "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
+  "sourceCommit": "5c71ac74e7d35a475d88fff5d4b970fe3cbae13d"
+}
