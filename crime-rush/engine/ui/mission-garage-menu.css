@@ -310,3 +310,7 @@
 /* Keep the single-row layout inside narrow mobile viewports. */
 @media(max-width:560px){#stanceRushNav .stance-rush-menu-items{gap:3px}#stanceRushNav .character-row{flex:1 1 0;min-width:0;grid-template-columns:34px minmax(0,1fr) 34px;gap:3px}#stanceRushNav #racePair .character-row button{width:34px;height:34px;min-height:34px;font-size:23px}#stanceRushNav .mission-car-row{flex:1 1 0;min-width:0;grid-template-columns:34px minmax(0,1fr) 34px;gap:3px;padding-right:3px}#stanceRushNav .mission-car-title{min-width:0;overflow:hidden;text-overflow:ellipsis}#stanceRushNav #racePair .mission-car-arrow{width:34px;height:34px;min-height:34px;font-size:22px}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{flex:0 0 145px;width:145px;min-width:145px;padding-inline:4px;font-size:14px}}
 @media(min-width:561px) and (max-width:760px){#stanceRushNav .character-row,#stanceRushNav .mission-car-row{min-width:0;flex:1 1 0}#stanceRushNav .mission-car-title{min-width:0;overflow:hidden;text-overflow:ellipsis}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{flex:0 0 190px;width:190px;min-width:190px}}
+
+
+/* The mission browser uses a 568px landscape viewport; keep the action inside it. */
+@media(max-width:600px){#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{flex:0 0 145px;width:145px;min-width:145px;padding-inline:4px;font-size:14px}}
