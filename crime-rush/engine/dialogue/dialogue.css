@@ -1244,3 +1244,14 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:no
 }
 
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body.cr-dialogue-content{max-height:calc(var(--cr-speech-panel-cap) - 2 * (var(--cr-speech-frame) + var(--cr-speech-recess-border)) - var(--cr-speech-top-inset) - var(--cr-speech-bottom-inset))!important}
+
+/* Runtime character portraits: the slot reserves the text-free width.
+   Extend only toward the inner side sill, never toward the speech body.
+   Keep the approved vertical crop and allow the head above the frame. */
+:is(html.cr-mobile-device[data-cr-mobile="drive"],html) #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions>.cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-crop{
+ inset:auto -5px 0 auto!important;width:calc(100% + 5px)!important;
+ transform:none!important;translate:none!important;overflow:hidden!important;
+}
+:is(html.cr-mobile-device[data-cr-mobile="drive"],html) #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions>.cr-dialogue-panel.player .cr-dialogue-portrait .cr-portrait-crop{
+ inset:auto auto 0 -5px!important;
+}
