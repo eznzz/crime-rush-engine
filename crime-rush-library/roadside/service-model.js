@@ -104,7 +104,7 @@ function layout(site,overrides=null,release=false){
  const configuration=configurations[site.complexType??(site.asset==='motorway-fuel-station'?'fuel-service-big':'service-only')];if(!configuration||configuration.hasFuel!==(site.asset==='motorway-fuel-station'))throw Error('Invalid complex configuration');
  const calibration=overrides===null?null:validateCalibration(overrides,configuration.shopType),fuel=configuration.hasFuel,station=fuelGeometry(configuration,site.world,calibration,release),buildings=buildingGeometry(configuration,site.world,station,calibration,release),p=A.serviceSiteProfile(site),start=site.world-p.before,end=site.world+p.after;
  const main=release?nativeThroughOffset:serviceZone.throughOffset,target=release?nativeServiceOffset:serviceZone.serviceOffset,split=start+p.taper,join=end-p.taper;
- const maneuverWidth=release?1.12:serviceZone.maneuverWidth; // Two .50 road lanes, measured from the road edge.
+ const maneuverWidth=release?1.12*.96:serviceZone.maneuverWidth; // The release trajectory is 4% narrower on its roadside edge.
  const area={...site,start,end};
  const baseWidth=configuration.shopType==='big'?4.60:!fuel?3.60:p.width;
  const buildingEdge=Math.max(...[buildings.shop,buildings.garage].filter(Boolean).map(b=>b.offset+b.width/2));
