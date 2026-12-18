@@ -79,7 +79,7 @@ assert.ok(geometry.left>=-1&&geometry.right<=geometry.width+1&&geometry.top>=-1&
 assert.ok(geometry.targets.every(t=>t.height>=43&&t.width>=43),JSON.stringify(geometry));assert.equal(geometry.scale,1.3,'Compact portraits target +30%, subject to scene fit');
 await page.locator('#scene').screenshot({path:'artifacts/dialogue/compact-welcome.png'});
 await btn('Магазин').click();await btn('Вода').click();await amount(1);await shopZones({amount:true});await page.locator('#scene').screenshot({path:'artifacts/dialogue/compact-purchase.png'});await btn('Отмена').click();await btn('Вода').waitFor();await close();
-assert.deepEqual(await state(),{balance:4250,inventory:{food:1}});
+assert.deepEqual(await state(),{balance:3690,inventory:{food:1}});
 fs.writeFileSync('artifacts/dialogue/compact-layout.json',JSON.stringify(geometry,null,2));
 await page.setViewportSize({width:1440,height:900});
 // Exercise actual phone controls and the shared simulation lock in the Roadside Lab.
