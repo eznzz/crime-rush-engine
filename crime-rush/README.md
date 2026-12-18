@@ -6,7 +6,7 @@ Automated checkpoint `3aea40f859b33e3b6b807cf84b3187b4c11e1fcb`: [Unit PASS](htt
 
 All 21 native models (12 personal, 9 traffic) resolve through `crime-rush-library/vehicles/models/<stable-name>/`; 32 active Roadside WebP textures resolve through `crime-rush-library/roadside/assets/`. Migration map is applied; 179 transition files removed (8,258,084 bytes). Historical IDs remain compatible; old raw asset URLs are not guaranteed. Original visual bytes passed baseline verification. Both retired game trees are absent. Legacy modules, HD v1/v2, source archives, and pickup art remain until their consumers are proven replaceable.
 
-Use [Sandbox](sandbox/), [Vehicle Lab](vehicle-lab/), [Scene Lab](scene-lab/) and [Roadside Experience](scene-lab/roadside/). Serve the sibling ENGINE/LIBRARY tree over HTTP; no game folder required.
+Use [Sandbox](sandbox/), [Vehicle Lab](vehicle-lab/), [Scene Lab](scene-lab/) and [Roadside Experience](scene-lab/roadside/). Serve the sibling ENGINE/LIBRARY tree over HTTP; no game folder required. Follow the repository-wide [Project Test Standard](docs/TESTING-STANDARD.md) when adding or updating tests.
 
 ---
 

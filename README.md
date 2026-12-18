@@ -12,7 +12,7 @@ Automated checkpoint `3aea40f859b33e3b6b807cf84b3187b4c11e1fcb`: [Unit PASS](htt
 
 All 21 native models (12 personal, 9 traffic) resolve through `crime-rush-library/vehicles/models/<stable-name>/`; 32 active Roadside WebP textures resolve through `crime-rush-library/roadside/assets/`. Migration map is applied; 179 transition files removed (8,258,084 bytes). Historical IDs remain compatible; old raw asset URLs are not guaranteed. Original visual bytes passed baseline verification. Fourteen disconnected program files have been retired. Canonical Renderer, Runtime, Vehicle Workspace and VehicleZip own active transport integration; public compatibility aliases remain. HD v1/v2, source archives and remaining pickup art are protected pending separate consumer review.
 
-See [CURRENT](current.md) for facts, [ROADMAP](ROADMAP.md) for remaining gates, and [Release Architecture](crime-rush/docs/RELEASE-ARCHITECTURE.md). Serve the root over HTTP; ENGINE and LIBRARY remain siblings.
+See [CURRENT](current.md) for facts, [ROADMAP](ROADMAP.md) for remaining gates, and [Release Architecture](crime-rush/docs/RELEASE-ARCHITECTURE.md). Serve the root over HTTP; ENGINE and LIBRARY remain siblings. Test expectations and verification rules are in the [Project Test Standard](crime-rush/docs/TESTING-STANDARD.md).
 
 ---
 

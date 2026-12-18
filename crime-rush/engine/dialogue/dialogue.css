@@ -150,7 +150,7 @@
 #roadsideDialog.cr-shop-window #roadsideClose{display:block}
 #roadsideDialog.cr-shop-window #roadsideActions{gap:6px}
 .cr-shop-surface h3,#inventoryBody h3{font:inherit;margin:4px 0;color:#c6bba1}
-#roadsideDialog.cr-shop-window .cr-shop-catalog{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:6px 0}
+#roadsideDialog.cr-shop-window .cr-shop-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,64px));gap:4px;margin:6px 0}
 #roadsideDialog.cr-shop-window .cr-shop-item,.cr-shop-empty,#inventoryBody li{box-sizing:border-box;min-height:44px;border:1px solid #67635a;background:#24231f;box-shadow:inset 0 1px #89847a;padding:3px;min-width:0}
 #roadsideDialog.cr-shop-window .cr-shop-item{font-size:11px;gap:1px}
 .cr-item-icon{width:24px;height:24px;margin:1px auto;scale:1}
@@ -185,7 +185,7 @@
 
 /* V2 shared dialogue width and persistent compact shop grids. */
 #roadsideDialog.cr-dialogue.cr-shop-window{width:min(64vw,820px);box-sizing:border-box;max-height:90dvh}
-#roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(8,minmax(0,44px));justify-content:center}
+#roadsideDialog.cr-shop-window .cr-shop-catalog{grid-template-columns:repeat(3,64px);justify-content:center}
 #roadsideDialog.cr-shop-window .cr-shop-item{display:grid;position:relative;justify-items:center;align-content:center;min-height:44px;border:1px solid #67635a;background:#24231f;box-sizing:border-box;font-size:10px;gap:1px}
 #roadsideDialog.cr-shop-window .cr-shop-item[data-selected=true]{outline:2px solid #f4c37d;outline-offset:-2px}
 .cr-shop-owned{display:grid;grid-template-columns:repeat(8,minmax(0,32px));justify-content:center;gap:2px}
@@ -1282,12 +1282,78 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
 @media(max-width:420px){
  #roadsideDialog.cr-dialogue:not(.cr-shop-window) output .cr-amount-price{font-size:9px}
 }
-/* Muscle Bob and traffic police sprites use a 10% smaller portrait scale in
+/* Muscle Bob and traffic police sprites use a 16.3% smaller portrait scale in
    every roadside dialogue viewport while preserving the original crop box and bottom-center anchor. */
 :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="muscle-bob"] .cr-portrait-crop img,
 :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="musclebob"] .cr-portrait-crop img,
 :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="traffic-police"] .cr-portrait-crop img,
 :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="traffic-police-2"] .cr-portrait-crop img,
 :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="dps"] .cr-portrait-crop img{
- scale:.9;transform-origin:50% 100%;
+ scale:.837;transform-origin:50% 100%;
 }
+
+/* Inventory and shop V1: recessed square slots, categorized capacity and responsive catalogue. */
+#roadsideDialog.cr-dialogue.cr-shop-window #roadsideActions .cr-shop-surface{display:flex;flex-direction:column;gap:8px}
+#roadsideDialog.cr-dialogue.cr-shop-window #roadsideActions .cr-shop-market{order:1;width:100%}
+#roadsideDialog.cr-dialogue.cr-shop-window #roadsideActions .cr-shop-player{order:2;width:100%}
+#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-market .cr-shop-catalog{width:100%;max-width:none;display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;grid-auto-flow:row;padding:8px}
+#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-item,
+#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-empty,
+#inventoryBody li{
+ box-sizing:border-box;position:relative;aspect-ratio:1/1;min-width:0;min-height:0;width:64px;height:64px;padding:3px;
+ background:linear-gradient(135deg,#ffffff12,transparent 38%),linear-gradient(#101310,#22231e);
+ border:2px solid #67635a;box-shadow:inset 0 0 0 2px #101310,inset 0 3px 5px #080a08b3,inset 0 -1px #89847a55;
+}
+#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-item::before,
+#inventoryBody li:not(.cr-empty-slot)::before{
+ content:"";position:absolute;inset:3px;border:1px solid #a0937b55;background:linear-gradient(135deg,#ffffff12,transparent 42%);pointer-events:none
+}
+#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-item>*,
+#inventoryBody li>*{position:relative;z-index:1}
+#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow:hidden}
+#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-item .cr-item-icon{width:30px;height:30px;margin:0 auto 2px}
+#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-item .cr-item-name{font-size:9px;line-height:1.05;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-item .cr-shop-price{font-size:9px;line-height:1.05}
+#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-item .cr-item-count{display:none}
+.cr-item-icon[data-item="repair-kit"],.cr-item-icon[data-item="freshener-tree"],.cr-item-icon[data-item="freshener-square"]{background-image:none!important;background-color:#20221e;border:1px solid #69675e;box-shadow:inset 0 0 0 2px #101310,inset 0 2px 4px #080a08}
+.cr-item-icon[data-item="repair-kit"]::after,.cr-item-icon[data-item="freshener-tree"]::after,.cr-item-icon[data-item="freshener-square"]::after{content:attr(data-glyph);display:grid;place-items:center;width:100%;height:100%;color:#f4c37d;font:18px/1 BeetlePixel,monospace;text-shadow:1px 1px #101310}
+#inventoryBody{gap:8px}
+#inventoryBody .cr-inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#inventoryBody .cr-inventory-section{min-width:0;padding:8px;background:var(--cr-recess);border:2px solid var(--cr-recess-edge);box-shadow:var(--cr-recess-shadow)}
+#inventoryBody .cr-inventory-section h3{margin:0 0 6px;text-align:center;font-size:12px}
+#inventoryBody .cr-inventory-section ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:4px;list-style:none}
+#inventoryBody .cr-inventory-section ul.cr-car-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+#inventoryBody li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;text-align:center;font-size:9px;line-height:1.05}
+#inventoryBody li.is-selected{outline:2px solid #f4c37d;outline-offset:-3px}
+#inventoryBody li.cr-empty-slot{display:grid;place-items:center;color:#555348;background:linear-gradient(#101310,#171816)}
+#inventoryBody li .cr-item-icon{width:30px;height:30px;margin:0 auto}
+#inventoryBody li .cr-item-name{font-size:8px;line-height:1;max-width:100%;overflow-wrap:anywhere}
+#inventoryBody li .cr-item-count{font-size:8px;color:#f4c37d}
+#inventoryBody .cr-active-buff-summary{margin:0;padding:5px 8px;background:#151816;border:1px solid #67635a;color:#f4c37d;font-size:11px}
+#inventoryBody .cr-inventory-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+#inventoryBody .cr-inventory-actions>button,#inventoryBody .cr-points-exchange button{min-height:36px;padding:5px 10px}
+#inventoryBody .cr-points-exchange{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+#inventoryBody .cr-points-exchange input{width:90px;min-height:34px;box-sizing:border-box}
+.cr-active-buffs{position:absolute;z-index:8;top:56px;right:8px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:min(42vw,280px);pointer-events:none}
+.cr-active-buffs[hidden]{display:none}
+.cr-active-buff{padding:3px 6px;background:#111b;color:#f4c37d;border:1px solid #f4c37d66;font:10px/1.2 BeetlePixel,monospace}
+@media(max-width:680px){
+ #inventoryDialog{width:min(96vw,540px);padding:8px}
+ #inventoryBody .cr-inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #inventoryBody .cr-inventory-section{padding:4px}
+ #inventoryBody .cr-inventory-section ul{gap:2px;padding:2px}
+ #inventoryBody li{width:100%;height:auto;min-width:0}
+ #roadsideDialog.cr-shop-window #roadsideActions .cr-shop-surface{gap:6px}
+ #roadsideDialog.cr-shop-window #roadsideActions .cr-shop-catalog{gap:4px}
+ .cr-active-buffs{top:48px;max-width:48vw}
+}
+@media(max-width:360px){#inventoryBody .cr-inventory-grid{grid-template-columns:1fr}}
+
+.cr-wallet-badge{position:absolute;z-index:8;top:8px;right:8px;max-width:min(36vw,180px);padding:3px 7px;background:#111b;color:#f4c37d;border:1px solid #f4c37d66;font:11px/1.2 BeetlePixel,monospace;font-variant-numeric:tabular-nums;pointer-events:none}
+.cr-active-buffs{top:36px}
+@media(max-width:680px){.cr-wallet-badge{top:6px;right:6px;font-size:10px}.cr-active-buffs{top:32px}}
+
+/* Final shop catalogue layout: three columns for compact/small shops, six for desktop big shops. */
+#roadsideDialog.cr-shop-window .cr-shop-surface[data-shop-type="small"] .cr-shop-catalog{grid-template-columns:repeat(3,64px)!important}
+#roadsideDialog.cr-shop-window .cr-shop-surface[data-shop-type="big"] .cr-shop-catalog{grid-template-columns:repeat(3,64px)!important}
+@media(min-width:681px){#roadsideDialog.cr-shop-window .cr-shop-surface[data-shop-type="big"] .cr-shop-catalog{grid-template-columns:repeat(6,64px)!important}}
