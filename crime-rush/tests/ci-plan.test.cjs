@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{groups,plan,matrix}=require('../../tools/ci-plan.cjs');
 const all=Object.keys(groups),flat=Object.values(groups).flat();
-assert.equal(flat.length,24);assert.equal(new Set(flat).size,24);
+assert.equal(flat.length,25);assert.equal(new Set(flat).size,25);
 for(const s of flat)assert.ok(fs.existsSync(path.join(__dirname,s+'.cjs')),s);
 const known=['README.md','crime-rush-library/vehicles/models/solyanka/vehicle.json','crime-rush-library/vehicles/t3/solyanka/vehicle.json','crime-rush-library/assets/sprites/characters/alex-vo/side.webp','crime-rush/engine/world/environment.js'];
 for(const f of known)assert.equal(plan({files:[f],forceFull:true}).mode,'full');
@@ -8,7 +8,7 @@ assert.deepEqual(plan({draft:true,files:['README.md']}),{mode:'core',groups:['co
 for(const f of known.slice(1)){const p=plan({draft:true,files:[f]});assert.equal(p.mode,'targeted');assert.ok(p.groups.includes('core')&&p.groups.includes('mission')&&p.groups.includes('labs'));assert.ok(matrix(p).include.find(x=>x.group.startsWith('mission-')).functional);}
 for(const f of ['crime-rush-library/manifest.js','crime-rush-library/vehicles/catalog.js','.github/workflows/browser-release.yml','crime-rush/tests/mission.test.cjs','unknown','final-games/stance-rush/file'])assert.deepEqual(plan({draft:true,files:[f]}),{mode:'full',groups:all});
 assert.equal(plan({draft:true,files:[]}).mode,'full');assert.ok(matrix(plan({forceFull:true})).include.every(x=>!x.functional));
-console.log('CI plan: 24 unique browser suites, PR component targeting, unknown paths fail closed, main full gate OK');
+console.log('CI plan: 25 unique browser suites, PR component targeting, unknown paths fail closed, main full gate OK');
 
 const fullMatrix=matrix(plan({forceFull:true})).include;assert.equal(fullMatrix.length,8);assert.deepEqual(fullMatrix.filter(x=>x.group.startsWith('mission-')).map(x=>x.model),['classic','yaichnitsa']);assert.equal(fullMatrix.filter(x=>x.suites.includes('native-mission-browser')).length,2);
 
