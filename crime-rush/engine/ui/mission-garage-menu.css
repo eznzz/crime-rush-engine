@@ -259,3 +259,7 @@
 
 /* Keep the compatibility select available to automated mission checks without rendering a dropdown. */
 #stanceRushNav .mission-car-row select{display:block!important;position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;overflow:hidden}
+
+
+/* Mobile mission controls keep the 44px touch target in landscape. */
+@media(max-height:480px) and (orientation:landscape){#stanceRushNav .mission-car-row{grid-template-columns:44px minmax(120px,1fr) 44px}#stanceRushNav #racePair .mission-car-arrow{width:44px;height:44px;min-height:44px;font-size:29px}}
