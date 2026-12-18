@@ -746,3 +746,39 @@
   padding:0!important;
   border:0!important;
 }
+
+
+/* Bottom aligned, equal-height pixel selector panels. */
+#stanceRushNav{
+  top:auto;
+  bottom:max(14px,env(safe-area-inset-bottom));
+}
+#stanceRushNav #racePair{padding:10px 14px}
+#stanceRushNav .character-row,
+#stanceRushNav .mission-car-row{
+  height:50px;
+  min-height:50px;
+  align-self:center;
+  box-sizing:border-box;
+}
+#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{
+  height:50px;
+  min-height:50px;
+  box-sizing:border-box;
+}
+@media(max-width:760px){
+  #stanceRushNav .character-row,
+  #stanceRushNav .mission-car-row,
+  #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{
+    height:44px;
+    min-height:44px;
+  }
+}
+@media(max-width:600px){
+  #stanceRushNav .character-row,
+  #stanceRushNav .mission-car-row,
+  #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{
+    height:44px;
+    min-height:44px;
+  }
+}
