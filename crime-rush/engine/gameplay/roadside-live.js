@@ -135,6 +135,7 @@ if(dialogueEnabled&&phoneContainer&&window.CrimeRushPhone){
 }
 // Only the explicitly isolated Vehicle LAB test-drive route exposes fixtures.
 function openLabFixture(options){
+ if(freeRoadsideServices&&['inventory','shop'].includes(options.scenario))return false;
  if(!dialogueLabAllowed||!dialogueEnabled||!window.CrimeRushDialogueLabFixtures||dialog.open||inventoryDialog?.open||phoneOpen()||document.getElementById('settingsDialog')?.open||gameOver||window.CrimeRushOrientation?.blocked()||!window.CrimeRushDrivingLab?.active())return false;
  const catalog=window.SPRITE_CATALOG.characters;for(const id of [options.npc,options.player])if(!Object.hasOwn(catalog,id)||!catalog[id]['man-front'])return false;
  const f=window.CrimeRushDialogueLabFixtures.create(options,window.CrimeRushFuelmanDialogue,prices,window.CrimeRushEconomy);lastLabFixture=f;
