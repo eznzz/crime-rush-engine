@@ -60,8 +60,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 56640,
-      "gitBlobSHA1": "ba667d31cbed09a5163c9e46b62b1fcd39fda3ae"
+      "bytes": 82138,
+      "gitBlobSHA1": "79d7f42c63ec4fb29333dfadbf25a7e06ba3cb89"
     },
     {
       "id": "front-00",
@@ -70,8 +70,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 34958,
-      "gitBlobSHA1": "a1ba0adb7e3909d60f8b9c202a17b65a5db5aab5"
+      "bytes": 50192,
+      "gitBlobSHA1": "531aa5db7734d404a42a2c2853f08b5bfd852303"
     },
     {
       "id": "front-turn-01",
@@ -80,8 +80,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 41674,
-      "gitBlobSHA1": "81e6dec8cc4c46e025b3f317fdfaa9675930e9ed"
+      "bytes": 60630,
+      "gitBlobSHA1": "6d8f9b538d7f4cdd88ee9fb5fe060d365eb00eff"
     },
     {
       "id": "rear-00",
@@ -90,8 +90,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 31870,
-      "gitBlobSHA1": "f308b9e8cf004bbf59508adfcc27062e697083ca"
+      "bytes": 47550,
+      "gitBlobSHA1": "556c7741d61b6063f7befda1744c87e18bfd50b5"
     },
     {
       "id": "rear-turn-01",
@@ -100,8 +100,8 @@
       "format": "WebP Lossless",
       "width": 600,
       "height": 256,
-      "bytes": 40168,
-      "gitBlobSHA1": "1deaa327fd5fce804ef5928bd904387378896e2b"
+      "bytes": 60384,
+      "gitBlobSHA1": "cb404a817465537e87c104522757f053d9f2ebe8"
     }
   ],
   "integrityPolicy": "git-blob-sha1-pinned-decode-bounds",
