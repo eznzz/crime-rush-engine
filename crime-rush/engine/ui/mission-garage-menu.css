@@ -283,7 +283,7 @@
   }
 
   #stanceRushNav .stance-rush-menu-items {
-    grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) minmax(150px, .75fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(136px, .72fr);
     gap: 9px;
   }
 
