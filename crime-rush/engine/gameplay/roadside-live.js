@@ -41,6 +41,7 @@ const prices=window.CrimeRushEconomyConfig,economy=prices&&window.CrimeRushEcono
 const inventoryButton=document.getElementById('inventoryMenu'),inventoryDialog=document.getElementById('inventoryDialog'),inventoryBody=document.getElementById('inventoryBody');
 const dialogueEnabled=q.get('dialogue')!=='0';
 const inventoryEnabled=dialogueEnabled&&!!economy&&!!inventoryButton&&!!inventoryDialog;
+function renderWalletHud(){if(!hud||!economy)return;let el=document.getElementById('roadsideWalletHud');if(!el){el=document.createElement('div');el.id='roadsideWalletHud';el.className='cr-wallet-badge';hud.append(el);}el.textContent='₽ '+economy.snapshot().balance;}
 function inventoryAllowed(){return inventoryEnabled&&!!window.CrimeRushDrivingLab?.active()&&(lab||testDrive||!!window.CrimeRushMissionBridge?.nativeVehicle())&&Math.abs(CrimeRushSpeed.toDisplaySpeed(driveVelocity))<.001&&!gameOver&&(lab||!paused)&&!main?.inert&&!window.CrimeRushOrientation?.blocked()&&!document.getElementById('settingsDialog')?.open&&!dialog.open&&!phoneOpen();}
 function updateInventory(){if(!inventoryEnabled)return;const ok=inventoryAllowed();inventoryButton.hidden=!ok;inventoryButton.disabled=!ok;if(inventoryDialog.open&&!ok&&!labInventory)inventoryDialog.close();}
 if(inventoryEnabled){document.body.append(inventoryButton);inventoryButton.onclick=()=>{if(!inventoryAllowed()||inventoryDialog.open)return;clearDriveInput();renderInventory(economy.snapshot());inventoryDialog.showModal();};document.getElementById('inventoryClose').onclick=()=>inventoryDialog.close();inventoryDialog.addEventListener('close',()=>{labInventory=false;inventorySelection=null;clearDriveInput();inventoryButton.blur();});window.addEventListener('blur',()=>{clearDriveInput();if(inventoryDialog.open&&!(lab&&document.documentElement.dataset.dialogueLabInventory==='1')&&!labInventory)inventoryDialog.close();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&inventoryDialog.open)inventoryDialog.close();});}
@@ -80,7 +81,7 @@ function renderInventory(state){
  };
  use.onclick=commit;
  drop.onclick=()=>{if(inventorySelection&&economy.discard(inventorySelection)){inventorySelection=null;renderInventory(economy.snapshot());}};
- change.onclick=()=>{const points=Number(input.value);if(!CrimeRushScore.spend(points))return;const result=economy.exchangePoints(points,prices.pointsPerCurrency);if(!result.ok){CrimeRushScore.add(points);return;}renderInventory(economy.snapshot());};
+ change.onclick=()=>{const points=Number(input.value);if(!CrimeRushScore.spend(points))return;const result=economy.exchangePoints(points,prices.pointsPerCurrency);if(!result.ok){CrimeRushScore.add(points);return;}renderWalletHud();renderInventory(economy.snapshot());};
  input.oninput=()=>{const n=Number(input.value),max=Number(input.max);change.disabled=!Number.isSafeInteger(n)||n<prices.pointsPerCurrency||n%prices.pointsPerCurrency!==0||n>max;};
 }
 
@@ -108,11 +109,11 @@ function openDialogue(){
   return Number.isFinite(max)&&max>0?{max,step,rate,unit:'%',kind:'service',balance}:null;
  };
  const execute=(id,amount)=>{const offer=quote(id);if(!offer||amount>offer.max+1e-8)return {ok:false};
-  if(id==='points-exchange'){if(amount%prices.pointsPerCurrency!==0||!CrimeRushScore.spend(amount))return {ok:false};const result=economy.exchangePoints(amount,prices.pointsPerCurrency);if(!result.ok)CrimeRushScore.add?.(amount);return {...result,amount,unit:' очков',credit:result.money};}
-  const product=item(id);if(product){if(id.startsWith('sell-'))return {...economy.sell(itemId(id),1,product.resale),unit:' шт.'};const result=economy.buy(itemId(id),1,product.price);if(result.ok)shopStock.delete(itemId(id));return {...result,amount:1,unit:' шт.'};}
+  if(id==='points-exchange'){if(amount%prices.pointsPerCurrency!==0||!CrimeRushScore.spend(amount))return {ok:false};const result=economy.exchangePoints(amount,prices.pointsPerCurrency);if(!result.ok)CrimeRushScore.add?.(amount);else renderWalletHud();return {...result,amount,unit:' очков',credit:result.money};}
+  const product=item(id);if(product){let result;if(id.startsWith('sell-'))result={...economy.sell(itemId(id),1,product.resale),unit:' шт.'};else{result=economy.buy(itemId(id),1,product.price);if(result.ok)shopStock.delete(itemId(id));result={...result,amount:1,unit:' шт.'};}if(result.ok)renderWalletHud();return result;}
   const info=amountInfo(id),get=id==='refuel'?()=>CrimeRushFuel.get():()=>CrimeRushVehicleCondition.get();
   const result=economy.purchase({amount,rate:offer.rate,apply:n=>{const before=get();if(!perform(id,n/info.unit))return 0;return (get()-before)*info.unit;}});
-  return {...result,unit:'%'};
+  if(result.ok)renderWalletHud();return {...result,unit:'%'};
  };
  dialogueSession=window.CrimeRushDialogueModel.create(window.CrimeRushFuelmanDialogue,{playerId,available,quote,execute});
  dialog.classList.add('cr-dialogue');title.textContent='Диалог с Fuelman';
@@ -146,5 +147,6 @@ async function closeLabFixture(){
  if(labFixture)await wait(dialog);if(labInventory)await wait(inventoryDialog);if(window.CrimeRushPhoneLive?.snapshot()?.id?.startsWith('dialogue-lab-'))window.CrimeRushPhoneLive.close('closed');
  return !dialog.open&&!inventoryDialog?.open;
 }
-window.CrimeRushRoadsideLive=Object.freeze({limit,update,reset,...(dialogueLabAllowed?{openLabFixture,closeLabFixture,labFixtureSnapshot:()=>lastLabFixture?{scenario:lastLabFixture.scenario,mode:lastLabFixture.mode,count:lastLabFixture.count,wallet:lastLabFixture.snapshot(),active:!!labFixture||labInventory||!!window.CrimeRushPhoneLive?.snapshot()?.id?.startsWith('dialogue-lab-'),node:labFixture?dialogueSession?.snapshot()??null:null}:null}:{}),resetEconomy:()=>{tripBuffs.clear();renderBuffHud();return economy?.reset();},fuelConsumptionMultiplier:()=>tripBuffs.has('freshener-square')?0.85:1,damageMultiplier:()=>{if(!tripBuffs.has('freshener-tree'))return 1;return Math.random()<0.5?0.5:1;},activeBuffs:()=>Array.from(tripBuffs),economySnapshot:()=>economy?.snapshot(),blocksInput:()=>dialog.open||!!inventoryDialog?.open||phoneOpen()||!!document.getElementById('dialogueLabSettings')?.open,snapshot:()=>{const v=sample();return v?{id:v.L.site.id,world:v.world,offset:v.offset,speed:v.speed,configuration:v.L.configuration,halfWidth:v.halfWidth,halfLength:v.halfLength,overlap:Math.max(0,...v.L.zones.map(z=>S.overlapRatio(z,v))),clear:S.clear(v.L,v.world,v.offset,v.halfLength,v.halfWidth),context:v.context,screen:dialog.open?screen:null}:null;}});
+renderWalletHud();renderBuffHud();
+window.CrimeRushRoadsideLive=Object.freeze({limit,update,...(dialogueLabAllowed?{openLabFixture,closeLabFixture,labFixtureSnapshot:()=>lastLabFixture?{scenario:lastLabFixture.scenario,mode:lastLabFixture.mode,count:lastLabFixture.count,wallet:lastLabFixture.snapshot(),active:!!labFixture||labInventory||!!window.CrimeRushPhoneLive?.snapshot()?.id?.startsWith('dialogue-lab-'),node:labFixture?dialogueSession?.snapshot()??null:null}:null}:{}),resetEconomy:()=>{tripBuffs.clear();renderBuffHud();const result=economy?.reset();renderWalletHud();return result},fuelConsumptionMultiplier:()=>tripBuffs.has('freshener-square')?0.85:1,damageMultiplier:()=>{if(!tripBuffs.has('freshener-tree'))return 1;return Math.random()<0.5?0.5:1;},activeBuffs:()=>Array.from(tripBuffs),economySnapshot:()=>economy?.snapshot(),blocksInput:()=>dialog.open||!!inventoryDialog?.open||phoneOpen()||!!document.getElementById('dialogueLabSettings')?.open,snapshot:()=>{const v=sample();return v?{id:v.L.site.id,world:v.world,offset:v.offset,speed:v.speed,configuration:v.L.configuration,halfWidth:v.halfWidth,halfLength:v.halfLength,overlap:Math.max(0,...v.L.zones.map(z=>S.overlapRatio(z,v))),clear:S.clear(v.L,v.world,v.offset,v.halfLength,v.halfWidth),context:v.context,screen:dialog.open?screen:null}:null;}});
 })();
