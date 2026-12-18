@@ -24,7 +24,7 @@ const nodes={
  'sell-menu':{speaker:'fuelman',text:'Выберите предмет из багажа игрока для продажи.',choices:[...goods.slice(0,3).map(([id,label])=>({id:'sell-'+id,label,next:'sell-'+id})),{id:'back',label:'Назад',next:'shop'}]},
  sold:{speaker:'fuelman',text:'Предмет продан за половину базовой цены.',next:'shop'},
  'sell-unavailable':{speaker:'fuelman',text:'У вас нет этого предмета.',next:'sell-menu'},
- 'points-exchange':{speaker:'fuelman',text:'Сколько очков обменять? Курс: 100 очков за 1 ₽.',transaction:'points-exchange',onSuccess:'points-exchanged',onCancel:'shop',onUnavailable:'exchange-unavailable'},
+ 'points-exchange':{speaker:'fuelman',text:'Сколько очков обменять? Курс: 1000 очков за 100 ₽.',transaction:'points-exchange',onSuccess:'points-exchanged',onCancel:'shop',onUnavailable:'exchange-unavailable'},
  'points-exchanged':{speaker:'fuelman',text:'Очки обменены на наличные.',next:'shop'},
  'exchange-unavailable':{speaker:'fuelman',text:'Недостаточно очков для обмена.',next:'shop'},
  cancelled:{speaker:'fuelman',text:'Хорошо, услуга отменена.',next:'service-menu'},
