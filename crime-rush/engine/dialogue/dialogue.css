@@ -1294,6 +1294,12 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
  scale:1;
 }
 
+/* Desktop rule: bring both portrait sides 5% toward the dialogue center. Mobile rules below remain unchanged. */
+@media(min-width:801px){
+ :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel:not(.player) .cr-portrait-crop{transform:translateX(calc(var(--cr-portrait-edge-shift,0px) - 5%))!important}
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel.player .cr-portrait-crop{transform:translateX(calc(-1 * var(--cr-portrait-edge-shift,0px) + 5%))!important}
+}
+
 /* Inventory and shop V1: recessed square slots, categorized capacity and responsive catalogue. */
 #roadsideDialog.cr-dialogue.cr-shop-window #roadsideActions .cr-shop-surface{display:flex;flex-direction:column;gap:8px}
 #roadsideDialog.cr-dialogue.cr-shop-window #roadsideActions .cr-shop-market{order:1;width:100%}
