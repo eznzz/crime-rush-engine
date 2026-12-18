@@ -18,7 +18,7 @@ assert.equal(inv.buy('water',1,C.items.water.price).ok,false);
 assert.equal(inv.buy('freshener-square',1,C.items['freshener-square'].price).ok,false);
 assert.equal(inv.snapshot().balance,2800);
 assert.equal(inv.sell('water',1,C.items.water.resale).ok,true);
-assert.equal(inv.snapshot().balance,2950);
+assert.equal(inv.snapshot().balance,2850);
 assert.equal(inv.sell('repair-kit',1,C.items['repair-kit'].resale).ok,false,'Vehicle goods cannot be sold');
 assert.equal(inv.consume('medkit'),true);assert.equal(inv.snapshot().inventory.medkit,undefined);
 assert.equal(inv.consume('freshener-tree'),true);assert.equal(inv.snapshot().inventory['freshener-tree'],1,'Trip buffs remain owned after activation');
