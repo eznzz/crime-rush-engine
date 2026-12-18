@@ -18,5 +18,6 @@ jobs:
       - run: node crime-rush/tests/hitbox.test.cjs
       - name: Dialogue V1 foundation
         run: node --check crime-rush/project/dialogues/fuelman.js && node crime-rush/tests/dialogue-model.test.cjs && node crime-rush/tests/dialogue-lab-fixtures.test.cjs && node crime-rush/tests/economy-model.test.cjs && node --check crime-rush/project/economy.js
+      - run: node crime-rush/tests/roadside-performance-metrics.test.cjs
       - run: node crime-rush/tests/ci-plan.test.cjs
       - run: find crime-rush/engine crime-rush/modules crime-rush-library -name '*.js' -print0 | xargs -0 -n1 node --check
