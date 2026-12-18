@@ -17,12 +17,12 @@ async function close(){if(await f.locator('#roadsideClose').isVisible())await f.
 async function amount(n){const range=dialog.locator('#roadsideAmount');await range.waitFor({state:'visible'});await range.evaluate((e,n)=>{e.value=String(n);e.dispatchEvent(new Event('input',{bubbles:true}));},n);assert.equal(Number(await range.inputValue()),n);}
 for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-big','service-only']){
  await at(type);await open();
- for(const [name,enabled] of [['Заправиться',type!=='service-only'],['Сервис',type==='service-only'||type.startsWith('fuel-service-')],['Магазин',false]]){
+ for(const [name,enabled] of [['Заправиться',type!=='service-only'],['Сервис',type==='service-only'||type.startsWith('fuel-service-')]]){
  await btn(name).waitFor();assert.equal(await btn(name).isEnabled(),enabled,type+' '+name);}
  assert.ok(await dialog.locator('img').first().evaluate(async img=>{await img.decode();const crop=img.closest('.cr-portrait-crop');return img.naturalWidth>0&&!!crop&&getComputedStyle(crop).overflow==='hidden'&&img.getBoundingClientRect().height>crop.getBoundingClientRect().height;}),'Portrait must crop the original full-height image');
  await close();
 }
-await at('fuel-small');await open();assert.equal(await btn('Магазин').isDisabled(),true);await close();
+await at('fuel-small');await open();assert.equal(await btn('Магазин').count(),0,'Shop must be absent from dialogue actions');await close();
 await at('fuel-service-big');assert.deepEqual(await state(),{balance:5000,inventory:{}});
 await f.evaluate(()=>CrimeRushFuel.reset());await open();await btn('Заправиться').click();await f.waitForFunction(()=>document.querySelector('#roadsideActions .cr-dialogue-panel:last-child')?.dataset.speechId==='unavailable');assert.equal(await dialog.locator('.cr-dialogue-panel.previous.player .cr-dialogue-words').textContent(),'Мне нужно заправиться.');await f.evaluate(()=>window.__refusalPanel=document.querySelector('[data-speech-id=unavailable]'));await page.locator('#scene').screenshot({path:'artifacts/dialogue/desktop-refusal.png'});await btn('Заправиться').waitFor();assert.equal(await dialog.locator('.cr-dialogue-panel:last-child:not(.player)').getAttribute('data-speech-id'),'service-menu');assert.equal(await dialog.locator('.cr-dialogue-panel:last-child:not(.player)').count(),1);assert.equal(await dialog.locator('.cr-dialogue-panel.player.cr-dialogue-response').count(),0);assert.equal(await dialog.locator('.cr-dialogue-panel:last-child .cr-dialogue-content>.cr-dialogue-actions').count(),1);assert.ok(await f.evaluate(()=>window.__refusalPanel===document.querySelector('[data-speech-id=service-menu]')),'The NPC panel must be reused for consecutive refusal and follow-up speech');await close();
 await f.evaluate(()=>{CrimeRushFuel.reset();CrimeRushFuel.tick(100,0);CrimeRushVehicleCondition.set(3);});
