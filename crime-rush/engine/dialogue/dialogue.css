@@ -1267,3 +1267,27 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:no
 #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-budget-line.has-budget-error{font-weight:bold}
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount input[type=range]{width:50%;flex-basis:50%;justify-self:auto}
 @media(max-width:420px){#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-amount-line{gap:6px}#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-amount-line output{font-size:9px}}
+
+/* Refuel and repair: place the complete price label on its own row after volume. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-amount-line .cr-amount-volume{
+ flex:1;min-width:0;white-space:nowrap;line-height:1.15;font-size:clamp(9px,.8em,12px);
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount>output{
+ grid-column:1/-1;justify-self:start;width:max-content;max-width:100%;margin:0;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) output .cr-amount-price{
+ display:block!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;
+ font-size:clamp(9px,.8em,12px);line-height:1.15;
+}
+@media(max-width:420px){
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window) output .cr-amount-price{font-size:9px}
+}
+/* Muscle Bob and traffic police sprites use a 10% smaller portrait scale in
+   every roadside dialogue viewport while preserving the original crop box and bottom-center anchor. */
+:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="muscle-bob"] .cr-portrait-crop img,
+:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="musclebob"] .cr-portrait-crop img,
+:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="traffic-police"] .cr-portrait-crop img,
+:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="traffic-police-2"] .cr-portrait-crop img,
+:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="dps"] .cr-portrait-crop img{
+ scale:.9;transform-origin:50% 100%;
+}
