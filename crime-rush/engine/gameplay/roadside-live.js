@@ -106,7 +106,7 @@ function openDialogue(){
   }
   if(!available(id)||!['refuel','repair'].includes(id))return null;
   const info=amountInfo(id),rate=id==='refuel'?prices.fuelPerPercent/info.unit:prices.repairPerPercent,balance=stock.balance,step=id==='refuel'?info.unit:info.step*info.unit,max=Math.floor(Math.min(info.missing*info.unit,balance/rate)/step+1e-9)*step;
-  return Number.isFinite(max)&&max>0?{max,step,rate,unit:'%',kind:'service',balance}:null;
+  return Number.isFinite(max)&&max>0?{max,step,rate,unit:id==='refuel'?' л':'%',kind:'service',balance}:null;
  };
  const execute=(id,amount)=>{const offer=quote(id);if(!offer||amount>offer.max+1e-8)return {ok:false};
   if(id==='points-exchange'){if(amount%prices.pointsPerCurrency!==0||!CrimeRushScore.spend(amount))return {ok:false};const result=economy.exchangePoints(amount,prices.pointsPerCurrency);if(!result.ok)CrimeRushScore.add?.(amount);else{renderWalletHud();DriveHUD.render();}return {...result,amount,unit:' очков',credit:result.money};}
