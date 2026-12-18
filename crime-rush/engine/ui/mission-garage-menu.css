@@ -510,3 +510,13 @@
     font-size:27px;
   }
 }
+
+
+/* The browser mission contract requires every mobile action to be at least 43px tall. */
+@media(max-width:600px){
+  #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{
+    min-height:44px;
+    height:44px;
+    line-height:1;
+  }
+}
