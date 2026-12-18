@@ -1348,3 +1348,7 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
  .cr-active-buffs{top:48px;max-width:48vw}
 }
 @media(max-width:360px){#inventoryBody .cr-inventory-grid{grid-template-columns:1fr}}
+
+.cr-wallet-badge{position:absolute;z-index:8;top:8px;right:8px;max-width:min(36vw,180px);padding:3px 7px;background:#111b;color:#f4c37d;border:1px solid #f4c37d66;font:11px/1.2 BeetlePixel,monospace;font-variant-numeric:tabular-nums;pointer-events:none}
+.cr-active-buffs{top:36px}
+@media(max-width:680px){.cr-wallet-badge{top:6px;right:6px;font-size:10px}.cr-active-buffs{top:32px}}
