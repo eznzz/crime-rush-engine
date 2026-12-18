@@ -150,7 +150,7 @@
 #roadsideDialog.cr-shop-window #roadsideClose{display:block}
 #roadsideDialog.cr-shop-window #roadsideActions{gap:6px}
 .cr-shop-surface h3,#inventoryBody h3{font:inherit;margin:4px 0;color:#c6bba1}
-#roadsideDialog.cr-shop-window .cr-shop-catalog{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:6px 0}
+#roadsideDialog.cr-shop-window .cr-shop-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,64px));gap:4px;margin:6px 0}
 #roadsideDialog.cr-shop-window .cr-shop-item,.cr-shop-empty,#inventoryBody li{box-sizing:border-box;min-height:44px;border:1px solid #67635a;background:#24231f;box-shadow:inset 0 1px #89847a;padding:3px;min-width:0}
 #roadsideDialog.cr-shop-window .cr-shop-item{font-size:11px;gap:1px}
 .cr-item-icon{width:24px;height:24px;margin:1px auto;scale:1}
