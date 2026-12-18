@@ -72,7 +72,7 @@ await btn('Продолжить').waitFor();await btn('Продолжить').cl
 await f.waitForFunction(()=>!!document.querySelector('[data-speech-id=fuel-complete]'));
 assert.equal(await dialog.locator('[data-speech-id=fuel-complete] .cr-dialogue-words').textContent(),'Всё заправил, чем ещё могу помочь?');
 assert.equal(await dialog.locator('#roadsideAmount').count(),0,'Free refueling must not show a volume selector');
-assert.equal(await f.evaluate(()=>CrimeRushFuel.get()),CrimeRushFuelConfig.capacity);
+assert.equal(await f.evaluate(()=>CrimeRushFuel.get()),await f.evaluate(()=>CrimeRushFuelConfig.capacity));
 await btn('Сервис').waitFor();assert.equal((await state()).balance,5000);
 assert.equal(await dialog.locator('.cr-dialogue-panel:last-child:not(.player) .cr-dialogue-words').textContent(),'Чем ещё могу помочь?');
 assert.equal(await dialog.locator('.cr-dialogue-panel.player.cr-dialogue-response').count(),0);
