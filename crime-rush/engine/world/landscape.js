@@ -72,7 +72,9 @@ function landscape(queue){
  if(routeGeometryActive()||sceneryControls.fields.checked)DriveScenery.ground(c,project,distance,depth,W,queue);
  if(routeGeometryActive()||sceneryControls.soil.checked)RoadsideSoil.draw(c,project,distance,depth,W);
  CrimeRushEnvironment.garageDirt(c,project,distance,depth,W,skyAtmosphere);
+ const townStart=window.CrimeRushPerformance?.capturing?.()?performance.now():0;
  CrimeRushEnvironment.townLots(c,project,distance,depth,W,skyAtmosphere);
+ if(townStart)window.CrimeRushPerformance.townLots(performance.now()-townStart);
  CrimeRushEnvironment.townSidewalk(c,project,distance,depth,W,skyAtmosphere);
  // Side streets beneath the main carriageway, including its grain and wet surface.
  DriveCrossroads.draw(c,project,distance,depth,W);
@@ -123,5 +125,7 @@ function landscape(queue){
  RoadsideObjects.drawHorses(c,project,distance,depth,W,sceneryControls,queue);
  if(routeGeometryActive()||sceneryControls.farm.checked)DriveScenery.farm(c,project,distance,depth,W,queue);
  RoadsideObjects.drawPower(c,project,distance,CrimeRushEnvironment.visualDepth('power',depth),W,sceneryControls,queue);
+ const roadsideStart=window.CrimeRushPerformance?.capturing?.()?performance.now():0;
  CrimeRushEnvironment.queueObjects(c,project,distance,depth,W,queue,atmosphere);
+ if(roadsideStart)window.CrimeRushPerformance.roadsideQueue(performance.now()-roadsideStart);
 }
