@@ -35,13 +35,11 @@ assert.equal(portraitScale.scale,1.105,'Desktop portrait scale is V3.5 +30%');as
 // Character identity must not change the side anchor.
 async function auditSpecialPortraitScale(){
  const result=await dialog.locator('.cr-dialogue-panel:not(.player)').evaluateAll(panels=>panels.map(p=>{
-  const sprite=p.querySelector('.cr-portrait-crop img');if(!sprite)return null;const original=p.dataset.speaker;
-  p.dataset.speaker='__standard_test__';const base=sprite.getBoundingClientRect();
-  const measure=id=>{p.dataset.speaker=id;const r=sprite.getBoundingClientRect();return {width:r.width/base.width,height:r.height/base.height,center:Math.abs((r.left+r.right-base.left-base.right)/2),bottom:Math.abs(r.bottom-base.bottom)};};
-  const traffic=measure('traffic-police'),traffic2=measure('traffic-police-2'),bob=measure('muscle-bob');p.dataset.speaker=original;
-  return {traffic,traffic2,bob};
+  const sprite=p.querySelector('.cr-portrait-crop img'),crop=p.querySelector('.cr-portrait-crop');if(!sprite||!crop)return null;const original=p.dataset.speaker,base=sprite.getBoundingClientRect(),baseCrop=crop.getBoundingClientRect();
+  const measure=id=>{p.dataset.speaker=id;const r=sprite.getBoundingClientRect(),c=crop.getBoundingClientRect();return {width:r.width/base.width,height:r.height/base.height,bottom:Math.abs(r.bottom-base.bottom),cropWidth:Math.abs(c.width-baseCrop.width),cropHeight:Math.abs(c.height-baseCrop.height),cropRight:Math.abs(c.right-baseCrop.right),cropBottom:Math.abs(c.bottom-baseCrop.bottom)};};
+  const traffic=measure('traffic-police'),traffic2=measure('traffic-police-2'),bob=measure('muscle-bob');p.dataset.speaker=original;return {traffic,traffic2,bob};
  }));
- assert.ok(result.length>0&&result.every(x=>x&&[x.traffic,x.traffic2,x.bob].every(v=>Math.abs(v.width-.9)<.02&&Math.abs(v.height-.9)<.02&&v.center<=1&&v.bottom<=1)),JSON.stringify(result));
+ assert.ok(result.length>0&&result.every(x=>x&&[x.traffic,x.traffic2,x.bob].every(v=>Math.abs(v.width-.9)<.02&&Math.abs(v.height-.9)<.02&&v.bottom<=1&&v.cropWidth<=1&&v.cropHeight<=1&&v.cropRight<=1&&v.cropBottom<=1)),JSON.stringify(result));
 }
 await auditSpecialPortraitScale();
 const catalogAudit=await f.evaluate(async()=>{const entries=Object.entries(SPRITE_CATALOG.characters).filter(([,v])=>v['man-front']);const results=[];for(const [id] of entries){const host=document.createElement('div'),session=CrimeRushDialogueModel.create(CrimeRushFuelmanDialogue,{playerId:id});const view=CrimeRushDialogueView.mount(host,session,{playerId:id,portrait:key=>'../../../crime-rush-library/'+SPRITE_CATALOG.characters[key]['man-front'],reducedMotion:()=>true});try{session.choose('leave',session.snapshot().revision);view.render();const img=host.querySelector('.cr-dialogue-panel.player img');await img.decode();if(img.dataset.normalized!=='true')await new Promise(r=>setTimeout(r,50));results.push({id,normalized:img.dataset.normalized==='true',ratio:Number(img.style.getPropertyValue('--cr-image-ratio'))});}finally{view.dispose();}}return results;});assert.ok(catalogAudit.length>=17&&catalogAudit.every(v=>v.normalized&&v.ratio>1),'All front sprites use normalized upper-body bounds');fs.writeFileSync('artifacts/dialogue/portrait-catalog.json',JSON.stringify(catalogAudit,null,2));
