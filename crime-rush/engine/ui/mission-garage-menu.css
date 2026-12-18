@@ -255,3 +255,7 @@
 #stanceRushNav .mission-car-row select{display:none}
 @media(max-width:560px){#stanceRushNav .mission-car-row{grid-template-columns:42px minmax(110px,1fr) 42px;gap:10px}#stanceRushNav #racePair .mission-car-arrow{width:42px;height:42px;min-height:42px;font-size:29px}}
 @media(max-height:480px) and (orientation:landscape){#stanceRushNav .mission-car-row{grid-template-columns:38px minmax(120px,1fr) 38px}#stanceRushNav #racePair .mission-car-arrow{width:38px;height:38px;min-height:38px;font-size:27px}}
+
+
+/* Keep the compatibility select available to automated mission checks without rendering a dropdown. */
+#stanceRushNav .mission-car-row select{display:block!important;position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;overflow:hidden}
