@@ -1296,7 +1296,7 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
 #roadsideDialog.cr-dialogue.cr-shop-window #roadsideActions .cr-shop-surface{display:flex;flex-direction:column;gap:8px}
 #roadsideDialog.cr-dialogue.cr-shop-window #roadsideActions .cr-shop-market{order:1;width:100%}
 #roadsideDialog.cr-dialogue.cr-shop-window #roadsideActions .cr-shop-player{order:2;width:100%}
-#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-market .cr-shop-catalog{width:100%;max-width:none;display:grid;gap:6px;justify-content:center;grid-auto-flow:row;padding:8px}
+#roadsideDialog.cr-shop-window #roadsideActions .cr-shop-market .cr-shop-catalog{width:100%;max-width:none;display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;grid-auto-flow:row;padding:8px}
 #roadsideDialog.cr-shop-window #roadsideActions .cr-shop-item,
 #roadsideDialog.cr-shop-window #roadsideActions .cr-shop-empty,
 #inventoryBody li{
