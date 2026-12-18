@@ -236,9 +236,7 @@
 }
 /* Identity-specific adjustment: 3% of the speech panel's content width,
    always leftward, independent of NPC/player side and existing transforms. */
-#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel[data-speaker="traffic-police"] .cr-portrait-crop{
- translate:-3cqw 0;
-}
+
 
 /* V2 HUD finish: same leather, bezel and recessed instrument construction as dash-cluster. */
 #roadsideDialog.cr-dialogue,#inventoryDialog,#phoneOverlay{
@@ -756,9 +754,7 @@ body:has(#phoneOverlay:not([hidden])) > #roadsideMenu{visibility:hidden;pointer-
 
 /* DIALOGUE-03: the catalog ID is canonical. Translate only the crop,
    relative to the inner panel (the query container), not its own width. */
-#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel.player[data-speaker="muscle-bob"] .cr-portrait-crop{
- translate:7cqw 0;
-}
+
 /* Use the shared live CSS HUD token, including on viewport changes while
    a dialogue is open. Keep the desktop runtime's existing 13px floor. */
 @media(max-width:820px),(any-pointer:coarse),(hover:none),(orientation:portrait){
@@ -990,9 +986,7 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-shop-window #ro
 
 
 /* Preserve the approved 7% inner-panel anchor for mobile muscle-bob portraits. */
-html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel.player[data-speaker="muscle-bob"] .cr-portrait-crop{
- translate:7cqw 0!important;
-}
+
 
 
 /* Dialogue action rows: text-aligned mobile start, consistent one-line controls at every viewport. */
@@ -1245,13 +1239,12 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:no
 
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body.cr-dialogue-content{max-height:calc(var(--cr-speech-panel-cap) - 2 * (var(--cr-speech-frame) + var(--cr-speech-recess-border)) - var(--cr-speech-top-inset) - var(--cr-speech-bottom-inset))!important}
 
-/* Runtime character portraits: the slot reserves the text-free width.
-   Extend only toward the inner side sill, never toward the speech body.
-   Keep the approved vertical crop and allow the head above the frame. */
-:is(html.cr-mobile-device[data-cr-mobile="drive"],html) #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions>.cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-crop{
- inset:auto -5px 0 auto!important;width:calc(100% + 5px)!important;
+/* Mobile dialogue portraits: anchor both the inner side and sill of the speech frame.
+   The role selects the side; speaker identity never changes crop placement. */
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-crop{
+ inset:auto calc(var(--cr-speech-frame) + var(--cr-speech-recess-border)) 0 auto!important;width:calc(100% - var(--cr-speech-frame) - var(--cr-speech-recess-border))!important;
  transform:none!important;translate:none!important;overflow:hidden!important;
 }
-:is(html.cr-mobile-device[data-cr-mobile="drive"],html) #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions>.cr-dialogue-panel.player .cr-dialogue-portrait .cr-portrait-crop{
- inset:auto auto 0 -5px!important;
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel.player .cr-dialogue-portrait .cr-portrait-crop{
+ inset:auto auto 0 calc(var(--cr-speech-frame) + var(--cr-speech-recess-border))!important;
 }
