@@ -1,6 +1,5 @@
 {
   "id": "kosmich",
-  "assetRevision": "vehicles-29.01",
   "title": "Космич",
   "manifest": "vehicles/models/kosmich/artwork.json",
   "directory": "vehicles/models/kosmich/sprites",
