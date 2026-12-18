@@ -1242,9 +1242,9 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
 /* Mobile dialogue portraits: anchor both the inner side and sill of the speech frame.
    The role selects the side; speaker identity never changes crop placement. */
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-crop{
- inset:auto 0 0 auto!important;width:100%!important;
+ inset:auto var(--cr-speech-recess-border) 0 auto!important;width:calc(100% - var(--cr-speech-recess-border))!important;
  transform:none!important;translate:none!important;overflow:hidden!important;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel.player .cr-dialogue-portrait .cr-portrait-crop{
- inset:auto auto 0 0!important;
+ inset:auto auto 0 var(--cr-speech-recess-border)!important;
 }
