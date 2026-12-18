@@ -244,3 +244,14 @@
 #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart:hover{background:#eee5cf;color:#1b2340}
 @media(max-width:560px){#stanceRushNav #racePair{padding:12px 14px 14px}#stanceRushNav .character-row{grid-template-columns:42px minmax(110px,1fr) 42px;gap:10px}#stanceRushNav #racePair .character-row button{width:42px;height:42px;min-height:42px;font-size:29px}#stanceRushNav .mission-car-row{grid-template-columns:112px minmax(0,1fr);gap:8px}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-width:260px}}
 @media(max-height:480px) and (orientation:landscape){#stanceRushNav{top:5px;width:min(800px,calc(100vw - 20px))}#stanceRushNav #racePair{padding:9px 14px 11px}#stanceRushNav .stance-rush-menu-items{gap:8px}#stanceRushNav .character-row{grid-template-columns:38px minmax(120px,1fr) 38px;gap:10px}#stanceRushNav #racePair .character-row button{width:38px;height:38px;min-height:38px;font-size:27px}#stanceRushNav .mission-car-row{grid-template-columns:125px minmax(0,1fr)}#stanceRushNav .mission-car-row select{min-height:38px}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-height:40px}}
+
+
+/* The vehicle is selected with arrows, never with a visible dropdown. */
+#stanceRushNav .mission-car-row{display:grid;grid-template-columns:48px minmax(120px,1fr) 48px;align-items:center;gap:14px;width:auto;min-width:0}
+#stanceRushNav .mission-car-row::before{display:none}
+#stanceRushNav .mission-car-title{font-size:clamp(18px,2.4vw,29px);line-height:1;letter-spacing:.05em;text-align:center;white-space:nowrap;text-shadow:2px 2px #11172b}
+#stanceRushNav #racePair .mission-car-arrow{display:grid;place-items:center;width:48px;height:48px;min-height:48px;padding:0;border:3px solid #eee5cf;border-radius:50%;background:transparent;color:#eee5cf;box-shadow:none;font-family:Arial,sans-serif;font-size:34px;font-weight:300;line-height:1;text-shadow:none}
+#stanceRushNav #racePair .mission-car-arrow:hover{background:#eee5cf;color:#1b2340}
+#stanceRushNav .mission-car-row select{display:none}
+@media(max-width:560px){#stanceRushNav .mission-car-row{grid-template-columns:42px minmax(110px,1fr) 42px;gap:10px}#stanceRushNav #racePair .mission-car-arrow{width:42px;height:42px;min-height:42px;font-size:29px}}
+@media(max-height:480px) and (orientation:landscape){#stanceRushNav .mission-car-row{grid-template-columns:38px minmax(120px,1fr) 38px}#stanceRushNav #racePair .mission-car-arrow{width:38px;height:38px;min-height:38px;font-size:27px}}
