@@ -1284,6 +1284,7 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
 }
 /* Fit every measured character inside its own sprite crop. Keep the first
    opaque row visible even when a wide sprite needs a lower image height. */
+:is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay){--cr-portrait-edge-inset:calc(8.6% + (var(--cr-speech-frame) + var(--cr-speech-recess-border) + 5px)*.1);--cr-portrait-edge-shift:var(--cr-portrait-edge-inset)}
 :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-portrait-crop{container-type:inline-size}
 :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-portrait-crop{width:calc(var(--cr-portrait-crop-width) - var(--cr-portrait-edge-inset,0px))}
 :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-portrait-crop img{
