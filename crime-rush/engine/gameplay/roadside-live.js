@@ -45,11 +45,11 @@ function inventoryAllowed(){return inventoryEnabled&&!!window.CrimeRushDrivingLa
 function updateInventory(){if(!inventoryEnabled)return;const ok=inventoryAllowed();inventoryButton.hidden=!ok;inventoryButton.disabled=!ok;if(inventoryDialog.open&&!ok&&!labInventory)inventoryDialog.close();}
 if(inventoryEnabled){document.body.append(inventoryButton);inventoryButton.onclick=()=>{if(!inventoryAllowed()||inventoryDialog.open)return;clearDriveInput();renderInventory(economy.snapshot());inventoryDialog.showModal();};document.getElementById('inventoryClose').onclick=()=>inventoryDialog.close();inventoryDialog.addEventListener('close',()=>{labInventory=false;inventorySelection=null;clearDriveInput();inventoryButton.blur();});window.addEventListener('blur',()=>{clearDriveInput();if(inventoryDialog.open&&!(lab&&document.documentElement.dataset.dialogueLabInventory==='1')&&!labInventory)inventoryDialog.close();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&inventoryDialog.open)inventoryDialog.close();});}
 function renderInventory(state){
- inventoryBody.replaceChildren();inventorySelection=null;
+ inventoryBody.replaceChildren();inventorySelection=null;inventoryDialog.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter','Delete','Backspace'].includes(e.key))return;const rows=[...inventoryBody.querySelectorAll('li[data-item]')];if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();inventoryBody.querySelector('#inventoryDrop')?.click();return;}if(e.key==='Enter'&&inventorySelection){e.preventDefault();inventoryBody.querySelector('#inventoryUse')?.click();return;}if(e.key.startsWith('Arrow')&&rows.length){e.preventDefault();const i=rows.findIndex(x=>x.dataset.item===inventorySelection),d=(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:1;rows[(i+d+rows.length)%rows.length].click();rows[(i+d+rows.length)%rows.length].focus();}};
  const balance=document.createElement('p');balance.textContent='Наличные: '+state.balance+' ₽';inventoryBody.append(balance);
  const active=document.createElement('p');active.className='cr-active-buff-summary';active.textContent=tripBuffs.size?'Активно до конца поездки: '+[...tripBuffs].map(id=>activeBuffLabels[id]).join(', '):'Активных эффектов нет';inventoryBody.append(active);
- const renderCategory=(category,title,capacity,className)=>{
-  const heading=document.createElement('h3');heading.textContent=title;inventoryBody.append(heading);
+ const renderCategory=(category,title,capacity,className,container)=>{
+  const panel=document.createElement('section');panel.className='cr-inventory-section';const heading=document.createElement('h3');heading.textContent=title;panel.append(heading);
   const list=document.createElement('ul');list.className=className;list.setAttribute('aria-label',title);
   const owned=Object.keys(state.inventory||{}).filter(id=>state.inventory[id]>0&&prices.items[id]?.category===category).slice(0,capacity);
   for(let i=0;i<capacity;i++){
@@ -58,10 +58,11 @@ function renderInventory(state){
    else{row.className='cr-empty-slot';row.setAttribute('aria-label','Свободный слот');row.textContent='·';}
    list.append(row);
   }
-  inventoryBody.append(list);
+  panel.append(list);container.append(panel);
  };
- renderCategory('player','Багаж игрока',prices.capacities.player,'cr-player-slots');
- renderCategory('vehicle','Багаж автомобиля',prices.capacities.vehicle,'cr-car-slots');
+ const slots=document.createElement('div');slots.className='cr-inventory-grid';inventoryBody.append(slots);
+ renderCategory('player','Багаж игрока',prices.capacities.player,'cr-player-slots',slots);
+ renderCategory('vehicle','Багаж автомобиля',prices.capacities.vehicle,'cr-car-slots',slots);
  const actions=document.createElement('div');actions.className='cr-inventory-actions';
  const use=document.createElement('button');use.id='inventoryUse';use.type='button';use.textContent='Использовать';use.disabled=true;
  const drop=document.createElement('button');drop.id='inventoryDrop';drop.type='button';drop.textContent='Выбросить';drop.disabled=true;
@@ -70,7 +71,7 @@ function renderInventory(state){
  input.setAttribute('aria-label','Количество очков для обмена');
  const rate=document.createElement('span');rate.textContent='100 очков = 1 ₽';
  const change=document.createElement('button');change.id='inventoryExchange';change.type='button';change.textContent='Обменять очки';change.disabled=!input.value;
- exchange.append(input,rate,change);actions.append(use,drop,exchange);inventoryBody.append(actions);
+ exchange.append(input,rate,change);const close=document.createElement('button');close.type='button';close.textContent='Закрыть';close.onclick=()=>inventoryDialog.close();actions.append(use,drop,exchange,close);inventoryBody.append(actions);
  const commit=()=>{if(!inventorySelection)return;const id=inventorySelection,item=prices.items[id];if(!item)return;
   if(item.buff){tripBuffs.add(item.buff);economy.consume(id);renderBuffHud();}
   else if(item.category==='player'){economy.consume(id);CrimeRushHealth.heal(item.effect);}
@@ -88,7 +89,7 @@ function openDialogue(){
  const playerId=window.CrimeRushSpriteIdentity.canonicalId('characters',q.get('man')||q.get('nativeCharacter')||window.CrimeRushSpriteRegistry.defaultCharacter);
  if(!economy||!playerId||!window.CrimeRushDialogueView||!window.CrimeRushDialogueModel||!window.CrimeRushFuelmanDialogue)return false;
  const site=sample()?.L.site.id,shopType=sample()?.L.configuration.shopType,allIds=Object.keys(prices.items);
- shopOrder=allIds.sort(()=>Math.random()-.5).slice(0,shopType==='small'?3:6);
+ shopOrder=allIds.filter(id=>!economy.snapshot().inventory[id]);for(let i=shopOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shopOrder[i],shopOrder[j]]=[shopOrder[j],shopOrder[i]];}shopOrder=shopOrder.slice(0,shopType==='small'?3:6);
  const shopStock=new Set(shopOrder);
  const item=id=>/^(buy|sell)-/.test(id)&&Object.hasOwn(prices.items,id.slice(id.indexOf('-')+1))?prices.items[id.slice(id.indexOf('-')+1)]:null;
  const itemId=id=>id.slice(id.indexOf('-')+1);
@@ -108,7 +109,7 @@ function openDialogue(){
  };
  const execute=(id,amount)=>{const offer=quote(id);if(!offer||amount>offer.max+1e-8)return {ok:false};
   if(id==='points-exchange'){if(amount%prices.pointsPerCurrency!==0||!CrimeRushScore.spend(amount))return {ok:false};const result=economy.exchangePoints(amount,prices.pointsPerCurrency);if(!result.ok)CrimeRushScore.add?.(amount);return {...result,amount,unit:' очков',credit:result.money};}
-  const product=item(id);if(product){if(id.startsWith('sell-'))return economy.sell(itemId(id),1,product.resale);const result=economy.buy(itemId(id),1,product.price);if(result.ok)shopStock.delete(itemId(id));return {...result,amount:1,unit:' шт.'};}
+  const product=item(id);if(product){if(id.startsWith('sell-'))return {...economy.sell(itemId(id),1,product.resale),unit:' шт.'};const result=economy.buy(itemId(id),1,product.price);if(result.ok)shopStock.delete(itemId(id));return {...result,amount:1,unit:' шт.'};}
   const info=amountInfo(id),get=id==='refuel'?()=>CrimeRushFuel.get():()=>CrimeRushVehicleCondition.get();
   const result=economy.purchase({amount,rate:offer.rate,apply:n=>{const before=get();if(!perform(id,n/info.unit))return 0;return (get()-before)*info.unit;}});
   return {...result,unit:'%'};
