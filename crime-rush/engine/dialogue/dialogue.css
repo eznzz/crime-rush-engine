@@ -1041,7 +1041,7 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
  margin:0!important;overflow:visible!important;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions>.cr-dialogue-panel .cr-portrait-crop{
- position:absolute!important;left:0!important;bottom:-10px!important;width:100%!important;height:clamp(145px,19vw,235px)!important;overflow:hidden!important;
+ position:absolute!important;left:0!important;bottom:0!important;width:100%!important;height:clamp(145px,19vw,235px)!important;overflow:hidden!important;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions>.cr-dialogue-panel .cr-dialogue-body{
  flex:1 1 0!important;min-width:0!important;min-height:0!important;max-height:none!important;overflow:visible!important;
@@ -1164,3 +1164,83 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:no
 }
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body.cr-dialogue-content{max-height:55dvh!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y}
 html.cr-mobile-device[data-cr-mobile="drive"] #phoneOverlay .cr-phone-panel .cr-dialogue-body.cr-dialogue-content{max-height:55dvh!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y}
+
+/* Acceptance 18.12: a common bounded speech viewport and true recess baseline.
+   The proposed 260px ceiling applies to all fixtures and live speech; short
+   scenes reduce it further. Scrolling belongs to the text/action body. */
+:is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay){
+ --cr-speech-panel-cap:min(260px,max(180px,calc(var(--cr-scene-height,100dvh)*.48)));
+ --cr-speech-top-inset:calc(var(--cr-speech-content-inset) + 4px);
+ --cr-speech-bottom-inset:var(--cr-speech-content-inset);
+}
+:is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel{
+ box-sizing:border-box;max-height:var(--cr-speech-panel-cap);
+ min-height:min(var(--cr-speech-panel-cap),max(64px,var(--cr-active-speech-min-height,0px)));
+ align-items:stretch!important;
+}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel.player{
+ min-height:min(var(--cr-speech-panel-cap),max(98px,var(--cr-active-speech-min-height,0px)));
+}
+:is(html.cr-mobile-device[data-cr-mobile="drive"],html) :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel,#phoneOverlay .cr-phone-panel) .cr-dialogue-body.cr-dialogue-content{
+ box-sizing:border-box;
+ max-height:calc(var(--cr-speech-panel-cap) - 2 * (var(--cr-speech-frame) + var(--cr-speech-recess-border)) - var(--cr-speech-top-inset) - var(--cr-speech-bottom-inset))!important;
+ overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y;
+}
+:is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-crop{bottom:0!important}
+:is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-body .cr-dialogue-measured-words>.cr-dialogue-live-text{align-self:start}
+#phoneOverlay .cr-dialogue-measured-words{white-space:pre-line!important}
+#phoneOverlay .cr-dialogue-measured-words::before,#phoneOverlay .cr-dialogue-live-text{white-space:pre-line}
+#phoneOverlay .cr-dialogue-reserved{visibility:hidden!important;pointer-events:none}
+#phoneOverlay .cr-phone-panel,#phoneOverlay .cr-dialogue-content{pointer-events:auto}
+#phoneOverlay .cr-dialogue-content{scroll-behavior:auto}
+@media(max-height:500px){
+ :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay){
+  --cr-speech-panel-cap:min(260px,max(120px,calc((var(--cr-scene-height,100dvh) - 16px)/2)));
+ }
+ #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome):has(#roadsideActions[data-dialogue-layout="single"]),#phoneOverlay{
+  --cr-speech-panel-cap:min(260px,max(120px,calc(var(--cr-scene-height,100dvh) - 32px)));
+ }
+}
+/* Mobile: center the actual frame, with no asymmetric transparent padding.
+   Use the same inner recess and text insets as desktop, 13px text, compact
+   text action rows; crop anchors are measured from the inner sill. */
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay){
+ --cr-speech-frame:8px;
+ --cr-speech-content-inset:14px;
+ --cr-speech-panel-cap:min(260px,calc(100dvh - 24px),65dvh);
+ --cr-portrait-height:min(clamp(145px,19vw,235px),calc(50dvh + 30px));
+ --cr-portrait-width:clamp(115px,15vw,200px);
+ --cr-portrait-crop-width:100%;
+ --cr-portrait-slot-height:0px;
+ position:fixed!important;inset:auto!important;top:50%!important;left:50%!important;
+ transform:translate(-50%,-50%)!important;margin:0!important;
+ width:min(64vw,820px)!important;max-width:92vw!important;max-height:none!important;
+ padding:0!important;overflow:visible!important;
+ font:13px/1.4 BeetlePixel,monospace!important;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay)>.cr-dialogue-panel,
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions>.cr-dialogue-panel.player{
+ box-sizing:border-box;width:100%!important;max-width:100%!important;margin:0!important;
+ height:auto!important;min-height:76px!important;max-height:var(--cr-speech-panel-cap)!important;
+ padding:calc(var(--cr-speech-frame) + var(--cr-speech-recess-border)) calc(var(--cr-speech-frame) + var(--cr-speech-recess-border) + 5px)!important;
+ gap:0!important;align-items:stretch!important;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay)>.cr-dialogue-panel .cr-dialogue-portrait{
+ flex:0 0 min(var(--cr-portrait-width),38%)!important;align-self:stretch!important;
+ height:auto!important;min-height:0!important;margin:0!important;overflow:visible!important;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay)>.cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-crop{
+ position:absolute!important;inset:auto 0 0 auto!important;width:100%!important;height:var(--cr-portrait-height)!important;
+ overflow:hidden!important;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay)>.cr-dialogue-panel .cr-dialogue-body.cr-dialogue-content{
+ box-sizing:border-box;flex:1 1 0!important;align-self:center!important;
+ min-width:0!important;min-height:0!important;margin:var(--cr-speech-top-inset) 8px var(--cr-speech-bottom-inset)!important;padding:0!important;
+ max-height:calc(var(--cr-speech-panel-cap) - 2 * (var(--cr-speech-frame) + var(--cr-speech-recess-border)) - var(--cr-speech-top-inset) - var(--cr-speech-bottom-inset))!important;
+ overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
+}
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay .cr-phone-panel) .cr-dialogue-content>:is(.cr-dialogue-actions,.cr-dialogue-history-nav)>button:not(.cr-dialogue-step){
+ min-height:22px!important;height:auto!important;line-height:1.4!important;padding:0!important;
+}
+
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body.cr-dialogue-content{max-height:calc(var(--cr-speech-panel-cap) - 2 * (var(--cr-speech-frame) + var(--cr-speech-recess-border)) - var(--cr-speech-top-inset) - var(--cr-speech-bottom-inset))!important}
