@@ -1239,12 +1239,31 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:no
 
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body.cr-dialogue-content{max-height:calc(var(--cr-speech-panel-cap) - 2 * (var(--cr-speech-frame) + var(--cr-speech-recess-border)) - var(--cr-speech-top-inset) - var(--cr-speech-bottom-inset))!important}
 
-/* Mobile dialogue portraits: anchor both the inner side and sill of the speech frame.
-   The role selects the side; speaker identity never changes crop placement. */
+/* Portrait side clipping is measured from the panel's rendered position in view.js. */
+
+/* Mobile portrait crop retains the canonical inset and baseline; the nested
+   clip adds only the text-facing vertical boundary. */
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-crop{
- inset:auto calc(var(--cr-speech-frame) + var(--cr-speech-recess-border)) 0 auto!important;width:calc(100% - var(--cr-speech-frame) - var(--cr-speech-recess-border))!important;
+ inset:auto calc(var(--cr-speech-frame) + var(--cr-speech-recess-border)) 0 auto!important;
+ width:calc(100% - var(--cr-speech-frame) - var(--cr-speech-recess-border))!important;
  transform:none!important;translate:none!important;overflow:hidden!important;
 }
 html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel.player .cr-dialogue-portrait .cr-portrait-crop{
  inset:auto auto 0 calc(var(--cr-speech-frame) + var(--cr-speech-recess-border))!important;
 }
+html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-side-clip{
+ top:-100vh!important;bottom:0!important;overflow:hidden!important;
+}
+
+/* Refuel/repair budget layout shared by desktop and mobile. */
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;width:min(100%,360px)}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-amount-line{display:flex;align-items:center;gap:12px;min-width:0}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount input[type=range]{width:50%;flex:0 0 50%;min-width:0}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-amount-line output{flex:1;min-width:0;white-space:nowrap;overflow-wrap:normal;font-size:clamp(9px,.8em,12px)}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) output .cr-amount-volume,#roadsideDialog.cr-dialogue:not(.cr-shop-window) output .cr-amount-price{display:inline;line-height:1.15}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-budget-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:.9em}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-player-cash{color:#f4c37d}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-budget-error{color:#ff6961}
+#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-budget-line.has-budget-error{font-weight:bold}
+html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-dialogue-amount input[type=range]{width:50%;flex-basis:50%;justify-self:auto}
+@media(max-width:420px){#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-amount-line{gap:6px}#roadsideDialog.cr-dialogue:not(.cr-shop-window) .cr-amount-line output{font-size:9px}}
