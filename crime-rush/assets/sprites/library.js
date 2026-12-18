@@ -6,10 +6,11 @@ window.SpriteLibrary = (()=>{
  const url=p=>new URL(p.split('/').map(encodeURIComponent).join('/'),root).href;
  const select=(el,items)=>{el.replaceChildren();for(const [id,label] of items){const o=new Option(label,id);el.add(o);}};
  const poses={'man-front':'Спереди','man':'¾ спереди','man-side':'Сбоку'};
- // Updated published artwork keeps the canonical IDs and catalog paths.
- const characterAssetRevision=Object.freeze({alex:'sprites-29.01','alex-vo':'sprites-29.01',danzel:'sprites-29.01'});
+ // All published character artwork was refreshed together; keep one revision
+ // for every catalog entry so browsers cannot mix old and new poses.
+ const characterAssetRevision=Object.freeze({});
  function setupCharacters(assets,library){
-  for(const [id,files] of Object.entries(catalog.characters)){const p={};for(const pose of Object.keys(poses)){if(files[pose]){const key='character:'+id+':'+pose;assets[key]=[url(files[pose])+'?v='+encodeURIComponent(characterAssetRevision[id]??'sprites-28.83')];p[pose]=key;}}if(Object.keys(p).length)library.characters[id]={poses:p};}
+  for(const [id,files] of Object.entries(catalog.characters)){const p={};for(const pose of Object.keys(poses)){if(files[pose]){const key='character:'+id+':'+pose,revision=characterAssetRevision[id]??'sprites-29.02';assets[key]=[url(files[pose])+'?v='+encodeURIComponent(revision)];p[pose]=key;}}if(Object.keys(p).length)library.characters[id]={poses:p};}
   if(!Object.keys(library.characters).length)throw Error('Нет подходящих персонажей в каталоге');
   const m=document.getElementById('manChoice'),p=document.getElementById('pose');
   select(m,Object.keys(library.characters).map(x=>[x,displayLabel('characters',x)]));if(library.characters[registry.defaultCharacter])m.value=registry.defaultCharacter;
