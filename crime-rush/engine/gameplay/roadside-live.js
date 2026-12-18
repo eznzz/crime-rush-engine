@@ -37,7 +37,7 @@ addButton('Назад',()=>{status.textContent='';render(next==='catalog'?'shop'
 // Default dialogue candidate; dialogue=0 retains explicit compatibility mode; existing modal remains the owner of input blocking.
 let dialogueView=null,dialogueSession=null,labFixture=null,labInventory=false,lastLabFixture=null,inventorySelection=null;const tripBuffs=new Set();let shopOrder=[];const activeBuffLabels={'freshener-tree':'Ёлочка','freshener-square':'Квадратный'};function renderBuffHud(){let el=document.getElementById('roadsideActiveBuffs');if(!el){el=document.createElement('div');el.id='roadsideActiveBuffs';el.className='cr-active-buffs';el.setAttribute('aria-live','polite');hud?.append(el);}el.replaceChildren();for(const id of tripBuffs){const badge=document.createElement('span');badge.className='cr-active-buff';badge.textContent='✦ '+activeBuffLabels[id]+' · до конца поездки';badge.title=prices?.items?.[id]?.description||'';el.append(badge);}el.hidden=tripBuffs.size===0;}
 const dialogueLabAllowed=testDrive&&!q.has('mission')&&!q.has('integration');
-const prices=window.CrimeRushEconomyConfig,economy=prices&&window.CrimeRushEconomy?.create({...prices,initial:100+Math.floor(Math.random()*151)});
+const prices=window.CrimeRushEconomyConfig,economy=prices&&window.CrimeRushEconomy?.create({...prices,initial:testDrive?100+Math.floor(Math.random()*151):prices.initial});
 const inventoryButton=document.getElementById('inventoryMenu'),inventoryDialog=document.getElementById('inventoryDialog'),inventoryBody=document.getElementById('inventoryBody');
 const dialogueEnabled=q.get('dialogue')!=='0';
 const inventoryEnabled=dialogueEnabled&&!!economy&&!!inventoryButton&&!!inventoryDialog;
