@@ -1282,14 +1282,14 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
 @media(max-width:420px){
  #roadsideDialog.cr-dialogue:not(.cr-shop-window) output .cr-amount-price{font-size:9px}
 }
-/* Muscle Bob and traffic police sprites use a 10% smaller portrait scale in
+/* Muscle Bob and traffic police sprites use a 16.3% smaller portrait scale in
    every roadside dialogue viewport while preserving the original crop box and bottom-center anchor. */
 :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="muscle-bob"] .cr-portrait-crop img,
 :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="musclebob"] .cr-portrait-crop img,
 :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="traffic-police"] .cr-portrait-crop img,
 :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="traffic-police-2"] .cr-portrait-crop img,
 :is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="dps"] .cr-portrait-crop img{
- scale:.9;transform-origin:50% 100%;
+ scale:.837;transform-origin:50% 100%;
 }
 
 /* Inventory and shop V1: recessed square slots, categorized capacity and responsive catalogue. */
