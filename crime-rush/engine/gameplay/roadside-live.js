@@ -55,7 +55,7 @@ function renderInventory(state){
   const owned=Object.keys(state.inventory||{}).filter(id=>state.inventory[id]>0&&prices.items[id]?.category===category).slice(0,capacity);
   for(let i=0;i<capacity;i++){
    const id=owned[i],row=document.createElement('li');
-   if(id){const item=prices.items[id],icon=document.createElement('span');icon.className='cr-item-icon';icon.dataset.item=id;icon.dataset.glyph=item.glyph||'';icon.setAttribute('aria-hidden','true');const name=document.createElement('span');name.className='cr-item-name';name.textContent=item.label;const count=document.createElement('span');count.className='cr-item-count';count.textContent='× 1';row.dataset.item=id;row.title=item.label+' — '+item.description;row.setAttribute('role','button');row.setAttribute('tabindex','0');row.setAttribute('aria-pressed','false');row.append(icon,name,count);const select=()=>{inventorySelection=id;inventoryBody.querySelectorAll('li[data-item]').forEach(x=>{x.setAttribute('aria-pressed',String(x.dataset.item===id));x.classList.toggle('is-selected',x.dataset.item===id);});const use=inventoryBody.querySelector('#inventoryUse'),drop=inventoryBody.querySelector('#inventoryDrop');if(use)use.disabled=false;if(drop)drop.disabled=false;};row.onclick=select;row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}};}
+   if(id){const item=prices.items[id],icon=document.createElement('span');icon.className='cr-item-icon';icon.dataset.item=id;icon.dataset.glyph=item.glyph||'';icon.setAttribute('aria-hidden','true');const name=document.createElement('span');name.className='cr-item-name';name.textContent=item.label;const count=document.createElement('span');count.className='cr-item-count';count.textContent='× 1';row.dataset.item=id;row.title=item.label+' — '+item.description;row.setAttribute('role','button');row.setAttribute('tabindex','0');row.setAttribute('aria-pressed','false');row.append(icon,name,count);const select=()=>{inventorySelection=id;inventoryBody.querySelectorAll('li[data-item]').forEach(x=>{x.setAttribute('aria-pressed',String(x.dataset.item===id));x.classList.toggle('is-selected',x.dataset.item===id);});const use=inventoryBody.querySelector('#inventoryUse'),drop=inventoryBody.querySelector('#inventoryDrop');if(use)use.disabled=false;if(drop)drop.disabled=false;};row.onclick=select;row.ondblclick=()=>{select();inventoryBody.querySelector('#inventoryUse')?.click();};row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}};}
    else{row.className='cr-empty-slot';row.setAttribute('aria-label','Свободный слот');row.textContent='·';}
    list.append(row);
   }
@@ -81,7 +81,7 @@ function renderInventory(state){
  };
  use.onclick=commit;
  drop.onclick=()=>{if(inventorySelection&&economy.discard(inventorySelection)){inventorySelection=null;renderInventory(economy.snapshot());}};
- change.onclick=()=>{const points=Number(input.value);if(!CrimeRushScore.spend(points))return;const result=economy.exchangePoints(points,prices.pointsPerCurrency);if(!result.ok){CrimeRushScore.add(points);return;}renderWalletHud();renderInventory(economy.snapshot());};
+ change.onclick=()=>{const points=Number(input.value);if(!CrimeRushScore.spend(points))return;const result=economy.exchangePoints(points,prices.pointsPerCurrency);if(!result.ok){CrimeRushScore.add(points);return;}renderWalletHud();DriveHUD.render();renderInventory(economy.snapshot());};
  input.oninput=()=>{const n=Number(input.value),max=Number(input.max);change.disabled=!Number.isSafeInteger(n)||n<prices.pointsPerCurrency||n%prices.pointsPerCurrency!==0||n>max;};
 }
 
@@ -91,7 +91,7 @@ function openDialogue(){
  if(!economy||!playerId||!window.CrimeRushDialogueView||!window.CrimeRushDialogueModel||!window.CrimeRushFuelmanDialogue)return false;
  const site=sample()?.L.site.id,shopType=sample()?.L.configuration.shopType,allIds=Object.keys(prices.items);
  shopOrder=allIds.filter(id=>!economy.snapshot().inventory[id]);for(let i=shopOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shopOrder[i],shopOrder[j]]=[shopOrder[j],shopOrder[i]];}shopOrder=shopOrder.slice(0,shopType==='small'?3:6);
- const shopStock=new Set(shopOrder);
+ const shopStock=new Set(shopOrder);const shopAvailable=id=>{const item=prices.items[id],stock=economy.snapshot().inventory;if(!item||!shopStock.has(id)||stock[id])return false;return Object.keys(stock).filter(x=>prices.items[x]?.category===item.category).length<prices.capacities[item.category];};
  const item=id=>/^(buy|sell)-/.test(id)&&Object.hasOwn(prices.items,id.slice(id.indexOf('-')+1))?prices.items[id.slice(id.indexOf('-')+1)]:null;
  const itemId=id=>id.slice(id.indexOf('-')+1);
  const shopOpen=()=>{const v=sample();return !!v&&valid(v)&&dialog.open&&v.L.site.id===site&&v.context.actions.some(a=>a.id==='shop'&&a.enabled);};
@@ -109,7 +109,7 @@ function openDialogue(){
   return Number.isFinite(max)&&max>0?{max,step,rate,unit:'%',kind:'service',balance}:null;
  };
  const execute=(id,amount)=>{const offer=quote(id);if(!offer||amount>offer.max+1e-8)return {ok:false};
-  if(id==='points-exchange'){if(amount%prices.pointsPerCurrency!==0||!CrimeRushScore.spend(amount))return {ok:false};const result=economy.exchangePoints(amount,prices.pointsPerCurrency);if(!result.ok)CrimeRushScore.add?.(amount);else renderWalletHud();return {...result,amount,unit:' очков',credit:result.money};}
+  if(id==='points-exchange'){if(amount%prices.pointsPerCurrency!==0||!CrimeRushScore.spend(amount))return {ok:false};const result=economy.exchangePoints(amount,prices.pointsPerCurrency);if(!result.ok)CrimeRushScore.add?.(amount);else{renderWalletHud();DriveHUD.render();}return {...result,amount,unit:' очков',credit:result.money};}
   const product=item(id);if(product){let result;if(id.startsWith('sell-'))result={...economy.sell(itemId(id),1,product.resale),unit:' шт.'};else{result=economy.buy(itemId(id),1,product.price);if(result.ok)shopStock.delete(itemId(id));result={...result,amount:1,unit:' шт.'};}if(result.ok)renderWalletHud();return result;}
   const info=amountInfo(id),get=id==='refuel'?()=>CrimeRushFuel.get():()=>CrimeRushVehicleCondition.get();
   const result=economy.purchase({amount,rate:offer.rate,apply:n=>{const before=get();if(!perform(id,n/info.unit))return 0;return (get()-before)*info.unit;}});
@@ -117,7 +117,7 @@ function openDialogue(){
  };
  dialogueSession=window.CrimeRushDialogueModel.create(window.CrimeRushFuelmanDialogue,{playerId,available,quote,execute});
  dialog.classList.add('cr-dialogue');title.textContent='Диалог с Fuelman';
- dialogueView=window.CrimeRushDialogueView.mount(actions,dialogueSession,{playerId,shopType,shopItems:shopOrder,shopAvailable:id=>shopStock.has(id),wallet:()=>economy.snapshot(),itemLabel:id=>prices.items[id]?.label||id,itemInfo:id=>Object.hasOwn(prices.items,id)?prices.items[id]:null,portrait:id=>{const key=window.CrimeRushSpriteIdentity.canonicalId('characters',id),src=window.SPRITE_CATALOG.characters[key]?.['man-front'];return src?'../../../crime-rush-library/'+src:null;},label:id=>window.CrimeRushSpriteIdentity.label('characters',id),onNode:n=>{screen=n.id;},onEnd:()=>dialog.close()});
+ dialogueView=window.CrimeRushDialogueView.mount(actions,dialogueSession,{playerId,shopType,shopItems:shopOrder,shopAvailable,wallet:()=>economy.snapshot(),itemLabel:id=>prices.items[id]?.label||id,itemInfo:id=>Object.hasOwn(prices.items,id)?prices.items[id]:null,portrait:id=>{const key=window.CrimeRushSpriteIdentity.canonicalId('characters',id),src=window.SPRITE_CATALOG.characters[key]?.['man-front'];return src?'../../../crime-rush-library/'+src:null;},label:id=>window.CrimeRushSpriteIdentity.label('characters',id),onNode:n=>{screen=n.id;},onEnd:()=>dialog.close()});
  return true;
 }
 button.onclick=e=>{e.stopPropagation();if(dialog.open||inventoryDialog?.open||phoneOpen()||!valid(sample()))return;clearDriveInput();status.textContent='';dialog.showModal();if(!dialogueEnabled)render();else if(!openDialogue()){dialog.close();console.error('Dialogue runtime unavailable');}update();};
