@@ -11,6 +11,30 @@ Native Drive, mobile platform contract Landscape First:
 - Desktop, магазин, исходные ресурсы, физика и экономика не меняются.
 - Реализация: eae7383, 9d34bd6, ee6d95d. Приёмка: Chromium/WebKit landscape 568×320 и 844×390, физические iOS/Android; длинные реплики, свайп, выбор ответа, транзакции, звонок/SMS, поворот и сохранение состояния. До прохождения проверок геометрия остаётся кандидатом.
 
+## Dialogue System Standard — approved (18.12.2026)
+
+**Accepted runtime:** merge commit `34f442445f93554cc91f14d0247c1f5a176d2f28`, PR #397. Unit, Catalog, Browser/Release and mobile browser checks passed on PR head `8f77b1a59e267efc3883b10dfea21b1a64acbdb4`. Post-merge checks remain tracked separately.
+
+### Window sizing and interaction
+- **Standard** defines the minimum dialogue-window size.
+- **Overflow** defines the maximum size and is the visual reference. **Stress is retired** and must not appear in the acceptance matrix.
+- Window height is capped at 260 CSS px, reduced as needed for scene height. Long dialogue and overflowing actions scroll inside the window.
+- Dialogue text appears progressively. After generation, the window stays open until the user closes/continues it manually. Keep current and previous dialogue available for rereading.
+- Desktop retains the established dialogue geometry and appearance.
+
+### Mobile
+- Display exactly one dialogue panel at a time, centered on the actual viewport.
+- Use 13px text while carrying over desktop sizing, spacing, borders, inset frame and visual style.
+- Preserve progressive text, internal scrolling, and backward/forward history navigation.
+
+### Phone, SMS and character portraits
+- Calls and SMS use the same progressive text, scroll behavior, manual closing, sizing limits and visual treatment as dialogue phrases.
+- An open call/SMS pauses simulation and blocks drive input for its duration.
+- In mobile roadside dialogue, calls and SMS, portraits anchor to the inner bottom sill and the side matching their role: NPC right, player left. Keep the crop within the portrait slot and clear of the dialogue text. Do not apply character-specific horizontal shifts to Muscle Bob or DPS.
+
+### Acceptance and changes
+Standard/Overflow, desktop/mobile, both portrait roles, calls and SMS are the acceptance cases. Stress is excluded. This contract is the approved baseline; any change to it requires updating the standard and repeating the relevant checks. Pixel values are CSS pixels unless stated otherwise.
+
 ---
 
 
