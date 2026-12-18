@@ -27,7 +27,7 @@ function reset(){lastDistance=null;tripBuffs.clear();renderBuffHud();clearTimeou
 const labels={menu:'МЕНЮ ВЗАИМОДЕЙСТВИЯ',shop:'МАГАЗИН',catalog:'КАТАЛОГ ТОВАРОВ',refuel:'ЗАПРАВКА',repair:'АВТОСЕРВИС'};
 function addButton(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;actions.append(b);return b;}
 function amountInfo(id){return id==='refuel'?{missing:Math.max(0,CrimeRushFuelConfig.capacity-CrimeRushFuel.get()),step:.01,unit:1}:{missing:Math.max(0,CrimeRushVehicleCondition.max-CrimeRushVehicleCondition.get()),step:CrimeRushDamageConfig.step,unit:100/CrimeRushVehicleCondition.max};}
-function perform(id,amount){const v=sample();if(!valid(v)||!dialog.open||!v.context.actions.some(a=>a.id===id&&a.enabled)||!Number.isFinite(amount)||amount<=0)return false;const {missing}=amountInfo(id),n=Math.min(missing,amount);if(n<=0)return false;if(id==='refuel')CrimeRushFuel.add(n);else if(id==='repair'){const step=CrimeRushDamageConfig.step,amount=Math.floor((n+1e-9)/step)*step;if(amount<=0)return false;CrimeRushVehicleCondition.heal(amount);}else return false;window.PreviewAudio?.play('good');DriveHUD.render();return true;}
+function perform(id,amount){const v=sample();if(!valid(v)||!dialog.open||!v.context.actions.some(a=>a.id===id&&a.enabled)||!Number.isFinite(amount)||amount<0)return false;const {missing}=amountInfo(id),n=Math.min(missing,amount);if(missing<=0)return true;if(n<=0)return false;if(id==='refuel')CrimeRushFuel.add(n);else if(id==='repair'){const step=CrimeRushDamageConfig.step,amount=Math.floor((n+1e-9)/step)*step;if(amount<=0)return false;CrimeRushVehicleCondition.heal(amount);}else return false;window.PreviewAudio?.play('good');DriveHUD.render();return true;}
 function render(next='menu'){const v=sample();if(!valid(v)){if(dialog.open)dialog.close();return;}screen=next;title.textContent=labels[next];actions.replaceChildren();if(next==='menu'){for(const a of v.context.actions){if(a.id==='shop')continue;addButton(labels[a.id],()=>{status.textContent='';render(a.id);});}return;}
 const requested=next==='catalog'?'shop':next;if(!v.context.actions.some(a=>a.id===requested&&a.enabled)){const p=document.createElement('p');p.textContent=requested==='repair'?'На данной АЗС автосервис отсутствует. Для ремонта автомобиля посетите АЗС с автосервисом или отдельный автосервис.':requested==='refuel'?'На данном автосервисе заправка отсутствует. Для пополнения топлива посетите АЗС.':'На данном автосервисе магазин отсутствует.';actions.append(p);addButton('Назад',()=>{status.textContent='';render('menu');});return;}
 if(next==='shop'){addButton('Открыть каталог товаров',()=>render('catalog'));}
@@ -106,7 +106,7 @@ function openDialogue(){
   }
   if(!available(id)||!['refuel','repair'].includes(id))return null;
   const info=amountInfo(id);
-  if(freeRoadsideServices)return info.missing>0?{max:info.missing,step:info.step,rate:0,unit:'%',kind:'service-free',balance:stock.balance}:null;
+  if(freeRoadsideServices)return {max:Math.max(info.missing,info.step),step:info.step,rate:0,unit:'%',kind:'service-free',balance:stock.balance};
   const rate=id==='refuel'?prices.fuelPerPercent:prices.repairPerPercent,balance=stock.balance,step=info.step*info.unit,max=Math.floor(Math.min(info.missing*info.unit,balance/rate)/step+1e-9)*step;
   return Number.isFinite(max)&&max>0?{max,step,rate,unit:'%',kind:'service',balance}:null;
  };

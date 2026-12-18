@@ -1,6 +1,8 @@
 const assert=require('node:assert/strict');
 const M=require('../engine/dialogue/model.js'),F=require('../project/dialogues/fuelman.js');
 M.validate(F);
+const freeService=M.create(F,{playerId:'alex',quote:()=>({max:100,step:1,unit:'%',kind:'service-free'}),execute:(id,amount)=>({ok:true,amount,unit:'%'})});
+freeService.choose('refuel',0);freeService.advance(1);assert.equal(freeService.quote().kind,'service-free','Free service marker must survive quote normalization');assert.equal(freeService.confirm(100,2).id,'fuel-complete');
 let fuel=38,health=75,calls=0,allowed=new Set(['refuel','repair','shop']);
 const d=M.create(F,{playerId:'governor',available:id=>allowed.has(id),quote:id=>({max:id==='refuel'?100-fuel:100-health,step:1,unit:'%'}),execute(id,amount){calls++;if(!allowed.has(id))return {ok:false};if(id==='refuel')fuel+=amount;else health+=amount;return {ok:true,amount,unit:'%'};}});
 const choose=id=>d.choose(id,d.snapshot().revision),advance=()=>d.advance(d.snapshot().revision);

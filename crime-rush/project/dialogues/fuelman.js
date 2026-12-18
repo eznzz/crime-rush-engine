@@ -11,10 +11,10 @@ const goods=[
 const nodes={
  welcome:{speaker:'fuelman',text:'Добро пожаловать! Чем могу помочь?',choices:[{id:'refuel',label:'Заправиться',requires:'refuel',next:'request-fuel'},{id:'repair',label:'Сервис',requires:'repair',next:'request-repair'},{id:'shop',label:'Магазин',requires:'shop',next:'request-shop'},{id:'leave',label:'Уйти',next:'goodbye'}]},
  'request-fuel':{speaker:'$player',text:'Мне нужно заправиться.',next:'fuel-amount'},
- 'fuel-amount':{speaker:'fuelman',text:'Сколько топлива вам залить?',transaction:'refuel',onSuccess:'fuel-complete',onCancel:'cancelled',onUnavailable:'unavailable'},
+ 'fuel-amount':{speaker:'fuelman',text:'Заправляю бак полностью.',transaction:'refuel',onSuccess:'fuel-complete',onCancel:'cancelled',onUnavailable:'unavailable'},
  'fuel-complete':{speaker:'fuelman',text:'Всё заправил, чем ещё могу помочь?',next:'service-menu'},
  'request-repair':{speaker:'$player',text:'Мне нужен ремонт.',next:'repair-amount'},
- 'repair-amount':{speaker:'fuelman',text:'Какой объём ремонта нужен?',transaction:'repair',onSuccess:'repair-complete',onCancel:'cancelled',onUnavailable:'unavailable'},
+ 'repair-amount':{speaker:'fuelman',text:'Полностью устраняю повреждения.',transaction:'repair',onSuccess:'repair-complete',onCancel:'cancelled',onUnavailable:'unavailable'},
  'repair-complete':{speaker:'fuelman',text:'Всё починил, чем ещё могу помочь?',next:'service-menu'},
  'request-shop':{speaker:'$player',text:'Хочу посмотреть товары.',next:'shop'},
  shop:{speaker:'fuelman',text:'Выберите товар, обменяйте очки или продайте предмет из багажа игрока.',choices:[...goods.map(([id,label])=>({id,label,next:'buy-'+id})),{id:'more',label:'Продажа / обмен',next:'shop-more'},{id:'back',label:'Назад',next:'service-menu'}]},
