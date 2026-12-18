@@ -1283,11 +1283,11 @@ html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.c
  #roadsideDialog.cr-dialogue:not(.cr-shop-window) output .cr-amount-price{font-size:9px}
 }
 /* Muscle Bob and traffic police sprites use a 10% smaller portrait scale in
-   every roadside dialogue viewport while keeping their lower/right anchor. */
-:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="muscle-bob"] .cr-portrait-crop,
-:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="musclebob"] .cr-portrait-crop,
-:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="traffic-police"] .cr-portrait-crop,
-:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="traffic-police-2"] .cr-portrait-crop,
-:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="dps"] .cr-portrait-crop{
- scale:.9;transform-origin:bottom right;
+   every roadside dialogue viewport while preserving the original crop box and bottom-center anchor. */
+:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="muscle-bob"] .cr-portrait-crop img,
+:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="musclebob"] .cr-portrait-crop img,
+:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="traffic-police"] .cr-portrait-crop img,
+:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="traffic-police-2"] .cr-portrait-crop img,
+:is(#roadsideDialog.cr-dialogue,#phoneOverlay) .cr-dialogue-panel[data-speaker="dps"] .cr-portrait-crop img{
+ scale:.9;transform-origin:50% 100%;
 }
