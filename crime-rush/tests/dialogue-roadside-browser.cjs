@@ -47,15 +47,17 @@ async function auditPortraitFit(label){
  const rows=await f.evaluate(async()=>{
   const ids=Object.entries(SPRITE_CATALOG.characters).filter(([,v])=>v['man-front']).map(([id])=>id);
   const modal=document.createElement('dialog'),host=document.createElement('div');modal.id='roadsideDialog';modal.className='cr-dialogue';modal.style.cssText='display:block;position:fixed;opacity:0;pointer-events:none';host.id='roadsideActions';host.dataset.dialogueLayout='single';modal.append(host);document.body.append(modal);
-  const rows=[];try{for(const id of ids){
+   const rows=[];try{for(const id of ids){
    const session=CrimeRushDialogueModel.create(CrimeRushFuelmanDialogue,{playerId:id});
    const view=CrimeRushDialogueView.mount(host,session,{playerId:id,portrait:key=>'../../../crime-rush-library/'+SPRITE_CATALOG.characters[key]['man-front'],reducedMotion:()=>true});
    try{session.choose('leave',session.snapshot().revision);view.render();const img=host.querySelector('.cr-dialogue-panel.player img');await img.decode();await new Promise(resolve=>requestAnimationFrame(resolve));const crop=img.closest('.cr-portrait-crop'),a=img.getBoundingClientRect(),b=crop.getBoundingClientRect(),style=getComputedStyle(img),ratio=Number(style.getPropertyValue('--cr-image-width-ratio')),topRatio=Number(style.getPropertyValue('--cr-image-top-ratio'));
-    rows.push({id,normalized:img.dataset.normalized==='true',cropWidth:b.width,opaqueWidth:a.height/ratio,visibleTop:a.top-a.height*topRatio,cropTop:b.top,scale:style.scale});
+    const dialogRect=modal.getBoundingClientRect(),leftRatio=Number(style.getPropertyValue('--cr-image-left-ratio')),rightRatio=Number(style.getPropertyValue('--cr-image-right-ratio'));
+    rows.push({id,normalized:img.dataset.normalized==='true',cropWidth:b.width,opaqueWidth:a.height/ratio,visibleTop:a.top-a.height*topRatio,cropTop:b.top,opaqueLeft:a.left+a.width*leftRatio,opaqueRight:a.left+a.width*rightRatio,dialogLeft:dialogRect.left,dialogRight:dialogRect.right,scale:style.scale});
    }finally{view.dispose();host.replaceChildren();}
   }}finally{modal.remove();}return rows;
  });
- assert.ok(rows.length>=17&&rows.every(r=>r.normalized&&r.opaqueWidth<=r.cropWidth+1&&r.visibleTop>=r.cropTop-1&&r.visibleTop<=r.cropTop+3&&['none','1'].includes(r.scale)),label+' '+JSON.stringify(rows));
+ const desktop=label==='desktop';
+ assert.ok(rows.length>=17&&rows.every(r=>r.normalized&&r.opaqueWidth<=r.cropWidth+1&&r.visibleTop>=r.cropTop-1&&r.visibleTop<=r.cropTop+3&&(!desktop|| (r.opaqueLeft>=r.dialogLeft-1&&r.opaqueRight<=r.dialogRight+1))&&['none','1'].includes(r.scale)),label+' '+JSON.stringify(rows));
  fs.writeFileSync('artifacts/dialogue/portrait-fit-'+label+'.json',JSON.stringify(rows,null,2));
 }
 await auditPortraitFit('desktop');
