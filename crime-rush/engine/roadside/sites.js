@@ -1,6 +1,6 @@
 // Roadside site discovery and road reservations; independent of resource pickups.
 window.CrimeRushRoadsideSites=(()=>{
-const cache=new Map();let activeAccess=null;
+const cache=new Map();let activeAccess=null,lastRoute=null,routeIdentity=0;
 function reset(){cache.clear();activeAccess=null;}
 function sites(from,to){const route=window.CrimeRushMissionBridge?.worldRoute?.(),seed=route?(window.CrimeRushMissionBridge?.seed?.()??1):(window.CrimeRushEnvironment?.seed?.()??1),env=window.CrimeRushEnvironment,A=window.CrimeRushMotorwayAssets;if(!A||!env)return [];
 const lo=Math.floor(from/1000)*1000,hi=Math.ceil(to/1000)*1000,segments=route?.segments()||[],key=JSON.stringify([lo,hi,segments,env.get(),seed]);if(cache.has(key))return cache.get(key).filter(s=>s.world>=from&&s.world<=to);
@@ -11,7 +11,7 @@ const motor=A.sites(lo,hi,env.seed(),window.CrimeRushRoadLayout.cycle).filter(s=
 const cached=[...extra,...motor].filter(s=>{if(s.world<lo||s.world>hi)return false;return clear(s);}).map(({red,...s})=>Object.freeze(s));if(cache.size>=24)cache.delete(cache.keys().next().value);cache.set(key,cached);return cached.filter(s=>s.world>=from&&s.world<=to);}
 function serviceSites(from,to){const A=window.CrimeRushMotorwayAssets,P=A.fuelProfile;return sites(from-P.after,to+P.before).map(s=>({...s,start:s.world-P.before,end:s.world+P.after})).filter(s=>s.end>from&&s.start<to);}
 function allSites(from,to){const A=window.CrimeRushMotorwayAssets,E=window.CrimeRushEnvironment;if(!A||!E)return [];const route=window.CrimeRushMissionBridge?.worldRoute?.(),rest=A.serviceSites(from,to,E.seed(),window.CrimeRushRoadLayout.cycle).filter(s=>s.asset==='motorway-service-area'&&s.side===1&&(route?.at(s.world)??E.get())==='motorway'&&routeRoadGeometry(s.world).level>=.5);return [...serviceSites(from,to),...rest].filter(s=>s.side===1).sort((a,b)=>a.world-b.world);}
-function accessRevision(){const M=window.CrimeRushMissionBridge,E=window.CrimeRushEnvironment;return JSON.stringify([M?.worldRoute?.()?.segments()??[],E?.get(),E?.seed(),M?.seed?.()]);}
+function accessRevision(){const M=window.CrimeRushMissionBridge,E=window.CrimeRushEnvironment,route=M?.worldRoute?.()??null;if(route!==lastRoute){lastRoute=route;routeIdentity++;}return JSON.stringify([routeIdentity,route?.revision?.()??0,E?.get(),E?.seed(),M?.seed?.()]);}
 function prepareAccess(from,to){activeAccess={from,to,revision:accessRevision(),sites:serviceSites(from,to)};return activeAccess.sites;}
 function accessAt(world,side,margin=0){const lo=world-margin,hi=world+margin;if(!activeAccess||activeAccess.revision!==accessRevision()||lo<activeAccess.from||hi>activeAccess.to)return serviceSites(lo-1,hi+1).find(s=>s.side===side&&s.start<hi&&s.end>lo)||null;return activeAccess.sites.find(s=>s.side===side&&s.start<hi&&s.end>lo)||null;}
 function serviceAdvanceSigns(from,to){const A=window.CrimeRushMotorwayAssets,E=window.CrimeRushEnvironment,route=window.CrimeRushMissionBridge?.worldRoute?.();if(!A||!E)return [];const shift=A.serviceProfile.before+500;return allSites(from+shift-1,to+shift+1).filter(s=>s.asset==='motorway-service-area').map(s=>({...s,id:s.id+':service-advance',world:s.start-500,asset:'motorway-service-zone',mandatory:true,serviceAdvance:true})).filter(s=>s.world>=Math.max(0,from)&&s.world<=to);}
