@@ -28,7 +28,7 @@ const labels={menu:'МЕНЮ ВЗАИМОДЕЙСТВИЯ',shop:'МАГАЗИН'
 function addButton(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;actions.append(b);return b;}
 function amountInfo(id){return id==='refuel'?{missing:Math.max(0,CrimeRushFuelConfig.capacity-CrimeRushFuel.get()),step:.01,unit:1}:{missing:Math.max(0,CrimeRushVehicleCondition.max-CrimeRushVehicleCondition.get()),step:CrimeRushDamageConfig.step,unit:100/CrimeRushVehicleCondition.max};}
 function perform(id,amount){const v=sample();if(!valid(v)||!dialog.open||!v.context.actions.some(a=>a.id===id&&a.enabled)||!Number.isFinite(amount)||amount<=0)return false;const {missing}=amountInfo(id),n=Math.min(missing,amount);if(n<=0)return false;if(id==='refuel')CrimeRushFuel.add(n);else if(id==='repair'){const step=CrimeRushDamageConfig.step,amount=Math.floor((n+1e-9)/step)*step;if(amount<=0)return false;CrimeRushVehicleCondition.heal(amount);}else return false;window.PreviewAudio?.play('good');DriveHUD.render();return true;}
-function render(next='menu'){const v=sample();if(!valid(v)){if(dialog.open)dialog.close();return;}screen=next;title.textContent=labels[next];actions.replaceChildren();if(next==='menu'){for(const a of v.context.actions){addButton(labels[a.id],()=>{status.textContent='';render(a.id);});}return;}
+function render(next='menu'){const v=sample();if(!valid(v)){if(dialog.open)dialog.close();return;}screen=next;title.textContent=labels[next];actions.replaceChildren();if(next==='menu'){for(const a of v.context.actions){if(a.id==='shop')continue;addButton(labels[a.id],()=>{status.textContent='';render(a.id);});}return;}
 const requested=next==='catalog'?'shop':next;if(!v.context.actions.some(a=>a.id===requested&&a.enabled)){const p=document.createElement('p');p.textContent=requested==='repair'?'На данной АЗС автосервис отсутствует. Для ремонта автомобиля посетите АЗС с автосервисом или отдельный автосервис.':requested==='refuel'?'На данном автосервисе заправка отсутствует. Для пополнения топлива посетите АЗС.':'На данном автосервисе магазин отсутствует.';actions.append(p);addButton('Назад',()=>{status.textContent='';render('menu');});return;}
 if(next==='shop'){addButton('Открыть каталог товаров',()=>render('catalog'));}
 else if(next==='catalog'){const p=document.createElement('p');p.textContent='Тестовый каталог · ассортимент будет утверждён отдельно';actions.append(p);}
@@ -37,10 +37,10 @@ addButton('Назад',()=>{status.textContent='';render(next==='catalog'?'shop'
 // Default dialogue candidate; dialogue=0 retains explicit compatibility mode; existing modal remains the owner of input blocking.
 let dialogueView=null,dialogueSession=null,labFixture=null,labInventory=false,lastLabFixture=null,inventorySelection=null;const tripBuffs=new Set();let shopOrder=[];const activeBuffLabels={'freshener-tree':'Ёлочка','freshener-square':'Квадратный'};function renderBuffHud(){let el=document.getElementById('roadsideActiveBuffs');if(!el){el=document.createElement('div');el.id='roadsideActiveBuffs';el.className='cr-active-buffs';el.setAttribute('aria-live','polite');hud?.append(el);}el.replaceChildren();for(const id of tripBuffs){const badge=document.createElement('span');badge.className='cr-active-buff';badge.textContent='✦ '+activeBuffLabels[id]+' · до конца поездки';badge.title=prices?.items?.[id]?.description||'';el.append(badge);}el.hidden=tripBuffs.size===0;}
 const dialogueLabAllowed=testDrive&&!q.has('mission')&&!q.has('integration');
-const prices=window.CrimeRushEconomyConfig,economy=prices&&window.CrimeRushEconomy?.create(prices);
+const prices=window.CrimeRushEconomyConfig,economy=prices&&window.CrimeRushEconomy?.create(prices),freeRoadsideServices=true;
 const inventoryButton=document.getElementById('inventoryMenu'),inventoryDialog=document.getElementById('inventoryDialog'),inventoryBody=document.getElementById('inventoryBody');
 const dialogueEnabled=q.get('dialogue')!=='0';
-const inventoryEnabled=dialogueEnabled&&!!economy&&!!inventoryButton&&!!inventoryDialog;
+const inventoryEnabled=!freeRoadsideServices&&dialogueEnabled&&!!economy&&!!inventoryButton&&!!inventoryDialog;
 function renderWalletHud(){if(!hud||!economy)return;let el=document.getElementById('roadsideWalletHud');if(!el){el=document.createElement('div');el.id='roadsideWalletHud';el.className='cr-wallet-badge';hud.append(el);}el.textContent='₽ '+economy.snapshot().balance;}
 function inventoryAllowed(){return inventoryEnabled&&!!window.CrimeRushDrivingLab?.active()&&(lab||testDrive||!!window.CrimeRushMissionBridge?.nativeVehicle())&&Math.abs(CrimeRushSpeed.toDisplaySpeed(driveVelocity))<.001&&!gameOver&&(lab||!paused)&&!main?.inert&&!window.CrimeRushOrientation?.blocked()&&!document.getElementById('settingsDialog')?.open&&!dialog.open&&!phoneOpen();}
 function updateInventory(){if(!inventoryEnabled)return;const ok=inventoryAllowed();inventoryButton.hidden=!ok;inventoryButton.disabled=!ok;if(inventoryDialog.open&&!ok&&!labInventory)inventoryDialog.close();}
@@ -95,7 +95,7 @@ function openDialogue(){
  const item=id=>/^(buy|sell)-/.test(id)&&Object.hasOwn(prices.items,id.slice(id.indexOf('-')+1))?prices.items[id.slice(id.indexOf('-')+1)]:null;
  const itemId=id=>id.slice(id.indexOf('-')+1);
  const shopOpen=()=>{const v=sample();return !!v&&valid(v)&&dialog.open&&v.L.site.id===site&&v.context.actions.some(a=>a.id==='shop'&&a.enabled);};
- const available=id=>{if(id==='points-exchange')return shopOpen()&&(CrimeRushScore.get()>=prices.pointsPerCurrency);if(id.startsWith('sell-'))return shopOpen()&&(economy.snapshot().inventory[itemId(id)]||0)===1;if(id.startsWith('buy-'))return shopOpen()&&shopStock.has(itemId(id));const v=sample();return valid(v)&&dialog.open&&v.L.site.id===site&&v.context.actions.some(a=>a.id===id&&a.enabled);};
+ const available=id=>{if(freeRoadsideServices&&(id==='shop'||id==='points-exchange'||id.startsWith('buy-')||id.startsWith('sell-')))return false;if(id==='points-exchange')return shopOpen()&&(CrimeRushScore.get()>=prices.pointsPerCurrency);if(id.startsWith('sell-'))return shopOpen()&&(economy.snapshot().inventory[itemId(id)]||0)===1;if(id.startsWith('buy-'))return shopOpen()&&shopStock.has(itemId(id));const v=sample();return valid(v)&&dialog.open&&v.L.site.id===site&&v.context.actions.some(a=>a.id===id&&a.enabled);};
  const quote=id=>{
   if(!economy)return null;const stock=economy.snapshot();
   if(id==='points-exchange'){const points=Math.floor(CrimeRushScore.get()/prices.pointsPerCurrency)*prices.pointsPerCurrency;return points>=prices.pointsPerCurrency?{max:points,step:prices.pointsPerCurrency,rate:1/prices.pointsPerCurrency,unit:' очков',kind:'points-exchange',balance:stock.balance}:null;}
@@ -105,13 +105,16 @@ function openDialogue(){
    return shopStock.has(itemId(id))&&!owned&&used<prices.capacities[product.category]?{max:1,step:1,rate:product.price,unit:' шт.',kind:'item-buy',balance:stock.balance}:null;
   }
   if(!available(id)||!['refuel','repair'].includes(id))return null;
-  const info=amountInfo(id),rate=id==='refuel'?prices.fuelPerPercent:prices.repairPerPercent,balance=stock.balance,step=info.step*info.unit,max=Math.floor(Math.min(info.missing*info.unit,balance/rate)/step+1e-9)*step;
+  const info=amountInfo(id);
+  if(freeRoadsideServices)return info.missing>0?{max:info.missing,step:info.step,rate:0,unit:'%',kind:'service-free',balance:stock.balance}:null;
+  const rate=id==='refuel'?prices.fuelPerPercent:prices.repairPerPercent,balance=stock.balance,step=info.step*info.unit,max=Math.floor(Math.min(info.missing*info.unit,balance/rate)/step+1e-9)*step;
   return Number.isFinite(max)&&max>0?{max,step,rate,unit:'%',kind:'service',balance}:null;
  };
  const execute=(id,amount)=>{const offer=quote(id);if(!offer||amount>offer.max+1e-8)return {ok:false};
   if(id==='points-exchange'){if(amount%prices.pointsPerCurrency!==0||!CrimeRushScore.spend(amount))return {ok:false};const result=economy.exchangePoints(amount,prices.pointsPerCurrency);if(!result.ok)CrimeRushScore.add?.(amount);else{renderWalletHud();DriveHUD.render();}return {...result,amount,unit:' очков',credit:result.money};}
   const product=item(id);if(product){let result;if(id.startsWith('sell-'))result={...economy.sell(itemId(id),1,product.resale),unit:' шт.'};else{result=economy.buy(itemId(id),1,product.price);if(result.ok)shopStock.delete(itemId(id));result={...result,amount:1,unit:' шт.'};}if(result.ok)renderWalletHud();return result;}
   const info=amountInfo(id),get=id==='refuel'?()=>CrimeRushFuel.get():()=>CrimeRushVehicleCondition.get();
+  if(freeRoadsideServices){const ok=perform(id,amount);return {ok,amount:ok?amount:0,cost:0,balance:economy.snapshot().balance,unit:'%'};}
   const result=economy.purchase({amount,rate:offer.rate,apply:n=>{const before=get();if(!perform(id,n/info.unit))return 0;return (get()-before)*info.unit;}});
   if(result.ok)renderWalletHud();return {...result,unit:'%'};
  };
@@ -132,6 +135,7 @@ if(dialogueEnabled&&phoneContainer&&window.CrimeRushPhone){
 }
 // Only the explicitly isolated Vehicle LAB test-drive route exposes fixtures.
 function openLabFixture(options){
+ if(freeRoadsideServices&&['inventory','shop'].includes(options.scenario))return false;
  if(!dialogueLabAllowed||!dialogueEnabled||!window.CrimeRushDialogueLabFixtures||dialog.open||inventoryDialog?.open||phoneOpen()||document.getElementById('settingsDialog')?.open||gameOver||window.CrimeRushOrientation?.blocked()||!window.CrimeRushDrivingLab?.active())return false;
  const catalog=window.SPRITE_CATALOG.characters;for(const id of [options.npc,options.player])if(!Object.hasOwn(catalog,id)||!catalog[id]['man-front'])return false;
  const f=window.CrimeRushDialogueLabFixtures.create(options,window.CrimeRushFuelmanDialogue,prices,window.CrimeRushEconomy);lastLabFixture=f;
