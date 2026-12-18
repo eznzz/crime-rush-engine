@@ -417,6 +417,7 @@ def main():
                 by_blob[row["blob"]].append(row["archive"])
         # Owner-approved exact replacements, not a general exemption for modified artwork.
         approved_replacements = {
+            "crime-rush-library/assets/webp/garage/open-garage.webp": ("4676e5d997aae4245ee4b21d4e26dd2ace84e79d", "crime-rush-library/assets/webp/garage/open-garage.webp", "694cbe210b4532b966294d812e2cb974c2f2896e"),
             "crime-rush-library/assets/sprites/characters/alex/front-quarter.webp": ("94d02c35ea1432977ae5e3d996e66767baa2d21e", "crime-rush-library/assets/sprites/characters/alex/front-quarter.webp", "be99ed525b79fba691c04882edebe2bd9d1e116e"),
             "crime-rush-library/assets/sprites/characters/alex/front.webp": ("bb1e611d8ca6b2704260ccef2aa75338b858a5e4", "crime-rush-library/assets/sprites/characters/alex/front.webp", "16a2b5f097158d9e976fa29709ede61c04f8501e"),
             "crime-rush-library/assets/sprites/characters/alex/side.webp": ("49438356612072c2b03d089f2afd457b11c05f31", "crime-rush-library/assets/sprites/characters/alex/side.webp", "7cf8ce4da8d1886ff98b0345c64bcabdd599f2d5"),

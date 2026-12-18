@@ -17,5 +17,5 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   for(const key of ['landscapeP95','townLotsP95','roadsideQueueP95','painterP95'])assert.ok(Number.isFinite(result.metrics[key])&&result.metrics[key]>=0,key);
   rows.push({label,z,...result});await frame.locator('#cv').screenshot({path:'artifacts/city-station/'+label+'.png'});
  }
- assert.deepEqual(errors,[]);fs.writeFileSync('artifacts/city-station/transition.json',JSON.stringify({site,rows},null,2));console.log('CITY_STATION_TRANSITION '+JSON.stringify({site,rows:rows.map(({label,z,zone,metrics})=>({label,z,objects:zone.objects,stations:zone.stations.length,townLotsP95:metrics.townLotsP95,roadsideQueueP95:metrics.roadsideQueueP95,landscapeP95:metrics.landscapeP95}))}));
+ assert.deepEqual(errors,[]);fs.writeFileSync('artifacts/city-station/transition.json',JSON.stringify({site,rows},null,2));console.log('CITY_STATION_TRANSITION '+JSON.stringify({site,rows:rows.map(({label,z,zone,metrics})=>({label,z,objects:zone.objects,stations:zone.stations.length,townLotsP95:metrics.townLotsP95,grainP95:metrics.grainP95,skyP95:metrics.skyP95,roadsideQueueP95:metrics.roadsideQueueP95,landscapeP95:metrics.landscapeP95,renderP95:metrics.renderP95}))}));
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -44,18 +44,25 @@ function nativeGrainRow(i,count){
  if(nativeGrainRows.size>NATIVE_GRAIN_LIMIT)nativeGrainRows.delete(nativeGrainRows.keys().next().value);
  return row;
 }
+const nativeGrainGeometryRows=new Map();
+function nativeGrainGeometryRow(i,count,randomRow){
+ const route=window.CrimeRushMissionBridge?.worldRoute?.(),key=(window.CrimeRushEnvironment?.seed?.()??1)+':'+(route?.revision?.()??0)+':'+i;
+ let geometries=nativeGrainGeometryRows.get(key);if(geometries&&geometries.length>=count)return geometries;
+ geometries=new Array(count);for(let j=0;j<count;j++){const k=j*NATIVE_GRAIN_STRIDE,n=i*131+j*19,h2=randomRow?randomRow[k+2]:hash(n+2),world=i*10+h2*10;geometries[j]=routeRoadGeometry(world);}
+ nativeGrainGeometryRows.set(key,geometries);if(nativeGrainGeometryRows.size>320)nativeGrainGeometryRows.delete(nativeGrainGeometryRows.keys().next().value);return geometries;
+}
 function drawDriveGrain(variable,atmosphere,optimized=false){
  const asphaltColors=atmosphere?driveAsphaltColors.map(v=>CrimeRushAtmosphere.mix(v,atmosphere.road,.65)):driveAsphaltColors;
  const mobileMotorway=variable&&CrimeRushEnvironment.get()==='motorway'&&matchMedia('(any-pointer:coarse), (hover:none)').matches;
  const detail=window.CrimeRushPerformance?.detail?.()??1,count=Math.max(3,Math.round((mobileMotorway?6:12)*detail)),grainStep=10,grainFirst=Math.floor(distance/grainStep),grainLast=Math.ceil((distance+Math.min(depth,155*(1/.075-1)))/grainStep);
  c.save();
  for(let i=grainLast;i>=grainFirst;i--){
-  const row=optimized?nativeGrainRow(i,count):null;
+  const row=optimized?nativeGrainRow(i,count):null,geometry=optimized&&variable?nativeGrainGeometryRow(i,count,row):null;
   for(let j=0;j<count;j++){
    const n=i*131+j*19,k=j*NATIVE_GRAIN_STRIDE,h2=row?row[k+2]:hash(n+2),z=i*grainStep+h2*grainStep-distance;
    if(z<0||z>depth)continue;
    const p=project(z),q=p.q;if(q<.075)continue;
-   const g=variable?routeRoadGeometry(distance+z):null,h0=row?row[k]:hash(n),lane=g?(h0<.5?-1:1)*(g.inner+(row?row[k+5]:hash(n+7))*(g.outer-g.inner)):h0*1.92-.96,rx=p.center+p.half*lane;
+   const g=variable?(geometry?geometry[j]:routeRoadGeometry(distance+z)):null,h0=row?row[k]:hash(n),lane=g?(h0<.5?-1:1)*(g.inner+(row?row[k+5]:hash(n+7))*(g.outer-g.inner)):h0*1.92-.96,rx=p.center+p.half*lane;
    if(rx<-8||rx>W+8)continue;
    c.globalAlpha=.82*clamp((q-.075)/.18,0,1);
    const w=Math.max(1,Math.round((2+(row?row[k+3]:hash(n+3))*4)*q)),h=Math.max(1,Math.round((1+(row?row[k+4]:hash(n+4))*2)*q));
