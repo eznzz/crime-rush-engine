@@ -720,3 +720,29 @@
     padding-inline:2px;
   }
 }
+
+
+/* Remove the legacy row pseudo-separators that produced vertical artifacts
+   after selector panels received the start-button frame. */
+#stanceRushNav .character-row::after,
+#stanceRushNav .mission-car-row::after{
+  content:none;
+  display:none;
+}
+#stanceRushNav .character-row,
+#stanceRushNav .mission-car-row{
+  overflow:hidden;
+  align-self:center;
+}
+#stanceRushNav .mission-car-row select,
+#stanceRushNav .mission-car-status{
+  position:absolute!important;
+  inset:auto!important;
+  width:1px!important;
+  height:1px!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+}
