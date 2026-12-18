@@ -1,784 +1,320 @@
-#racePair{position:fixed;z-index:4;bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));display:flex;align-items:center;gap:6px;background:#171620dc;border:1px solid #b58c5f;padding:5px;color:#f0bc79}
-#racePair button{min-width:42px;margin:0;padding:7px}
-#pairLabel{font-size:12px;max-width:210px}
-#racePair{gap:3px}
-#racePair button{min-width:34px}
-#racePair{position:fixed;inset:0;pointer-events:none;border:0;background:none;padding:0;display:block}
-#racePair button{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));width:clamp(60px,10vw,110px);height:clamp(60px,10vw,110px);padding:0;margin:0;border:0;background:none;pointer-events:auto;filter:drop-shadow(3px 4px 0 #17162099);cursor:pointer}
-#pairPrev{left:max(16px,env(safe-area-inset-left))}
-#pairNext{right:max(16px,env(safe-area-inset-right))}
-#racePair svg{width:100%;height:100%;display:block}
-/* STANCE RUSH pixel UI, based on the supplied STANCE CRIME menu reference. */
-.stance-rush-button,#stanceRushNav button,#raceLevels button,#raceHelpDialog footer button,#gameMenu button,#settingsDialog footer button,#closeSettingsTop,#racePair button{
- box-sizing:border-box;background:var(--cr-ui-button);color:var(--cr-ui-text);border:0;border-image:none;border-top:4px solid var(--cr-ui-top);border-bottom:7px solid var(--cr-ui-bottom);box-shadow:0 4px 0 var(--cr-ui-shadow),4px 0 0 var(--cr-ui-shadow),-4px 0 0 var(--cr-ui-shadow);position:relative;font-family:var(--cr-ui-font);letter-spacing:.05em;text-shadow:2px 2px var(--cr-ui-text-shadow);cursor:pointer;padding:9px 15px;line-height:1.2;min-height:40px;border-radius:0;text-transform:uppercase;
-}
-#stanceRushNav button:hover,#raceLevels button:hover,#raceHelpDialog footer button:hover,#gameMenu button:hover,#racePair button:hover,.stance-rush-button:hover{background:var(--cr-ui-hover)}
-#stanceRushNav button:focus-visible,#raceLevels button:focus-visible,#raceHelpDialog footer button:focus-visible,#gameMenu button:focus-visible,#racePair button:focus-visible,#settingsDialog footer button:focus-visible{outline:2px dashed var(--cr-ui-focus);outline-offset:6px}
-#stanceRushNav button:disabled,#racePair button:disabled,#gameMenu button:disabled,#raceHelpDialog button:disabled{opacity:.45;cursor:default}
-#stanceRushNav{position:fixed;z-index:5;left:50%;top:max(15px,env(safe-area-inset-top));transform:translateX(-50%);display:grid;gap:12px;width:min(310px,57vw);text-align:center}
-#stanceRushNav h1{font:clamp(23px,4vw,42px) BeetlePixel,monospace;letter-spacing:.13em;color:var(--cr-ui-text);text-shadow:3px 3px #38243c;margin:0 0 2px}
-#stanceRushNav button{position:relative;inset:auto;transform:none;width:100%;margin:0;clip-path:none;font-size:clamp(12px,2vw,21px);white-space:normal}
-#racePair button{position:absolute;top:50%;bottom:auto;transform:translateY(-50%);width:clamp(42px,7vw,82px);height:clamp(48px,8vw,86px);padding:9px;filter:none}
-#racePair svg path{fill:var(--cr-ui-text)}#racePair svg path:first-child{fill:#38283e}#racePair svg path:last-child{fill:#fff8e7}
-#racePair #pairPrev{left:max(14px,env(safe-area-inset-left))}#racePair #pairNext{right:max(14px,env(safe-area-inset-right))}
-#raceLevels button strong{color:var(--cr-ui-text)}#raceLevels button span{color:#f5dfcf;text-shadow:none;letter-spacing:0;text-transform:none}
-#raceLevels{gap:14px;padding:18px}
-#settingsDialog,#raceHelpDialog,#gameMenu .panel{background:var(--cr-ui-panel);color:var(--cr-ui-text);border:2px solid var(--cr-ui-border);box-shadow:6px 6px var(--cr-ui-panel-shadow)}
-#raceHelpDialog footer,#settingsDialog footer{justify-content:center}
-#raceHelpDialog h2,#raceHelpCard h3,#settingsDialog h2,#gameMenu h1,#gameMenu h2{color:var(--cr-ui-text)}
-#driveRecordsPager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
-#driveRecordsPager button{min-width:44px}#driveRecordsLevelLabel{color:var(--cr-ui-text);text-align:center;font-size:clamp(12px,2.5vw,18px)}
-#driveRecordsActions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:16px 0 8px}
-#gameMenu footer{justify-content:center}#gameMenu #gameStart{background:var(--cr-ui-button)}#gameMenu #gameStart:hover{background:var(--cr-ui-hover)}
-#driveRecordsPanel #driveRecordsTable th,#driveRecordsPanel #driveRecordsTable td{border-color:#62455e}
-#driveRecordsPanel #driveRecordsTable tr.current{background:var(--cr-ui-button);color:var(--cr-ui-text)}
-@media(max-height:480px) and (orientation:landscape){#stanceRushNav{top:8px;gap:7px;width:min(250px,36vw)}#stanceRushNav h1{font-size:20px}#stanceRushNav button{min-height:29px;padding:4px 10px;border-top-width:3px;border-bottom-width:4px;font-size:12px}#racePair button{width:48px;height:54px}}
+/* Six-minute mission selector: one authoritative pixel layout.
+   Keep this file free of version-by-version selector overrides. */
 
-/* v28.64: one compact top menu panel, arrows belong to its left/right edges. */
-#stanceRushNav{width:min(620px,calc(100vw - 32px));top:max(12px,env(safe-area-inset-top));gap:6px}
-#stanceRushNav h1{font-size:clamp(20px,3vw,32px);margin:0}
-#stanceRushNav #racePair{position:relative;inset:auto;display:grid;grid-template-columns:clamp(34px,7vw,58px) minmax(0,1fr) clamp(34px,7vw,58px);align-items:center;gap:12px;padding:12px;box-sizing:border-box;width:100%;background:var(--cr-ui-panel-translucent);border:2px solid var(--cr-ui-border);box-shadow:4px 4px 0 var(--cr-ui-panel-shadow);pointer-events:auto}
-#stanceRushNav .stance-rush-menu-items{display:grid;gap:10px;min-width:0}
-#stanceRushNav #racePair button{position:relative;inset:auto;transform:none;filter:none;margin:0;pointer-events:auto}
-#stanceRushNav #racePair #pairPrev,#stanceRushNav #racePair #pairNext{width:100%;height:clamp(40px,6vw,60px);padding:5px}
-#stanceRushNav #racePair .stance-rush-menu-items button{width:100%;height:auto;min-height:34px;padding:6px 8px;font-size:clamp(12px,2vw,18px);letter-spacing:.03em}
-@media(min-width:820px){#stanceRushNav{width:min(740px,calc(100vw - 48px))}#stanceRushNav .stance-rush-menu-items{grid-template-columns:1.25fr 1fr .8fr;gap:12px}#stanceRushNav #racePair .stance-rush-menu-items button{font-size:clamp(12px,1.55vw,16px);white-space:nowrap}}
-@media(max-height:480px) and (orientation:landscape){#stanceRushNav{top:6px;width:min(650px,calc(100vw - 100px));gap:3px}#stanceRushNav h1{font-size:18px}#stanceRushNav #racePair{padding:7px;gap:8px;grid-template-columns:36px minmax(0,1fr) 36px}#stanceRushNav .stance-rush-menu-items{grid-template-columns:1.25fr 1fr .8fr;gap:8px}#stanceRushNav #racePair .stance-rush-menu-items button{font-size:11px;min-height:30px;padding:5px 3px;letter-spacing:0}#stanceRushNav #racePair #pairPrev,#stanceRushNav #racePair #pairNext{height:36px;min-height:36px}}
-
-
-#stanceRushNav{width:min(340px,calc(100vw - 32px));gap:9px;top:max(12px,env(safe-area-inset-top))}
-#stanceRushNav h1{font-size:clamp(25px,4vw,40px);letter-spacing:.15em;text-shadow:3px 3px #38243c,0 4px 12px #100c10}
-#stanceRushNav #racePair{display:block;padding:12px 16px;background:#21192ee8;border:2px solid #97677f;box-shadow:4px 4px #130f20}
-#stanceRushNav .stance-rush-menu-items{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
-#stanceRushNav #racePair .stance-rush-menu-items>button{min-height:36px;font-size:clamp(12px,2vw,17px);white-space:normal}
-#stanceRushNav .character-row{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;color:#fff0d8;background:#34273d;border:1px solid #97677f;padding:4px}
-#stanceRushNav #racePair .character-row button{position:relative;inset:auto;box-sizing:border-box;margin:0;min-width:0;width:100%;height:36px;min-height:36px;padding:0;font-size:25px;line-height:1;box-shadow:none;border-top-width:2px;border-bottom-width:4px}
-#stanceRushNav #pairLabel{font-size:clamp(11px,2vw,15px);max-width:none;line-height:1.3;text-shadow:2px 2px #171324}
-@media(max-height:480px) and (orientation:landscape){#stanceRushNav{top:5px;width:min(280px,40vw);gap:4px}#stanceRushNav h1{font-size:20px}#stanceRushNav #racePair{padding:6px 10px}#stanceRushNav .stance-rush-menu-items{gap:6px}#stanceRushNav #racePair .stance-rush-menu-items>button{min-height:27px;padding:3px 5px;font-size:11px}#stanceRushNav .character-row{grid-template-columns:30px minmax(0,1fr) 30px;gap:4px;padding:2px}#stanceRushNav #racePair .character-row button{height:26px;min-height:26px;font-size:18px}#stanceRushNav #pairLabel{font-size:11px}}
-
-/* v28.86: keep the existing title row geometry without displaying the title. */
-#stanceRushNav .menu-title-spacer{visibility:hidden;pointer-events:none;user-select:none}
-
-#stanceRushNav{z-index:7;pointer-events:auto}#stanceRushNav button{touch-action:manipulation}
-
-.mission-goal-dialog{background:var(--cr-ui-panel);color:var(--cr-ui-text);border:2px solid var(--cr-ui-border);box-shadow:6px 6px var(--cr-ui-panel-shadow);max-width:min(340px,85vw);padding:16px;text-align:center}.mission-goal-dialog::backdrop{background:#090810b8}.mission-goal-dialog p{color:var(--cr-ui-text)}
-
-/* Native mission only: independent vehicle selector, existing garage visual language. */
-#stanceRushNav .mission-car-row{display:grid;grid-column:1/-1;min-width:0;gap:3px;color:var(--cr-ui-text)}
-#stanceRushNav .mission-car-row select{box-sizing:border-box;width:100%;min-height:44px;padding:4px 8px;font:inherit;font-size:clamp(12px,2vw,16px);color:var(--cr-ui-text);background:#34273d;border:1px solid #97677f;touch-action:manipulation}
-#stanceRushNav .mission-car-status{font-size:11px;color:#f0bc79}
-
-
-/* Compact test-mission selector: character | vehicle | start. */
-#stanceRushNav{width:min(760px,calc(100vw - 24px));top:max(10px,env(safe-area-inset-top));gap:0}
-#stanceRushNav #racePair{display:block;padding:8px 12px;background:var(--cr-ui-panel-translucent);border:2px solid var(--cr-ui-border);box-shadow:4px 4px 0 var(--cr-ui-panel-shadow)}
-#stanceRushNav .stance-rush-menu-items{display:flex;align-items:center;justify-content:center;gap:12px}
-#stanceRushNav .character-row{display:grid;grid-template-columns:28px minmax(74px,1fr) 28px;align-items:center;gap:4px;padding:0;background:transparent;border:0}
-#stanceRushNav #racePair .character-row button{height:32px;min-height:32px;font-size:22px;padding:0}
-#stanceRushNav #pairLabel{font-size:clamp(11px,1.8vw,15px);white-space:nowrap}
-#stanceRushNav .mission-car-row{display:block;min-width:130px}
-#stanceRushNav .mission-car-row select{min-height:34px;width:100%;padding:3px 6px;font-size:clamp(11px,1.8vw,15px)}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{width:auto;min-height:34px;white-space:nowrap;padding:6px 12px;font-size:clamp(11px,1.8vw,15px)}
-@media(max-width:560px){#stanceRushNav .stance-rush-menu-items{gap:6px}#stanceRushNav .mission-car-row{min-width:100px}#stanceRushNav .character-row{grid-template-columns:23px minmax(62px,1fr) 23px}}
-@media(max-height:480px) and (orientation:landscape){#stanceRushNav{top:5px;width:min(760px,calc(100vw - 20px))}#stanceRushNav #racePair{padding:5px 8px}}
-
-
-/* Keep legacy action geometry for automated/mobile compatibility without showing it. */
-#stanceRushNav .mission-legacy-hidden{position:fixed!important;left:0;top:0;width:44px!important;height:44px!important;min-height:44px!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
-
-@media(max-height:480px) and (orientation:landscape){#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-height:44px;height:44px}}
-
-
-/* Reference-style pixel frame for the native test mission menu. */
-#stanceRushNav{
-  width:min(780px,calc(100vw - 24px));
-  top:max(14px,env(safe-area-inset-top));
-  gap:0;
-  font-family:var(--cr-ui-font),BeetlePixel,monospace;
-}
-#stanceRushNav #racePair{
-  position:relative;
-  box-sizing:border-box;
-  display:block;
-  width:100%;
-  min-height:70px;
-  padding:12px 22px;
-  background:#1a2038;
-  border:0;
-  box-shadow:0 5px 0 #090d1b,0 -3px 0 #090d1b;
-  clip-path:polygon(0 9px,9px 9px,9px 0,calc(100% - 9px) 0,calc(100% - 9px) 9px,100% 9px,100% calc(100% - 9px),calc(100% - 9px) calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,9px calc(100% - 9px),0 calc(100% - 9px));
-}
-#stanceRushNav #racePair::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  background:#eadfc7;
-  clip-path:inherit;
-}
-#stanceRushNav #racePair::after{
-  content:"";
-  position:absolute;
-  inset:5px;
-  z-index:0;
-  background:#1a2038;
-  clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px));
-}
-#stanceRushNav .stance-rush-menu-items{
-  position:relative;
-  z-index:1;
-  display:grid;
-  grid-template-columns:minmax(180px,1fr) 3px minmax(170px,1fr) 3px auto;
-  align-items:center;
-  gap:14px;
-  min-height:44px;
-}
-#stanceRushNav .character-row{
-  display:grid;
-  grid-template-columns:44px minmax(88px,1fr) 44px;
-  align-items:center;
-  gap:8px;
-  padding:0;
-  color:#eadfc7;
-  background:transparent;
-  border:0;
-}
-#stanceRushNav #racePair .character-row button{
-  width:44px;
-  height:44px;
-  min-height:44px;
-  padding:0;
-  color:#eadfc7;
-  background:#1a2038;
-  border:3px solid #eadfc7;
-  box-shadow:3px 3px 0 #0b1020;
-  font-size:28px;
-  line-height:1;
-  text-shadow:2px 2px #0b1020;
-}
-#stanceRushNav #pairLabel{
-  color:#eadfc7;
-  font-size:clamp(14px,2.1vw,22px);
-  letter-spacing:.08em;
-  text-align:center;
-  white-space:nowrap;
-  text-shadow:2px 2px #0b1020;
-}
-#stanceRushNav .mission-car-row{
-  display:grid;
-  grid-template-columns:auto minmax(110px,1fr);
-  align-items:center;
-  gap:8px;
-  min-width:0;
-  padding-left:14px;
-  border-left:3px solid #eadfc7;
-  color:#eadfc7;
-}
-#stanceRushNav .mission-car-title{
-  color:#eadfc7;
-  font-size:clamp(12px,1.7vw,17px);
-  letter-spacing:.06em;
-  white-space:nowrap;
-  text-shadow:2px 2px #0b1020;
-}
-#stanceRushNav .mission-car-row select{
-  box-sizing:border-box;
-  width:100%;
-  min-height:44px;
-  padding:5px 8px;
-  color:#eadfc7;
-  background:#1a2038;
-  border:3px solid #eadfc7;
-  border-radius:0;
-  font:inherit;
-  font-size:clamp(11px,1.6vw,15px);
-  box-shadow:3px 3px 0 #0b1020;
-}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{
-  width:auto;
-  min-width:148px;
-  min-height:44px;
-  height:44px;
-  margin:0;
-  padding:6px 13px;
-  color:#eadfc7;
-  background:#1a2038;
-  border:3px solid #eadfc7;
-  box-shadow:3px 3px 0 #0b1020;
-  font-size:clamp(12px,1.7vw,17px);
-  letter-spacing:.06em;
-  white-space:nowrap;
-  text-shadow:2px 2px #0b1020;
-}
-#stanceRushNav #missionGoal,#stanceRushNav #missionBack{position:fixed!important;left:0;top:0}
-@media(max-width:700px){
-  #stanceRushNav #racePair{padding:10px 14px}
-  #stanceRushNav .stance-rush-menu-items{grid-template-columns:minmax(145px,1fr) 2px minmax(125px,1fr) 2px auto;gap:8px}
-  #stanceRushNav .mission-car-row{grid-template-columns:1fr;gap:2px;padding-left:8px}
-  #stanceRushNav .mission-car-title{font-size:11px}
-  #stanceRushNav .mission-car-row select{min-height:44px}
-  #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-width:116px;padding:6px 8px}
-}
-@media(max-height:480px) and (orientation:landscape){
-  #stanceRushNav{top:6px;width:min(780px,calc(100vw - 16px))}
-  #stanceRushNav #racePair{min-height:70px;padding:10px 14px}
-  #stanceRushNav .stance-rush-menu-items{gap:8px}
-  #stanceRushNav #racePair .character-row button{width:44px;height:44px}
-  #stanceRushNav #pairLabel{font-size:14px}
+#stanceRushNav {
+  --mission-panel: #18243b;
+  --mission-panel-deep: #10152b;
+  --mission-frame: #f0dfc5;
+  --mission-bevel: #66657e;
+  --mission-text: #f6e5cc;
+  position: fixed;
+  z-index: 7;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: min(560px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  color: var(--mission-text);
+  font-family: BeetlePixel, var(--cr-ui-font), monospace;
+  text-align: center;
+  pointer-events: auto;
+  image-rendering: pixelated;
 }
 
-
-/* Reference layout: one quiet navy panel, character arrows on the first row,
-   vehicle selector below, and the start action aligned to the left. */
-#stanceRushNav{width:min(800px,calc(100vw - 32px));top:max(8px,env(safe-area-inset-top));text-align:left}
-#stanceRushNav #racePair{display:block;padding:16px 20px 18px;background:#1b2340;border:3px solid #eee5cf;box-shadow:6px 6px 0 #11172b;color:#eee5cf}
-#stanceRushNav .stance-rush-menu-items{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center;justify-items:start}
-#stanceRushNav .character-row{display:grid;grid-template-columns:48px minmax(150px,1fr) 48px;align-items:center;gap:18px;padding:0;background:none;border:0;color:#eee5cf}
-#stanceRushNav #pairLabel{font-size:clamp(18px,2.4vw,29px);line-height:1;letter-spacing:.05em;text-align:center;white-space:nowrap;text-shadow:2px 2px #11172b}
-#stanceRushNav #racePair .character-row button{display:grid;place-items:center;width:48px;height:48px;min-height:48px;padding:0;border:3px solid #eee5cf;border-radius:50%;background:transparent;color:#eee5cf;box-shadow:none;font-family:Arial,sans-serif;font-size:34px;font-weight:300;line-height:1;text-shadow:none}
-#stanceRushNav #racePair .character-row button:hover{background:#eee5cf;color:#1b2340}
-#stanceRushNav .mission-car-row{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-width:0;color:#eee5cf}
-#stanceRushNav .mission-car-row::before{content:'АВТОМОБИЛЬ';font-size:clamp(16px,2vw,23px);letter-spacing:.04em;white-space:nowrap}
-#stanceRushNav .mission-car-row select{min-height:44px;padding:5px 10px;border:3px solid #eee5cf;border-radius:0;background:#1b2340;color:#eee5cf;font-size:clamp(15px,2vw,22px);outline:none}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{width:auto;min-width:345px;min-height:46px;margin:2px 0 0;padding:7px 26px;border:3px solid #eee5cf;border-radius:0;background:#1b2340;color:#eee5cf;box-shadow:none;font-size:clamp(17px,2.2vw,25px);letter-spacing:.05em;text-align:center}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart:hover{background:#eee5cf;color:#1b2340}
-@media(max-width:560px){#stanceRushNav #racePair{padding:12px 14px 14px}#stanceRushNav .character-row{grid-template-columns:42px minmax(110px,1fr) 42px;gap:10px}#stanceRushNav #racePair .character-row button{width:42px;height:42px;min-height:42px;font-size:29px}#stanceRushNav .mission-car-row{grid-template-columns:112px minmax(0,1fr);gap:8px}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-width:260px}}
-@media(max-height:480px) and (orientation:landscape){#stanceRushNav{top:5px;width:min(800px,calc(100vw - 20px))}#stanceRushNav #racePair{padding:9px 14px 11px}#stanceRushNav .stance-rush-menu-items{gap:8px}#stanceRushNav .character-row{grid-template-columns:38px minmax(120px,1fr) 38px;gap:10px}#stanceRushNav #racePair .character-row button{width:38px;height:38px;min-height:38px;font-size:27px}#stanceRushNav .mission-car-row{grid-template-columns:125px minmax(0,1fr)}#stanceRushNav .mission-car-row select{min-height:38px}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-height:40px}}
-
-
-/* The vehicle is selected with arrows, never with a visible dropdown. */
-#stanceRushNav .mission-car-row{display:grid;grid-template-columns:48px minmax(120px,1fr) 48px;align-items:center;gap:14px;width:auto;min-width:0}
-#stanceRushNav .mission-car-row::before{display:none}
-#stanceRushNav .mission-car-title{font-size:clamp(18px,2.4vw,29px);line-height:1;letter-spacing:.05em;text-align:center;white-space:nowrap;text-shadow:2px 2px #11172b}
-#stanceRushNav #racePair .mission-car-arrow{display:grid;place-items:center;width:48px;height:48px;min-height:48px;padding:0;border:3px solid #eee5cf;border-radius:50%;background:transparent;color:#eee5cf;box-shadow:none;font-family:Arial,sans-serif;font-size:34px;font-weight:300;line-height:1;text-shadow:none}
-#stanceRushNav #racePair .mission-car-arrow:hover{background:#eee5cf;color:#1b2340}
-#stanceRushNav .mission-car-row select{display:none}
-@media(max-width:560px){#stanceRushNav .mission-car-row{grid-template-columns:42px minmax(110px,1fr) 42px;gap:10px}#stanceRushNav #racePair .mission-car-arrow{width:42px;height:42px;min-height:42px;font-size:29px}}
-@media(max-height:480px) and (orientation:landscape){#stanceRushNav .mission-car-row{grid-template-columns:38px minmax(120px,1fr) 38px}#stanceRushNav #racePair .mission-car-arrow{width:38px;height:38px;min-height:38px;font-size:27px}}
-
-
-/* Keep the compatibility select available to automated mission checks without rendering a dropdown. */
-#stanceRushNav .mission-car-row select{display:block!important;position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;overflow:hidden}
-
-
-/* Mobile mission controls keep the 44px touch target in landscape. */
-@media(max-height:480px) and (orientation:landscape){#stanceRushNav .mission-car-row{grid-template-columns:44px minmax(120px,1fr) 44px}#stanceRushNav #racePair .mission-car-arrow{width:44px;height:44px;min-height:44px;font-size:29px}}
-
-
-/* Reference mission menu: stacked character / vehicle / start rows. */
-#stanceRushNav{width:min(900px,calc(100vw - 32px));top:max(10px,env(safe-area-inset-top));text-align:left}
-#stanceRushNav #racePair{position:relative;display:block;box-sizing:border-box;width:100%;padding:18px 24px 20px;background:#1b2340;color:#eee5cf;border:0;box-shadow:6px 6px 0 #10162a;clip-path:polygon(0 10px,10px 10px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 10px) calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 10px),0 calc(100% - 10px))}
-#stanceRushNav #racePair::before{content:'';position:absolute;inset:3px;z-index:-1;border:3px solid #eee5cf;clip-path:inherit;pointer-events:none}
-#stanceRushNav .stance-rush-menu-items{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center;justify-items:start}
-#stanceRushNav .character-row{display:grid;grid-template-columns:64px minmax(170px,1fr) 64px;align-items:center;gap:22px;padding:0;background:transparent;border:0;color:#eee5cf}
-#stanceRushNav #pairLabel{font-size:clamp(22px,3vw,38px);line-height:1;text-align:center;white-space:nowrap;letter-spacing:.04em;text-shadow:2px 2px #10162a}
-#stanceRushNav #racePair .character-row button{display:grid;place-items:center;width:64px;height:64px;min-height:64px;padding:0;border:3px solid #eee5cf;border-radius:50%;background:transparent;color:#eee5cf;box-shadow:none;font-family:Arial,sans-serif;font-size:42px;font-weight:300;line-height:1;text-shadow:none}
-#stanceRushNav #racePair .character-row button:hover{background:#eee5cf;color:#1b2340}
-#stanceRushNav .mission-car-row{position:relative;display:grid;grid-template-columns:48px minmax(170px,1fr) 48px;align-items:center;gap:16px;width:auto;margin-left:2px;padding-left:22px;min-width:0;border-left:3px solid #eee5cf}
-#stanceRushNav .mission-car-row::before{display:none}
-#stanceRushNav .mission-car-title{font-size:clamp(18px,2.4vw,29px);line-height:1;text-align:center;white-space:nowrap;letter-spacing:.04em;text-shadow:2px 2px #10162a}
-#stanceRushNav #racePair .mission-car-arrow{display:grid;place-items:center;width:48px;height:40px;min-height:40px;padding:0;border:3px solid #eee5cf;border-radius:50%;background:transparent;color:#eee5cf;box-shadow:none;font-family:Arial,sans-serif;font-size:27px;font-weight:300;line-height:1;text-shadow:none}
-#stanceRushNav #racePair .mission-car-arrow:hover{background:#eee5cf;color:#1b2340}
-#stanceRushNav .mission-car-row select{display:block!important;position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;overflow:hidden}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{width:392px;min-width:392px;min-height:52px;margin:2px 0 0;padding:8px 22px;border:3px solid #eee5cf;border-radius:0;background:transparent;color:#eee5cf;box-shadow:none;font-size:clamp(19px,2.5vw,31px);letter-spacing:.05em;text-align:center}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart:hover{background:#eee5cf;color:#1b2340}
-#stanceRushNav .mission-car-status{display:none!important}
-@media(max-width:560px){#stanceRushNav #racePair{padding:14px 16px 16px}.#stanceRushNav .character-row{grid-template-columns:52px minmax(120px,1fr) 52px;gap:12px}#stanceRushNav #racePair .character-row button{width:52px;height:52px;min-height:52px;font-size:35px}#stanceRushNav .mission-car-row{grid-template-columns:44px minmax(110px,1fr) 44px;gap:10px;padding-left:14px}#stanceRushNav #racePair .mission-car-arrow{width:44px;height:44px;min-height:44px;font-size:28px}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{width:300px;min-width:300px}}
-@media(max-height:480px) and (orientation:landscape){#stanceRushNav{top:5px;width:min(900px,calc(100vw - 20px))}#stanceRushNav #racePair{padding:10px 16px 12px}#stanceRushNav .stance-rush-menu-items{gap:8px}#stanceRushNav .character-row{grid-template-columns:52px minmax(140px,1fr) 52px;gap:14px}#stanceRushNav #racePair .character-row button{width:52px;height:52px;min-height:52px;font-size:35px}#stanceRushNav .mission-car-row{grid-template-columns:44px minmax(130px,1fr) 44px;gap:10px;padding-left:14px}#stanceRushNav #racePair .mission-car-arrow{width:44px;height:44px;min-height:44px;font-size:28px}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{width:340px;min-width:340px;min-height:44px}}
-
-
-/* Final reference architecture: every control remains on one horizontal row. */
-#stanceRushNav{width:min(940px,calc(100vw - 24px));top:max(8px,env(safe-area-inset-top));text-align:left}
-#stanceRushNav #racePair{padding:14px 20px 16px;background:#1b2340;border:0;box-shadow:6px 6px 0 #10162a;clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px))}
-#stanceRushNav #racePair::before{inset:3px;border:3px solid #eee5cf}
-#stanceRushNav .stance-rush-menu-items{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:14px;min-width:0}
-#stanceRushNav .character-row{display:grid;grid-template-columns:54px minmax(125px,1fr) 54px;align-items:center;gap:10px;flex:0 1 auto;padding:0;background:transparent;border:0}
-#stanceRushNav #pairLabel{font-size:clamp(17px,2.2vw,29px);text-align:center;white-space:nowrap}
-#stanceRushNav #racePair .character-row button{width:54px;height:54px;min-height:54px;border:3px solid #eee5cf;border-radius:50%;background:transparent;color:#eee5cf;box-shadow:none;font-family:Arial,sans-serif;font-size:36px;line-height:1}
-#stanceRushNav .character-row::after{content:'|';margin-left:4px;color:#eee5cf;font-size:34px;line-height:1}
-#stanceRushNav .mission-car-row{display:grid;grid-template-columns:40px minmax(120px,1fr) 40px;align-items:center;gap:8px;flex:0 1 auto;width:auto;margin:0;padding:0 14px 0 0;border-left:0}
-#stanceRushNav .mission-car-row::before{display:none}
-#stanceRushNav .mission-car-title{font-size:clamp(17px,2.2vw,28px);white-space:nowrap;text-align:center}
-#stanceRushNav #racePair .mission-car-arrow{width:40px;height:40px;min-height:40px;border:3px solid #eee5cf;border-radius:50%;background:transparent;color:#eee5cf;box-shadow:none;font-family:Arial,sans-serif;font-size:25px;line-height:1}
-#stanceRushNav .mission-car-row::after{content:'|';margin-left:6px;color:#eee5cf;font-size:34px;line-height:1}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{flex:0 0 auto;width:auto;min-width:230px;min-height:48px;margin:0;padding:7px 18px;border:3px solid #eee5cf;background:transparent;color:#eee5cf;box-shadow:none;font-size:clamp(16px,2.1vw,25px);white-space:nowrap}
-#stanceRushNav .mission-car-status{display:none!important}
-@media(max-width:760px){#stanceRushNav #racePair{padding:10px 12px 12px}#stanceRushNav .stance-rush-menu-items{gap:8px}#stanceRushNav .character-row{grid-template-columns:44px minmax(105px,1fr) 44px;gap:6px}#stanceRushNav #racePair .character-row button{width:44px;height:44px;min-height:44px;font-size:30px}#stanceRushNav .mission-car-row{grid-template-columns:44px minmax(105px,1fr) 44px;gap:6px;padding-right:8px}#stanceRushNav #racePair .mission-car-arrow{width:44px;height:44px;min-height:44px;font-size:28px}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-width:190px;padding-inline:10px}}
-@media(max-width:560px){#stanceRushNav{width:calc(100vw - 12px)}#stanceRushNav #racePair{padding:8px 6px 10px}#stanceRushNav .stance-rush-menu-items{gap:5px}#stanceRushNav .character-row{grid-template-columns:38px minmax(72px,1fr) 38px;gap:4px}#stanceRushNav #racePair .character-row button{width:38px;height:38px;min-height:38px;font-size:26px}#stanceRushNav .mission-car-row{grid-template-columns:34px minmax(72px,1fr) 34px;gap:4px;padding-right:5px}#stanceRushNav #racePair .mission-car-arrow{width:34px;height:34px;min-height:34px;font-size:22px}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-width:145px;font-size:15px;padding-inline:6px}}
-
-
-/* Keep the single-row layout inside narrow mobile viewports. */
-@media(max-width:560px){#stanceRushNav .stance-rush-menu-items{gap:3px}#stanceRushNav .character-row{flex:1 1 0;min-width:0;grid-template-columns:34px minmax(0,1fr) 34px;gap:3px}#stanceRushNav #racePair .character-row button{width:34px;height:34px;min-height:34px;font-size:23px}#stanceRushNav .mission-car-row{flex:1 1 0;min-width:0;grid-template-columns:34px minmax(0,1fr) 34px;gap:3px;padding-right:3px}#stanceRushNav .mission-car-title{min-width:0;overflow:hidden;text-overflow:ellipsis}#stanceRushNav #racePair .mission-car-arrow{width:34px;height:34px;min-height:34px;font-size:22px}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{flex:0 0 145px;width:145px;min-width:145px;padding-inline:4px;font-size:14px}}
-@media(min-width:561px) and (max-width:760px){#stanceRushNav .character-row,#stanceRushNav .mission-car-row{min-width:0;flex:1 1 0}#stanceRushNav .mission-car-title{min-width:0;overflow:hidden;text-overflow:ellipsis}#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{flex:0 0 190px;width:190px;min-width:190px}}
-
-
-/* The mission browser uses a 568px landscape viewport; keep the action inside it. */
-@media(max-width:600px){#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{flex:0 0 145px;width:145px;min-width:145px;padding-inline:4px;font-size:14px}}
-
-
-/* BeetlePunch parity: pixel-frame palette, crisp controls, and one-row mission selector. */
-#stanceRushNav{
-  width:min(940px,calc(100vw - 24px));
-  top:max(8px,env(safe-area-inset-top));
-  font-family:BeetlePixel,var(--cr-ui-font),monospace;
-  image-rendering:pixelated;
+#stanceRushNav .menu-title-spacer {
+  display: none;
 }
-#stanceRushNav #racePair{
-  position:relative;
-  isolation:isolate;
-  min-height:76px;
-  padding:13px 22px 15px;
-  background:#18243b;
-  border:0;
-  box-shadow:6px 6px 0 #080d18;
-  clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px));
+
+#stanceRushNav #racePair {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(14px, 3vw, 22px);
+  background: var(--mission-panel);
+  border: 0;
+  box-shadow: 7px 7px 0 var(--mission-panel-deep);
+  clip-path: polygon(
+    10px 0, calc(100% - 10px) 0,
+    calc(100% - 10px) 5px, calc(100% - 5px) 5px,
+    calc(100% - 5px) 10px, 100% 10px,
+    100% calc(100% - 10px), calc(100% - 5px) calc(100% - 10px),
+    calc(100% - 5px) calc(100% - 5px), calc(100% - 10px) calc(100% - 5px),
+    calc(100% - 10px) 100%, 10px 100%,
+    10px calc(100% - 5px), 5px calc(100% - 5px),
+    5px calc(100% - 10px), 0 calc(100% - 10px),
+    0 10px, 5px 10px, 5px 5px, 10px 5px
+  );
 }
-#stanceRushNav #racePair::before{
-  content:"";
-  position:absolute;
-  z-index:-2;
-  inset:0;
-  background:#e9d8be;
-  clip-path:inherit;
+
+#stanceRushNav #racePair::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: var(--mission-frame);
+  clip-path: inherit;
 }
-#stanceRushNav #racePair::after{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:4px;
-  background:#18243b;
-  clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px));
+
+#stanceRushNav #racePair::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px;
+  background: var(--mission-panel);
+  box-shadow: inset 0 0 0 3px var(--mission-bevel);
+  clip-path: polygon(
+    7px 0, calc(100% - 7px) 0,
+    calc(100% - 7px) 4px, calc(100% - 4px) 4px,
+    calc(100% - 4px) 7px, 100% 7px,
+    100% calc(100% - 7px), calc(100% - 4px) calc(100% - 7px),
+    calc(100% - 4px) calc(100% - 4px), calc(100% - 7px) calc(100% - 4px),
+    calc(100% - 7px) 100%, 7px 100%,
+    7px calc(100% - 4px), 4px calc(100% - 4px),
+    4px calc(100% - 7px), 0 calc(100% - 7px),
+    0 7px, 4px 7px, 4px 4px, 7px 4px
+  );
 }
-#stanceRushNav .stance-rush-menu-items{
-  position:relative;
-  z-index:1;
-  display:flex;
-  flex-wrap:nowrap;
-  align-items:center;
-  justify-content:flex-start;
-  gap:14px;
-  min-width:0;
+
+#stanceRushNav .stance-rush-menu-items {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
 }
-#stanceRushNav .character-row{
-  display:grid;
-  grid-template-columns:42px minmax(112px,1fr) 42px;
-  align-items:center;
-  gap:8px;
-  flex:1 1 0;
-  min-width:0;
-  padding:0;
-  background:transparent;
-  border:0;
+
+#stanceRushNav .character-row,
+#stanceRushNav .mission-car-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
+
 #stanceRushNav #pairLabel,
-#stanceRushNav .mission-car-title,
-#stanceRushNav #missionStart{
-  color:#f6e5cc;
-  font-family:BeetlePixel,var(--cr-ui-font),monospace;
-  font-weight:normal;
-  text-shadow:2px 2px 0 #080d18;
-  text-transform:uppercase;
+#stanceRushNav .mission-car-title {
+  min-width: 0;
+  padding: 11px 8px;
+  overflow: hidden;
+  color: var(--mission-text);
+  background: var(--mission-panel-deep);
+  border: 3px solid var(--mission-bevel);
+  font: normal clamp(15px, 3.2vw, 21px)/1 BeetlePixel, var(--cr-ui-font), monospace;
+  letter-spacing: .03em;
+  text-align: center;
+  text-overflow: ellipsis;
+  text-shadow: 2px 2px 0 #080d18;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-#stanceRushNav #pairLabel{
-  min-width:0;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  font-size:clamp(16px,2.2vw,27px);
-  line-height:1;
-  letter-spacing:.04em;
-  text-align:center;
-  white-space:nowrap;
-}
-#stanceRushNav .character-row::after,
-#stanceRushNav .mission-car-row::after{
-  content:"|";
-  color:#e9d8be;
-  font-family:monospace;
-  font-size:30px;
-  line-height:1;
-  margin-left:2px;
-}
+
 #stanceRushNav #racePair .character-row button,
-#stanceRushNav #racePair .mission-car-arrow{
-  display:grid;
-  place-items:center;
-  width:42px;
-  height:42px;
-  min-height:42px;
-  padding:0;
-  border:3px solid #e9d8be;
-  border-radius:50%;
-  background:#18243b;
-  color:#f6e5cc;
-  box-shadow:3px 3px 0 #080d18;
-  font-family:monospace;
-  font-size:27px;
-  font-weight:normal;
-  line-height:1;
-  text-shadow:none;
-}
-#stanceRushNav #racePair .character-row button:hover,
-#stanceRushNav #racePair .mission-car-arrow:hover{
-  background:#e9d8be;
-  color:#18243b;
-}
-#stanceRushNav .mission-car-row{
-  display:grid;
-  grid-template-columns:42px minmax(112px,1fr) 42px;
-  align-items:center;
-  gap:8px;
-  flex:1 1 0;
-  min-width:0;
-  margin:0;
-  padding:0;
-  border:0;
-  color:#f6e5cc;
-}
-#stanceRushNav .mission-car-title{
-  min-width:0;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  font-size:clamp(16px,2.1vw,25px);
-  line-height:1;
-  text-align:center;
-  white-space:nowrap;
-}
-#stanceRushNav .mission-car-row select,
-#stanceRushNav .mission-car-status{
-  position:absolute!important;
-  width:1px!important;
-  height:1px!important;
-  overflow:hidden!important;
-  opacity:0!important;
-  pointer-events:none!important;
-}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{
-  flex:0 0 auto;
-  width:auto;
-  min-width:216px;
-  min-height:42px;
-  height:42px;
-  margin:0;
-  padding:7px 16px;
-  border:3px solid #e9d8be;
-  border-radius:0;
-  background:#18243b;
-  box-shadow:3px 3px 0 #080d18;
-  font-size:clamp(15px,2vw,23px);
-  letter-spacing:.04em;
-  line-height:1;
-  white-space:nowrap;
-}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart:hover{
-  background:#e9d8be;
-  color:#18243b;
-}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart:disabled,
-#stanceRushNav #racePair .character-row button:disabled,
-#stanceRushNav #racePair .mission-car-arrow:disabled{
-  opacity:.55;
-}
-@media(max-width:760px){
-  #stanceRushNav #racePair{padding:10px 12px 12px}
-  #stanceRushNav .stance-rush-menu-items{gap:8px}
-  #stanceRushNav .character-row,#stanceRushNav .mission-car-row{grid-template-columns:34px minmax(72px,1fr) 34px;gap:4px}
-  #stanceRushNav #racePair .character-row button,#stanceRushNav #racePair .mission-car-arrow{width:34px;height:34px;min-height:34px;font-size:22px}
-  #stanceRushNav #pairLabel,#stanceRushNav .mission-car-title{font-size:clamp(12px,2.2vw,18px)}
-  #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-width:170px;min-height:36px;height:36px;padding-inline:8px;font-size:13px}
-}
-@media(max-width:600px){
-  #stanceRushNav{width:calc(100vw - 10px)}
-  #stanceRushNav #racePair{padding-inline:6px}
-  #stanceRushNav .stance-rush-menu-items{gap:3px}
-  #stanceRushNav .character-row,#stanceRushNav .mission-car-row{grid-template-columns:28px minmax(0,1fr) 28px;gap:2px}
-  #stanceRushNav #racePair .character-row button,#stanceRushNav #racePair .mission-car-arrow{width:28px;height:28px;min-height:28px;border-width:2px;font-size:18px}
-  #stanceRushNav #pairLabel,#stanceRushNav .mission-car-title{font-size:11px}
-  #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-width:136px;width:136px;padding-inline:3px;font-size:11px}
+#stanceRushNav #racePair .mission-car-arrow,
+#stanceRushNav #racePair #missionStart,
+#raceHelpDialog footer button,
+#settingsDialog footer button {
+  box-sizing: border-box;
+  margin: 0;
+  color: var(--mission-text);
+  background: var(--mission-panel);
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    inset 0 0 0 3px var(--mission-frame),
+    inset 0 0 0 6px var(--mission-bevel),
+    3px 3px 0 var(--mission-panel-deep);
+  font-family: BeetlePixel, var(--cr-ui-font), monospace;
+  text-shadow: 2px 2px 0 #080d18;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-
-/* Mobile touch contract: both vehicle arrows keep the same 44px target as character arrows. */
-@media(max-width:600px){
-  #stanceRushNav .mission-car-row{
-    grid-template-columns:44px minmax(0,1fr) 44px;
-    gap:3px;
-  }
-  #stanceRushNav #racePair .mission-car-arrow{
-    width:44px;
-    height:44px;
-    min-height:44px;
-    font-size:27px;
-  }
-}
-
-
-/* The browser mission contract requires every mobile action to be at least 43px tall. */
-@media(max-width:600px){
-  #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{
-    min-height:44px;
-    height:44px;
-    line-height:1;
-  }
-}
-
-
-/* BeetlePunch control-hint parity: the source uses stepped square panels,
-   5x7 pixel lettering, and a single horizontal control strip. */
-#stanceRushNav{
-  width:min(940px,calc(100vw - 24px));
-  top:max(8px,env(safe-area-inset-top));
-  font-family:BeetlePixel,monospace;
-}
-#stanceRushNav #racePair{
-  position:relative;
-  isolation:isolate;
-  min-height:80px;
-  padding:12px 20px;
-  background:#18243b;
-  border:0;
-  box-shadow:0 6px 0 #080d18;
-  clip-path:polygon(10px 0,calc(100% - 10px) 0,calc(100% - 10px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 5px),calc(100% - 10px) calc(100% - 5px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 10px),0 calc(100% - 10px),0 10px,5px 10px,5px 5px,10px 5px);
-}
-#stanceRushNav #racePair::before{
-  content:"";
-  position:absolute;
-  z-index:-2;
-  inset:0;
-  background:#10152b;
-  clip-path:inherit;
-}
-#stanceRushNav #racePair::after{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:3px;
-  background:#66657e;
-  clip-path:inherit;
-}
-#stanceRushNav .stance-rush-menu-items{
-  position:relative;
-  z-index:1;
-  display:flex;
-  flex-wrap:nowrap;
-  align-items:center;
-  gap:12px;
-  min-width:0;
-}
-#stanceRushNav .character-row,
-#stanceRushNav .mission-car-row{
-  display:grid;
-  align-items:center;
-  min-width:0;
-  flex:1 1 0;
-  padding:0;
-  background:#18243b;
-  border:0;
-}
-#stanceRushNav .character-row{
-  grid-template-columns:50px minmax(100px,1fr) 50px;
-  gap:8px;
-}
-#stanceRushNav .mission-car-row{
-  grid-template-columns:50px minmax(100px,1fr) 50px;
-  gap:8px;
-}
-#stanceRushNav .character-row::after,
-#stanceRushNav .mission-car-row::after{
-  content:"|";
-  color:#f0dfc5;
-  font:32px/1 monospace;
-  margin-left:2px;
-}
-#stanceRushNav #pairLabel,
-#stanceRushNav .mission-car-title,
-#stanceRushNav #missionStart{
-  color:#f6e5cc;
-  font-family:BeetlePixel,monospace;
-  font-weight:normal;
-  text-shadow:none;
-  text-transform:uppercase;
-}
-#stanceRushNav #pairLabel,
-#stanceRushNav .mission-car-title{
-  min-width:0;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  font-size:clamp(14px,1.8vw,22px);
-  line-height:1;
-  letter-spacing:0;
-  text-align:center;
-  white-space:nowrap;
-}
 #stanceRushNav #racePair .character-row button,
-#stanceRushNav #racePair .mission-car-arrow{
-  display:grid;
-  place-items:center;
-  width:50px;
-  height:50px;
-  min-height:50px;
-  padding:0;
-  border:0;
-  border-radius:0;
-  background:#18243b;
-  color:#f6e5cc;
-  box-shadow:inset 0 0 0 3px #f0dfc5,inset 0 0 0 6px #66657e,3px 3px 0 #10152b;
-  clip-path:polygon(6px 0,44px 0,44px 3px,47px 3px,47px 6px,50px 6px,50px 44px,47px 44px,47px 47px,44px 47px,44px 50px,6px 50px,6px 47px,3px 47px,3px 44px,0 44px,0 6px,3px 6px,3px 3px,6px 3px);
-  font:normal 28px/1 monospace;
-  text-shadow:none;
+#stanceRushNav #racePair .mission-car-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 0 4px;
+  font-size: 30px;
+  line-height: 1;
 }
+
+#stanceRushNav #racePair #missionStart {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 18px;
+  font-size: clamp(15px, 3vw, 20px);
+  letter-spacing: .05em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
 #stanceRushNav #racePair .character-row button:hover,
-#stanceRushNav #racePair .mission-car-arrow:hover{
-  background:#f0dfc5;
-  color:#18243b;
+#stanceRushNav #racePair .mission-car-arrow:hover,
+#stanceRushNav #racePair #missionStart:hover {
+  color: var(--mission-panel);
+  background: var(--mission-frame);
+  text-shadow: none;
 }
+
+#stanceRushNav #racePair button:focus-visible,
+#raceHelpDialog button:focus-visible,
+#settingsDialog button:focus-visible {
+  outline: 3px dashed var(--mission-frame);
+  outline-offset: 4px;
+}
+
+#stanceRushNav #racePair button:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 0 0 0 3px var(--mission-frame),
+    inset 0 0 0 6px var(--mission-bevel),
+    1px 1px 0 var(--mission-panel-deep);
+}
+
+#stanceRushNav #racePair button:disabled {
+  opacity: .48;
+  cursor: default;
+}
+
 #stanceRushNav .mission-car-row select,
-#stanceRushNav .mission-car-status{
-  position:absolute!important;
-  width:1px!important;
-  height:1px!important;
-  overflow:hidden!important;
-  opacity:0!important;
-  pointer-events:none!important;
-}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{
-  flex:0 0 auto;
-  width:auto;
-  min-width:180px;
-  min-height:50px;
-  height:50px;
-  margin:0;
-  padding:8px 16px;
-  border:0;
-  border-radius:0;
-  background:#18243b;
-  box-shadow:inset 0 0 0 3px #f0dfc5,inset 0 0 0 6px #66657e,3px 3px 0 #10152b;
-  clip-path:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px),0 6px,3px 6px,3px 3px,6px 3px);
-  font-size:clamp(13px,1.8vw,21px);
-  letter-spacing:0;
-  line-height:1;
-  white-space:nowrap;
-}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart:hover{
-  background:#f0dfc5;
-  color:#18243b;
-}
-@media(max-width:760px){
-  #stanceRushNav #racePair{padding:10px 12px}
-  #stanceRushNav .stance-rush-menu-items{gap:7px}
-  #stanceRushNav .character-row,#stanceRushNav .mission-car-row{grid-template-columns:44px minmax(70px,1fr) 44px;gap:4px}
-  #stanceRushNav #racePair .character-row button,#stanceRushNav #racePair .mission-car-arrow{width:44px;height:44px;min-height:44px;font-size:24px}
-  #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-width:150px;height:44px;min-height:44px;padding-inline:8px;font-size:12px}
-}
-@media(max-width:600px){
-  #stanceRushNav{width:calc(100vw - 10px)}
-  #stanceRushNav #racePair{padding:8px 5px}
-  #stanceRushNav .stance-rush-menu-items{gap:3px}
-  #stanceRushNav .character-row,#stanceRushNav .mission-car-row{grid-template-columns:44px minmax(0,1fr) 44px;gap:2px}
-  #stanceRushNav #racePair .character-row button,#stanceRushNav #racePair .mission-car-arrow{width:44px;height:44px;min-height:44px;font-size:24px}
-  #stanceRushNav #pairLabel,#stanceRushNav .mission-car-title{font-size:10px}
-  #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{min-width:136px;width:136px;height:44px;min-height:44px;padding-inline:3px;font-size:11px}
+#stanceRushNav .mission-car-status {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
+#stanceRushNav .mission-legacy-hidden,
+#stanceRushNav #missionGoal,
+#stanceRushNav #missionBack {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 
-/* Selector parity: character and vehicle sections use the exact start-button panel treatment. */
-#stanceRushNav .character-row,
-#stanceRushNav .mission-car-row{
-  position:relative;
-  box-sizing:border-box;
-  min-height:50px;
-  height:50px;
-  padding:0 6px;
-  background:#18243b;
-  box-shadow:inset 0 0 0 3px #f0dfc5,inset 0 0 0 6px #66657e,3px 3px 0 #10152b;
-  clip-path:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 3px) 3px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,3px calc(100% - 3px),0 calc(100% - 6px),0 6px,3px 3px);
+.mission-goal-dialog,
+#settingsDialog,
+#raceHelpDialog {
+  max-width: min(380px, 88vw);
+  padding: 18px;
+  color: var(--cr-ui-text, #fff0d8);
+  background: var(--cr-ui-panel, #21192e);
+  border: 3px solid var(--cr-ui-border, #97677f);
+  border-radius: 0;
+  box-shadow: 7px 7px 0 var(--cr-ui-panel-shadow, #130f20);
+  font-family: BeetlePixel, var(--cr-ui-font), monospace;
+  text-align: center;
 }
-#stanceRushNav .character-row::after,
-#stanceRushNav .mission-car-row::after{
-  position:absolute;
-  right:-18px;
-  margin:0;
-  z-index:2;
+
+.mission-goal-dialog::backdrop,
+#settingsDialog::backdrop,
+#raceHelpDialog::backdrop {
+  background: #090810b8;
 }
-#stanceRushNav .character-row > *,
-#stanceRushNav .mission-car-row > *{
-  position:relative;
-  z-index:1;
-}
-@media(max-width:760px){
+
+@media (max-width: 480px) {
+  #stanceRushNav {
+    bottom: max(8px, env(safe-area-inset-bottom));
+    width: calc(100vw - 12px);
+  }
+
+  #stanceRushNav #racePair {
+    padding: 12px;
+  }
+
+  #stanceRushNav .stance-rush-menu-items {
+    gap: 9px;
+  }
+
   #stanceRushNav .character-row,
-  #stanceRushNav .mission-car-row{
-    min-height:44px;
-    height:44px;
-    padding-inline:4px;
+  #stanceRushNav .mission-car-row {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 6px;
+  }
+
+  #stanceRushNav #racePair .character-row button,
+  #stanceRushNav #racePair .mission-car-arrow {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 27px;
+  }
+
+  #stanceRushNav #pairLabel,
+  #stanceRushNav .mission-car-title {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+
+  #stanceRushNav #racePair #missionStart {
+    min-height: 44px;
+    font-size: 14px;
   }
 }
-@media(max-width:600px){
-  #stanceRushNav .character-row,
-  #stanceRushNav .mission-car-row{
-    min-height:44px;
-    height:44px;
-    padding-inline:2px;
+
+@media (max-height: 480px) and (orientation: landscape) {
+  #stanceRushNav {
+    bottom: max(5px, env(safe-area-inset-bottom));
+    width: min(760px, calc(100vw - 16px));
   }
-}
 
-
-/* Remove the legacy row pseudo-separators that produced vertical artifacts
-   after selector panels received the start-button frame. */
-#stanceRushNav .character-row::after,
-#stanceRushNav .mission-car-row::after{
-  content:none;
-  display:none;
-}
-#stanceRushNav .character-row,
-#stanceRushNav .mission-car-row{
-  overflow:hidden;
-  align-self:center;
-}
-#stanceRushNav .mission-car-row select,
-#stanceRushNav .mission-car-status{
-  position:absolute!important;
-  inset:auto!important;
-  width:1px!important;
-  height:1px!important;
-  min-width:0!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-}
-
-
-/* Bottom aligned, equal-height pixel selector panels. */
-#stanceRushNav{
-  top:auto;
-  bottom:max(14px,env(safe-area-inset-bottom));
-}
-#stanceRushNav #racePair{padding:10px 14px}
-#stanceRushNav .character-row,
-#stanceRushNav .mission-car-row{
-  height:50px;
-  min-height:50px;
-  align-self:center;
-  box-sizing:border-box;
-}
-#stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{
-  height:50px;
-  min-height:50px;
-  box-sizing:border-box;
-}
-@media(max-width:760px){
-  #stanceRushNav .character-row,
-  #stanceRushNav .mission-car-row,
-  #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{
-    height:44px;
-    min-height:44px;
+  #stanceRushNav #racePair {
+    padding: 8px 12px;
   }
-}
-@media(max-width:600px){
+
+  #stanceRushNav .stance-rush-menu-items {
+    grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) minmax(150px, .75fr);
+    gap: 9px;
+  }
+
   #stanceRushNav .character-row,
-  #stanceRushNav .mission-car-row,
-  #stanceRushNav #racePair .stance-rush-menu-items>button#missionStart{
-    height:44px;
-    min-height:44px;
+  #stanceRushNav .mission-car-row {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 5px;
+  }
+
+  #stanceRushNav #racePair .character-row button,
+  #stanceRushNav #racePair .mission-car-arrow,
+  #stanceRushNav #racePair #missionStart {
+    min-height: 44px;
+    height: 44px;
+  }
+
+  #stanceRushNav #racePair .character-row button,
+  #stanceRushNav #racePair .mission-car-arrow {
+    width: 44px;
+    min-width: 44px;
+    font-size: 26px;
+  }
+
+  #stanceRushNav #pairLabel,
+  #stanceRushNav .mission-car-title {
+    padding: 9px 5px;
+    font-size: 12px;
+  }
+
+  #stanceRushNav #racePair #missionStart {
+    padding-inline: 8px;
+    font-size: 12px;
   }
 }
