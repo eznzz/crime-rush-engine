@@ -1,7 +1,15 @@
 name: Validate shared sprite catalog
 on:
   push:
+    branches: [main]
   pull_request:
+    paths:
+      - 'crime-rush-library/**'
+      - 'crime-rush/engine/assets/**'
+      - 'crime-rush/tests/architecture.test.cjs'
+      - 'crime-rush/tests/resource-loader.test.cjs'
+      - 'tools/audit-resources.py'
+      - '.github/workflows/sprite-catalog.yml'
   workflow_dispatch:
 permissions:
   contents: read
