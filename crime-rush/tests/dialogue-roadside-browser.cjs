@@ -33,14 +33,17 @@ assert.ok(await dialog.evaluate(e=>{e.focus();return getComputedStyle(e).outline
 const portraitScale=await dialog.evaluate(e=>{const style=getComputedStyle(e),scale=Number(style.getPropertyValue('--cr-portrait-scale')),crop=e.querySelector('.cr-portrait-crop').getBoundingClientRect(),width=Math.min(innerWidth*.64,900),base=Math.min(Math.max(178,Math.min(innerHeight*.23,220)),Math.max(155,Math.min(innerWidth*.18,220)),width*.30-10),fit=parseFloat(e.style.getPropertyValue('--cr-dialogue-fit-height'));const panels=[...e.querySelectorAll('.cr-dialogue-panel')],edges=panels.map(p=>{const r=p.getBoundingClientRect(),slot=p.querySelector('.cr-dialogue-portrait').getBoundingClientRect(),c=p.querySelector('.cr-portrait-crop').getBoundingClientRect(),player=p.classList.contains('player'),unshifted=player?slot.left+c.width/2-r.left:r.right-(slot.right-c.width/2),actual=player?c.left+c.width/2-r.left:r.right-(c.left+c.width/2);const panelWidth=p.clientWidth-parseFloat(getComputedStyle(p).paddingLeft)-parseFloat(getComputedStyle(p).paddingRight);return {player,unshifted,actual,panelWidth,expected:unshifted};});return {scale,base,target:base*.85*1.3,actual:crop.height,fit:Number.isFinite(fit)?fit:null,top:Math.min(...[...e.querySelectorAll('.cr-portrait-crop')].map(c=>c.getBoundingClientRect().top)),gap:panels.length===2?panels[1].getBoundingClientRect().top-panels[0].getBoundingClientRect().bottom:8,edges,width:innerWidth,height:innerHeight};});
 assert.equal(portraitScale.scale,1.105,'Desktop portrait scale is V3.5 +30%');assert.ok(portraitScale.actual<=portraitScale.target+1&&portraitScale.actual>=portraitScale.base*.85-1&&portraitScale.top>=-1&&portraitScale.gap>=7,JSON.stringify(portraitScale));fs.writeFileSync('artifacts/dialogue/portrait-scale.json',JSON.stringify(portraitScale,null,2));
 // Character identity must not change the side anchor.
-const policeOffset=await dialog.locator('.cr-dialogue-panel').evaluateAll(panels=>panels.map(p=>{
- const original=p.dataset.speaker,crop=p.querySelector('.cr-portrait-crop'),style=getComputedStyle(p),width=p.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
- p.dataset.speaker='__standard_test__';const a=crop.getBoundingClientRect();
- p.dataset.speaker='traffic-police';const b=crop.getBoundingClientRect();
- p.dataset.speaker='muscle-bob';const bob=crop.getBoundingClientRect();const player=p.classList.contains('player');p.dataset.speaker=original;const restored=crop.getBoundingClientRect(),expectedRestored=original==='traffic-police'?b:original==='muscle-bob'?bob:a;
- return {player:p.classList.contains('player'),dx:b.left-a.left,expected:0,vertical:b.top-a.top,bob:bob.left-a.left,bobExpected:0,bobSize:Math.abs(bob.width-a.width)+Math.abs(bob.height-a.height)+Math.abs(bob.bottom-a.bottom),restored:Math.abs(restored.left-expectedRestored.left)<=1};
-}));
-assert.ok(policeOffset.length===1&&policeOffset.every(a=>Math.abs(a.dx-a.expected)<=1&&Math.abs(a.vertical)<=1&&Math.abs(a.bob-a.bobExpected)<=1&&a.bobSize<=1&&a.restored),JSON.stringify(policeOffset));
+async function auditSpecialPortraitScale(){
+ const result=await dialog.locator('.cr-dialogue-panel:not(.player)').evaluateAll(panels=>panels.map(p=>{
+  const crop=p.querySelector('.cr-portrait-crop');if(!crop)return null;const original=p.dataset.speaker;
+  p.dataset.speaker='__standard_test__';const base=crop.getBoundingClientRect();
+  const measure=id=>{p.dataset.speaker=id;const r=crop.getBoundingClientRect();return {width:r.width/base.width,height:r.height/base.height,right:Math.abs(r.right-base.right),bottom:Math.abs(r.bottom-base.bottom)};};
+  const traffic=measure('traffic-police'),traffic2=measure('traffic-police-2'),bob=measure('muscle-bob');p.dataset.speaker=original;
+  return {traffic,traffic2,bob};
+ }));
+ assert.ok(result.length>0&&result.every(x=>x&&[x.traffic,x.traffic2,x.bob].every(v=>Math.abs(v.width-.9)<.02&&Math.abs(v.height-.9)<.02&&v.right<=1&&v.bottom<=1)),JSON.stringify(result));
+}
+await auditSpecialPortraitScale();
 const catalogAudit=await f.evaluate(async()=>{const entries=Object.entries(SPRITE_CATALOG.characters).filter(([,v])=>v['man-front']);const results=[];for(const [id] of entries){const host=document.createElement('div'),session=CrimeRushDialogueModel.create(CrimeRushFuelmanDialogue,{playerId:id});const view=CrimeRushDialogueView.mount(host,session,{playerId:id,portrait:key=>'../../../crime-rush-library/'+SPRITE_CATALOG.characters[key]['man-front'],reducedMotion:()=>true});try{session.choose('leave',session.snapshot().revision);view.render();const img=host.querySelector('.cr-dialogue-panel.player img');await img.decode();if(img.dataset.normalized!=='true')await new Promise(r=>setTimeout(r,50));results.push({id,normalized:img.dataset.normalized==='true',ratio:Number(img.style.getPropertyValue('--cr-image-ratio'))});}finally{view.dispose();}}return results;});assert.ok(catalogAudit.length>=17&&catalogAudit.every(v=>v.normalized&&v.ratio>1),'All front sprites use normalized upper-body bounds');fs.writeFileSync('artifacts/dialogue/portrait-catalog.json',JSON.stringify(catalogAudit,null,2));
 await page.locator('#scene').screenshot({path:'artifacts/dialogue/desktop-welcome.png'});
 const choiceHeight=await dialog.locator('.cr-dialogue-panel:last-child').evaluate(e=>{window.__choicePanel=e;return e.offsetHeight;});
@@ -72,7 +75,7 @@ await close();assert.equal(await f.evaluate(()=>CrimeRushRoadLab.moving()),false
 // Resize the same native scene to small landscape viewport and verify reachable touch targets.
 await page.setViewportSize({width:844,height:390});
 await page.locator('#scene').evaluate(e=>e.scrollIntoView({block:'center'}));
-await open();await btn('Магазин').waitFor();
+await open();await btn('Магазин').waitFor();await auditSpecialPortraitScale();
 const geometry=await dialog.evaluate(e=>{const r=e.getBoundingClientRect();return {scale:Number(getComputedStyle(e).getPropertyValue('--cr-portrait-scale')),width:innerWidth,height:innerHeight,left:r.left,right:r.right,top:r.top,bottom:r.bottom,overflow:e.scrollWidth-e.clientWidth,portraitTop:Math.min(...[...e.querySelectorAll('.cr-portrait-crop')].map(c=>c.getBoundingClientRect().top)),targets:[...e.querySelectorAll('button:not([disabled]):not([hidden])')].map(b=>({label:b.textContent,height:b.getBoundingClientRect().height,width:b.getBoundingClientRect().width}))};});
 assert.ok(geometry.left>=-1&&geometry.right<=geometry.width+1&&geometry.top>=-1&&geometry.portraitTop>=-1&&geometry.bottom<=geometry.height+1&&geometry.overflow<=2,JSON.stringify(geometry));
 assert.ok(geometry.targets.every(t=>t.height>=43&&t.width>=43),JSON.stringify(geometry));assert.equal(geometry.scale,1.3,'Compact portraits target +30%, subject to scene fit');
