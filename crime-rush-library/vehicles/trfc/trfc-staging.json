@@ -13,28 +13,28 @@
       "views": [
         {
           "path": "vehicles/models/bus-pazik/sprites/body-front-00.webp",
-          "bytes": 44190,
-          "gitBlobSHA1": "911d6ad6bac7f7c3744c98bdec38b588356d7125"
+          "bytes": 8744,
+          "gitBlobSHA1": "685d0f3aef5962e108d2890086e169347797a8c5"
         },
         {
           "path": "vehicles/models/bus-pazik/sprites/body-front-turn-01.webp",
-          "bytes": 70070,
-          "gitBlobSHA1": "b41e57f85779f3b9841b2e7a2b888bd5d3626799"
+          "bytes": 12754,
+          "gitBlobSHA1": "c2d7199b0134ef16dd719377853f98d298314097"
         },
         {
           "path": "vehicles/models/bus-pazik/sprites/body-rear-00.webp",
-          "bytes": 38876,
-          "gitBlobSHA1": "08928cd4ef4c5c2d3b7ff880d64d420fd4376f60"
+          "bytes": 7944,
+          "gitBlobSHA1": "17649a398ff082ceaf200d1d54cfa388956afa02"
         },
         {
           "path": "vehicles/models/bus-pazik/sprites/body-rear-turn-01.webp",
-          "bytes": 68760,
-          "gitBlobSHA1": "c549c82dfd1bc3a3c87490f5ffd30c34d471289d"
+          "bytes": 12826,
+          "gitBlobSHA1": "acdb3c0777428fd8e9666f267c9c309799bb5860"
         },
         {
           "path": "vehicles/models/bus-pazik/sprites/body-side-90.webp",
-          "bytes": 92644,
-          "gitBlobSHA1": "7172886d287b8476fd51389b1e8b43fd51322007"
+          "bytes": 18106,
+          "gitBlobSHA1": "128c1439c6fe9cf380252b8016fbef0c6d733cc1"
         }
       ]
     },
@@ -48,28 +48,28 @@
       "views": [
         {
           "path": "vehicles/models/kalinka/sprites/body-front-00.webp",
-          "bytes": 53794,
-          "gitBlobSHA1": "0965d9e3750a5710082ad5b5ead952c088ac7f44"
+          "bytes": 9634,
+          "gitBlobSHA1": "4cceaabb9c494dc06b44c291d533414701e2c348"
         },
         {
           "path": "vehicles/models/kalinka/sprites/body-front-turn-01.webp",
-          "bytes": 66944,
-          "gitBlobSHA1": "d30854731153c0f9b703f99665cd239201f4ad78"
+          "bytes": 11974,
+          "gitBlobSHA1": "baa617e9cdda9add5241ab96981d25fcc5365a1f"
         },
         {
           "path": "vehicles/models/kalinka/sprites/body-rear-00.webp",
-          "bytes": 53850,
-          "gitBlobSHA1": "cbd5625944baae9f2d0964e911605dcd3623026b"
+          "bytes": 9876,
+          "gitBlobSHA1": "9a9be39c3e50d545ae9f085122c2faf04b142e82"
         },
         {
           "path": "vehicles/models/kalinka/sprites/body-rear-turn-01.webp",
-          "bytes": 72400,
-          "gitBlobSHA1": "20aedbe9a94ead03549f5c67d46292d0f2115300"
+          "bytes": 13010,
+          "gitBlobSHA1": "ffb0329dc99a985ec53131737efc96265035f69a"
         },
         {
           "path": "vehicles/models/kalinka/sprites/body-side-90.webp",
-          "bytes": 94560,
-          "gitBlobSHA1": "013583b86e4670adae31ce18b55ba976607d6a1a"
+          "bytes": 16856,
+          "gitBlobSHA1": "50498bc1da4573aff332a006046c67419bb0ebd9"
         }
       ]
     },
@@ -88,28 +88,28 @@
       "views": [
         {
           "path": "vehicles/models/police1/sprites/body-front-00.webp",
-          "bytes": 51054,
-          "gitBlobSHA1": "dd1977d0dc286ef0a7630c02fa73644ec1cfad7f"
+          "bytes": 9982,
+          "gitBlobSHA1": "f4a85f55ae3850fac08807428dfb06ace052e23c"
         },
         {
           "path": "vehicles/models/police1/sprites/body-front-turn-01.webp",
-          "bytes": 56716,
-          "gitBlobSHA1": "3a291bfb0697528934491f8f810327dfc5d71a06"
+          "bytes": 10988,
+          "gitBlobSHA1": "697522cb09d61a5bba2eafe69a61fc494a1c472b"
         },
         {
           "path": "vehicles/models/police1/sprites/body-rear-00.webp",
-          "bytes": 51152,
-          "gitBlobSHA1": "a264f6e26f09bef4f48bf39f3c6928cedc7548b6"
+          "bytes": 10062,
+          "gitBlobSHA1": "2fe72d993cd0814dac061a62d95c60759afbda72"
         },
         {
           "path": "vehicles/models/police1/sprites/body-rear-turn-01.webp",
-          "bytes": 59892,
-          "gitBlobSHA1": "a3539943c0e4d424598b238e9ffdea774637484a"
+          "bytes": 11648,
+          "gitBlobSHA1": "2961af308afbc5fb01f2aa95815611ef728781c6"
         },
         {
           "path": "vehicles/models/police1/sprites/body-side-90.webp",
-          "bytes": 96484,
-          "gitBlobSHA1": "8de52d6849ba85844e1fb747d95406d923e6d4e6"
+          "bytes": 18110,
+          "gitBlobSHA1": "080f9da0f40decb5eae0c6776e417851a7c3173e"
         }
       ]
     },
@@ -123,28 +123,28 @@
       "views": [
         {
           "path": "vehicles/models/priora-blue/sprites/body-front-00.webp",
-          "bytes": 42952,
-          "gitBlobSHA1": "f45813eff7cc0600cf0baa3a92c1617773068a75"
+          "bytes": 8508,
+          "gitBlobSHA1": "f27d358c9b71d2161052d87c092786833031fa03"
         },
         {
           "path": "vehicles/models/priora-blue/sprites/body-front-turn-01.webp",
-          "bytes": 48394,
-          "gitBlobSHA1": "7813e6a44f70606a42bf9204d848cf514728e45c"
+          "bytes": 9332,
+          "gitBlobSHA1": "1b98bf64afc3f636916b0ee235477283011ec34c"
         },
         {
           "path": "vehicles/models/priora-blue/sprites/body-rear-00.webp",
-          "bytes": 40172,
-          "gitBlobSHA1": "b766591b8380905f22d0f9574fb073e6ca83f18d"
+          "bytes": 9340,
+          "gitBlobSHA1": "1a8c646c7c54ce49b8393fe3565367b6fa34aff0"
         },
         {
           "path": "vehicles/models/priora-blue/sprites/body-rear-turn-01.webp",
-          "bytes": 49532,
-          "gitBlobSHA1": "7cb9a2daac9bbd5bf00c097dad524bdbcfe71859"
+          "bytes": 9666,
+          "gitBlobSHA1": "c49edeec45300e5a96ccdcfde2e46719c7b01260"
         },
         {
           "path": "vehicles/models/priora-blue/sprites/body-side-90.webp",
-          "bytes": 76024,
-          "gitBlobSHA1": "513b6172e443c3755fe89a0c0c4ae8cc8c8dd83b"
+          "bytes": 15204,
+          "gitBlobSHA1": "55b37dc1d07b9ff3c171424884314def03041383"
         }
       ]
     }
