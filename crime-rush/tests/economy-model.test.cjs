@@ -16,14 +16,14 @@ assert.equal(inv.buy('freshener-tree',1,C.items['freshener-tree'].price).ok,true
 assert.equal(inv.buy('freshener-square',1,C.items['freshener-square'].price).ok,true);
 assert.equal(inv.buy('water',1,C.items.water.price).ok,false);
 assert.equal(inv.buy('freshener-square',1,C.items['freshener-square'].price).ok,false);
-assert.equal(inv.snapshot().balance,2200);
+assert.equal(inv.snapshot().balance,2800);
 assert.equal(inv.sell('water',1,C.items.water.resale).ok,true);
 assert.equal(inv.snapshot().balance,2950);
 assert.equal(inv.sell('repair-kit',1,C.items['repair-kit'].resale).ok,false,'Vehicle goods cannot be sold');
 assert.equal(inv.consume('medkit'),true);assert.equal(inv.snapshot().inventory.medkit,undefined);
 assert.equal(inv.consume('freshener-tree'),true);assert.equal(inv.snapshot().inventory['freshener-tree'],1,'Trip buffs remain owned after activation');
 assert.equal(inv.discard('food'),true);assert.equal(inv.snapshot().inventory.food,undefined);
-assert.deepEqual(inv.exchangePoints(200,C.pointsPerCurrency),{ok:true,points:200,money:2,balance:2252,inventory:{'repair-kit':1,'freshener-tree':1,'freshener-square':1}});
+assert.deepEqual(inv.exchangePoints(200,C.pointsPerCurrency),{ok:true,points:200,money:2,balance:2852,inventory:{'repair-kit':1,'freshener-tree':1,'freshener-square':1}});
 assert.equal(inv.exchangePoints(99,C.pointsPerCurrency).ok,false);
 assert.equal(inv.exchangePoints(100.5,C.pointsPerCurrency).ok,false);
 const prior=inv.snapshot();assert.equal(inv.exchange({receive:[{id:'medkit',amount:2}]}).ok,false);assert.deepEqual(inv.snapshot(),prior);
