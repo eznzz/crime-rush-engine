@@ -549,7 +549,7 @@
  min-height:var(--cr-portrait-slot-height);height:auto;margin:0;overflow:visible;
 }
 :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-portrait-crop{
- position:absolute;inset:auto 0 0 auto;width:var(--cr-portrait-crop-width);height:var(--cr-portrait-height);max-height:none;overflow:hidden;
+ position:absolute;inset:auto 0 0 auto;width:var(--cr-portrait-crop-width);height:var(--cr-portrait-height);max-height:none;overflow:visible;
  transform:translateX(var(--cr-portrait-edge-shift));
 }
 #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel.player .cr-portrait-crop{
@@ -1239,12 +1239,9 @@ html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:no
 
 html.cr-mobile-device[data-cr-mobile="drive"] #roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions .cr-dialogue-panel .cr-dialogue-body.cr-dialogue-content{max-height:calc(var(--cr-speech-panel-cap) - 2 * (var(--cr-speech-frame) + var(--cr-speech-recess-border)) - var(--cr-speech-top-inset) - var(--cr-speech-bottom-inset))!important}
 
-/* Mobile dialogue portraits: anchor both the inner side and sill of the speech frame.
-   The role selects the side; speaker identity never changes crop placement. */
-html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-crop{
- inset:auto calc(var(--cr-speech-frame) + var(--cr-speech-recess-border)) 0 auto!important;width:calc(100% - var(--cr-speech-frame) - var(--cr-speech-recess-border))!important;
- transform:none!important;translate:none!important;overflow:hidden!important;
-}
-html.cr-mobile-device[data-cr-mobile="drive"] :is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel.player .cr-dialogue-portrait .cr-portrait-crop{
- inset:auto auto 0 calc(var(--cr-speech-frame) + var(--cr-speech-recess-border))!important;
+/* Portrait side clipping is measured from the panel's rendered position in view.js. */
+
+/* Vertical portrait clipping meets the scene's bottom clip without cropping the top. */
+:is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel .cr-dialogue-portrait .cr-portrait-side-clip{
+ position:absolute;top:-100vh;bottom:0;overflow:hidden;pointer-events:none;
 }
