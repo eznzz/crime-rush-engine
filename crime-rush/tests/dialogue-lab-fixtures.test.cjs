@@ -10,7 +10,7 @@ for(const mode of Fixture.modes)for(const scenario of Fixture.scenarios)for(let 
 }
 assert.equal(JSON.stringify(base),original,'Project scenario must remain unchanged');
 const f=Fixture.create({npc:'no-face',player:'fuelman',scenario:'refuel'},base,prices,Economy);
-const model=Model.create(f.graph,{playerId:f.playerId,available:f.available,quote:f.quote,execute:f.execute});const first=model.snapshot();model.advance(first.revision);const q=model.quote();assert.equal(q.max,40);assert.ok(model.confirm(2,model.snapshot().revision));assert.equal(f.snapshot().balance,4940);assert.equal(f.quote('refuel').max,38);
+const model=Model.create(f.graph,{playerId:f.playerId,available:f.available,quote:f.quote,execute:f.execute});const first=model.snapshot();model.advance(first.revision);const q=model.quote();assert.equal(q.max,18);assert.ok(model.confirm(.9,model.snapshot().revision));assert.equal(f.snapshot().balance,4940);assert.equal(f.quote('refuel').max,17.1);
 const other=Fixture.create({scenario:'refusal'},base,prices,Economy);assert.equal(other.quote('refuel'),null);assert.equal(other.snapshot().balance,5000);assert.equal(f.snapshot().balance,4940);
 const shop=Fixture.create({scenario:'shop'},base,prices,Economy);assert.equal(shop.execute('buy-medkit',1).ok,true);assert.equal(shop.execute('buy-medkit',1).ok,false);assert.equal(shop.execute('buy-repair-kit',1).ok,true);assert.equal(shop.execute('sell-repair-kit',1).ok,false);assert.equal(shop.execute('sell-medkit',1).ok,true);assert.deepEqual(shop.snapshot(),{balance:4150,inventory:{'repair-kit':1}});
 assert.equal(shop.execute('points-exchange',100).ok,true);assert.equal(shop.snapshot().balance,4151);
