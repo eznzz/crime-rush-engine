@@ -24,7 +24,7 @@ for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-bi
 }
 await at('fuel-small');await open();assert.equal(await btn('Магазин').count(),0,'Shop must be absent from dialogue actions');await close();
 await at('fuel-service-big');assert.deepEqual(await state(),{balance:5000,inventory:{}});
-await f.evaluate(()=>CrimeRushFuel.reset());await open();await btn('Заправиться').click();await btn('Продолжить').waitFor();await btn('Продолжить').click();await f.waitForFunction(()=>document.querySelector('#roadsideActions .cr-dialogue-panel:last-child')?.dataset.speechId==='fuel-complete');assert.equal(await dialog.locator('[data-speech-id=fuel-complete] .cr-dialogue-words').textContent(),'Всё заправил, чем ещё могу помочь?');assert.equal(await dialog.locator('#roadsideAmount').count(),0,'Free refueling skips the amount selector');assert.equal(await f.evaluate(()=>CrimeRushFuel.get()),CrimeRushFuelConfig.capacity);await close();
+await f.evaluate(()=>CrimeRushFuel.reset());await open();await btn('Заправиться').click();await btn('Продолжить').waitFor();await btn('Продолжить').click();await f.waitForFunction(()=>document.querySelector('#roadsideActions .cr-dialogue-panel:last-child')?.dataset.speechId==='fuel-complete');assert.equal(await dialog.locator('[data-speech-id=fuel-complete] .cr-dialogue-words').textContent(),'Всё заправил, чем ещё могу помочь?');assert.equal(await dialog.locator('#roadsideAmount').count(),0,'Free refueling skips the amount selector');assert.equal(await f.evaluate(()=>CrimeRushFuel.get()),await f.evaluate(()=>CrimeRushFuelConfig.capacity));await close();
 await f.evaluate(()=>{CrimeRushFuel.reset();CrimeRushFuel.tick(100,0);CrimeRushVehicleCondition.set(3);});
 await open();await btn('Заправиться').waitFor();
 assert.ok(await dialog.evaluate(e=>{const panels=[...e.querySelectorAll('.cr-dialogue-panel')],npc=panels.find(p=>!p.classList.contains('player')),player=panels.find(p=>p.classList.contains('player'));return panels.length===1&&npc&&!player&&npc.querySelector('.cr-dialogue-content>.cr-dialogue-actions')&&getComputedStyle(e).scrollbarWidth==='none'&&Math.abs(parseFloat(getComputedStyle(npc.querySelector('.cr-dialogue-words')).fontSize)-Math.max(13,parseFloat(getComputedStyle(document.getElementById('hudSpeed')).fontSize)))<.1;}),'Stable speaker slots, HUD font and hidden scrollbars');
@@ -79,7 +79,7 @@ assert.equal(await dialog.locator('.cr-dialogue-panel.player.cr-dialogue-respons
 assert.equal(await dialog.locator('.cr-dialogue-panel:last-child .cr-dialogue-content>.cr-dialogue-actions').count(),1);
 await btn('Сервис').click();await btn('Продолжить').waitFor();await btn('Продолжить').click();
 await f.waitForFunction(()=>!!document.querySelector('[data-speech-id=repair-complete]'));
-assert.equal(await f.evaluate(()=>CrimeRushVehicleCondition.get()),CrimeRushVehicleCondition.max);
+assert.equal(await f.evaluate(()=>CrimeRushVehicleCondition.get()),await f.evaluate(()=>CrimeRushVehicleCondition.max));
 assert.equal(await dialog.locator('#roadsideAmount').count(),0,'Free service must not show a repair volume selector');
 assert.equal(await dialog.getByRole('button',{name:'Магазин',exact:true}).count(),0);
 await close();assert.equal(await f.locator('#inventoryMenu').isVisible(),false);console.log('Dialogue roadside: free services and disabled shop/inventory OK');}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
