@@ -119,3 +119,13 @@ for(const missing of roadsideChildren)assert.equal(suiteArgs('roadside-service',
 assert.ok(suiteArgs('roadside-core-renderer',select({full:true})).includes('--roadside-hashes-covered'));
 assert.equal(suiteArgs('roadside-core-renderer',['roadside-core-renderer']).length,1);
 assert.equal(suiteArgs('roadside-service',['roadside-service','architecture']).length,1);
+
+// Road Model historically includes Roadside Service and its four children.
+for(const options of [{full:true},{files:['crime-rush/engine/world/surface-state.js']},{files:['crime-rush-library/roadside/service-model.js']}]){
+ const selected=select(options);
+ assert.ok(suiteArgs('road-model',selected).includes('--road-model-only'));
+ assert.ok(suiteArgs('roadside-service',selected).includes('--service-only'));
+}
+assert.equal(suiteArgs('road-model',['road-model']).length,1);
+assert.equal(suiteArgs('road-model',select({files:['ROADMAP.md'],targetedRoad:true})).length,1);
+for(const missing of ['roadside-service',...roadsideChildren])assert.equal(suiteArgs('road-model',['road-model',...['roadside-service',...roadsideChildren].filter(n=>n!==missing)]).length,1);

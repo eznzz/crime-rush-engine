@@ -111,4 +111,5 @@ assert.deepEqual(Object.fromEntries(M.environments.map(id=>[id,E.allowsShoulderE
 
 {const A=require('../../crime-rush-library/presets/motorway-assets.js');for(let seed=1;seed<=100;seed++)for(const site of A.serviceSites(0,90000,seed)){const cars=A.serviceParking(site,seed);if(site.asset==='motorway-service-area'){assert.ok(cars.length>=5&&cars.length<=7);assert.equal(new Set(cars.map(c=>c.world)).size,cars.length);assert.deepEqual(cars,A.serviceParking(site,seed));assert.ok(cars.every(c=>c.offset<A.accessWidth(c.world,site)));}else assert.equal(cars.length,0);const decor=A.siteDecorations(site);for(const f of decor.filter(o=>o.perimeter&&o.asset==='town-fence-01'))assert.ok(decor.some(o=>o.perimeter&&o.world===f.world&&o.offset>f.offset&&o.asset!=='town-fence-01'));}}
 
-require('./roadside-service.test.cjs');
+// Keep the manual aggregate unless the planner schedules the entire Roadside dependency set.
+if(!process.argv.includes('--road-model-only'))require('./roadside-service.test.cjs');
