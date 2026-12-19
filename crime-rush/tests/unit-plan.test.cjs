@@ -94,3 +94,11 @@ for(const options of [{full:true},{files:['crime-rush/engine/vehicles/fleet.js']
  assert.equal(selected.filter(s=>s==='architecture').length,1);
 }
 for(const suite of ['road-surface','hitbox','vehicle-registry','architecture'])assert.equal(select({files:['ROADMAP.md'],targetedRoad:true}).filter(s=>s===suite).length,1,suite);
+
+// Package 5: shared world/vehicle dependencies must not lose coverage in draft CI.
+const worldContracts=['road-model','road-state','projection-state','simple-traffic','sky-palette','road-surface'];
+for(const options of [{full:true},{files:['crime-rush/engine/world/surface-state.js']},{files:['crime-rush/engine/world/projection-state.js']},{files:['crime-rush-library/presets/environments.js']},{files:['crime-rush/engine/atmosphere/sky.js']}]){
+ const selected=select(options);
+ for(const suite of worldContracts)assert.equal(selected.filter(s=>s===suite).length,1,suite);
+}
+for(const file of ['crime-rush/engine/vehicles/simple-traffic.js','crime-rush/engine/vehicles/renderer.js'])assert.equal(select({files:[file]}).filter(s=>s==='simple-traffic').length,1,file);
