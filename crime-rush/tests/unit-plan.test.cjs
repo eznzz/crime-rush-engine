@@ -157,3 +157,11 @@ for(const file of ["crime-rush/scene-lab/index.html","crime-rush/scene-lab/drivi
  const selected=select({files:[file]});
  for(const name of ['scene-model','editor-snapshot','animation-clip','sandbox-navigation','architecture','resource-loader'])assert.equal(selected.filter(n=>n===name).length,1,file+': '+name);
 }
+
+// Package 10: shared mobile code and diagnostic helpers retain the full unit gate.
+for(const file of ["crime-rush/engine/core/orientation.js","crime-rush/engine/ui/mobile-platform.js","crime-rush/tests/mobile-diagnostics.cjs","crime-rush/tests/mobile-platform.cjs","crime-rush/tests/mobile-webkit.cjs","crime-rush/tests/mobile-selection.cjs","crime-rush/tests/responsive-hud.test.cjs"]){
+ const selected=select({files:[file]});
+ assert.equal(selected.length,44,file);
+ assert.equal(new Set(selected).size,44,file);
+ for(const name of ['responsive-hud','input-state','architecture'])assert.ok(selected.includes(name),file+': '+name);
+}

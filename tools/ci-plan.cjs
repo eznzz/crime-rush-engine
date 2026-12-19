@@ -45,14 +45,14 @@ function plan({draft=false,files=[],forceFull=false,removed=false,targetedRoad=f
  const selected=new Set(targetedRoad?['core','labs','world','mission']:['core']);
  for(const file of files){
   if(/^(?:README|ROADMAP|current)\.md$/.test(file)||/^crime-rush-library\/docs\/[^/]+\.md$/.test(file))continue;
-  if(/^crime-rush-library\/vehicles\/(?:models|t[1-6])\/[^/]+\/(?:vehicle\.json|artwork\.json|sprites\/body-[^/]+\.webp)$/.test(file)){for(const g of ['labs','mission','world','performance'])selected.add(g);continue;}
-  if(/^crime-rush-library\/vehicles\/trfc\/[^/]+\/(?:vehicle\.json|artwork\.json|sprites\/body-[^/]+\.webp)$/.test(file)){for(const g of ['labs','world','mission','performance'])selected.add(g);continue;}
+  if(/^crime-rush-library\/vehicles\/(?:models|t[1-6])\/[^/]+\/(?:vehicle\.json|artwork\.json|sprites\/body-[^/]+\.webp)$/.test(file)){for(const g of ['labs','mission','world','performance','mobile'])selected.add(g);continue;}
+  if(/^crime-rush-library\/vehicles\/trfc\/[^/]+\/(?:vehicle\.json|artwork\.json|sprites\/body-[^/]+\.webp)$/.test(file)){for(const g of ['labs','world','mission','performance','mobile'])selected.add(g);continue;}
   if(/^crime-rush-library\/assets\/sprites\/characters\/[^/]+\/(?:front|front-quarter|side)\.webp$/.test(file)){for(const g of ['labs','mission','mobile'])selected.add(g);continue;}
   if(/^crime-rush\/engine\/(?:vehicles\/lighting-[^/]+|world\/road-light-projection)\.js$/.test(file)){for(const g of ['labs','world','mission','performance','mobile'])selected.add(g);continue;}
-  if(/^crime-rush\/engine\/world\/|^crime-rush-library\/presets\/motorway-assets\.js$/.test(file)){for(const g of ['labs','world','mission','performance'])selected.add(g);continue;}
+  if(/^crime-rush\/engine\/world\/|^crime-rush-library\/presets\/motorway-assets\.js$/.test(file)){for(const g of ['labs','world','mission','performance','mobile'])selected.add(g);continue;}
   if(/^crime-rush\/engine\/roadside\/|^crime-rush-library\/presets\/(?:service-sites|motorway-assets)\.js$/.test(file)){for(const g of ['labs','world','mission','performance','mobile'])selected.add(g);continue;}
-  if(/^crime-rush\/engine\/core\/performance\.js$/.test(file)){for(const g of ['world','mission','performance'])selected.add(g);continue;}
-  if(/^crime-rush\/engine\/vehicles\/(?:lighting-[^/]+|wheel-runtime|suspension-runtime)\.js$/.test(file)){for(const g of ['labs','world','mission','performance'])selected.add(g);continue;}
+  if(/^crime-rush\/engine\/core\/performance\.js$/.test(file)){for(const g of ['world','mission','performance','mobile'])selected.add(g);continue;}
+  if(/^crime-rush\/engine\/vehicles\/(?:lighting-[^/]+|wheel-runtime|suspension-runtime)\.js$/.test(file)){for(const g of ['labs','world','mission','performance','mobile'])selected.add(g);continue;}
   if(/^crime-rush\/(?:scene-lab|vehicle-lab|mission-lab)\//.test(file)){for(const g of ['labs','mobile','mission','world','performance'])selected.add(g);continue;}
   // Unknown paths, manifests, shared code, CI and tests always fail closed to full coverage.
   return {mode:'full',groups:all};

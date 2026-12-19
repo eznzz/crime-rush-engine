@@ -103,3 +103,16 @@ for(const file of ["crime-rush/scene-lab/index.html","crime-rush/scene-lab/drivi
  assert.deepEqual(jobs.filter(j=>j.suites==='native-mission-browser').map(j=>j.model),['classic','yaichnitsa']);
  assert.equal(plan({draft:false,files:[file]}).mode,'full');
 }
+
+// Package 10: mobile coverage is retained for world, vehicle and shared mobile changes.
+for(const file of ["crime-rush/engine/world/environment.js","crime-rush/engine/vehicles/wheel-runtime.js","crime-rush/engine/vehicles/suspension-runtime.js","crime-rush/engine/core/performance.js","crime-rush-library/vehicles/models/classic/artwork.json","crime-rush/engine/core/orientation.js","crime-rush/engine/ui/mobile-platform.js","crime-rush/tests/mobile-diagnostics.cjs","crime-rush/tests/mobile-platform.cjs","crime-rush/tests/mobile-webkit.cjs","crime-rush/tests/mobile-selection.cjs","crime-rush/tests/responsive-hud.test.cjs"]){
+ for(const draft of [true,false]){
+  const p=plan({draft,files:[file]}),jobs=matrix(p).include;
+  for(const name of ['mobile-selection','mobile-webkit','mobile-platform']){
+   const owners=jobs.filter(j=>j.suites.split(' ').includes(name));
+   assert.equal(owners.length,1,file+': '+name);
+   assert.equal(owners[0].browsers,'chromium webkit');
+  }
+  if(!draft)assert.equal(p.mode,'full');
+ }
+}
