@@ -56,3 +56,10 @@ for(const file of ['crime-rush/assets/sprites/library.js','crime-rush/engine/ass
  for(const suite of ['resource-loader','asset-manager'])assert.equal(selected.filter(s=>s===suite).length,1,file+': '+suite);
 }
 for(const suite of ['resource-loader','asset-manager'])assert.equal(full.filter(s=>s===suite).length,1);
+
+// The consolidated engine suite owns both clock and instance contracts.
+for(const options of [{full:true},{files:['README.md']},{files:['crime-rush/engine/core/engine.js']},{files:['ROADMAP.md'],targetedRoad:true}]){
+ const selected=select(options);
+ assert.equal(selected.filter(s=>s==='engine-core').length,1);
+ assert.ok(!selected.includes('engine-instance'));
+}

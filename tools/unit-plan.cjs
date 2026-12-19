@@ -3,7 +3,7 @@ const fs=require('node:fs'),cp=require('node:child_process'),path=require('node:
 const roadScope=require('./road-scope.cjs');
 const roadSuites=Object.freeze(['architecture','road-model','crime-rush-gameplay','hitbox','road-surface','vehicle-registry','simple-traffic']);
 const suites={
- core:['crime-rush-speed','crime-rush-gameplay','roster','mission','responsive-hud','sandbox-navigation','asset-manager','engine-core','engine-instance','input-state','ci-plan','unit-plan'],
+ core:['crime-rush-speed','crime-rush-gameplay','roster','mission','responsive-hud','sandbox-navigation','asset-manager','engine-core','input-state','ci-plan','unit-plan'],
  vehicle:['vehicle-registry','vehicle-physics','vehicle-instance','vehicle-motion','vehicle-fleet','wheel-runtime','suspension-runtime','suspension-dynamics','road-surface','vehicle-lighting','lighting-passport','lighting-masks','road-light-projection','hitbox'],
  world:['road-model','road-state','projection-state','simple-traffic','sky-palette','roadside-service','roadside-projection','roadside-texture-projection','roadside-hd-v2','roadside-core-renderer','roadside-performance-metrics'],
  labs:['scene-model','editor-snapshot','animation-clip','dialogue-model','dialogue-lab-fixtures','economy-model'],
