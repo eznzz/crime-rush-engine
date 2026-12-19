@@ -18,12 +18,3 @@ jobs:
           package-manager-cache: false
       - name: Reject changes outside targeted road scope
         run: node tools/road-scope.cjs
-      - run: npm install --no-save --no-package-lock playwright@1.66.0
-      - run: npx playwright install --with-deps chromium webkit
-      - name: Targeted browser suites
-        run: |
-          python3 -m http.server 8000 > /tmp/crime-http.log 2>&1 &
-          server=$!
-          trap 'kill "$server" || true' EXIT
-          for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
-          for suite in render-startup-browser driving-workspace-browser simple-traffic-browser world-atmosphere-browser vehicle-registry-browser native-mission-browser; do node "crime-rush/tests/$suite.cjs" || exit 1; done

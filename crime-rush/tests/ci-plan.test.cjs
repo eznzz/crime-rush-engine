@@ -40,3 +40,24 @@ assert.throws(()=>roadScope.assertScope({files:['unknown.js'],removed:false}),/O
 assert.throws(()=>roadScope.assertScope({files:['ROADMAP.md'],removed:true}),/Deletion or rename/);
 assert.throws(()=>roadScope.assertScope({files:['ROADMAP.md','unknown.js'],removed:false}),/Outside targeted scope/);
 assert.throws(()=>roadScope.assertScope({files:['ROADMAP.md\nunknown.js'],removed:false}),/Outside targeted scope/);
+
+const roadBrowserSuites=['render-startup-browser','driving-workspace-browser','simple-traffic-browser','world-atmosphere-browser','vehicle-registry-browser','native-mission-browser'];
+for(const file of roadScope.allowedPaths){
+ const normal=plan({draft:true,files:[file]});
+ const road=plan({draft:true,files:[file],targetedRoad:true});
+ for(const group of normal.groups)assert.ok(road.groups.includes(group),file+': '+group);
+ const jobs=matrix(road).include;
+ const scheduled=jobs.flatMap(job=>job.suites.split(' '));
+ for(const suite of roadBrowserSuites)assert.ok(scheduled.includes(suite),file+': '+suite);
+ for(const suite of new Set(scheduled))assert.equal(scheduled.filter(s=>s===suite).length,suite==='native-mission-browser'?2:1);
+ const missions=jobs.filter(job=>job.group.startsWith('mission-'));
+ assert.deepEqual(missions.map(job=>job.model),['classic','yaichnitsa']);
+ assert.ok(missions.every(job=>job.functional===(road.mode!=='full')));
+}
+assert.equal(plan({draft:true,files:['ROADMAP.md'],targetedRoad:true}).mode,'targeted');
+assert.equal(plan({draft:true,files:['ROADMAP.md']}).mode,'core');
+for(const options of [{draft:false},{draft:true,forceFull:true},{draft:true,removed:true}]){
+ const p=plan({...options,files:['ROADMAP.md'],targetedRoad:true});
+ assert.equal(p.mode,'full');
+ assert.ok(matrix(p).include.every(job=>!job.functional));
+}

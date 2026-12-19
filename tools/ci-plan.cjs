@@ -40,9 +40,9 @@ const groups=Object.freeze({
   ]
 });
 const all=Object.keys(groups);
-function plan({draft=false,files=[],forceFull=false,removed=false}={}){
+function plan({draft=false,files=[],forceFull=false,removed=false,targetedRoad=false}={}){
  if(!draft||forceFull||removed||!files.length)return {mode:'full',groups:all};
- const selected=new Set(['core']);
+ const selected=new Set(targetedRoad?['core','labs','world','mission']:['core']);
  for(const file of files){
   if(/^(?:README|ROADMAP|current)\.md$/.test(file)||/^crime-rush-library\/docs\/[^/]+\.md$/.test(file))continue;
   if(/^crime-rush-library\/vehicles\/(?:models|t[1-6])\/[^/]+\/(?:vehicle\.json|artwork\.json|sprites\/body-[^/]+\.webp)$/.test(file)){for(const g of ['labs','mission','world','performance'])selected.add(g);continue;}
@@ -67,7 +67,7 @@ if(require.main===module){
   try{({files,removed}=roadScope.changes(pr));}catch(e){if(roadScope.active(pr))throw e;forceFull=true;}
   if(roadScope.active(pr))roadScope.assertScope({files,removed});
  }
- const p=plan({draft:pr?.draft===true,files,forceFull,removed});console.log(JSON.stringify({files,removed,...p},null,2));
+ const p=plan({draft:pr?.draft===true,files,forceFull,removed,targetedRoad:roadScope.active(pr)});console.log(JSON.stringify({files,removed,...p},null,2));
  fs.appendFileSync(process.env.GITHUB_OUTPUT,'mode='+p.mode+'\nmatrix='+JSON.stringify(matrix(p))+'\n');
 }
 module.exports={groups,plan,matrix};
