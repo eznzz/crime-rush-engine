@@ -77,3 +77,11 @@ for(const options of [{full:true},{files:['crime-rush/engine/vehicles/runtime.js
  assert.ok(selected.includes('vehicle-registry'));
  assert.ok(selected.includes('architecture'));
 }
+
+// The consolidated vehicle instance suite also owns fleet integration.
+for(const options of [{full:true},{files:['crime-rush/engine/vehicles/instance-state.js']},{files:['crime-rush/engine/vehicles/fleet.js']},{files:['crime-rush-library/vehicles/catalog.js']}]){
+ const selected=select(options);
+ assert.equal(selected.filter(s=>s==='vehicle-instance').length,1);
+ assert.ok(!selected.includes('vehicle-fleet'));
+}
+assert.ok(!fs.existsSync(path.join(__dirname,'vehicle-fleet.test.cjs')));
