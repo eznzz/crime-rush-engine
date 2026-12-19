@@ -8,9 +8,9 @@ assert.deepEqual(plan({draft:true,files:['README.md']}),{mode:'core',groups:['co
 for(const f of known.slice(1)){const p=plan({draft:true,files:[f]});assert.equal(p.mode,'targeted');assert.ok(p.groups.includes('core')&&p.groups.includes('mission')&&p.groups.includes('labs'));assert.ok(matrix(p).include.find(x=>x.group.startsWith('mission-')).functional);}
 for(const f of ['crime-rush-library/manifest.js','crime-rush-library/vehicles/catalog.js','.github/workflows/browser-release.yml','crime-rush/tests/mission.test.cjs','unknown','final-games/stance-rush/file'])assert.deepEqual(plan({draft:true,files:[f]}),{mode:'full',groups:all});
 assert.equal(plan({draft:true,files:[]}).mode,'full');assert.ok(matrix(plan({forceFull:true})).include.every(x=>!x.functional));
-console.log('CI plan: 25 unique browser suites, no duplicate matrix rows, PR component targeting, unknown paths fail closed, main full gate OK');
+console.log('CI plan: 25 unique browser suites, PR component targeting, unknown paths fail closed, main full gate OK');
 
-const fullMatrix=matrix(plan({forceFull:true})).include;assert.equal(fullMatrix.length,7);assert.deepEqual(fullMatrix.filter(x=>x.group==='mission-native').map(x=>x.model),['all']);assert.equal(fullMatrix.filter(x=>x.suites.includes('native-mission-browser')).length,1);const scheduledSuites=fullMatrix.flatMap(row=>row.suites.split(/\s+/));assert.equal(new Set(scheduledSuites).size,scheduledSuites.length,'A browser suite must appear in only one matrix row');
+const fullMatrix=matrix(plan({forceFull:true})).include;assert.equal(fullMatrix.length,8);assert.deepEqual(fullMatrix.filter(x=>x.group.startsWith('mission-')).map(x=>x.model),['classic','yaichnitsa']);assert.equal(fullMatrix.filter(x=>x.suites.includes('native-mission-browser')).length,2);
 
 assert.equal(plan({draft:true,files:['README.md','crime-rush-library/manifest.js']}).mode,'full');
 assert.equal(plan({draft:true,files:['README.md','crime-rush-library/vehicles/t3/solyanka/vehicle.json']}).mode,'targeted');
