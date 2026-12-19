@@ -102,3 +102,15 @@ for(const options of [{full:true},{files:['crime-rush/engine/world/surface-state
  for(const suite of worldContracts)assert.equal(selected.filter(s=>s===suite).length,1,suite);
 }
 for(const file of ['crime-rush/engine/vehicles/simple-traffic.js','crime-rush/engine/vehicles/renderer.js'])assert.equal(select({files:[file]}).filter(s=>s==='simple-traffic').length,1,file);
+
+// Roadside manual aggregate remains available; CI skips nested suites only when all are scheduled.
+const {suiteArgs}=require('../../tools/unit-plan.cjs');
+const roadsideChildren=['roadside-projection','roadside-texture-projection','roadside-core-renderer','roadside-hd-v2'];
+for(const options of [{full:true},{files:['crime-rush/engine/roadside/sites.js']},{files:['crime-rush-library/roadside/service-model.js']}]){
+ const selected=select(options);
+ for(const name of ['roadside-service',...roadsideChildren])assert.equal(selected.filter(s=>s===name).length,1,name);
+ assert.ok(suiteArgs('roadside-service',selected).includes('--service-only'));
+ for(const name of roadsideChildren)assert.equal(suiteArgs(name,selected).length,1);
+}
+assert.equal(suiteArgs('roadside-service',['roadside-service']).length,1);
+for(const missing of roadsideChildren)assert.equal(suiteArgs('roadside-service',['roadside-service',...roadsideChildren.filter(n=>n!==missing)]).length,1);
