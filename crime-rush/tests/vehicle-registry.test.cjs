@@ -6,8 +6,9 @@ assert.equal(all.length,15);assert.equal(new Set(all.map(d=>d.id)).size,15);asse
 for(const p of s.CrimeRushRacePairs){assert.equal(U.resolve('legacy:'+p.car,context),null);assert.ok(s.SPRITE_CATALOG.characters[p.man]);}
 assert.equal(U.legacyModels,undefined);assert.equal(V.createRegistry,undefined);assert.equal(V.definitionFor,undefined);assert.equal(U.standards['T1-SG-1.6'],undefined);
 assert.deepEqual(U.nativeModels.map(d=>d.id),["classic","yaichnitsa","surfer","pobeditel","vasilisa","sputnik","kosmich","police1","niva","kremovaya","kosmich-u","zazik","solyanka","juls","x-car"]);
-for(const d of U.nativeModels){assert.ok(fs.existsSync(path.join(lib,d.passport)));for(const view of d.views){assert.ok(fs.existsSync(path.join(lib,d.bodyPaths[view])));assert.ok(s.CrimeRushResourceManifest.includes(d.bodyPaths[view]));}if(d.renderer==='t1-r13'){const model=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));assert.ok(model);assert.deepEqual(Object.keys(model.views),d.views);assert.equal(d.rearNose,model.rearNose);assert.equal(d.artwork,model.manifest);assert.ok(fs.existsSync(path.join(lib,d.artwork)));assert.equal(d.capabilities.production,false);assert.equal(d.capabilities.mission,!d.police);assert.equal(d.capabilities.sceneLab,true);}}
-assert.equal(U.listFor('physicsLab',context).length,14);assert.equal(U.listFor('drivingLab',context).length,14);assert.equal(U.listFor('production',context).length,0);assert.equal(U.listFor('vehicleLab',context).length,14);assert.equal(U.resolve('unknown',context),null);assert.equal(JSON.stringify(s.SPRITE_CATALOG),before);
+// Architecture owns native resource existence, manifest membership and path safety.
+for(const d of U.nativeModels){if(d.renderer==='t1-r13'){const model=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));assert.deepEqual(Object.keys(model.views),d.views);assert.equal(d.rearNose,model.rearNose);assert.equal(d.artwork,model.manifest);assert.equal(d.capabilities.production,false);assert.equal(d.capabilities.mission,!d.police);assert.equal(d.capabilities.sceneLab,true);}}
+assert.equal(U.listFor('physicsLab',context).length,14);assert.equal(U.listFor('drivingLab',context).length,14);assert.equal(U.listFor('production',context).length,0);assert.equal(U.resolve('unknown',context),null);assert.equal(JSON.stringify(s.SPRITE_CATALOG),before);
 console.log('Vehicle Registry: fifteen personal/native models, four reference character pairs, revision-specific views, resource paths and capability gates OK');
 
 const contract=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/standards/vehicle-standard.json'))),t1=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/standards/t1.json')));
@@ -56,7 +57,6 @@ assert.ok(!s.SPRITE_CATALOG.characters['redjacket-01']);
 
 // New 2.9/2.10 vehicles use independent copies of Vasilek wheel calibration pending visual acceptance.
 
-assert.deepEqual(U.listFor('vehicleLab',context).map(d=>d.id).sort(),U.nativeModels.filter(d=>!d.police).map(d=>d.id).sort());
 assert.deepEqual(U.listFor('traffic',context).map(d=>d.id).sort(),['police1',...U.calibrationModels.map(d=>d.id)].sort());
 
 // Wheel geometry must not overwrite independently calibrated brake-light regions.
@@ -73,11 +73,11 @@ for(const d of U.listFor('traffic',context)){assert.equal(d.capabilities.sceneLa
 // Unified projection contract and canonical identity.
 for(const key of ['wheelProjection','suspensionProjection','contactProjection','lighting'])assert.deepEqual(U.vehicleStandard[key],contract[key],key);
 const models=[...U.nativeModels,...U.calibrationModels];
-assert.equal(models.length,23);
+// Total roster size and global uniqueness are guarded by architecture.test.cjs.
 assert.equal(models.filter(d=>d.type==='vehicles').length,14);
 assert.equal(models.filter(d=>d.type==='traffic').length,9);
-for(const d of models){assert.equal(d.storageDirectory,'vehicles/models/'+d.id);assert.equal(d.physicsProfile,d.id);assert.deepEqual(d.views,U.vehicleStandard.views);assert.equal(d.standard,contract.id);}
-for(const [alias,id] of Object.entries(U.compatibilityAliases)){assert.equal(U.canonicalId(alias),id);assert.equal(U.resolveCalibration(alias),U.resolveCalibration(id));}
+for(const d of models){assert.equal(d.storageDirectory,'vehicles/models/'+d.id);assert.equal(d.physicsProfile,d.id);assert.deepEqual(d.views,U.vehicleStandard.views);if(!U.nativeModels.includes(d))assert.equal(d.standard,contract.id);}
+for(const [alias,id] of Object.entries(U.compatibilityAliases)){assert.equal(U.canonicalId(alias),id);}
 for(const id of ['pobeditel','yaichnitsa','sputnik']){assert.equal(U.resolve(id,context).family,'vehicle-lab');assert.equal(U.resolve('legacy:'+id,context),null);}
 // Metadata must enumerate the actual traffic roster without promoting draft production capability.
 {

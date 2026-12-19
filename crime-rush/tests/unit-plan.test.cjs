@@ -70,3 +70,10 @@ for(const suite of full)assert.ok(fs.existsSync(path.join(__dirname,suite+'.test
 assert.ok(!fs.existsSync(path.join(__dirname,'engine-instance.test.cjs')));
 assert.ok(!full.includes('t1-r13-drive'));
 assert.ok(fs.existsSync(path.join(__dirname,'t1-r13-drive.test.cjs')));
+
+// Registry resource assertions rely on the architecture gate in every automatic selection.
+for(const options of [{full:true},{files:['crime-rush/engine/vehicles/runtime.js']},{files:['crime-rush-library/vehicles/catalog.js']},{files:['ROADMAP.md'],targetedRoad:true}]){
+ const selected=select(options);
+ assert.ok(selected.includes('vehicle-registry'));
+ assert.ok(selected.includes('architecture'));
+}
