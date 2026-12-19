@@ -151,3 +151,9 @@ for(const file of ["crime-rush/engine/vehicles/lighting-runtime.js","crime-rush/
  const selected=select({files:[file]});
  for(const name of (file.includes('/world/road-light-projection')?['road-light-projection','asset-manager','resource-loader','architecture']:["vehicle-lighting","lighting-passport","lighting-masks","road-light-projection","asset-manager","resource-loader","architecture"]))assert.equal(selected.filter(s=>s===name).length,1,file+': '+name);
 }
+
+// Package 9: editor entry points and shared dependencies retain all four LAB unit owners.
+for(const file of ["crime-rush/scene-lab/index.html","crime-rush/scene-lab/driving/index.html","crime-rush/scene-lab/road/index.html","crime-rush/vehicle-lab/index.html","crime-rush/mission-lab/index.html","crime-rush/engine/ui/editor-snapshot.js","crime-rush/engine/scenes/scene-model.js","crime-rush/engine/animations/breathing.js","crime-rush/engine/storage/scene-store.js","crime-rush/project/sandbox-menu.js"]){
+ const selected=select({files:[file]});
+ for(const name of ['scene-model','editor-snapshot','animation-clip','sandbox-navigation','architecture','resource-loader'])assert.equal(selected.filter(n=>n===name).length,1,file+': '+name);
+}

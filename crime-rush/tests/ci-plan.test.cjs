@@ -94,3 +94,12 @@ for(const file of ["crime-rush/engine/vehicles/lighting-runtime.js","crime-rush/
   if(!draft)assert.equal(p.mode,'full');
  }
 }
+
+// Package 9: LAB entry points and shared editor dependencies retain all LAB and performance owners.
+for(const file of ["crime-rush/scene-lab/index.html","crime-rush/scene-lab/driving/index.html","crime-rush/scene-lab/road/index.html","crime-rush/vehicle-lab/index.html","crime-rush/mission-lab/index.html","crime-rush/engine/ui/editor-snapshot.js","crime-rush/engine/scenes/scene-model.js","crime-rush/engine/animations/breathing.js","crime-rush/engine/storage/scene-store.js","crime-rush/project/sandbox-menu.js"]){
+ const p=plan({draft:true,files:[file]});
+ const jobs=matrix(p).include,names=jobs.flatMap(j=>j.suites.split(' '));
+ for(const name of ['animation-clip-browser','lab-visual-browser','driving-workspace-browser','scene-lab-browser','vehicle-registry-browser','vehicle-lab-r13-browser','t1-r13-drive-browser','lighting-performance-browser','suspension-performance-browser','wheel-performance-browser','mobile-webkit'])assert.equal(names.filter(n=>n===name).length,1,file+': '+name);
+ assert.deepEqual(jobs.filter(j=>j.suites==='native-mission-browser').map(j=>j.model),['classic','yaichnitsa']);
+ assert.equal(plan({draft:false,files:[file]}).mode,'full');
+}

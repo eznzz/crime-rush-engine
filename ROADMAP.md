@@ -63,6 +63,13 @@
 - Draft Unit world дополнен Road Light Projection; Draft Browser lighting и road projection дополнены mobile. Полный Ready/main CI сохраняет обе миссии с benchmark, Draft targeted — функциональные миссии и отдельный Lighting Performance. 44 уникальных Unit, 25 Browser, три workflow.
 - Открыто: штатный Node/Playwright CI, визуальная и растровая приёмка, фактическое создание артефактов, производительность и защита main. Merge не выполнен.
 
+**Пакет 9 — LAB и редакторы:** реализация и статическая сверка завершены; динамическая приёмка открыта.
+
+- 11 файлов: 247 Unit и 421 исходный Browser assert сохранены; добавлен один assert отсутствия pageerror в LAB Visual (итого 669, без регрессий планировщиков). Editor Snapshot, Animation Clip Browser, Vehicle Registry Browser и Sandbox Navigation оставлены без изменений.
+- LAB-01–12: переиспользованы атмосферная матрица, геометрия, snapshots анимации, CSS и ползунка, Route Policy, исходные WebP с независимыми копиями. Явные evaluate 154 → 149 (включая новый locator.evaluate вместо двух запросов). Шесть LAB Visual PNG сохранены; экспорт и независимые растровые проходы не изменены.
+- Draft Browser для scene/vehicle/mission LAB дополнен performance: Lighting, Suspension и Wheel Performance используют LAB entry points. Unit выбор уже включает четыре LAB-владельца; добавлены регрессии обоих планировщиков. 44 Unit, 25 Browser, три workflow.
+- Изолированные проверки отдельных Unit и кеша не заменяют Node/Playwright CI. Фактическое ускорение, pageerror на реальных страницах, визуальная приёмка и создание артефактов не подтверждены. Игровой код, ресурсы, паспорта и стандарты не изменены; merge не выполнен.
+
 **Оставшийся аудит:**
 
 - Перед любым объединением или удалением тестовых процессов подготовить полный список изменений и получить ручное согласование.
