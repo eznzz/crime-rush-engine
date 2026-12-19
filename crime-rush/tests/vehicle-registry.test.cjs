@@ -6,9 +6,11 @@ assert.equal(all.length,15);assert.equal(new Set(all.map(d=>d.id)).size,15);asse
 for(const p of s.CrimeRushRacePairs){assert.equal(U.resolve('legacy:'+p.car,context),null);assert.ok(s.SPRITE_CATALOG.characters[p.man]);}
 assert.equal(U.legacyModels,undefined);assert.equal(V.createRegistry,undefined);assert.equal(V.definitionFor,undefined);assert.equal(U.standards['T1-SG-1.6'],undefined);
 assert.deepEqual(U.nativeModels.map(d=>d.id),["classic","yaichnitsa","surfer","pobeditel","vasilisa","sputnik","kosmich","police1","niva","kremovaya","kosmich-u","zazik","solyanka","juls","x-car"]);
-// Architecture owns native resource existence, manifest membership and path safety.
+// Architecture owns these resource checks in CI; standalone registry retains its original coverage.
+const architectureCovered=process.argv.includes('--registry-architecture-covered');
+if(!architectureCovered)for(const d of U.nativeModels){assert.ok(fs.existsSync(path.join(lib,d.passport)));for(const view of d.views){assert.ok(fs.existsSync(path.join(lib,d.bodyPaths[view])));assert.ok(s.CrimeRushResourceManifest.includes(d.bodyPaths[view]));}if(d.renderer==='t1-r13')assert.ok(fs.existsSync(path.join(lib,d.artwork)));}
 for(const d of U.nativeModels){if(d.renderer==='t1-r13'){const model=JSON.parse(fs.readFileSync(path.join(lib,d.passport)));assert.deepEqual(Object.keys(model.views),d.views);assert.equal(d.rearNose,model.rearNose);assert.equal(d.artwork,model.manifest);assert.equal(d.capabilities.production,false);assert.equal(d.capabilities.mission,!d.police);assert.equal(d.capabilities.sceneLab,true);}}
-assert.equal(U.listFor('physicsLab',context).length,14);assert.equal(U.listFor('drivingLab',context).length,14);assert.equal(U.listFor('production',context).length,0);assert.equal(U.resolve('unknown',context),null);assert.equal(JSON.stringify(s.SPRITE_CATALOG),before);
+assert.equal(U.listFor('physicsLab',context).length,14);assert.equal(U.listFor('drivingLab',context).length,14);assert.equal(U.listFor('production',context).length,0);assert.equal(U.listFor('vehicleLab',context).length,14);assert.equal(U.resolve('unknown',context),null);assert.equal(JSON.stringify(s.SPRITE_CATALOG),before);
 console.log('Vehicle Registry: fifteen personal/native models, four reference character pairs, revision-specific views, resource paths and capability gates OK');
 
 const contract=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/standards/vehicle-standard.json'))),t1=JSON.parse(fs.readFileSync(path.join(lib,'vehicles/standards/t1.json')));
@@ -73,11 +75,12 @@ for(const d of U.listFor('traffic',context)){assert.equal(d.capabilities.sceneLa
 // Unified projection contract and canonical identity.
 for(const key of ['wheelProjection','suspensionProjection','contactProjection','lighting'])assert.deepEqual(U.vehicleStandard[key],contract[key],key);
 const models=[...U.nativeModels,...U.calibrationModels];
-// Total roster size and global uniqueness are guarded by architecture.test.cjs.
+// Total roster size is delegated only when Architecture is scheduled.
+if(!architectureCovered)assert.equal(models.length,23);
 assert.equal(models.filter(d=>d.type==='vehicles').length,14);
 assert.equal(models.filter(d=>d.type==='traffic').length,9);
 for(const d of models){assert.equal(d.storageDirectory,'vehicles/models/'+d.id);assert.equal(d.physicsProfile,d.id);assert.deepEqual(d.views,U.vehicleStandard.views);if(!U.nativeModels.includes(d))assert.equal(d.standard,contract.id);}
-for(const [alias,id] of Object.entries(U.compatibilityAliases)){assert.equal(U.canonicalId(alias),id);}
+for(const [alias,id] of Object.entries(U.compatibilityAliases)){assert.equal(U.canonicalId(alias),id);if(!architectureCovered)assert.equal(U.resolveCalibration(alias),U.resolveCalibration(id));}
 for(const id of ['pobeditel','yaichnitsa','sputnik']){assert.equal(U.resolve(id,context).family,'vehicle-lab');assert.equal(U.resolve('legacy:'+id,context),null);}
 // Metadata must enumerate the actual traffic roster without promoting draft production capability.
 {

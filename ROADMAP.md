@@ -139,6 +139,8 @@
 
 **Пакет 12.5 — Quality Gates:** проверены три workflow, 45 Unit/25 Browser, условные вложенные запуски, Draft/Ready/main и Targeted Road. Ручной Browser/Release после PERF-09 не имел Unit-владельца: добавлен manual-unit только для workflow_dispatch, использующий общий Unit Planner; агрегатор требует его успеха для ручного запуска и skipped для автоматического. Sprite Catalog сохраняет ручные Architecture/Resource Loader и автоматический аудит ресурсов. PERF-09, REL-02, ISO-01/02 сохранены. Branch Protection API 403; обязательность models/browser/validate и отсутствие retired road в required checks не подтверждены. Настройки не изменены. Динамический CI открыт.
 
+**Пакет 12.6 — регрессии 1–6:** REG-03: восстановлен независимый общий размер Vehicle Lab (14), ручной Registry снова проверяет ресурсы, общий roster и aliases; CI делегирует только при выбранном Architecture. REG-04: эталонная траектория содержит отдельные structuredClone на каждом шаге, входы копируются, каждый профиль начинает с reset; wheel/suspension fixtures копируются. Сверены объединённые циклы Road Model, HUD и делегирование SHA256 Roadside. Семь новых проверок планировщика выполнены в JS isolate; полный семантический аудит остальных сценариев и штатный CI остаются открытыми.
+
 ## Исторический срез — Активная дорожная карта — 17.12.2026 · Mobile Dialogue / Inventory / Roadside
 
 **Runtime MAIN:** [5ed2ac4](https://github.com/eznzz/crime-rush-engine/commit/5ed2ac45a9d878bf754415ea6fe466916f822fa6) до этого документационного обновления. См. [CURRENT](current.md). Архитектурные основы мобильного масштабирования приняты; последние CSS/runtime правки реализованы, визуальная приёмка текущего точного HEAD и CI ещё не подтверждены. Исторические разделы ниже сохранены для контекста.

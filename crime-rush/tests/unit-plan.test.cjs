@@ -184,3 +184,11 @@ for(const options of [{full:true},{files:['README.md']},{files:['ROADMAP.md'],ta
 }
 assert.equal(suiteArgs('mission',['mission']).length,1);
 assert.ok(!fs.readFileSync(path.join(__dirname,'../../.github/workflows/browser-release.yml'),'utf8').includes('node crime-rush/tests/t1-r13-drive.test.cjs'));
+
+// REG-03: registry retains standalone coverage and delegates only to scheduled Architecture.
+assert.equal(suiteArgs('vehicle-registry',['vehicle-registry']).length,1);
+for(const options of [{full:true},{files:['crime-rush/engine/vehicles/runtime.js']},{files:['ROADMAP.md'],targetedRoad:true}]){
+ const selected=select(options);
+ assert.ok(selected.includes('architecture'));
+ assert.ok(suiteArgs('vehicle-registry',selected).includes('--registry-architecture-covered'));
+}
