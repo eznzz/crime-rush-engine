@@ -24,7 +24,9 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - run: node crime-rush/tests/architecture.test.cjs
+      - name: Architecture (manual run only; automatic runs owned by Unit CI)
+        if: github.event_name == 'workflow_dispatch'
+        run: node crime-rush/tests/architecture.test.cjs
       - run: node crime-rush/tests/resource-loader.test.cjs
 
       - name: Resource inventory integrity (read-only)

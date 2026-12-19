@@ -7,7 +7,8 @@ const suites={
  vehicle:['vehicle-registry','vehicle-physics','vehicle-instance','vehicle-motion','vehicle-fleet','wheel-runtime','suspension-runtime','suspension-dynamics','road-surface','vehicle-lighting','lighting-passport','lighting-masks','road-light-projection','hitbox'],
  world:['road-model','road-state','projection-state','simple-traffic','sky-palette','roadside-service','roadside-projection','roadside-texture-projection','roadside-hd-v2','roadside-core-renderer','roadside-performance-metrics'],
  labs:['scene-model','editor-snapshot','animation-clip','dialogue-model','dialogue-lab-fixtures','economy-model'],
- mission:['driving-state']
+ mission:['driving-state'],
+ architecture:['architecture']
 };
 const every=[...new Set(Object.values(suites).flat())];
 function select({files=[],full=false,removed=false,targetedRoad=false}={}){
@@ -16,6 +17,7 @@ function select({files=[],full=false,removed=false,targetedRoad=false}={}){
  const groups=new Set(['core']);
  for(const file of files){
   if(/^(?:README|ROADMAP|current)\.md$/.test(file)||/^crime-rush(?:-library)?\/docs\/[^/]+\.md$/.test(file))continue;
+  groups.add('architecture');
   if(/^crime-rush\/engine\/(?:world|roadside)\/|^crime-rush-library\/presets\/(?:motorway|service|environments)/.test(file)){groups.add('world');groups.add('mission');continue;}
   if(/^crime-rush\/engine\/vehicles\/|^crime-rush-library\/vehicles\//.test(file)){groups.add('vehicle');groups.add('mission');continue;}
   if(/^crime-rush\/engine\/core\/performance\.js$/.test(file)){groups.add('world');groups.add('vehicle');continue;}

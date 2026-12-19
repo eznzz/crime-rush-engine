@@ -45,3 +45,7 @@ try{
  if(previousName===undefined)delete process.env.GITHUB_EVENT_NAME;else process.env.GITHUB_EVENT_NAME=previousName;
  fs.rmSync(temp,{recursive:true,force:true});
 }
+
+// Architecture has one automatic owner, including all production changes.
+assert.equal(full.filter(s=>s==='architecture').length,1);
+for(const file of ['crime-rush-library/manifest.js','crime-rush/engine/assets/manager.js','crime-rush/engine/world/environment.js','crime-rush/engine/vehicles/runtime.js','crime-rush/scene-lab/index.html','crime-rush/project/economy.js','tools/audit-resources.py','.github/workflows/sprite-catalog.yml'])assert.equal(select({files:[file]}).filter(s=>s==='architecture').length,1,file);
