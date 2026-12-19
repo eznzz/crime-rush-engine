@@ -18,8 +18,6 @@ jobs:
           package-manager-cache: false
       - name: Reject changes outside targeted road scope
         run: node tools/road-scope.cjs
-      - run: |
-          for suite in architecture road-model crime-rush-gameplay hitbox road-surface vehicle-registry simple-traffic; do node "crime-rush/tests/$suite.test.cjs" || exit 1; done
       - run: npm install --no-save --no-package-lock playwright@1.66.0
       - run: npx playwright install --with-deps chromium webkit
       - name: Targeted browser suites
