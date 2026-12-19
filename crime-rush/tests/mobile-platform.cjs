@@ -1,4 +1,5 @@
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict');
+const {runMobileSuite}=require('./mobile-diagnostics.cjs');
 const base=process.env.BASE_URL||'http://127.0.0.1:8000';
 const sizes=[{width:320,height:568},{width:390,height:844},{width:568,height:320},{width:844,height:390},{width:1280,height:800}];
 const pages=[
@@ -31,13 +32,15 @@ async function fieldFit(target,withHud){
  if(c.height>f.height+1)assert.ok(c.top<f.top,JSON.stringify(v));
  if(withHud){const h=v.hud;assert.ok(h&&Math.abs(h.left-f.left)<=1&&Math.abs(h.width-f.width)<=1&&Math.abs(h.top-f.bottom)<=1&&h.bottom<=v.h+1,JSON.stringify(v));}
 }
-async function testDriveShell(page){
+async function testDriveShell(page,diagnostics){
+ diagnostics.stage('test-drive shell');
  await page.setViewportSize(sizes[3]);
  await page.goto(base+'/crime-rush/scene-lab/driving/?testDrive=1',{waitUntil:'domcontentloaded'});
  const iframe=page.locator('#driveFrame');
  const child=await iframe.elementHandle().then(e=>e.contentFrame());
  await child.locator('#cv').waitFor({state:'attached'});
  for(const size of [sizes[3],sizes[2],{width:1024,height:400},sizes[4]]){
+  diagnostics.stage('test-drive shell viewport',{size});
   await page.setViewportSize(size);
   const r=await iframe.boundingBox();
   assert.ok(r&&Math.abs(r.x)<=1&&Math.abs(r.y)<=1&&Math.abs(r.width-size.width)<=1&&Math.abs(r.height-size.height)<=1,'test-drive shell frame '+JSON.stringify(r));
@@ -58,16 +61,18 @@ async function speechFont(target,selector){
  assert.ok(v.groups.every(g=>g.columns<=2&&g.unified&&g.inside&&g.gaps.every(gap=>gap>=5.3)&&(!Number.isFinite(g.alignment)||g.alignment<=1)),JSON.stringify(v.groups));
  assert.ok(v.panelCount===1&&v.centerError<=1&&v.geometry.every(g=>g.baseline<=2&&g.clip&&(selector==='#phoneOverlay'||(g.sideError<=2&&g.separation>=-1))&&g.topInset>=13&&g.bottomInset>=13&&g.height<=260.5),JSON.stringify(v));
 }
-async function mobileDialogue(page){
+async function mobileDialogue(page,diagnostics){
+ diagnostics.stage('mobile dialogue setup');
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.setViewportSize(sizes[3]);
  await page.goto(base+'/crime-rush/modules/drive/?roadLab=1&vehicleLab=1&drivingLab=1&testDrive=1',{waitUntil:'domcontentloaded'});
  await fieldFit(page,true);
  await page.waitForFunction(()=>['started','failed'].includes(window.CrimeRushDriveInitialization?.status),{},{timeout:120000});
  assert.equal(await page.evaluate(()=>CrimeRushDriveInitialization.status),'started');
- for(const size of [sizes[2],sizes[3],{width:1024,height:400}]){await page.setViewportSize(size);await fieldFit(page,true);}
+ for(const size of [sizes[2],sizes[3],{width:1024,height:400}]){diagnostics.stage('dialogue drive viewport',{size});await page.setViewportSize(size);await fieldFit(page,true);}
  await page.setViewportSize(sizes[2]);
  for(const mode of ['standard','overflow']){
+  diagnostics.stage('roadside dialogue and history',{mode});
   assert.equal(await page.evaluate(mode=>CrimeRushRoadsideLive.openLabFixture({npc:'fuelman',player:'muscle-bob',scenario:'welcome',mode,count:4}),mode),true);
   await page.locator('#roadsideDialog .cr-dialogue-actions button').first().waitFor();
   await speechFont(page,'#roadsideDialog');
@@ -85,6 +90,7 @@ async function mobileDialogue(page){
   await page.evaluate(()=>CrimeRushRoadsideLive.closeLabFixture());await page.setViewportSize(sizes[2]);
  }
  for(const [npc,player] of [['muscle-bob','traffic-police'],['traffic-police','muscle-bob']]){
+  diagnostics.stage('roadside dialogue portraits',{npc,player});
   assert.equal(await page.evaluate(({npc,player})=>CrimeRushRoadsideLive.openLabFixture({npc,player,scenario:'welcome',mode:'standard',count:4}),{npc,player}),true);
   await page.locator('#roadsideDialog .cr-dialogue-actions button').first().waitFor();
   await speechFont(page,'#roadsideDialog');
@@ -94,6 +100,7 @@ async function mobileDialogue(page){
   await page.evaluate(()=>CrimeRushRoadsideLive.closeLabFixture());
  }
  for(const scenario of ['call','sms']){
+  diagnostics.stage('phone dialogue',{scenario});
   assert.equal(await page.evaluate(scenario=>CrimeRushRoadsideLive.openLabFixture({npc:'fuelman',player:'muscle-bob',scenario,mode:'overflow',count:4}),scenario),true);
   await page.locator('#phoneOverlay').waitFor();const phoneState=await page.evaluate(()=>({blocked:CrimeRushRoadsideLive.blocksInput(),time:CrimeRushRoadLab.snapshot().time}));assert.equal(phoneState.blocked,true);const before=phoneState.time;await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>CrimeRushRoadLab.snapshot().time),before,'Phone holds the drive clock');await speechFont(page,'#phoneOverlay');
   if(scenario==='call'){await page.locator('#phoneOverlay').getByRole('button',{name:'Принять'}).click();await speechFont(page,'#phoneOverlay');}
@@ -101,21 +108,25 @@ async function mobileDialogue(page){
   await page.setViewportSize(sizes[3]);await speechFont(page,'#phoneOverlay');await page.evaluate(()=>CrimeRushRoadsideLive.closeLabFixture());assert.equal(await page.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);if(await page.evaluate(()=>CrimeRushRoadLab.moving()))await page.waitForFunction(before=>CrimeRushRoadLab.snapshot().time>before,before);await page.setViewportSize(sizes[2]);
  }
 }
-(async()=>{for(const engine of [chromium,webkit]){const browser=await engine.launch(engine===chromium?{args:['--no-sandbox']}:{});
- try{const context=await browser.newContext({viewport:sizes[0],isMobile:true,hasTouch:true,deviceScaleFactor:2});
- const page=await context.newPage(),gate=page.locator('#crimeRushOrientation');
+(async()=>{for(const engine of [chromium,webkit]){
+ await runMobileSuite('mobile-platform',engine,engine===chromium?{args:['--no-sandbox']}:{},async(browser,diagnostics)=>{
+ const context=await browser.newContext({viewport:sizes[0],isMobile:true,hasTouch:true,deviceScaleFactor:2});
+ const page=await context.newPage();diagnostics.attach(page);const gate=page.locator('#crimeRushOrientation');
  for(const [path,selector,kind] of pages){
+  diagnostics.stage('platform navigation',{path,selector,kind});
   const primary=page.locator(selector).first();
   await page.setViewportSize(sizes[0]);await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:60000});
   await primary.waitFor({state:'attached',timeout:30000});
-  for(const size of sizes){await page.setViewportSize(size);const blocked=kind==='editor'&&size.height>size.width;await gate.waitFor({state:blocked?'visible':'hidden'});if(blocked){assert.equal(await page.evaluate(()=>CrimeRushOrientation.blocked()),true);assert.match(await gate.innerText(),/ПОВЕРНИТЕ УСТРОЙСТВО/);const font=await gate.evaluate(async e=>{const loaded=await document.fonts.load('16px BeetlePixel','ПОВЕРНИТЕ УСТРОЙСТВО');return {family:getComputedStyle(e.querySelector('strong')).fontFamily,loaded:loaded.some(f=>f.status==='loaded'&&f.family.replace(/["']/g,'')==='BeetlePixel')};});assert.match(font.family,/BeetlePixel/);assert.equal(font.loaded,true,path+' original pixel font not loaded');const rejected=await primary.evaluate(e=>{const event=new MouseEvent('click',{bubbles:true,cancelable:true});return !e.dispatchEvent(event);});assert.equal(rejected,true,path+' portrait input not blocked');}else await geometry(page,path,selector,kind);}
+  for(const size of sizes){diagnostics.stage('platform viewport',{path,selector,kind,size});await page.setViewportSize(size);const blocked=kind==='editor'&&size.height>size.width;await gate.waitFor({state:blocked?'visible':'hidden'});if(blocked){assert.equal(await page.evaluate(()=>CrimeRushOrientation.blocked()),true);assert.match(await gate.innerText(),/ПОВЕРНИТЕ УСТРОЙСТВО/);const font=await gate.evaluate(async e=>{const loaded=await document.fonts.load('16px BeetlePixel','ПОВЕРНИТЕ УСТРОЙСТВО');return {family:getComputedStyle(e.querySelector('strong')).fontFamily,loaded:loaded.some(f=>f.status==='loaded'&&f.family.replace(/["']/g,'')==='BeetlePixel')};});assert.match(font.family,/BeetlePixel/);assert.equal(font.loaded,true,path+' original pixel font not loaded');const rejected=await primary.evaluate(e=>{const event=new MouseEvent('click',{bubbles:true,cancelable:true});return !e.dispatchEvent(event);});assert.equal(rejected,true,path+' portrait input not blocked');}else await geometry(page,path,selector,kind);}
   if(path.includes('/road/')||path.includes('/driving/')){
+    diagnostics.stage('embedded preview',{path});
     await page.setViewportSize(sizes[3]);const frame=page.locator('iframe').first();await gate.waitFor({state:'hidden'});
     const normal=await frame.boundingBox();assert.ok(normal&&normal.height>=259,path+' embedded preview too short');
     const expand=page.locator(selector);
     // Chromium's real fullscreen window cannot be resized through setViewportSize.
     // Exercise its actual enter/exit path first; rotate the supported CSS fallback separately.
     if(path.includes('/road/')){
+      diagnostics.stage('native fullscreen',{path});
       await expand.tap();
       await page.waitForFunction(()=>document.fullscreenElement||document.querySelector('.road-expanded'));
       const nativeBox=await frame.boundingBox();
@@ -125,6 +136,7 @@ async function mobileDialogue(page){
       // Make the existing requestFullscreen failure path deterministic in both browsers.
       await page.locator('#roadPreview').evaluate(el=>Object.defineProperty(el,'requestFullscreen',{configurable:true,value:()=>Promise.reject(new Error('QA: fullscreen unavailable'))}));
     }
+    diagnostics.stage('CSS fullscreen fallback',{path});
     await expand.tap();
     await page.waitForFunction(()=>!!document.querySelector('.lab-expanded,.road-expanded'));
     const expanded=await frame.boundingBox();assert.ok(expanded&&expanded.height>0&&expanded.y>=0&&expanded.y+expanded.height<=sizes[3].height+2,path+' expanded viewport '+JSON.stringify(expanded));
@@ -133,6 +145,9 @@ async function mobileDialogue(page){
   }
   console.log(engine.name()+' mobile layout PASS '+path);
  }
- await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic',{waitUntil:'domcontentloaded',timeout:60000});await gate.waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await gate.waitFor({state:'hidden'});const missionFrame=page.locator('#stage>iframe'),garage=await missionFrame.elementHandle().then(e=>e.contentFrame());await garage.locator('#cv').waitFor({state:'attached'});for(const size of [sizes[3],sizes[2],sizes[4]]){await page.setViewportSize(size);await fieldFit(garage,false);const r=await missionFrame.boundingBox();assert.ok(r&&Math.abs(r.x)<=1&&Math.abs(r.width-size.width)<=1&&Math.abs(r.y)<=1&&r.y+r.height<=size.height+1,'mission frame full viewport '+JSON.stringify({size,r}));}await testDriveShell(page);await mobileDialogue(page);await context.close();
- }finally{await browser.close();}}
+ diagnostics.stage('native mission garage');
+ await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic',{waitUntil:'domcontentloaded',timeout:60000});await gate.waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await gate.waitFor({state:'hidden'});const missionFrame=page.locator('#stage>iframe'),garage=await missionFrame.elementHandle().then(e=>e.contentFrame());await garage.locator('#cv').waitFor({state:'attached'});for(const size of [sizes[3],sizes[2],sizes[4]]){diagnostics.stage('native mission garage viewport',{size});await page.setViewportSize(size);await fieldFit(garage,false);const r=await missionFrame.boundingBox();assert.ok(r&&Math.abs(r.x)<=1&&Math.abs(r.width-size.width)<=1&&Math.abs(r.y)<=1&&r.y+r.height<=size.height+1,'mission frame full viewport '+JSON.stringify({size,r}));}await testDriveShell(page,diagnostics);await mobileDialogue(page,diagnostics);
+ assert.deepEqual(diagnostics.pageErrors,[],'Unhandled page errors in '+engine.name()+' mobile platform');
+ await context.close();
+ });}
 })().catch(e=>{console.error(e);process.exitCode=1});
