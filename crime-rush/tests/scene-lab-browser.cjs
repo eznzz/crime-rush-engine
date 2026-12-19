@@ -55,9 +55,8 @@ for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-bi
    await roadside.getByRole('button',{name:'Назад',exact:true}).click();
   }else{
    assert.equal(await roadside.locator('#roadsideAmount').count(),0,'Legacy refueling must not show a volume selector');
-   await roadside.getByRole('button',{name:'Заправить до полного',exact:true}).click();
    assert.equal(await roadside.evaluate(()=>CrimeRushFuel.get()),await roadside.evaluate(()=>CrimeRushFuelConfig.capacity));
-   assert.equal(await roadside.locator('#roadsideStatus').textContent(),'Заправил до полного!');
+   assert.equal(await roadside.locator('#roadsideStatus').textContent(),'Заправил полный бак!');
    assert.equal(await roadside.getByRole('button',{name:'ЗАПРАВКА',exact:true}).count(),1,'Refueling returns to the common service menu');
   }
   await roadside.locator('#roadsideClose').click();
