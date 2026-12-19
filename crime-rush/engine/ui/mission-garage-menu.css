@@ -10,7 +10,8 @@
   position: fixed;
   z-index: 7;
   left: 50%;
-  bottom: max(14px, env(safe-area-inset-bottom));
+  top: max(14px, env(safe-area-inset-top));
+  bottom: auto;
   width: min(560px, calc(100vw - 24px));
   transform: translateX(-50%);
   color: var(--mission-text);
@@ -233,7 +234,8 @@
 
 @media (max-width: 480px) {
   #stanceRushNav {
-    bottom: max(8px, env(safe-area-inset-bottom));
+    top: max(8px, env(safe-area-inset-top));
+    bottom: auto;
     width: calc(100vw - 12px);
   }
 
@@ -274,7 +276,8 @@
 
 @media (max-height: 480px) and (orientation: landscape) {
   #stanceRushNav {
-    bottom: max(5px, env(safe-area-inset-bottom));
+    top: max(5px, env(safe-area-inset-top));
+    bottom: auto;
     width: min(760px, calc(100vw - 16px));
   }
 
