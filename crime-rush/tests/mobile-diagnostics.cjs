@@ -16,7 +16,7 @@ async function runMobileSuite(suite,engine,launchOptions,run){
   attach(target){
    page=target;
    page.on('pageerror',error=>{
-    pageErrors.push({...describeError(error),url:page.url(),viewport:page.viewportSize(),scenario});
+    pageErrors.push({...describeError(error),url:target.url(),viewport:target.viewportSize(),scenario});
    });
   }
  };

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),E=require('../engine/economy/model.js'),C=require('../project/economy.js');
 const e=E.create(C);assert.equal(e.snapshot().balance,5000);
 let fuel=38;const q=e.quote({max:62,step:.01,rate:30,unit:'%'});assert.equal(q.max,62);
-let r=e.purchase({amount:20,rate:30,apply:n=>{fuel+=n;return n;}});assert.equal(r.cost,600);assert.equal(fuel,58);assert.equal(r.balance,4400);
+let r=e.purchase({amount:20,rate:30,apply:n=>{fuel+=n;return n;}});assert.equal(r.cost,600);assert.equal(fuel,58);assert.equal(e.snapshot().balance,4400);
 let calls=0;assert.equal(e.purchase({amount:1000,rate:30,apply:n=>{calls++;return n;}}).ok,false);assert.equal(calls,0);
 assert.equal(e.purchase({amount:5,rate:30,apply:()=>0}).ok,false);assert.equal(e.snapshot().balance,4400);
 assert.equal(e.purchase({amount:10,rate:30,apply:()=>5}).cost,150);
@@ -18,7 +18,7 @@ assert.equal(inv.buy('water',1,C.items.water.price).ok,false);
 assert.equal(inv.buy('freshener-square',1,C.items['freshener-square'].price).ok,false);
 assert.equal(inv.snapshot().balance,2800);
 const sale=inv.sell('water',1,C.items.water.resale);assert.equal(sale.ok,true);
-assert.equal(sale.balance,2850);
+assert.equal(inv.snapshot().balance,2850);
 assert.equal(inv.sell('repair-kit',1,C.items['repair-kit'].resale).ok,false,'Vehicle goods cannot be sold');
 assert.equal(inv.consume('medkit'),true);assert.equal(inv.snapshot().inventory.medkit,undefined);
 assert.equal(inv.consume('freshener-tree'),true);assert.equal(inv.snapshot().inventory['freshener-tree'],1,'Trip buffs remain owned after activation');
