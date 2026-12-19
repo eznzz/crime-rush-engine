@@ -1,3 +1,7 @@
+## Второй пакет консолидации (кандидат, CI ожидается)
+
+OPT-01/02: Classic benchmark lighting 5, suspension 2; Yaichnitsa retains full suspension contact check and both visual sheets. Wheel 12 unchanged. OPT-04: 78 viewport combinations (66 geometry, 12 blocked); retain both landscape widths due to CSS breakpoints. OPT-05/06: Classic-only synthetic cache mutation, both models retain 10 raster views and PNG. OPT-07: road projection, vehicle lab, city station unchanged. OPT-08: exact performance and lighting report gates. 45 Unit, 25 Browser, 7 matrix jobs, 43 benchmark cases, 3060 measured frames, 833 fixed warmup frames plus wheel warmup. REG-07 forced failure verification pending. Historical results below remain historical.
+
 ## Native Mission: единый владелец (кандидат)
 
 Classic desktop — полный интеграционный сценарий, успех, 10 benchmark и 12 matched blocks. Classic mobile — короткий функциональный проход в том же job: orientation garage/departure/drive/result, touch, roadside dialogue navigation, поражение. Общие steering/AUTO/raster/benchmark не повторяются на mobile. Yaichnitsa остаётся в physics (23 профиля), lighting masks (оба автомобиля), suspension performance (оба автомобиля) и специализированных проверках. 45 Unit, 25 Browser, 7 matrix jobs; 50 benchmark случаев, 3900 измеряемых кадров вместо 5340. Отдельная история Native Mission Yaichnitsa и мобильная raster parity удалены осознанно. Динамическая приёмка кандидата ожидается; исторические PASS ниже не относятся к нему.

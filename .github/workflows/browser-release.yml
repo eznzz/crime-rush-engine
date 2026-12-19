@@ -80,7 +80,10 @@ jobs:
         run: node -e "const r=require('./artifacts/native-mission-performance.json');if(r.measurements.length!==10||r.matchedRender.blocks.length!==12||r.measurements.some(x=>x.model!=='classic')||r.matchedRender.blocks.some(x=>x.model!=='classic'))process.exit(1)"
       - name: Require performance reports in full runs
         if: matrix.group == 'performance'
-        run: test -s artifacts/lighting-performance.json && test -s artifacts/suspension-performance.json && test -s artifacts/wheel-performance.json && test -s artifacts/city-station/transition.json
+        run: node tools/verify-performance-reports.cjs
+      - name: Require lighting review reports
+        if: matrix.group == 'world'
+        run: node tools/verify-lighting-reports.cjs
   manual-unit:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
