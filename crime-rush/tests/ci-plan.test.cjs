@@ -16,7 +16,7 @@ assert.equal(plan({draft:true,files:['README.md','crime-rush-library/manifest.js
 assert.equal(plan({draft:true,files:['README.md','crime-rush-library/vehicles/t3/solyanka/vehicle.json']}).mode,'targeted');
 assert.deepEqual(matrix(plan({draft:true,files:['README.md']})).include.map(x=>x.group),['core']);
 assert.ok(matrix(plan({draft:true,files:[known[1]]})).include.filter(x=>x.group.startsWith('mission-')).every(x=>x.functional));
-assert.ok(matrix(plan({files:[known[1]]})).include.filter(x=>x.group.startsWith('mission-')).every(x=>x.functional));
+assert.ok(matrix(plan({files:[known[1]]})).include.every(x=>!x.functional));
 
 // Deletion and rename (represented as deletion + addition) must run the full gate even for otherwise targeted paths.
 for(const file of known){const p=plan({draft:true,files:[file],removed:true});assert.deepEqual(p,{mode:'full',groups:all});assert.ok(matrix(p).include.every(x=>!x.functional));}
@@ -25,6 +25,6 @@ for(const file of ['crime-rush-library/vehicles/models/bus-pazik/sprites/body-si
 
 assert.equal(fullMatrix.find(x=>x.group==='new-vehicle-missions').suites,'new-vehicles-mission-browser');
 
-assert.deepEqual(plan({draft:false,files:['crime-rush/engine/world/environment.js']}),plan({draft:true,files:['crime-rush/engine/world/environment.js']}));
+for(const file of known)assert.deepEqual(plan({draft:false,files:[file]}),{mode:'full',groups:all});
 
-for(const file of ['crime-rush/engine/roadside/sites.js','crime-rush/engine/core/performance.js']){const p=plan({draft:false,files:[file]});assert.equal(p.mode,'targeted');assert.ok(p.groups.includes('world')&&p.groups.includes('performance'));}
+for(const file of ['crime-rush/engine/roadside/sites.js','crime-rush/engine/core/performance.js']){const p=plan({draft:true,files:[file]});assert.equal(p.mode,'targeted');assert.ok(p.groups.includes('world')&&p.groups.includes('performance'));}

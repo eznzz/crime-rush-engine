@@ -41,7 +41,7 @@ const groups=Object.freeze({
 });
 const all=Object.keys(groups);
 function plan({draft=false,files=[],forceFull=false,removed=false}={}){
- if(forceFull||removed||!files.length)return {mode:'full',groups:all};
+ if(!draft||forceFull||removed||!files.length)return {mode:'full',groups:all};
  const selected=new Set(['core']);
  for(const file of files){
   if(/^(?:README|ROADMAP|current)\.md$/.test(file)||/^crime-rush-library\/docs\/[^/]+\.md$/.test(file))continue;
@@ -64,7 +64,7 @@ if(require.main===module){
  const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')),pr=event.pull_request;
  let files=[],removed=false,forceFull=!pr||process.env.GITHUB_EVENT_NAME!=='pull_request';
  if(!forceFull){try{files=cp.execFileSync('git',['diff','--no-renames','--name-only','-z',pr.base.sha+'...'+pr.head.sha],{encoding:'utf8'}).split('\0').filter(Boolean);removed=cp.execFileSync('git',['diff','--no-renames','--diff-filter=D','--name-only','-z',pr.base.sha+'...'+pr.head.sha],{encoding:'utf8'}).length>0;}catch(e){forceFull=true;}}
- const p=plan({files,forceFull,removed});console.log(JSON.stringify({files,removed,...p},null,2));
+ const p=plan({draft:pr?.draft===true,files,forceFull,removed});console.log(JSON.stringify({files,removed,...p},null,2));
  fs.appendFileSync(process.env.GITHUB_OUTPUT,'mode='+p.mode+'\nmatrix='+JSON.stringify(matrix(p))+'\n');
 }
 module.exports={groups,plan,matrix};

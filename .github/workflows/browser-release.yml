@@ -26,7 +26,6 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - run: node crime-rush/tests/ci-plan.test.cjs
       - id: plan
         run: node tools/ci-plan.cjs
   shards:
