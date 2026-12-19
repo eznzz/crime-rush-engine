@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Verify portable ENGINE and LIBRARY archives against their source trees."""
 import hashlib
+import json
+from urllib.parse import urlsplit
 import re
 import sys
 from pathlib import Path, PurePosixPath
@@ -24,11 +26,22 @@ def check(target, groups):
         assert z.testzip() is None, "ZIP CRC failure"
         for name in names:
             if name == "index.html":
-                assert (groups[0]+"/").encode() in z.read(name)
+                entry = "crime-rush/" if target == "engine" else "crime-rush-library/?standalone=1"
+                html = z.read(name).decode("utf-8")
+                assert re.findall(r'location\.replace\("([^"]+)"\)', html) == [entry]
+                assert re.findall(r'href="([^"]+)"', html) == [entry]
                 continue
             assert hashlib.sha256(z.read(name)).digest() == hashlib.sha256((ROOT/name).read_bytes()).digest(), name
         manifest = z.read("crime-rush-library/manifest.js").decode("utf-8")
-        resources = re.findall(r'"([^"]+\.(?:webp|png|svg|ico|json|jpg|jpeg|gif|avif))"', manifest, re.I)
+        match = re.fullmatch(r'\s*window\.CrimeRushResourceManifest\s*=\s*Object\.freeze\((\[.*\])\);\s*', manifest, re.S)
+        assert match is not None, "Unexpected resource manifest format"
+        resources = json.loads(match.group(1))
+        assert isinstance(resources, list) and resources and all(isinstance(p, str) and p for p in resources)
+        assert all(not PurePosixPath(p).is_absolute() and ".." not in PurePosixPath(p).parts and "\\" not in p for p in resources)
+        webmanifest = json.loads(z.read("manifest.webmanifest"))
+        for icon in webmanifest["icons"]:
+            url = urlsplit(icon["src"])
+            assert not url.scheme and not url.netloc and url.path in expected, icon["src"]
         assert len(resources) == len(set(resources))
         assert all("crime-rush-library/"+p in expected for p in resources)
         assert not any(n.startswith(("stance-rush/", "final-games/", "archive/", "crime-rush-library/assets/sprites/vehicles/", "crime-rush-library/assets/sprites/traffic/")) for n in names)
