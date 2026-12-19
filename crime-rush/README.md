@@ -1,5 +1,10 @@
 # CRIME RUSH — ENGINE 2.0 reference sandbox
 
+## Running tests
+
+Run commands from the repository root; see [test execution and CI inventory](../README.md) and [current acceptance gates](../ROADMAP.md). The full local Unit command is `node tools/unit-plan.cjs`; the manual Mission test retains its nested T1 R13 test. Serve the repository root over HTTP for browser tests. The consolidation candidate has not yet passed full CI.
+
+
 ## Active contract — 14.12.2026
 
 Automated checkpoint `3aea40f859b33e3b6b807cf84b3187b4c11e1fcb`: [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488481), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488484), [Browser & Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49168488476). Both standalone STANCE RUSH projects retired (640 files); their last complete tree is retained in Git at `71eb4e6a38f7ddbe864e843647c8b986d01a8e71`. Only ENGINE, LIBRARY, Sandbox and Test Mission are supported; LAB tools remain development utilities. 21 canonical models (12 vehicles / 9 traffic), `vehicle-standard` v1, no active typeVersion, historical import aliases retained. Manual visual review, physical devices, full 360-second owner playthrough, exact MAIN/Pages checks and release approval remain open. No VERSION change, merge or Stable publication. New commits require fresh CI.

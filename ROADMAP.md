@@ -1,5 +1,17 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## Актуальная инвентаризация CI — кандидат рабочей ветки (12.8)
+
+Не статус MAIN и не подтверждение PASS. Проверенный исходный HEAD: `38b60a35f4d951eb51ec7ec94078b89dbd419422`. Исторические числа ниже относятся к соответствующим пакетам.
+
+- 45 файлов `*.test.cjs`, 45 уникальных Unit-наборов; 25 уникальных Browser-наборов в восьми jobs полного плана (Native Mission отдельно для Classic и Yaichnitsa). Дополнительно один Release-only Library Standalone Browser и четыре вспомогательных CJS-файла (mobile-diagnostics, read-editor-snapshot, vehicle-policy, vehicle-resources): всего 75 CJS в tests.
+- Три workflow: crime-rush-tests (models), browser-release (plan/shards/release/browser и manual-unit только при workflow_dispatch), sprite-catalog (validate). Ready/main — full; Draft — компонентный план или full fallback; Targeted Road только Draft с allowlist 12 путей. Architecture/Resource Loader принадлежат Unit, ручной Sprite Catalog сохранён.
+- PERF-09: T1 R13 один раз в автоматическом Unit, ручной Mission агрегирует; REL-02: лишний Source Smoke удалён, независимые архивные ENGINE/LIBRARY Smoke сохранены. 13 Python-вызовов, 583 записи Resource Manifest, 32 исходных ZIP. ISO-01/02 и CI-01 реализованы, не приняты динамически.
+- REG-08: расчёт по циклам, не замер времени. Vehicle Physics 55 200 → 28 800 шагов; Roadside 16 → 7 исполнений связанных наборов. Lighting Masks 38 → 36 snapshots (2 модели × 19 → 18); Lighting Emission 140 → 10 snapshots, 110 → 70 построений support (7 ключей на ракурс), 130 → 110 diff; Road Light Projection 27 → 23 вызова geometry (с учётом циклов). Эти четыре группы операций освещения суммарно с masks и geometry: 445 → 249, если считать snapshots, support, diff и geometry раздельно (38+140+110+130+27 → 36+10+70+110+23); не время CI. Dialogue snapshots 16 → 13 после восстановления двух независимых проверок; Economy 11 → 11 для исходных сценариев после восстановления двух проверок, новые сценарии считаются отдельно.
+- Benchmark: Native 20×120 + matched 24×20 + lighting 10×120 + suspension 4×120 + wheel 12×60 + city 2×30 = 72 случая, 5340 измеряемых кадров. Фиксированный warmup: 900+120+450+180+0+8 = 1658 кадров плюс отдельный Wheel warmup. ABBA/BAAB и raster parity сохранены в коде; не доказаны фактическим запуском.
+- Открыто: REG-05 raster parity и независимость кешей; REG-06 межкадровая синхронизация; REG-07 PNG текущей страницы может отличаться от страницы раннего pageerror. Полный Node/Playwright/Python/ZIP CI, реальное ускорение, визуальная и физическая приёмка не подтверждены. Branch Protection API 403: проверить required checks models/browser/validate и отсутствие retired road; настройки не менялись. PR/merge отсутствуют.
+
+
 ## Текущие утверждённые стандарты и ближайшая работа
 
 ### Аудит и согласование тестов (в работе)

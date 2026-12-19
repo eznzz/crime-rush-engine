@@ -1,5 +1,10 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
+## Рабочий кандидат консолидации тестов — 12.8
+
+Ветка `refactor/test-suite-consolidation`, проверенный исходный HEAD `38b60a35f4d951eb51ec7ec94078b89dbd419422`. 45 Unit, 25 Browser, 3 workflow, 13 Python-вызовов. PERF-09/REL-02 устранены на уровне реализации; ISO-01/02, CI-01 и регрессии описаны в верхнем разделе [ROADMAP](ROADMAP.md). Это не новый MAIN, не PASS и не релиз. REG-05/06/07, штатный CI и required checks остаются открытыми. Исторические PASS ниже относятся только к указанным SHA. PR/merge отсутствуют.
+
+
 ## Диалоговая система — утверждённый стандарт
 
 **Эталонный runtime:** merge commit `34f442445f93554cc91f14d0247c1f5a176d2f28` ([PR #397](https://github.com/eznzz/crime-rush-engine/pull/397)). ENGINE/LIBRARY версии не менялись. Unit, Catalog, Browser/Release и мобильные browser-проверки прошли на PR head `8f77b1a59e267efc3883b10dfea21b1a64acbdb4`; post-merge проверки main запущены отдельно.
