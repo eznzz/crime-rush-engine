@@ -10,7 +10,7 @@ const goods=[
 ];
 const nodes={
  welcome:{speaker:'fuelman',text:'Добро пожаловать! Чем могу помочь?',choices:[{id:'refuel',label:'Заправка',requires:'refuel',next:'refuel-full'},{id:'repair',label:'Сервис',requires:'repair',next:'request-repair'},{id:'shop',label:'Магазин',requires:'shop',next:'request-shop'},{id:'leave',label:'Уйти',next:'goodbye'}]},
- 'refuel-full':{speaker:'$player',text:'Мне нужно заправиться',transaction:'refuel',automatic:'full',onSuccess:'fuel-complete',onCancel:'cancelled',onUnavailable:'unavailable'},
+ 'refuel-full':{speaker:'$player',text:'Мне нужно заправиться.',transaction:'refuel',automatic:'full',onSuccess:'fuel-complete',onCancel:'cancelled',onUnavailable:'unavailable'},
  'fuel-complete':{speaker:'fuelman',text:'Заправил полный бак!',next:'service-menu'},
  'request-repair':{speaker:'$player',text:'Мне нужен ремонт.',next:'repair-amount'},
  'repair-amount':{speaker:'fuelman',text:'Полностью устраняю повреждения.',transaction:'repair',onSuccess:'repair-complete',onCancel:'cancelled',onUnavailable:'unavailable'},
