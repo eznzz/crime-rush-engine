@@ -72,3 +72,14 @@ for(const file of ['crime-rush/engine/roadside/sites.js','crime-rush-library/pre
  for(const name of ['driving-workspace-browser','scene-lab-browser','dialogue-roadside-browser','city-station-transition-browser','mobile-webkit','mobile-platform'])assert.equal(names.filter(n=>n===name).length,1,file+': '+name);
  assert.deepEqual(jobs.filter(j=>j.suites==='native-mission-browser').map(j=>j.model),['classic','yaichnitsa']);
 }
+
+// Shared dialogue/economy changes retain mobile engines and full mission benchmarks.
+for(const file of ["crime-rush/engine/dialogue/model.js","crime-rush/engine/dialogue/view.js","crime-rush/engine/dialogue/phone.js","crime-rush/engine/dialogue/dialogue.css","crime-rush/engine/economy/model.js","crime-rush/engine/gameplay/roadside-live.js","crime-rush/project/dialogues/fuelman.js","crime-rush/project/dialogues/lab-fixtures.js","crime-rush/project/economy.js","crime-rush/project/dialogues.js"]){
+ const p=plan({draft:true,files:[file]});
+ assert.equal(p.mode,'full',file);
+ const jobs=matrix(p).include;
+ const names=jobs.flatMap(j=>j.suites.split(' '));
+ for(const name of ['dialogue-roadside-browser','driving-workspace-browser','scene-lab-browser','mobile-platform','mobile-webkit'])assert.equal(names.filter(n=>n===name).length,1,file+': '+name);
+ for(const model of ['classic','yaichnitsa'])assert.equal(jobs.filter(j=>j.model===model&&j.suites==='native-mission-browser'&&!j.functional).length,1,file+': '+model);
+ assert.ok(jobs.some(j=>j.group==='mobile'&&j.browsers==='chromium webkit'),file);
+}

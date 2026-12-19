@@ -51,7 +51,6 @@ function plan({draft=false,files=[],forceFull=false,removed=false,targetedRoad=f
   if(/^crime-rush\/engine\/world\/|^crime-rush-library\/presets\/motorway-assets\.js$/.test(file)){for(const g of ['labs','world','mission','performance'])selected.add(g);continue;}
   if(/^crime-rush\/engine\/roadside\/|^crime-rush-library\/presets\/(?:service-sites|motorway-assets)\.js$/.test(file)){for(const g of ['labs','world','mission','performance','mobile'])selected.add(g);continue;}
   if(/^crime-rush\/engine\/core\/performance\.js$/.test(file)){for(const g of ['world','mission','performance'])selected.add(g);continue;}
-  if(/^crime-rush\/project\/(?:economy|dialogues)\.js$/.test(file)){for(const g of ['labs','mission','mobile'])selected.add(g);continue;}
   if(/^crime-rush\/engine\/vehicles\/(?:lighting-[^/]+|wheel-runtime|suspension-runtime)\.js$/.test(file)){for(const g of ['labs','world','mission','performance'])selected.add(g);continue;}
   if(/^crime-rush\/(?:scene-lab|vehicle-lab|mission-lab)\//.test(file)){for(const g of ['labs','mobile','mission','world'])selected.add(g);continue;}
   // Unknown paths, manifests, shared code, CI and tests always fail closed to full coverage.

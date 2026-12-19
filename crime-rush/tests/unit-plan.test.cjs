@@ -138,3 +138,10 @@ for(const file of ['crime-rush/engine/roadside/sites.js','crime-rush-library/pre
  assert.ok(suiteArgs('roadside-service',selected).includes('--service-only'));
  assert.ok(suiteArgs('roadside-core-renderer',selected).includes('--roadside-hashes-covered'));
 }
+
+// Shared dialogue/economy changes require all integration owners, even in draft CI.
+for(const file of ["crime-rush/engine/dialogue/model.js","crime-rush/engine/dialogue/view.js","crime-rush/engine/dialogue/phone.js","crime-rush/engine/dialogue/dialogue.css","crime-rush/engine/economy/model.js","crime-rush/engine/gameplay/roadside-live.js","crime-rush/project/dialogues/fuelman.js","crime-rush/project/dialogues/lab-fixtures.js","crime-rush/project/economy.js","crime-rush/project/dialogues.js"]){
+ const selected=select({files:[file]});
+ assert.deepEqual(selected,full,file);
+ for(const name of ['dialogue-model','dialogue-lab-fixtures','economy-model','roadside-service','responsive-hud','driving-state'])assert.equal(selected.filter(s=>s===name).length,1,file+': '+name);
+}

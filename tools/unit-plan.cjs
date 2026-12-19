@@ -23,7 +23,6 @@ function select({files=[],full=false,removed=false,targetedRoad=false}={}){
   if(/^crime-rush\/engine\/vehicles\/|^crime-rush-library\/vehicles\//.test(file)){groups.add('vehicle');groups.add('mission');continue;}
   if(/^crime-rush\/engine\/core\/performance\.js$/.test(file)){groups.add('world');groups.add('vehicle');continue;}
   if(/^crime-rush\/(?:scene-lab|vehicle-lab|mission-lab)\//.test(file)){groups.add('labs');groups.add('vehicle');groups.add('mission');continue;}
-  if(/^crime-rush\/project\/(?:economy|dialogues)\.js$/.test(file)){groups.add('labs');groups.add('mission');continue;}
   // Shared resources, CI configuration, tests and unclassified paths require the complete unit gate.
   return includeRoad(every);
  }
