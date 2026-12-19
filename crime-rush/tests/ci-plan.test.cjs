@@ -125,3 +125,20 @@ for(const file of ['crime-rush/engine/scenes/mission-model.js','crime-rush/proje
  for(const model of ['classic','yaichnitsa'])assert.equal(jobs.filter(j=>j.model===model&&j.suites==='native-mission-browser'&&j.functional===(p.mode!=='full')).length,1,file+': '+model);
  if(!draft||!file.endsWith('/performance.js'))assert.equal(p.mode,'full',file);
 }
+
+// Package 12.3: source smoke belongs to shards; archive smoke remains independent.
+{
+ const workflow=require('node:fs').readFileSync(require('node:path').join(__dirname,'../../.github/workflows/browser-release.yml'),'utf8');
+ for(const options of [{},{draft:false,files:['README.md']},{draft:true,files:['README.md']}]){
+  const owners=matrix(plan(options)).include.filter(j=>j.suites.split(' ').includes('browser-smoke'));
+  assert.equal(owners.length,1);
+  assert.ok(owners[0].browsers.split(' ').includes('chromium'));
+ }
+ assert.equal((workflow.match(/node crime-rush\/tests\/browser-smoke\.cjs/g)||[]).length,1);
+ assert.ok(workflow.includes('BASE_URL=http://127.0.0.1:8001 ENGINE_ONLY=1 RESOURCE_REQUEST_REPORT=artifacts/extracted-engine-requests.json node crime-rush/tests/browser-smoke.cjs'));
+ assert.ok(workflow.includes('BASE_URL=http://127.0.0.1:8002 node crime-rush/tests/library-standalone-browser.cjs'));
+ assert.ok(workflow.includes('python3 tools/build-release.py all'));
+ assert.ok(workflow.includes('python3 tools/verify-release.py dist'));
+ assert.equal((workflow.match(/- run: python3 tools\/(?:verify-t1-|verify-independent-bodies|review-t1-)/g)||[]).length,13);
+ assert.ok(!workflow.includes('node crime-rush/tests/t1-r13-drive.test.cjs'));
+}

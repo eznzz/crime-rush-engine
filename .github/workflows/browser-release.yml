@@ -114,12 +114,6 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-ubuntu24-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-chromium
       - run: npx playwright install --with-deps chromium
-      - run: |
-          python3 -m http.server 8000 > /tmp/crime-http-engine.log 2>&1 &
-          server=$!
-          trap 'kill "$server" || true' EXIT
-          for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
-          ENGINE_ONLY=1 node crime-rush/tests/browser-smoke.cjs
       - uses: actions/upload-artifact@v6
         if: always()
         with:
