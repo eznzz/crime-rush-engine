@@ -61,3 +61,6 @@ for(const options of [{draft:false},{draft:true,forceFull:true},{draft:true,remo
  assert.equal(p.mode,'full');
  assert.ok(matrix(p).include.every(job=>!job.functional));
 }
+
+assert.ok(!roadScope.allowedPaths.includes('.github/workflows/targeted-road.yml'));
+assert.throws(()=>roadScope.assertScope({files:['.github/workflows/targeted-road.yml'],removed:false}),/Outside targeted scope/);

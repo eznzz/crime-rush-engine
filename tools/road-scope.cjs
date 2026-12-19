@@ -12,8 +12,7 @@ const allowedPaths=Object.freeze([
   "current.md",
   "ROADMAP.md",
   ".github/workflows/browser-release.yml",
-  ".github/workflows/crime-rush-tests.yml",
-  ".github/workflows/targeted-road.yml"
+  ".github/workflows/crime-rush-tests.yml"
 ]);
 function active(pr){return pr?.draft===true&&Array.isArray(pr.labels)&&pr.labels.some(label=>label.name==='ci: targeted-road');}
 function changes(pr){
