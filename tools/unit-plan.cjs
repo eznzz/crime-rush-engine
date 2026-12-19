@@ -18,6 +18,7 @@ function select({files=[],full=false,removed=false,targetedRoad=false}={}){
  for(const file of files){
   if(/^(?:README|ROADMAP|current)\.md$/.test(file)||/^crime-rush(?:-library)?\/docs\/[^/]+\.md$/.test(file))continue;
   groups.add('architecture');
+  if(/^crime-rush\/engine\/roadside\/|^crime-rush-library\/presets\/service-sites\.js$/.test(file)){groups.add('world');groups.add('mission');groups.add('labs');groups.add('vehicle');continue;}
   if(/^crime-rush\/engine\/(?:world|roadside)\/|^crime-rush-library\/presets\/(?:motorway|service|environments)/.test(file)){groups.add('world');groups.add('mission');continue;}
   if(/^crime-rush\/engine\/vehicles\/|^crime-rush-library\/vehicles\//.test(file)){groups.add('vehicle');groups.add('mission');continue;}
   if(/^crime-rush\/engine\/core\/performance\.js$/.test(file)){groups.add('world');groups.add('vehicle');continue;}

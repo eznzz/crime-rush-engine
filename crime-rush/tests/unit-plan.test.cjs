@@ -129,3 +129,12 @@ for(const options of [{full:true},{files:['crime-rush/engine/world/surface-state
 assert.equal(suiteArgs('road-model',['road-model']).length,1);
 assert.equal(suiteArgs('road-model',select({files:['ROADMAP.md'],targetedRoad:true})).length,1);
 for(const missing of ['roadside-service',...roadsideChildren])assert.equal(suiteArgs('road-model',['road-model',...['roadside-service',...roadsideChildren].filter(n=>n!==missing)]).length,1);
+
+// Roadside runtime changes cover geometry, dialogue, economy, hitbox and mission.
+for(const file of ['crime-rush/engine/roadside/sites.js','crime-rush-library/presets/service-sites.js','crime-rush-library/roadside/service-model.js']){
+ const selected=select({files:[file]});
+ for(const name of ['architecture','road-model','roadside-service',...roadsideChildren,'roadside-performance-metrics','dialogue-model','dialogue-lab-fixtures','economy-model','scene-model','hitbox','driving-state'])assert.equal(selected.filter(s=>s===name).length,1,file+': '+name);
+ assert.ok(suiteArgs('road-model',selected).includes('--road-model-only'));
+ assert.ok(suiteArgs('roadside-service',selected).includes('--service-only'));
+ assert.ok(suiteArgs('roadside-core-renderer',selected).includes('--roadside-hashes-covered'));
+}

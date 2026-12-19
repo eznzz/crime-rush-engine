@@ -64,3 +64,11 @@ for(const options of [{draft:false},{draft:true,forceFull:true},{draft:true,remo
 
 assert.ok(!roadScope.allowedPaths.includes('.github/workflows/targeted-road.yml'));
 assert.throws(()=>roadScope.assertScope({files:['.github/workflows/targeted-road.yml'],removed:false}),/Outside targeted scope/);
+
+// Roadside changes must exercise both labs, dialogue, mobile and both native mission models.
+for(const file of ['crime-rush/engine/roadside/sites.js','crime-rush-library/presets/service-sites.js','crime-rush-library/roadside/service-model.js']){
+ const jobs=matrix(plan({draft:true,files:[file]})).include;
+ const names=jobs.flatMap(j=>j.suites.split(' '));
+ for(const name of ['driving-workspace-browser','scene-lab-browser','dialogue-roadside-browser','city-station-transition-browser','mobile-webkit','mobile-platform'])assert.equal(names.filter(n=>n===name).length,1,file+': '+name);
+ assert.deepEqual(jobs.filter(j=>j.suites==='native-mission-browser').map(j=>j.model),['classic','yaichnitsa']);
+}
