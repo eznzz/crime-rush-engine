@@ -110,7 +110,12 @@ for(const options of [{full:true},{files:['crime-rush/engine/roadside/sites.js']
  const selected=select(options);
  for(const name of ['roadside-service',...roadsideChildren])assert.equal(selected.filter(s=>s===name).length,1,name);
  assert.ok(suiteArgs('roadside-service',selected).includes('--service-only'));
- for(const name of roadsideChildren)assert.equal(suiteArgs(name,selected).length,1);
+ for(const name of roadsideChildren)assert.equal(suiteArgs(name,selected).length,name==='roadside-core-renderer'?2:1);
 }
 assert.equal(suiteArgs('roadside-service',['roadside-service']).length,1);
 for(const missing of roadsideChildren)assert.equal(suiteArgs('roadside-service',['roadside-service',...roadsideChildren.filter(n=>n!==missing)]).length,1);
+
+// Delegate HD v3 hashing only when the canonical architecture suite is scheduled.
+assert.ok(suiteArgs('roadside-core-renderer',select({full:true})).includes('--roadside-hashes-covered'));
+assert.equal(suiteArgs('roadside-core-renderer',['roadside-core-renderer']).length,1);
+assert.equal(suiteArgs('roadside-service',['roadside-service','architecture']).length,1);
