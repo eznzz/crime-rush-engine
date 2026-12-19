@@ -56,7 +56,8 @@ def review_legacy_vehicle_dependencies(sources, import_edges, root):
                 # The existing architecture assertion expressly prohibits this API.
                 if (src == "crime-rush/tests/architecture.test.cjs"
                         and matches == ["CrimeRushT1DrivePreview"]
-                        and "assert.doesNotMatch(s,/CrimeRushT1DrivePreview|CrimeRushT1R13Drive/)" in line):
+                        and ("assert.doesNotMatch(s,/CrimeRushT1DrivePreview|CrimeRushT1R13Drive/)" in line
+                             or "assert.doesNotMatch(s,/CrimeRushT1DrivePreview/)" in line)):
                     scope = "negative_tests"
                 report[target][scope].append({"source": src, "kind": kind, "line": number, "matches": matches})
     errors = []

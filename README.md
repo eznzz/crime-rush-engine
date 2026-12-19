@@ -1,5 +1,10 @@
 # CRIME RUSH ENGINE
 
+## Test execution — consolidation candidate
+
+From the repository root, use Node.js 22: `node tools/unit-plan.cjs` runs the full local Unit plan (45 suites); `node crime-rush/tests/mission.test.cjs` retains manual aggregation including T1 R13. For a single suite use `node crime-rush/tests/t1-r13-drive.test.cjs`. Serve the root with `python3 -m http.server 8000`; with Playwright 1.66 and Chromium/WebKit installed, run `node crime-rush/tests/browser-smoke.cjs` for source smoke. Full browser/release execution is defined in `.github/workflows/browser-release.yml`; archive smoke contexts are independent. See [ROADMAP](ROADMAP.md) for current candidate inventory and open acceptance gates. No fresh full CI PASS is claimed.
+
+
 ## Stable release candidate — 15.12.2026
 
 Owner approved ENGINE 2.0.0 and LIBRARY 1.0.0 and requested publication. RA.1–RA.5 accepted by owner; exact runtime MAIN 2165709 and documentation MAIN 470547c passed full CI. [Unit](https://github.com/eznzz/crime-rush-engine/actions/runs/49522476334) · [Catalog](https://github.com/eznzz/crime-rush-engine/actions/runs/49522476185) · [Browser/Release](https://github.com/eznzz/crime-rush-engine/actions/runs/49522476326). This version-only and documentation candidate requires fresh full CI, merge, exact MAIN verification and confirmed Pages before publication. No tag or published Stable release is claimed. See [release notes](https://github.com/eznzz/crime-rush-engine/blob/stable-engine-2-library-1/RELEASE-NOTES.md). No new gameplay, physics, calibration or asset changes.

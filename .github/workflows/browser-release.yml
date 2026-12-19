@@ -26,7 +26,6 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - run: node crime-rush/tests/ci-plan.test.cjs
       - id: plan
         run: node tools/ci-plan.cjs
   shards:
@@ -82,6 +81,18 @@ jobs:
       - name: Require performance reports in full runs
         if: matrix.group == 'performance'
         run: test -s artifacts/lighting-performance.json && test -s artifacts/suspension-performance.json && test -s artifacts/wheel-performance.json && test -s artifacts/city-station/transition.json
+  manual-unit:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: node tools/unit-plan.cjs
   release:
     needs: plan
     if: needs.plan.outputs.mode == 'full'
@@ -107,7 +118,6 @@ jobs:
       - run: python3 tools/review-t1-front-lighting.py
       - run: python3 tools/review-t1-rear-lighting.py
       - run: python3 tools/review-t1-side-lighting.py
-      - run: node crime-rush/tests/t1-r13-drive.test.cjs
       - run: npm install --no-save --no-package-lock playwright@1.66.0
       - id: playwright
         run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
@@ -116,12 +126,6 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-ubuntu24-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-chromium
       - run: npx playwright install --with-deps chromium
-      - run: |
-          python3 -m http.server 8000 > /tmp/crime-http-engine.log 2>&1 &
-          server=$!
-          trap 'kill "$server" || true' EXIT
-          for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
-          ENGINE_ONLY=1 node crime-rush/tests/browser-smoke.cjs
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -173,10 +177,12 @@ jobs:
           path: dist/*.zip
   browser:
     name: browser
-    needs: [plan, shards, release]
+    needs: [plan, shards, release, manual-unit]
     if: always()
     runs-on: ubuntu-24.04
     env:
+      MANUAL_UNIT: ${{ needs.manual-unit.result }}
+      MANUAL_REQUIRED: ${{ github.event_name == 'workflow_dispatch' }}
       PLAN: ${{ needs.plan.result }}
       SHARDS: ${{ needs.shards.result }}
       RELEASE: ${{ needs.release.result }}
@@ -185,6 +191,7 @@ jobs:
     steps:
       - name: Enforce quality gate
         run: |
+          if [ "$MANUAL_REQUIRED" = true ]; then test "$MANUAL_UNIT" = success; else test "$MANUAL_UNIT" = skipped; fi
           test "$PLAN" = success
           test "$SHARDS" = success
           if [ "$FULL_REQUIRED" = true ]; then test "$MODE" = full; fi

@@ -26,7 +26,7 @@ console.log('Roadside service contract: fixed target, independent bypass, contex
 {const Art=require('../../crime-rush-library/roadside/service-art.js');assert.deepEqual(Object.keys(Art.hdFiles).sort(),Object.keys(Art.assets).sort());assert.equal(Art.hdFiles.pump,'fuel-pump-island-hd.webp');assert.ok(Object.values(Art.status()).every(v=>v==='idle'));}
 
 for(const config of Object.values(S.configurations)){const site={id:'zones',world:8000,side:1,asset:config.hasFuel?'motorway-fuel-station':'motorway-service-area',complexType:config.id},L=S.layout(site);assert.ok(!config.hasFuel||config.shopType!=='none');for(const z of L.zones){const c=S.context(L,{world:z.world,offset:z.offset,speed:0});assert.equal(c.zone,z.id);assert.equal(c.firstButton,'service-menu');assert.equal(c.actions.some(a=>a.id==='refuel'),z.id==='fuel-stop');assert.equal(c.actions.some(a=>a.id==='repair'),config.hasService&&z.id==='service-stop');assert.equal(c.actions.some(a=>a.id==='shop'),config.shopType!=='none');assert.equal(S.context(L,{...z,speed:.1}).firstButton,null);assert.equal(S.context(L,{...z,speed:-.1}).firstButton,null);assert.equal(S.context(L,{...z,world:z.world+z.halfLength,speed:0}).firstButton,null);}assert.equal(S.context(L,{world:8000,offset:0,speed:0}).firstButton,null);}
-for(const [env,row] of Object.entries(S.weights)){assert.equal(row.reduce((a,b)=>a+b,0),100);const site={id:'deterministic',world:8000,asset:'motorway-fuel-station'};assert.equal(S.chooseType(site,env,123),S.chooseType(site,env,123));assert.ok(S.configurations[S.chooseType(site,env,123)].hasFuel);}
+for(const [env,row] of Object.entries(S.weights)){assert.equal(row.reduce((a,b)=>a+b,0),100);const site={id:'deterministic',world:8000,asset:'motorway-fuel-station'};const chosen=S.chooseType(site,env,123);assert.equal(chosen,S.chooseType(site,env,123));assert.ok(S.configurations[chosen].hasFuel);}
 
 // Check every configuration against the two-lane corridor and all zone envelopes.
 for(const config of Object.values(S.configurations)){
@@ -34,15 +34,15 @@ for(const config of Object.values(S.configurations)){
  for(const z of L.zones){assert.ok(z.offset-z.halfWidth>=0);assert.ok(z.offset+z.halfWidth<=L.maneuverWidth);assert.ok(S.clear(L,z.world,z.offset));}
  if(L.zones.length===2){const [a,b]=L.zones;assert.ok(b.world-a.world>a.halfLength+b.halfLength);assert.equal(a.offset,b.offset);}
  for(let w=L.split+30;w<=L.join-30;w+=2){assert.equal(L.offset(w),.25);assert.equal(L.offset(w,'service'),.795);assert.ok(S.clear(L,w,L.offset(w)));}
- for(let w=L.site.start;w<L.site.end;w++){assert.ok(Math.abs(L.offset(w+1)-L.offset(w))<=.006);}
+ let previous=L.offset(L.site.start);for(let w=L.site.start;w<L.site.end;w++){const next=L.offset(w+1);assert.ok(Math.abs(next-previous)<=.006);previous=next;}
 }
-require('./roadside-projection.test.cjs');
-
-require('./roadside-texture-projection.test.cjs');
-
-require('./roadside-core-renderer.test.cjs');
-
-require('./roadside-hd-v2.test.cjs');
+// Preserve the historical manual aggregate; CI schedules these independently.
+if(!process.argv.includes('--service-only')){
+ require('./roadside-projection.test.cjs');
+ require('./roadside-texture-projection.test.cjs');
+ require('./roadside-core-renderer.test.cjs');
+ require('./roadside-hd-v2.test.cjs');
+}
 
 for(const c of Object.values(S.configurations)){const L=S.layout({id:'right-lane',asset:c.hasFuel?'motorway-fuel-station':'motorway-service-area',world:8000,side:1,complexType:c.id},c.shopType==='big'?S.ownerCalibration:null);for(const z of L.zones){assert.equal(z.offset,.795);assert.equal(z.halfWidth,.18);assert.equal(z.halfLength,52.5);assert.equal(S.context(L,{world:z.world,offset:.25,speed:0}).zone,null);assert.equal(S.context(L,{world:z.world,offset:.795,speed:0}).zone,z.id);}for(const b of L.obstacles){const from={world:b.world-b.halfLength-100,offset:b.offset},to={world:b.world+b.halfLength+100,offset:b.offset};assert.ok(S.collision(L,from,to));assert.ok(S.collision(L,to,from));}assert.equal(S.collision(L,{world:L.split,offset:.25},{world:L.join,offset:.25}),null);}
 
