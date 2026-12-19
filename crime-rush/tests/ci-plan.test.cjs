@@ -116,3 +116,12 @@ for(const file of ["crime-rush/engine/world/environment.js","crime-rush/engine/v
   if(!draft)assert.equal(p.mode,'full');
  }
 }
+
+// Package 11: full mission benchmarks and independent performance owners.
+for(const file of ['crime-rush/engine/scenes/mission-model.js','crime-rush/project/manifest.js','crime-rush/tests/native-mission-browser.cjs','crime-rush/engine/core/performance.js'])for(const draft of [true,false]){
+ const p=plan({draft,files:[file]}),jobs=matrix(p).include,names=jobs.flatMap(j=>j.suites.split(' '));
+ for(const name of ['new-vehicles-mission-browser','lighting-performance-browser','suspension-performance-browser','wheel-performance-browser','city-station-transition-browser'])assert.equal(names.filter(n=>n===name).length,1,file+': '+name);
+ assert.equal(names.filter(n=>n==='native-mission-browser').length,2,file);
+ for(const model of ['classic','yaichnitsa'])assert.equal(jobs.filter(j=>j.model===model&&j.suites==='native-mission-browser'&&j.functional===(p.mode!=='full')).length,1,file+': '+model);
+ if(!draft||!file.endsWith('/performance.js'))assert.equal(p.mode,'full',file);
+}

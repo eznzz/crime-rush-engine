@@ -165,3 +165,12 @@ for(const file of ["crime-rush/engine/core/orientation.js","crime-rush/engine/ui
  assert.equal(new Set(selected).size,44,file);
  for(const name of ['responsive-hud','input-state','architecture'])assert.ok(selected.includes(name),file+': '+name);
 }
+
+// Package 11: mission and performance owners remain unique; T1 R13 is still nested in Mission.
+for(const file of ['crime-rush/engine/scenes/mission-model.js','crime-rush/project/manifest.js','crime-rush/tests/native-mission-browser.cjs','crime-rush/engine/core/performance.js']){
+ const selected=select({files:[file]});
+ for(const name of ['mission','roadside-performance-metrics'])assert.equal(selected.filter(n=>n===name).length,1,file+': '+name);
+ assert.equal(new Set(selected).size,selected.length,file);
+ assert.ok(!selected.includes('t1-r13-drive'),file);
+ if(!file.endsWith('/performance.js'))assert.deepEqual(selected,full,file);
+}
