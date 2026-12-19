@@ -83,3 +83,14 @@ for(const file of ["crime-rush/engine/dialogue/model.js","crime-rush/engine/dial
  for(const model of ['classic','yaichnitsa'])assert.equal(jobs.filter(j=>j.model===model&&j.suites==='native-mission-browser'&&!j.functional).length,1,file+': '+model);
  assert.ok(jobs.some(j=>j.group==='mobile'&&j.browsers==='chromium webkit'),file);
 }
+
+// Package 8: lighting edits retain raster, startup, mobile and performance owners.
+for(const file of ["crime-rush/engine/vehicles/lighting-runtime.js","crime-rush/engine/vehicles/lighting-passport.js","crime-rush/engine/vehicles/lighting-masks.js","crime-rush/engine/world/road-light-projection.js","crime-rush/engine/vehicles/renderer.js","crime-rush/engine/renderer/renderer.js","crime-rush/engine/assets/manager.js","crime-rush/engine/atmosphere/headlights.js","crime-rush-library/vehicles/standards/t1.json","crime-rush-library/vehicles/catalog.js"]){
+ for(const draft of [true,false]){
+  const p=plan({draft,files:[file]}),jobs=matrix(p).include,names=jobs.flatMap(j=>j.suites.split(' '));
+  for(const name of ["render-startup-browser","lighting-masks-browser","lighting-emission-browser","road-light-projection-browser","lighting-performance-browser","mobile-webkit","mobile-platform"])assert.equal(names.filter(n=>n===name).length,1,file+': '+name);
+  for(const model of ['classic','yaichnitsa'])assert.equal(jobs.filter(j=>j.model===model&&j.suites==='native-mission-browser'&&j.functional===(p.mode!=='full')).length,1,file+': '+model);
+  assert.ok(jobs.some(j=>j.group==='core'&&j.browsers==='chromium webkit'));
+  if(!draft)assert.equal(p.mode,'full');
+ }
+}

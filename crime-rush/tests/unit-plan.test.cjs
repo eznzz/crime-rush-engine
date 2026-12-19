@@ -145,3 +145,9 @@ for(const file of ["crime-rush/engine/dialogue/model.js","crime-rush/engine/dial
  assert.deepEqual(selected,full,file);
  for(const name of ['dialogue-model','dialogue-lab-fixtures','economy-model','roadside-service','responsive-hud','driving-state'])assert.equal(selected.filter(s=>s===name).length,1,file+': '+name);
 }
+
+// Package 8: lighting, projection and shared renderer dependencies.
+for(const file of ["crime-rush/engine/vehicles/lighting-runtime.js","crime-rush/engine/vehicles/lighting-passport.js","crime-rush/engine/vehicles/lighting-masks.js","crime-rush/engine/world/road-light-projection.js","crime-rush/engine/vehicles/renderer.js","crime-rush/engine/renderer/renderer.js","crime-rush/engine/assets/manager.js","crime-rush/engine/atmosphere/headlights.js","crime-rush-library/vehicles/standards/t1.json","crime-rush-library/vehicles/catalog.js"]){
+ const selected=select({files:[file]});
+ for(const name of (file.includes('/world/road-light-projection')?['road-light-projection','asset-manager','resource-loader','architecture']:["vehicle-lighting","lighting-passport","lighting-masks","road-light-projection","asset-manager","resource-loader","architecture"]))assert.equal(selected.filter(s=>s===name).length,1,file+': '+name);
+}
