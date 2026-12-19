@@ -28,3 +28,15 @@ assert.equal(fullMatrix.find(x=>x.group==='new-vehicle-missions').suites,'new-ve
 for(const file of known)assert.deepEqual(plan({draft:false,files:[file]}),{mode:'full',groups:all});
 
 for(const file of ['crime-rush/engine/roadside/sites.js','crime-rush/engine/core/performance.js']){const p=plan({draft:true,files:[file]});assert.equal(p.mode,'targeted');assert.ok(p.groups.includes('world')&&p.groups.includes('performance'));}
+
+const roadScope=require('../../tools/road-scope.cjs');
+const labeled={draft:true,labels:[{name:'ci: targeted-road'}]};
+assert.equal(roadScope.active(labeled),true);
+assert.equal(roadScope.active({...labeled,draft:false}),false);
+assert.equal(roadScope.active({draft:true,labels:[]}),false);
+assert.equal(roadScope.active(null),false);
+assert.doesNotThrow(()=>roadScope.assertScope({files:roadScope.allowedPaths,removed:false}));
+assert.throws(()=>roadScope.assertScope({files:['unknown.js'],removed:false}),/Outside targeted scope/);
+assert.throws(()=>roadScope.assertScope({files:['ROADMAP.md'],removed:true}),/Deletion or rename/);
+assert.throws(()=>roadScope.assertScope({files:['ROADMAP.md','unknown.js'],removed:false}),/Outside targeted scope/);
+assert.throws(()=>roadScope.assertScope({files:['ROADMAP.md\nunknown.js'],removed:false}),/Outside targeted scope/);

@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('node:fs'),cp=require('node:child_process');
+const fs=require('node:fs'),roadScope=require('./road-scope.cjs');
 const groups=Object.freeze({
   "core": [
     "render-startup-browser",
@@ -63,7 +63,10 @@ function matrix(p){return {include:p.groups.flatMap(group=>group==='mission' ? [
 if(require.main===module){
  const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')),pr=event.pull_request;
  let files=[],removed=false,forceFull=!pr||process.env.GITHUB_EVENT_NAME!=='pull_request';
- if(!forceFull){try{files=cp.execFileSync('git',['diff','--no-renames','--name-only','-z',pr.base.sha+'...'+pr.head.sha],{encoding:'utf8'}).split('\0').filter(Boolean);removed=cp.execFileSync('git',['diff','--no-renames','--diff-filter=D','--name-only','-z',pr.base.sha+'...'+pr.head.sha],{encoding:'utf8'}).length>0;}catch(e){forceFull=true;}}
+ if(!forceFull){
+  try{({files,removed}=roadScope.changes(pr));}catch(e){if(roadScope.active(pr))throw e;forceFull=true;}
+  if(roadScope.active(pr))roadScope.assertScope({files,removed});
+ }
  const p=plan({draft:pr?.draft===true,files,forceFull,removed});console.log(JSON.stringify({files,removed,...p},null,2));
  fs.appendFileSync(process.env.GITHUB_OUTPUT,'mode='+p.mode+'\nmatrix='+JSON.stringify(matrix(p))+'\n');
 }
