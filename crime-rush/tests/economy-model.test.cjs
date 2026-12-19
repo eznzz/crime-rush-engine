@@ -52,4 +52,33 @@ assert.deepEqual(capacity.snapshot(),vehicleFree);
 assert.equal(capacity.buy('test-vehicle-extra').ok,true);
 assert.equal(capacity.consume('missing'),false);
 assert.equal(capacity.discard('missing'),false);
+// Catalog contracts are independent of the currently disabled live shop.
+const effects={medkit:3,water:1,food:1,'repair-kit':3,'freshener-tree':0,'freshener-square':0};
+assert.deepEqual(Object.keys(C.items).sort(),Object.keys(effects).sort());
+const catalog=E.create(C);
+for(const [id,effect] of Object.entries(effects)){
+ const item=C.items[id];
+ assert.equal(item.effect,effect,id);
+ assert.equal(item.resale,item.price/2,id);
+ assert.equal(catalog.buy(id,1,item.price).ok,true,id);
+}
+for(const [id,item] of Object.entries(C.items)){
+ const before=catalog.snapshot();
+ if(item.category==='player'){
+  const result=catalog.sell(id,1,item.resale);
+  assert.equal(result.ok,true,id);
+  assert.equal(result.balance,before.balance+item.resale,id);
+  assert.equal(catalog.snapshot().inventory[id],undefined,id);
+ }else{
+  assert.equal(catalog.sell(id,1,item.resale).ok,false,id);
+  assert.deepEqual(catalog.snapshot(),before,id);
+ }
+}
+for(const id of ['freshener-tree','freshener-square']){
+ assert.equal(C.items[id].buff,id);
+ const before=catalog.snapshot();
+ assert.equal(catalog.consume(id),true,id);
+ assert.equal(catalog.consume(id),true,id);
+ assert.deepEqual(catalog.snapshot(),before,id);
+}
 console.log('Economy V2: affordability, one-per-type categories, sale, consumption, buffs, points exchange and reset OK');
