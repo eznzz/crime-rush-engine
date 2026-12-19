@@ -63,3 +63,10 @@ for(const options of [{full:true},{files:['README.md']},{files:['crime-rush/engi
  assert.equal(selected.filter(s=>s==='engine-core').length,1);
  assert.ok(!selected.includes('engine-instance'));
 }
+
+// Every scheduled suite must exist; release-only suites remain outside the unit plan.
+assert.equal(full.length,new Set(full).size);
+for(const suite of full)assert.ok(fs.existsSync(path.join(__dirname,suite+'.test.cjs')),suite);
+assert.ok(!fs.existsSync(path.join(__dirname,'engine-instance.test.cjs')));
+assert.ok(!full.includes('t1-r13-drive'));
+assert.ok(fs.existsSync(path.join(__dirname,'t1-r13-drive.test.cjs')));
