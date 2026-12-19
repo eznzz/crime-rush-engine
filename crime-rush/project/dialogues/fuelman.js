@@ -9,8 +9,7 @@ const goods=[
  ['freshener-square','Освежитель «Квадратный»','Купить освежитель «Квадратный»?']
 ];
 const nodes={
- welcome:{speaker:'fuelman',text:'Добро пожаловать! Чем могу помочь?',choices:[{id:'refuel',label:'Заправка',requires:'refuel',next:'request-fuel'},{id:'repair',label:'Сервис',requires:'repair',next:'request-repair'},{id:'shop',label:'Магазин',requires:'shop',next:'request-shop'},{id:'leave',label:'Уйти',next:'goodbye'}]},
- 'request-fuel':{speaker:'$player',text:'Мне нужно заправиться',next:'fuel-amount'},
+ welcome:{speaker:'fuelman',text:'Добро пожаловать! Чем могу помочь?',choices:[{id:'refuel',label:'Заправка',requires:'refuel',next:'fuel-amount'},{id:'repair',label:'Сервис',requires:'repair',next:'request-repair'},{id:'shop',label:'Магазин',requires:'shop',next:'request-shop'},{id:'leave',label:'Уйти',next:'goodbye'}]},
  'fuel-amount':{speaker:'fuelman',text:'\u200b',transaction:'refuel',onSuccess:'fuel-complete',onCancel:'cancelled',onUnavailable:'unavailable'},
  'fuel-complete':{speaker:'fuelman',text:'Заправил полный бак!',next:'service-menu'},
  'request-repair':{speaker:'$player',text:'Мне нужен ремонт.',next:'repair-amount'},
