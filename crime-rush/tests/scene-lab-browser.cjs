@@ -46,12 +46,20 @@ for(const type of ['fuel-small','fuel-big','fuel-service-small','fuel-service-bi
   const unavailable=type==='service-only'?['ЗАПРАВКА']:type.startsWith('fuel-service-')?[]:['АВТОСЕРВИС'];for(const name of unavailable){const resources=await roadside.evaluate(()=>[CrimeRushFuel.get(),CrimeRushVehicleCondition.get()]);await roadside.getByRole('button',{name,exact:true}).click();assert.ok((await roadside.locator('#roadsideActions').innerText()).includes('отсутствует'));assert.equal(await roadside.locator('#roadsideAmount').count(),0);assert.deepEqual(await roadside.evaluate(()=>[CrimeRushFuel.get(),CrimeRushVehicleCondition.get()]),resources);await roadside.getByRole('button',{name:'Назад',exact:true}).click();}
   const before=await roadside.evaluate(repair=>{if(repair){CrimeRushVehicleCondition.set(3);return CrimeRushVehicleCondition.get();}CrimeRushFuel.reset();CrimeRushFuel.tick(100,0);return CrimeRushFuel.get();},repair);
   await roadside.getByRole('button',{name:repair?'АВТОСЕРВИС':'ЗАПРАВКА',exact:true}).click();
-  await roadside.locator('#roadsideAmount').waitFor({state:'visible'});
-  await roadside.locator('#roadsideAmount').evaluate((el,n)=>{el.value=String(n);el.dispatchEvent(new Event('input',{bubbles:true}));},repair?.5:2);
-  await roadside.getByRole('button',{name:repair?'Починить':'Заправить',exact:true}).click();
-  const after=await roadside.evaluate(repair=>repair?CrimeRushVehicleCondition.get():CrimeRushFuel.get(),repair);
-  assert.ok(Math.abs(after-before-(repair?.5:2))<.011,JSON.stringify({type,position,before,after}));
-  await roadside.getByRole('button',{name:'Назад',exact:true}).click();
+  if(repair){
+   await roadside.locator('#roadsideAmount').waitFor({state:'visible'});
+   await roadside.locator('#roadsideAmount').evaluate(el=>{el.value='.5';el.dispatchEvent(new Event('input',{bubbles:true}));});
+   await roadside.getByRole('button',{name:'Починить',exact:true}).click();
+   const after=await roadside.evaluate(()=>CrimeRushVehicleCondition.get());
+   assert.ok(Math.abs(after-before-.5)<.011,JSON.stringify({type,position,before,after}));
+   await roadside.getByRole('button',{name:'Назад',exact:true}).click();
+  }else{
+   assert.equal(await roadside.locator('#roadsideAmount').count(),0,'Legacy refueling must not show a volume selector');
+   await roadside.getByRole('button',{name:'Заправить до полного',exact:true}).click();
+   assert.equal(await roadside.evaluate(()=>CrimeRushFuel.get()),await roadside.evaluate(()=>CrimeRushFuelConfig.capacity));
+   assert.equal(await roadside.locator('#roadsideStatus').textContent(),'Заправил до полного!');
+   assert.equal(await roadside.getByRole('button',{name:'ЗАПРАВКА',exact:true}).count(),1,'Refueling returns to the common service menu');
+  }
   await roadside.locator('#roadsideClose').click();
   await roadside.locator('#roadsideDialog').waitFor({state:'hidden'});
   assert.equal(await roadside.evaluate(()=>CrimeRushRoadsideLive.blocksInput()),false);
