@@ -103,13 +103,14 @@ async function mobileDialogue(page){
 }
 (async()=>{for(const engine of [chromium,webkit]){const browser=await engine.launch(engine===chromium?{args:['--no-sandbox']}:{});
  try{const context=await browser.newContext({viewport:sizes[0],isMobile:true,hasTouch:true,deviceScaleFactor:2});
- const page=await context.newPage();
+ const page=await context.newPage(),gate=page.locator('#crimeRushOrientation');
  for(const [path,selector,kind] of pages){
+  const primary=page.locator(selector).first();
   await page.setViewportSize(sizes[0]);await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:60000});
-  await page.locator(selector).first().waitFor({state:'attached',timeout:30000});
-  for(const size of sizes){await page.setViewportSize(size);const blocked=kind==='editor'&&size.height>size.width;const gate=page.locator('#crimeRushOrientation');await gate.waitFor({state:blocked?'visible':'hidden'});if(blocked){assert.equal(await page.evaluate(()=>CrimeRushOrientation.blocked()),true);assert.match(await gate.innerText(),/ПОВЕРНИТЕ УСТРОЙСТВО/);const font=await gate.evaluate(async e=>{const loaded=await document.fonts.load('16px BeetlePixel','ПОВЕРНИТЕ УСТРОЙСТВО');return {family:getComputedStyle(e.querySelector('strong')).fontFamily,loaded:loaded.some(f=>f.status==='loaded'&&f.family.replace(/["']/g,'')==='BeetlePixel')};});assert.match(font.family,/BeetlePixel/);assert.equal(font.loaded,true,path+' original pixel font not loaded');const rejected=await page.locator(selector).first().evaluate(e=>{const event=new MouseEvent('click',{bubbles:true,cancelable:true});return !e.dispatchEvent(event);});assert.equal(rejected,true,path+' portrait input not blocked');}else await geometry(page,path,selector,kind);}
+  await primary.waitFor({state:'attached',timeout:30000});
+  for(const size of sizes){await page.setViewportSize(size);const blocked=kind==='editor'&&size.height>size.width;await gate.waitFor({state:blocked?'visible':'hidden'});if(blocked){assert.equal(await page.evaluate(()=>CrimeRushOrientation.blocked()),true);assert.match(await gate.innerText(),/ПОВЕРНИТЕ УСТРОЙСТВО/);const font=await gate.evaluate(async e=>{const loaded=await document.fonts.load('16px BeetlePixel','ПОВЕРНИТЕ УСТРОЙСТВО');return {family:getComputedStyle(e.querySelector('strong')).fontFamily,loaded:loaded.some(f=>f.status==='loaded'&&f.family.replace(/["']/g,'')==='BeetlePixel')};});assert.match(font.family,/BeetlePixel/);assert.equal(font.loaded,true,path+' original pixel font not loaded');const rejected=await primary.evaluate(e=>{const event=new MouseEvent('click',{bubbles:true,cancelable:true});return !e.dispatchEvent(event);});assert.equal(rejected,true,path+' portrait input not blocked');}else await geometry(page,path,selector,kind);}
   if(path.includes('/road/')||path.includes('/driving/')){
-    await page.setViewportSize(sizes[3]);const frame=page.locator('iframe').first();await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});
+    await page.setViewportSize(sizes[3]);const frame=page.locator('iframe').first();await gate.waitFor({state:'hidden'});
     const normal=await frame.boundingBox();assert.ok(normal&&normal.height>=259,path+' embedded preview too short');
     const expand=page.locator(selector);
     // Chromium's real fullscreen window cannot be resized through setViewportSize.
@@ -127,11 +128,11 @@ async function mobileDialogue(page){
     await expand.tap();
     await page.waitForFunction(()=>!!document.querySelector('.lab-expanded,.road-expanded'));
     const expanded=await frame.boundingBox();assert.ok(expanded&&expanded.height>0&&expanded.y>=0&&expanded.y+expanded.height<=sizes[3].height+2,path+' expanded viewport '+JSON.stringify(expanded));
-    await page.setViewportSize(sizes[1]);await page.locator('#crimeRushOrientation').waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});const rotated=await frame.boundingBox();assert.ok(rotated&&rotated.height>0&&rotated.y+rotated.height<=sizes[3].height+2,path+' rotated expanded preview '+JSON.stringify(rotated));
+    await page.setViewportSize(sizes[1]);await gate.waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await gate.waitFor({state:'hidden'});const rotated=await frame.boundingBox();assert.ok(rotated&&rotated.height>0&&rotated.y+rotated.height<=sizes[3].height+2,path+' rotated expanded preview '+JSON.stringify(rotated));
     await expand.tap();await page.waitForFunction(()=>!document.fullscreenElement&&!document.querySelector('.lab-expanded,.road-expanded'),{},{timeout:10000});
   }
   console.log(engine.name()+' mobile layout PASS '+path);
  }
- await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic',{waitUntil:'domcontentloaded',timeout:60000});await page.locator('#crimeRushOrientation').waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await page.locator('#crimeRushOrientation').waitFor({state:'hidden'});const missionFrame=page.locator('#stage>iframe'),garage=await missionFrame.elementHandle().then(e=>e.contentFrame());await garage.locator('#cv').waitFor({state:'attached'});for(const size of [sizes[3],sizes[2],sizes[4]]){await page.setViewportSize(size);await fieldFit(garage,false);const r=await missionFrame.boundingBox();assert.ok(r&&Math.abs(r.x)<=1&&Math.abs(r.width-size.width)<=1&&Math.abs(r.y)<=1&&r.y+r.height<=size.height+1,'mission frame full viewport '+JSON.stringify({size,r}));}await testDriveShell(page);await mobileDialogue(page);await context.close();
+ await page.setViewportSize(sizes[0]);await page.goto(base+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic',{waitUntil:'domcontentloaded',timeout:60000});await gate.waitFor({state:'visible'});await page.setViewportSize(sizes[3]);await gate.waitFor({state:'hidden'});const missionFrame=page.locator('#stage>iframe'),garage=await missionFrame.elementHandle().then(e=>e.contentFrame());await garage.locator('#cv').waitFor({state:'attached'});for(const size of [sizes[3],sizes[2],sizes[4]]){await page.setViewportSize(size);await fieldFit(garage,false);const r=await missionFrame.boundingBox();assert.ok(r&&Math.abs(r.x)<=1&&Math.abs(r.width-size.width)<=1&&Math.abs(r.y)<=1&&r.y+r.height<=size.height+1,'mission frame full viewport '+JSON.stringify({size,r}));}await testDriveShell(page);await mobileDialogue(page);await context.close();
  }finally{await browser.close();}}
 })().catch(e=>{console.error(e);process.exitCode=1});
