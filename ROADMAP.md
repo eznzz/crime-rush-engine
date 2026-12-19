@@ -1,5 +1,14 @@
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
+## Предрелизная проверка 12.9 — BLOCKED, не PASS
+
+Проверенный HEAD `8360eff9d8125bdfaa01fc4219f101a340f26cba`, база `c7b6ef6d7bc98ea0661f35ebe25e081e69ffa408`. Полное сравнение рекурсивных Git-деревьев (оба без truncation): 66 путей, 61 modified, 2 added, 3 deleted. Только tests, workflows, tools/ci-plan.cjs, tools/unit-plan.cjs, tools/road-scope.cjs, tools/verify-release.py и документация. Runtime, ресурсы, паспорта, VERSION и стандарты byte-identical по Git blob SHA.
+
+Node 22.16.0 доступен, но git ls-remote не работает (DNS github.com); checkout отсутствует. Actions для точного HEAD: 0 push, 0 pull_request, 0 workflow_dispatch. Доступного connector dispatch нет. PR не создавался согласно ограничению. Branch protection API 403; required checks не подтверждены, настройки не менялись.
+
+В JS isolate загружены функции обоих планировщиков: full 45 Unit, 25 уникальных Browser, 8 jobs, две полные Native Mission; docs Draft 12 Unit/core Browser. Синтаксис обоих планировщиков и двух regression-файлов проверен. Это не исполнение штатных regression-файлов. Workflow статически содержит 13 Python-вызовов, Build/Verify, независимые HTTP 8001/8002, artifact upload, aggregate browser gate и manual-unit при dispatch. Unit/Browser/Python/Catalog/ZIP/benchmark не запускались; новые артефакты и сопоставимые тайминги отсутствуют. REG-05/06/07 открыты. Динамическая приёмка требует доступного checkout или Actions на точном кандидате; перед merge обязательны полный Ready CI и проверка required checks владельцем. Не считать 12.9 успешной приёмкой.
+
+
 ## Актуальная инвентаризация CI — кандидат рабочей ветки (12.8)
 
 Не статус MAIN и не подтверждение PASS. Проверенный исходный HEAD: `38b60a35f4d951eb51ec7ec94078b89dbd419422`. Исторические числа ниже относятся к соответствующим пакетам.
