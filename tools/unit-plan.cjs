@@ -3,7 +3,7 @@ const fs=require('node:fs'),cp=require('node:child_process'),path=require('node:
 const roadScope=require('./road-scope.cjs');
 const roadSuites=Object.freeze(['architecture','road-model','crime-rush-gameplay','hitbox','road-surface','vehicle-registry','simple-traffic']);
 const suites={
- core:['crime-rush-speed','crime-rush-gameplay','roster','mission','responsive-hud','sandbox-navigation','asset-manager','engine-core','input-state','ci-plan','unit-plan'],
+ core:['crime-rush-speed','crime-rush-gameplay','roster','mission','t1-r13-drive','responsive-hud','sandbox-navigation','asset-manager','engine-core','input-state','ci-plan','unit-plan'],
  vehicle:['vehicle-registry','vehicle-physics','vehicle-instance','vehicle-motion','wheel-runtime','suspension-runtime','suspension-dynamics','road-surface','vehicle-lighting','lighting-passport','lighting-masks','road-light-projection','hitbox','simple-traffic'],
  world:['road-light-projection','road-surface','road-model','road-state','projection-state','simple-traffic','sky-palette','roadside-service','roadside-projection','roadside-texture-projection','roadside-hd-v2','roadside-core-renderer','roadside-performance-metrics'],
  labs:['scene-model','editor-snapshot','animation-clip','dialogue-model','dialogue-lab-fixtures','economy-model'],
@@ -39,6 +39,6 @@ function changes(){
  return {...diff,targetedRoad,full:pr.draft!==true};
 }
 const roadsideChildren=['roadside-projection','roadside-texture-projection','roadside-core-renderer','roadside-hd-v2'];
-function suiteArgs(suite,selected){return [path.join('crime-rush/tests',suite+'.test.cjs'),...(suite==='road-model'&&['roadside-service',...roadsideChildren].every(n=>selected.includes(n))?['--road-model-only']:[]),...(suite==='roadside-service'&&roadsideChildren.every(n=>selected.includes(n))?['--service-only']:[]),...(suite==='roadside-core-renderer'&&selected.includes('architecture')?['--roadside-hashes-covered']:[])];}
+function suiteArgs(suite,selected){return [path.join('crime-rush/tests',suite+'.test.cjs'),...(suite==='mission'&&selected.includes('t1-r13-drive')?['--mission-only']:[]),...(suite==='road-model'&&['roadside-service',...roadsideChildren].every(n=>selected.includes(n))?['--road-model-only']:[]),...(suite==='roadside-service'&&roadsideChildren.every(n=>selected.includes(n))?['--service-only']:[]),...(suite==='roadside-core-renderer'&&selected.includes('architecture')?['--roadside-hashes-covered']:[])];}
 if(require.main===module){const selected=select(changes());console.log('Unit suites: '+selected.join(', '));for(const suite of selected){const result=cp.spawnSync(process.execPath,suiteArgs(suite,selected),{stdio:'inherit'});if(result.status!==0)process.exit(result.status||1);}if(every.every(suite=>selected.includes(suite)))for(const dir of ['crime-rush/engine','crime-rush/modules','crime-rush/project','crime-rush-library']){const files=cp.execFileSync('find',[dir,'-name','*.js'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);for(const file of files){const result=cp.spawnSync(process.execPath,['--check',file],{stdio:'inherit'});if(result.status!==0)process.exit(result.status||1);}}}
 module.exports={suites,select,roadSuites,changes,suiteArgs};

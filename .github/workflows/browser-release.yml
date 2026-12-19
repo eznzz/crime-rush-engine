@@ -106,7 +106,6 @@ jobs:
       - run: python3 tools/review-t1-front-lighting.py
       - run: python3 tools/review-t1-rear-lighting.py
       - run: python3 tools/review-t1-side-lighting.py
-      - run: node crime-rush/tests/t1-r13-drive.test.cjs
       - run: npm install --no-save --no-package-lock playwright@1.66.0
       - id: playwright
         run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"

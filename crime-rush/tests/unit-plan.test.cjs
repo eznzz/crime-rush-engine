@@ -64,11 +64,11 @@ for(const options of [{full:true},{files:['README.md']},{files:['crime-rush/engi
  assert.ok(!selected.includes('engine-instance'));
 }
 
-// Every scheduled suite must exist; release-only suites remain outside the unit plan.
+// Every unit test file has exactly one scheduled owner.
 assert.equal(full.length,new Set(full).size);
 for(const suite of full)assert.ok(fs.existsSync(path.join(__dirname,suite+'.test.cjs')),suite);
 assert.ok(!fs.existsSync(path.join(__dirname,'engine-instance.test.cjs')));
-assert.ok(!full.includes('t1-r13-drive'));
+assert.deepEqual([...full].sort(),fs.readdirSync(__dirname).filter(n=>n.endsWith('.test.cjs')).map(n=>n.slice(0,-9)).sort());
 assert.ok(fs.existsSync(path.join(__dirname,'t1-r13-drive.test.cjs')));
 
 // Registry resource assertions rely on the architecture gate in every automatic selection.
@@ -161,16 +161,26 @@ for(const file of ["crime-rush/scene-lab/index.html","crime-rush/scene-lab/drivi
 // Package 10: shared mobile code and diagnostic helpers retain the full unit gate.
 for(const file of ["crime-rush/engine/core/orientation.js","crime-rush/engine/ui/mobile-platform.js","crime-rush/tests/mobile-diagnostics.cjs","crime-rush/tests/mobile-platform.cjs","crime-rush/tests/mobile-webkit.cjs","crime-rush/tests/mobile-selection.cjs","crime-rush/tests/responsive-hud.test.cjs"]){
  const selected=select({files:[file]});
- assert.equal(selected.length,44,file);
- assert.equal(new Set(selected).size,44,file);
+ assert.equal(selected.length,45,file);
+ assert.equal(new Set(selected).size,45,file);
  for(const name of ['responsive-hud','input-state','architecture'])assert.ok(selected.includes(name),file+': '+name);
 }
 
-// Package 11: mission and performance owners remain unique; T1 R13 is still nested in Mission.
+// Package 11: mission and performance owners remain unique; T1 R13 has an independent Unit owner.
 for(const file of ['crime-rush/engine/scenes/mission-model.js','crime-rush/project/manifest.js','crime-rush/tests/native-mission-browser.cjs','crime-rush/engine/core/performance.js']){
  const selected=select({files:[file]});
  for(const name of ['mission','roadside-performance-metrics'])assert.equal(selected.filter(n=>n===name).length,1,file+': '+name);
  assert.equal(new Set(selected).size,selected.length,file);
- assert.ok(!selected.includes('t1-r13-drive'),file);
+ assert.equal(selected.filter(n=>n==='t1-r13-drive').length,1,file);
  if(!file.endsWith('/performance.js'))assert.deepEqual(selected,full,file);
 }
+
+// Package 12: preserve historical manual aggregation, delegate only with a scheduled child.
+for(const options of [{full:true},{files:['README.md']},{files:['ROADMAP.md'],targetedRoad:true},{files:['crime-rush/engine/world/environment.js']},{files:['crime-rush/engine/vehicles/runtime.js']},{files:['crime-rush/tests/t1-r13-drive.test.cjs']},{removed:true},{}]){
+ const selected=select(options);
+ for(const name of ['mission','t1-r13-drive'])assert.equal(selected.filter(n=>n===name).length,1);
+ assert.ok(suiteArgs('mission',selected).includes('--mission-only'));
+ assert.equal(suiteArgs('t1-r13-drive',selected).length,1);
+}
+assert.equal(suiteArgs('mission',['mission']).length,1);
+assert.ok(!fs.readFileSync(path.join(__dirname,'../../.github/workflows/browser-release.yml'),'utf8').includes('node crime-rush/tests/t1-r13-drive.test.cjs'));
