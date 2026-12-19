@@ -85,3 +85,12 @@ for(const options of [{full:true},{files:['crime-rush/engine/vehicles/instance-s
  assert.ok(!selected.includes('vehicle-fleet'));
 }
 assert.ok(!fs.existsSync(path.join(__dirname,'vehicle-fleet.test.cjs')));
+
+// Package 4: all vehicle regression owners remain scheduled exactly once.
+const vehicleContracts=['vehicle-registry','vehicle-physics','vehicle-motion','vehicle-instance','wheel-runtime','suspension-runtime','suspension-dynamics','road-surface','hitbox'];
+for(const options of [{full:true},{files:['crime-rush/engine/vehicles/fleet.js']},{files:['crime-rush-library/vehicles/standards/t1.json']},{files:['crime-rush/engine/core/performance.js']}]){
+ const selected=select(options);
+ for(const suite of vehicleContracts)assert.equal(selected.filter(s=>s===suite).length,1,suite);
+ assert.equal(selected.filter(s=>s==='architecture').length,1);
+}
+for(const suite of ['road-surface','hitbox','vehicle-registry','architecture'])assert.equal(select({files:['ROADMAP.md'],targetedRoad:true}).filter(s=>s===suite).length,1,suite);
