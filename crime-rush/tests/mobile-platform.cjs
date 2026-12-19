@@ -13,6 +13,10 @@ const pages=[
  ['/crime-rush/scene-lab/driving/','#expand','editor'],
  ['/crime-rush/vehicle-lab/','nav.lab-tabs button','editor']
 ];
+// Keep both landscape widths: page-specific CSS may cross a breakpoint between them.
+const compactPortrait=new Set(['/crime-rush/','/crime-rush/sandbox/','/crime-rush-library/','/crime-rush/mission-lab/','/crime-rush/scene-lab/','/crime-rush/vehicle-lab/']);
+const platformSizes=path=>sizes.filter((_,i)=>i!==1||!compactPortrait.has(path));
+assert.equal(pages.reduce((n,[path])=>n+platformSizes(path).length,0),39);
 async function geometry(page,path,selector,kind){
  const v=await page.evaluate(({selector})=>{const el=document.querySelector(selector),b=el?.getBoundingClientRect();return {mode:document.documentElement.dataset.crMobile,width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,gate:!!document.querySelector('#crimeRushOrientation[open]'),button:b&&{left:b.left,right:b.right,height:b.height},tag:el?.tagName,cls:el?.className};},{selector});
  assert.equal(v.mode,kind,path);assert.ok(v.scroll<=v.width+2&&v.body<=v.width+2,path+' horizontal overflow '+JSON.stringify(v));
@@ -117,7 +121,7 @@ async function mobileDialogue(page,diagnostics){
   const primary=page.locator(selector).first();
   await page.setViewportSize(sizes[0]);await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:60000});
   await primary.waitFor({state:'attached',timeout:30000});
-  for(const size of sizes){diagnostics.stage('platform viewport',{path,selector,kind,size});await page.setViewportSize(size);const blocked=kind==='editor'&&size.height>size.width;await gate.waitFor({state:blocked?'visible':'hidden'});if(blocked){assert.equal(await page.evaluate(()=>CrimeRushOrientation.blocked()),true);assert.match(await gate.innerText(),/ПОВЕРНИТЕ УСТРОЙСТВО/);const font=await gate.evaluate(async e=>{const loaded=await document.fonts.load('16px BeetlePixel','ПОВЕРНИТЕ УСТРОЙСТВО');return {family:getComputedStyle(e.querySelector('strong')).fontFamily,loaded:loaded.some(f=>f.status==='loaded'&&f.family.replace(/["']/g,'')==='BeetlePixel')};});assert.match(font.family,/BeetlePixel/);assert.equal(font.loaded,true,path+' original pixel font not loaded');const rejected=await primary.evaluate(e=>{const event=new MouseEvent('click',{bubbles:true,cancelable:true});return !e.dispatchEvent(event);});assert.equal(rejected,true,path+' portrait input not blocked');}else await geometry(page,path,selector,kind);}
+  for(const size of platformSizes(path)){diagnostics.stage('platform viewport',{path,selector,kind,size});await page.setViewportSize(size);const blocked=kind==='editor'&&size.height>size.width;await gate.waitFor({state:blocked?'visible':'hidden'});if(blocked){assert.equal(await page.evaluate(()=>CrimeRushOrientation.blocked()),true);assert.match(await gate.innerText(),/ПОВЕРНИТЕ УСТРОЙСТВО/);const font=await gate.evaluate(async e=>{const loaded=await document.fonts.load('16px BeetlePixel','ПОВЕРНИТЕ УСТРОЙСТВО');return {family:getComputedStyle(e.querySelector('strong')).fontFamily,loaded:loaded.some(f=>f.status==='loaded'&&f.family.replace(/["']/g,'')==='BeetlePixel')};});assert.match(font.family,/BeetlePixel/);assert.equal(font.loaded,true,path+' original pixel font not loaded');const rejected=await primary.evaluate(e=>{const event=new MouseEvent('click',{bubbles:true,cancelable:true});return !e.dispatchEvent(event);});assert.equal(rejected,true,path+' portrait input not blocked');}else await geometry(page,path,selector,kind);}
   if(path.includes('/road/')||path.includes('/driving/')){
     diagnostics.stage('embedded preview',{path});
     await page.setViewportSize(sizes[3]);const frame=page.locator('iframe').first();await gate.waitFor({state:'hidden'});

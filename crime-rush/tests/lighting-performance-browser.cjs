@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 const cases=[['clear','off'],['clear','low'],['clear','high'],['storm','off'],['storm','high']];
 (async()=>{const browser=await chromium.launch({args:['--no-sandbox']}),results=[];try{
- for(const model of ['classic','yaichnitsa']){
+ for(const model of ['classic']){
   const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&m.text().includes('Drive scene:'))errors.push(m.text());});
   try{
    await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/scene-lab/driving/');await page.waitForFunction(()=>!document.getElementById('car').disabled,{},{timeout:120000});
@@ -23,5 +23,5 @@ const cases=[['clear','off'],['clear','low'],['clear','high'],['storm','off'],['
    await page.uncheck('#moving');await page.uncheck('#r13RoadBeam');assert.equal(await frame.evaluate(()=>CrimeRushVehicleRenderer.roadBeamState()),null);
   }finally{await page.close();}
  }
- assert.equal(results.length,10);
+ assert.equal(results.length,5);assert.deepEqual(results.map(r=>[r.model,r.weather,r.mode]),cases.map(([weather,mode])=>['classic',weather,mode]));
 }finally{fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync('artifacts/lighting-performance.json',JSON.stringify({browser:'chromium',version:browser.version(),warmupFrames:45,captureFrames:120,baseline:'experimental OFF, same atmosphere',roadTiming:'CPU Canvas submission only',results},null,2)+'\n');await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

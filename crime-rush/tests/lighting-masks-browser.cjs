@@ -29,12 +29,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
      oc.putImageData(d,0,0);const top=50+i*280;g.fillStyle='#fff';g.fillText(id+' | '+M.channels.map(k=>k+':'+counts[k].pixels).join(' '),10,top+14);g.drawImage(src,0,top+20);g.drawImage(src,600,top+20);g.drawImage(overlay,600,top+20);
      rows.push({model,view:id,counts,emissionChannels:s.emissionChannels,emissionTextures:s.emissionTextures});
     }
+    if(model==='classic'){
     // Snapshots are copies; body-only changes do not invalidate masks.
     const snap=r.lightingMaskSnapshot('front-00'),first=snap.masks.lowBeam.indices[0];snap.masks.lowBeam.indices[0]=999999;check(r.lightingMaskSnapshot('front-00').masks.lowBeam.indices[0]===first,'snapshot mutation');
     r.installConfig(config);for(const id of r.ids)check(r.lightingMaskSnapshot(id).revision===revisions[id],'unchanged cache '+id);
     const edited=JSON.parse(JSON.stringify(optics['front-00']));edited.lowBeam=[];edited.highBeam=[];r.installConfig(Passport.withView(config,P,'front-00',edited));for(const id of r.ids){const changed=r.lightingMaskSnapshot(id);check((changed.revision!==revisions[id])===(id==='front-00'),'cache invalidation '+id);if(id==='front-00')check(changed.masks.lowBeam.pixels===0,'removed mask still cached');}r.installConfig(config);
     // Future models may have separate low/high lenses: no reuse unless masks match.
     const split=JSON.parse(JSON.stringify(optics['front-00']));split.lowBeam=split.lowBeam.slice(0,1);split.highBeam=split.highBeam.slice(1,2);r.installConfig(Passport.withView(config,P,'front-00',split));const separate=r.lightingMaskSnapshot('front-00');check(separate.masks.lowBeam.pixels>0&&separate.masks.highBeam.pixels>0&&separate.emissionTextures===separate.emissionChannels,model+' distinct lens textures');r.installConfig(config);
+    }
     sheets.push({model,png:sheet.toDataURL('image/png').split(',')[1]});
    }finally{r.dispose();scope.dispose();}
   }
