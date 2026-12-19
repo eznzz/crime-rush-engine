@@ -142,3 +142,16 @@ for(const file of ['crime-rush/engine/scenes/mission-model.js','crime-rush/proje
  assert.equal((workflow.match(/- run: python3 tools\/(?:verify-t1-|verify-independent-bodies|review-t1-)/g)||[]).length,13);
  assert.ok(!workflow.includes('node crime-rush/tests/t1-r13-drive.test.cjs'));
 }
+
+// Manual Release must retain Unit coverage without duplicating automatic PR/main owners.
+{
+ const workflow=fs.readFileSync(path.join(__dirname,'../../.github/workflows/browser-release.yml'),'utf8');
+ const manual=workflow.split('  manual-unit:\n')[1].split('  release:\n')[0];
+ assert.ok(manual.includes("if: github.event_name == 'workflow_dispatch'"));
+ assert.equal((manual.match(/node tools\/unit-plan\.cjs/g)||[]).length,1);
+ assert.ok(workflow.includes('needs: [plan, shards, release, manual-unit]'));
+ assert.ok(workflow.includes('if [ "$MANUAL_REQUIRED" = true ]; then test "$MANUAL_UNIT" = success; else test "$MANUAL_UNIT" = skipped; fi'));
+ assert.ok(!workflow.includes('node crime-rush/tests/t1-r13-drive.test.cjs'));
+ const sprite=fs.readFileSync(path.join(__dirname,'../../.github/workflows/sprite-catalog.yml'),'utf8');
+ for(const suite of ['architecture','resource-loader'])assert.ok(sprite.includes("if: github.event_name == 'workflow_dispatch'\n        run: node crime-rush/tests/"+suite+".test.cjs"));
+}

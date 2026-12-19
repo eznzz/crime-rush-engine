@@ -81,6 +81,18 @@ jobs:
       - name: Require performance reports in full runs
         if: matrix.group == 'performance'
         run: test -s artifacts/lighting-performance.json && test -s artifacts/suspension-performance.json && test -s artifacts/wheel-performance.json && test -s artifacts/city-station/transition.json
+  manual-unit:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: node tools/unit-plan.cjs
   release:
     needs: plan
     if: needs.plan.outputs.mode == 'full'
@@ -165,10 +177,12 @@ jobs:
           path: dist/*.zip
   browser:
     name: browser
-    needs: [plan, shards, release]
+    needs: [plan, shards, release, manual-unit]
     if: always()
     runs-on: ubuntu-24.04
     env:
+      MANUAL_UNIT: ${{ needs.manual-unit.result }}
+      MANUAL_REQUIRED: ${{ github.event_name == 'workflow_dispatch' }}
       PLAN: ${{ needs.plan.result }}
       SHARDS: ${{ needs.shards.result }}
       RELEASE: ${{ needs.release.result }}
@@ -177,6 +191,7 @@ jobs:
     steps:
       - name: Enforce quality gate
         run: |
+          if [ "$MANUAL_REQUIRED" = true ]; then test "$MANUAL_UNIT" = success; else test "$MANUAL_UNIT" = skipped; fi
           test "$PLAN" = success
           test "$SHARDS" = success
           if [ "$FULL_REQUIRED" = true ]; then test "$MODE" = full; fi

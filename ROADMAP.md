@@ -137,6 +137,8 @@
 
 **Пакет 12.4 — isolation:** статическая сверка Git tree: 583 уникальных ресурсов, 0 отсутствующих, 32 исходных ZIP, нет корневых удалённых проектов. ISO-01: проверка полного JSON-массива Resource Manifest вместо фильтра расширений (добавлены CSS и JS), проверка путей и иконок webmanifest; ISO-02: точные entry redirects обоих архивов и браузерный переход с корня ENGINE при ENGINE_ONLY=1. Source Smoke, отдельные архивные HTTP-контексты, CRC/SHA256, отчёт запросов и артефакты сохранены. PERF-09/REL-02 не возвращены. Реальная сборка и Playwright остаются открытыми.
 
+**Пакет 12.5 — Quality Gates:** проверены три workflow, 45 Unit/25 Browser, условные вложенные запуски, Draft/Ready/main и Targeted Road. Ручной Browser/Release после PERF-09 не имел Unit-владельца: добавлен manual-unit только для workflow_dispatch, использующий общий Unit Planner; агрегатор требует его успеха для ручного запуска и skipped для автоматического. Sprite Catalog сохраняет ручные Architecture/Resource Loader и автоматический аудит ресурсов. PERF-09, REL-02, ISO-01/02 сохранены. Branch Protection API 403; обязательность models/browser/validate и отсутствие retired road в required checks не подтверждены. Настройки не изменены. Динамический CI открыт.
+
 ## Исторический срез — Активная дорожная карта — 17.12.2026 · Mobile Dialogue / Inventory / Roadside
 
 **Runtime MAIN:** [5ed2ac4](https://github.com/eznzz/crime-rush-engine/commit/5ed2ac45a9d878bf754415ea6fe466916f822fa6) до этого документационного обновления. См. [CURRENT](current.md). Архитектурные основы мобильного масштабирования приняты; последние CSS/runtime правки реализованы, визуальная приёмка текущего точного HEAD и CI ещё не подтверждены. Исторические разделы ниже сохранены для контекста.
