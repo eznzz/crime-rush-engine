@@ -8,7 +8,7 @@ const suites={
  world:['road-model','road-state','projection-state','simple-traffic','sky-palette','roadside-service','roadside-projection','roadside-texture-projection','roadside-hd-v2','roadside-core-renderer','roadside-performance-metrics'],
  labs:['scene-model','editor-snapshot','animation-clip','dialogue-model','dialogue-lab-fixtures','economy-model'],
  mission:['driving-state'],
- architecture:['architecture']
+ architecture:['architecture','resource-loader']
 };
 const every=[...new Set(Object.values(suites).flat())];
 function select({files=[],full=false,removed=false,targetedRoad=false}={}){
