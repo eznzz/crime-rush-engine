@@ -77,8 +77,10 @@ jobs:
           path: artifacts/
           if-no-files-found: ignore
       - name: Require mission benchmark report
-        if: startsWith(matrix.group, 'mission-') && !matrix.functional
-        run: node -e "const r=require('./artifacts/native-mission-performance.json');if(r.measurements.length!==10||r.matchedRender.blocks.length!==12)process.exit(1)"
+        if: matrix.group == 'mission-native' && !matrix.functional
+        env:
+          MISSION_MODEL: ${{ matrix.model }}
+        run: node -e "const r=require('./artifacts/native-mission-performance.json'),n=process.env.MISSION_MODEL==='all'?2:1;if(r.measurements.length!==10*n||r.matchedRender.blocks.length!==12*n)process.exit(1)"
       - name: Require performance reports in full runs
         if: matrix.group == 'performance'
         run: test -s artifacts/lighting-performance.json && test -s artifacts/suspension-performance.json && test -s artifacts/wheel-performance.json && test -s artifacts/city-station/transition.json
