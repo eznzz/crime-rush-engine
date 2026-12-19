@@ -34,7 +34,7 @@ function changes(){
  let diff;
  try{diff=roadScope.changes(pr);}catch(e){if(targetedRoad)throw e;return {full:true};}
  if(targetedRoad)roadScope.assertScope(diff);
- return {...diff,targetedRoad};
+ return {...diff,targetedRoad,full:pr.draft!==true};
 }
 if(require.main===module){const selected=select(changes());console.log('Unit suites: '+selected.join(', '));for(const suite of selected){const result=cp.spawnSync(process.execPath,[path.join('crime-rush/tests',suite+'.test.cjs')],{stdio:'inherit'});if(result.status!==0)process.exit(result.status||1);}if(every.every(suite=>selected.includes(suite)))for(const dir of ['crime-rush/engine','crime-rush/modules','crime-rush/project','crime-rush-library']){const files=cp.execFileSync('find',[dir,'-name','*.js'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);for(const file of files){const result=cp.spawnSync(process.execPath,['--check',file],{stdio:'inherit'});if(result.status!==0)process.exit(result.status||1);}}}
-module.exports={suites,select,roadSuites};
+module.exports={suites,select,roadSuites,changes};

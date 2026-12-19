@@ -23,3 +23,25 @@ for(const file of allowedPaths){
 assert.ok(!select({files:['ROADMAP.md']}).includes('architecture'));
 assert.ok(select({files:['ROADMAP.md'],targetedRoad:true}).length<full.length);
 assert.deepEqual(select({full:true,targetedRoad:true}),[...new Set([...full,...roadSuites])]);
+
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {changes}=require('../../tools/unit-plan.cjs');
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'unit-plan-event-'));
+const previousPath=process.env.GITHUB_EVENT_PATH,previousName=process.env.GITHUB_EVENT_NAME;
+const cp=require('node:child_process'),originalExec=cp.execFileSync;
+try{
+ process.env.GITHUB_EVENT_PATH=path.join(temp,'event.json');
+ process.env.GITHUB_EVENT_NAME='pull_request';
+ cp.execFileSync=(command,args)=>{assert.equal(command,'git');assert.ok(args.includes('base...head'));return args.includes('--diff-filter=D')?'':'ROADMAP.md\0';};
+ for(const draft of [true,false]){
+  fs.writeFileSync(process.env.GITHUB_EVENT_PATH,JSON.stringify({pull_request:{draft,labels:[],base:{sha:'base'},head:{sha:'head'}}}));
+  const options=changes();
+  assert.equal(options.full,!draft);
+  assert.equal(select(options).length===full.length,!draft);
+ }
+}finally{
+ cp.execFileSync=originalExec;
+ if(previousPath===undefined)delete process.env.GITHUB_EVENT_PATH;else process.env.GITHUB_EVENT_PATH=previousPath;
+ if(previousName===undefined)delete process.env.GITHUB_EVENT_NAME;else process.env.GITHUB_EVENT_NAME=previousName;
+ fs.rmSync(temp,{recursive:true,force:true});
+}
