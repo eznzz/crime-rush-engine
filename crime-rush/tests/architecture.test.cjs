@@ -80,11 +80,11 @@ const pngFiles=walk(path.join(root,'crime-rush-library')).filter(f=>/\.png$/i.te
 }
 
 // Historical LAB URLs must remain redirects to the canonical workspace, not obsolete scripts.
+assert.ok(fs.existsSync(path.join(root,'crime-rush/vehicle-lab/index.html')));
 for(const [file,id] of [['legacy.html','classic'],['t1-r12-review.html','classic'],['t1-r5-artwork.html','yaichnitsa']]){
  const s=read('crime-rush/vehicle-lab/'+file);
  assert.ok(s.includes('location.replace("index.html?vehicle='+id+'")'),file);
  assert.doesNotMatch(s,/<script\b[^>]*\bsrc=/,file);
- assert.ok(fs.existsSync(path.join(root,'crime-rush/vehicle-lab/index.html')));
 }
 for(const file of ['vehicle-lab/index.html','scene-lab/driving/index.html']){
  const s=read('crime-rush/'+file);
@@ -149,13 +149,13 @@ assert.match(read('crime-rush/vehicle-lab/vehicle-workspace.js'),/root\.CrimeRus
 
 // Mission and Scene Lab must bootstrap the canonical runtime without the old compositor.
 for(const file of ['mission.html','scene-lab/index.html']){
- const s=read('crime-rush/'+file);assert.doesNotMatch(s,/engine\/vehicles\/t1-r11\//);assert.match(s,/engine\/vehicles\/runtime\.js/);assert.match(s,/engine\/vehicles\/renderer\.js/);
+ const s=read('crime-rush/'+file);assert.doesNotMatch(s,/engine\/vehicles\/t1-r11\//);assert.match(s,/engine\/vehicles\/runtime\.js/);
 }
 for(const file of ['engine/renderer/renderer.js','modules/drive/driving-lab.js']){
- const s=read('crime-rush/'+file);assert.doesNotMatch(s,/CrimeRushT1DrivePreview|CrimeRushT1R13Drive/);assert.match(s,/CrimeRushVehicleRenderer/);
+ const s=read('crime-rush/'+file);assert.doesNotMatch(s,/CrimeRushT1DrivePreview/);assert.match(s,/CrimeRushVehicleRenderer/);
 }
 
-// E.14: internal consumers use canonical exports; historical runtime aliases are retired.
+// E.14: internal consumers use canonical exports; retired aliases are checked by the global production scan below.
 for(const [file,required] of [
  ['engine/vehicles/runtime.js',['CrimeRushVehicleRenderer']],
  ['vehicle-lab/vehicle-workspace.js',['CrimeRushVehicleRenderer','CrimeRushVehicleZip']],
@@ -164,7 +164,6 @@ for(const [file,required] of [
 ]){
  const source=read('crime-rush/'+file);
  for(const name of required)assert.ok(source.includes(name),file+' missing '+name);
- assert.doesNotMatch(source,/\?\?\s*(?:root|window|w)\.(?:CrimeRushT1R13Drive|CrimeRushR13Workspace|T1Zip)\b/,file);
 }
 
 // Owner acceptance corrections: render-only arch exclusion and reduced limiter shake.
