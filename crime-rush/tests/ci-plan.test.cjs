@@ -10,7 +10,7 @@ for(const f of ['crime-rush-library/manifest.js','crime-rush-library/vehicles/ca
 assert.equal(plan({draft:true,files:[]}).mode,'full');assert.ok(matrix(plan({forceFull:true})).include.every(x=>!x.functional));
 console.log('CI plan: 25 unique browser suites, PR component targeting, unknown paths fail closed, main full gate OK');
 
-const fullMatrix=matrix(plan({forceFull:true})).include;assert.equal(fullMatrix.length,8);assert.deepEqual(fullMatrix.filter(x=>x.group.startsWith('mission-')).map(x=>x.model),['classic','yaichnitsa']);assert.equal(fullMatrix.filter(x=>x.suites.includes('native-mission-browser')).length,2);
+const fullMatrix=matrix(plan({forceFull:true})).include;assert.equal(fullMatrix.length,7);assert.deepEqual(fullMatrix.filter(x=>x.group.startsWith('mission-')).map(x=>x.model),['classic']);assert.equal(fullMatrix.filter(x=>x.suites.includes('native-mission-browser')).length,1);
 
 assert.equal(plan({draft:true,files:['README.md','crime-rush-library/manifest.js']}).mode,'full');
 assert.equal(plan({draft:true,files:['README.md','crime-rush-library/vehicles/t3/solyanka/vehicle.json']}).mode,'targeted');
@@ -49,9 +49,9 @@ for(const file of roadScope.allowedPaths){
  const jobs=matrix(road).include;
  const scheduled=jobs.flatMap(job=>job.suites.split(' '));
  for(const suite of roadBrowserSuites)assert.ok(scheduled.includes(suite),file+': '+suite);
- for(const suite of new Set(scheduled))assert.equal(scheduled.filter(s=>s===suite).length,suite==='native-mission-browser'?2:1);
+ for(const suite of new Set(scheduled))assert.equal(scheduled.filter(s=>s===suite).length,1);
  const missions=jobs.filter(job=>job.group.startsWith('mission-'));
- assert.deepEqual(missions.map(job=>job.model),['classic','yaichnitsa']);
+ assert.deepEqual(missions.map(job=>job.model),['classic']);
  assert.ok(missions.every(job=>job.functional===(road.mode!=='full')));
 }
 assert.equal(plan({draft:true,files:['ROADMAP.md'],targetedRoad:true}).mode,'targeted');
@@ -70,7 +70,7 @@ for(const file of ['crime-rush/engine/roadside/sites.js','crime-rush-library/pre
  const jobs=matrix(plan({draft:true,files:[file]})).include;
  const names=jobs.flatMap(j=>j.suites.split(' '));
  for(const name of ['driving-workspace-browser','scene-lab-browser','dialogue-roadside-browser','city-station-transition-browser','mobile-webkit','mobile-platform'])assert.equal(names.filter(n=>n===name).length,1,file+': '+name);
- assert.deepEqual(jobs.filter(j=>j.suites==='native-mission-browser').map(j=>j.model),['classic','yaichnitsa']);
+ assert.deepEqual(jobs.filter(j=>j.suites==='native-mission-browser').map(j=>j.model),['classic']);
 }
 
 // Shared dialogue/economy changes retain mobile engines and full mission benchmarks.
@@ -80,7 +80,7 @@ for(const file of ["crime-rush/engine/dialogue/model.js","crime-rush/engine/dial
  const jobs=matrix(p).include;
  const names=jobs.flatMap(j=>j.suites.split(' '));
  for(const name of ['dialogue-roadside-browser','driving-workspace-browser','scene-lab-browser','mobile-platform','mobile-webkit'])assert.equal(names.filter(n=>n===name).length,1,file+': '+name);
- for(const model of ['classic','yaichnitsa'])assert.equal(jobs.filter(j=>j.model===model&&j.suites==='native-mission-browser'&&!j.functional).length,1,file+': '+model);
+ for(const model of ['classic'])assert.equal(jobs.filter(j=>j.model===model&&j.suites==='native-mission-browser'&&!j.functional).length,1,file+': '+model);
  assert.ok(jobs.some(j=>j.group==='mobile'&&j.browsers==='chromium webkit'),file);
 }
 
@@ -89,7 +89,7 @@ for(const file of ["crime-rush/engine/vehicles/lighting-runtime.js","crime-rush/
  for(const draft of [true,false]){
   const p=plan({draft,files:[file]}),jobs=matrix(p).include,names=jobs.flatMap(j=>j.suites.split(' '));
   for(const name of ["render-startup-browser","lighting-masks-browser","lighting-emission-browser","road-light-projection-browser","lighting-performance-browser","mobile-webkit","mobile-platform"])assert.equal(names.filter(n=>n===name).length,1,file+': '+name);
-  for(const model of ['classic','yaichnitsa'])assert.equal(jobs.filter(j=>j.model===model&&j.suites==='native-mission-browser'&&j.functional===(p.mode!=='full')).length,1,file+': '+model);
+  for(const model of ['classic'])assert.equal(jobs.filter(j=>j.model===model&&j.suites==='native-mission-browser'&&j.functional===(p.mode!=='full')).length,1,file+': '+model);
   assert.ok(jobs.some(j=>j.group==='core'&&j.browsers==='chromium webkit'));
   if(!draft)assert.equal(p.mode,'full');
  }
@@ -100,7 +100,7 @@ for(const file of ["crime-rush/scene-lab/index.html","crime-rush/scene-lab/drivi
  const p=plan({draft:true,files:[file]});
  const jobs=matrix(p).include,names=jobs.flatMap(j=>j.suites.split(' '));
  for(const name of ['animation-clip-browser','lab-visual-browser','driving-workspace-browser','scene-lab-browser','vehicle-registry-browser','vehicle-lab-r13-browser','t1-r13-drive-browser','lighting-performance-browser','suspension-performance-browser','wheel-performance-browser','mobile-webkit'])assert.equal(names.filter(n=>n===name).length,1,file+': '+name);
- assert.deepEqual(jobs.filter(j=>j.suites==='native-mission-browser').map(j=>j.model),['classic','yaichnitsa']);
+ assert.deepEqual(jobs.filter(j=>j.suites==='native-mission-browser').map(j=>j.model),['classic']);
  assert.equal(plan({draft:false,files:[file]}).mode,'full');
 }
 
@@ -121,8 +121,8 @@ for(const file of ["crime-rush/engine/world/environment.js","crime-rush/engine/v
 for(const file of ['crime-rush/engine/scenes/mission-model.js','crime-rush/project/manifest.js','crime-rush/tests/native-mission-browser.cjs','crime-rush/engine/core/performance.js'])for(const draft of [true,false]){
  const p=plan({draft,files:[file]}),jobs=matrix(p).include,names=jobs.flatMap(j=>j.suites.split(' '));
  for(const name of ['new-vehicles-mission-browser','lighting-performance-browser','suspension-performance-browser','wheel-performance-browser','city-station-transition-browser'])assert.equal(names.filter(n=>n===name).length,1,file+': '+name);
- assert.equal(names.filter(n=>n==='native-mission-browser').length,2,file);
- for(const model of ['classic','yaichnitsa'])assert.equal(jobs.filter(j=>j.model===model&&j.suites==='native-mission-browser'&&j.functional===(p.mode!=='full')).length,1,file+': '+model);
+ assert.equal(names.filter(n=>n==='native-mission-browser').length,1,file);
+ for(const model of ['classic'])assert.equal(jobs.filter(j=>j.model===model&&j.suites==='native-mission-browser'&&j.functional===(p.mode!=='full')).length,1,file+': '+model);
  if(!draft||!file.endsWith('/performance.js'))assert.equal(p.mode,'full',file);
 }
 

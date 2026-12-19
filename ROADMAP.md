@@ -1,3 +1,7 @@
+## Native Mission: единый владелец (кандидат)
+
+Classic desktop — полный интеграционный сценарий, успех, 10 benchmark и 12 matched blocks. Classic mobile — короткий функциональный проход в том же job: orientation garage/departure/drive/result, touch, roadside dialogue navigation, поражение. Общие steering/AUTO/raster/benchmark не повторяются на mobile. Yaichnitsa остаётся в physics (23 профиля), lighting masks (оба автомобиля), suspension performance (оба автомобиля) и специализированных проверках. 45 Unit, 25 Browser, 7 matrix jobs; 50 benchmark случаев, 3900 измеряемых кадров вместо 5340. Отдельная история Native Mission Yaichnitsa и мобильная raster parity удалены осознанно. Динамическая приёмка кандидата ожидается; исторические PASS ниже не относятся к нему.
+
 # CRIME RUSH ENGINE 2.0 & LIBRARY — ROADMAP
 
 ## Предрелизная проверка 12.9 — BLOCKED, не PASS
