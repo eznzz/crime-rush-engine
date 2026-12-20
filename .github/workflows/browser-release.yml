@@ -49,6 +49,15 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-ubuntu24-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-${{ matrix.browsers }}
       - run: npx playwright install --with-deps ${{ matrix.browsers }}
+      - name: HD display gate prototype
+        if: matrix.group == 'mobile'
+        run: |
+          python3 -m http.server 8000 > /tmp/hd-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8000/ > /dev/null
+          node crime-rush/tests/display-gate-probe.cjs
       - name: Browser suites (report every failure)
         env:
           SUITES: ${{ matrix.suites }}
