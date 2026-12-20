@@ -1,6 +1,18 @@
-# ENGINE / LIBRARY — Mobile Platform Standard v1.2 — Landscape First
+# ENGINE / LIBRARY — Mobile Platform Standard v1.3 — Landscape First / HD Minimum
 
 Mobile support is a mandatory release gate, not a game-specific enhancement. Every new ENGINE module, editor, resource preview and game integration must implement a responsive layout from the start. STANCE RUSH and Legacy remain frozen; do not copy or modify their adapters to fix the platform.
+
+## Mandatory HD admission
+
+The [HD Display Standard](HD-DISPLAY-STANDARD.md) (HD-STD-01) is mandatory for all ENGINE and LIBRARY entrypoints.
+
+Mobile layout and orientation requirements apply only after successful HD admission.
+
+Functional support below HD-STD-01 minimum requirements is excluded.
+
+Legacy, compatibility, standalone and integration routes must not bypass HD admission.
+
+The shared display gate remains the sole owner of HD admission logic.
 
 ## Two display contracts — owner approved
 
@@ -10,7 +22,9 @@ Mobile support is a mandatory release gate, not a game-specific enhancement. Eve
 
 ## Integration contract
 
-Load the existing `engine/core/orientation.css` and `engine/core/orientation.js` on all landscape entrypoints before initializing their previews. The shared stylesheet is `crime-rush-library/support/mobile-platform.css` and the shared viewport bootstrap is `crime-rush/engine/ui/mobile-platform.js`. The bootstrap assigns `data-cr-mobile="workspace|editor|mission|garage|drive"` to native entrypoints, detects the top-level host device, and updates CSS pixel viewport dimensions on resize, rotation and fullscreen. Include the stylesheet after page-specific CSS. Exclude explicit legacy and integration routes. Use a single viewport meta with width=device-width, initial-scale=1, viewport-fit=cover; do not disable zoom. For shared runtime entrypoints, retain existing game integration behavior. ENGINE mission hosts use the landscape gate for every stage, including compatibility mission sequences; explicit legacy-only tools are not redesigned. New integrations must explicitly adopt the contract. Use CSS media queries for viewport and pointer capabilities, safe-area insets, 100dvh with 100vh fallback and minmax(0,1fr) for shrinking grids. Do not change logical Canvas dimensions, physics, camera/projection, calibration, asset bytes or game balance to solve CSS layout. Maintain pixel-art sampling and the original raster aspect ratio.
+HD admission must complete before mobile viewport bootstrap, orientation handling or initialization of active previews.
+
+Load the existing `engine/core/orientation.css` and `engine/core/orientation.js` on all landscape entrypoints before initializing their previews. The shared stylesheet is `crime-rush-library/support/mobile-platform.css` and the shared viewport bootstrap is `crime-rush/engine/ui/mobile-platform.js`. The bootstrap assigns `data-cr-mobile="workspace|editor|mission|garage|drive"` to native entrypoints, detects the top-level host device, and updates CSS pixel viewport dimensions on resize, rotation and fullscreen. Include the stylesheet after page-specific CSS. Existing explicit legacy and integration exceptions apply only to mobile layout and orientation behavior, never to HD admission. Use a single viewport meta with width=device-width, initial-scale=1, viewport-fit=cover; do not disable zoom. For shared runtime entrypoints, retain existing game integration behavior. ENGINE mission hosts use the landscape gate for every stage, including compatibility mission sequences; explicit legacy-only tools are not redesigned. New integrations must explicitly adopt the contract. Use CSS media queries for viewport and pointer capabilities, safe-area insets, 100dvh with 100vh fallback and minmax(0,1fr) for shrinking grids. Do not change logical Canvas dimensions, physics, camera/projection, calibration, asset bytes or game balance to solve CSS layout. Maintain pixel-art sampling and the original raster aspect ratio.
 
 **Width-first artwork (owner feedback after #392):** the 864×432 road and 864×486 garage/departure canvas use the entire safe width of their actual frame. The canvas remains uniformly scaled and bottom anchored; only overflow above the visible scene is clipped. Keep the dashboard in its own existing row and keep tool buttons, dialogue, inventory and input controls as independent UI. The loading artwork uses the same width-first bottom anchor. Mission host and native test-drive shell must grant their child frame the whole usable viewport; editor preview limits (including 38dvh) must not apply to the full game. Recheck both the loading and ready states. The tests measure the full artwork width and aspect ratio, the clipped field and adjacent HUD, not just the presence of the mobile attribute or object-fit declaration.
 
@@ -18,11 +32,13 @@ Interactive workspace controls target at least 44 CSS px in height; driving butt
 
 ## Required regression matrix / definition of done
 
-- Automated Chromium and WebKit touch emulation: 320x568, 390x844, 568x320, 844x390 CSS px; add tablet and desktop checks for changed layouts. No page horizontal overflow, no unreachable primary controls; portrait navigation remains usable; portrait editor/mission is blocked with the exact original prompt and input rejected; landscape editor/preview reachable, rotate without reload, safe-area and expanded preview exit. Existing browser suites, native mission tests and standalone ENGINE smoke must remain green on the same commit.
-- Physical iOS Safari and Android Chrome: portrait/landscape, notches, browser toolbar changes, touch/scroll, fullscreen/fallback, virtual keyboard, editable fields, multi-touch steering/pedals, rotate/pause/resume, mission garage and result. Both T1 models in an uninterrupted 360-second normal mission; record device, OS, browser, SHA, screenshots and issues.
-- Resource and derived game PRs: specify the layout contract, test changed entrypoints at mobile and desktop widths, attach evidence for changed visuals, preserve approved artwork and gameplay. If a resource is usable only on desktop, document the explicit owner-approved exception before release. Never claim stable or physical acceptance on CI alone.
+- Automated Chromium and WebKit touch emulation must comply with HD-STD-01. Use 640x360 CSS px as the minimum landscape functional profile and 360x640 as the minimum portrait profile. Use 844x390 as the primary mobile landscape profile and 932x430 as the large mobile profile, with corresponding portrait orientations where required. Add tablet and desktop checks for changed layouts. Screen dimensions and DPR must satisfy HD admission for all functional profiles. Below-minimum profiles are used exclusively for BLOCK verification under HD-STD-01. No horizontal page overflow or unreachable primary controls; portrait navigation remains usable; portrait editor/mission is blocked with the exact original orientation prompt and input rejected. Landscape editor/preview remains reachable. Preserve rotation without reload, safe areas and expanded preview exit. Existing browser suites, native mission tests and standalone ENGINE smoke must remain green on the same commit. Do not repeat complete gameplay scenarios across every supported resolution.
+- Physical iOS Safari and Android Chrome on devices satisfying HD-STD-01: portrait/landscape, notches, browser toolbar changes, touch/scroll, fullscreen/fallback, virtual keyboard, editable fields, multi-touch steering/pedals, rotate/pause/resume, mission garage and result. Both T1 models in an uninterrupted 360-second normal mission; record device, OS, browser, SHA, screenshots and issues.
+- Resource and derived game PRs: specify the layout contract, test changed entrypoints at mobile and desktop widths, attach evidence for changed visuals, preserve approved artwork and gameplay. If a resource is usable only on desktop, document the explicit owner-approved mobile layout exception before release. HD admission remains mandatory. Never claim stable or physical acceptance on CI alone.
 
-Status of this change: implementation and new automated checks submitted; CI and manual visual/device review pending.
+Status of v1.3: HD-STD-01 is owner-approved. Global HD admission rollout, regression matrix migration, runtime viewport handling and final CI acceptance remain pending.
+
+Physical-device acceptance remains open.
 
 The native mission browser regression also exercises the small-landscape garage button geometry, host-owned portrait orientation prompt, inherited child pause, departure animation freeze, mobile steering/pedal clearance above the HUD, drive pause/resume and result screen orientation. Manual Lab mode must not reserve space for its intentionally hidden HUD.
 

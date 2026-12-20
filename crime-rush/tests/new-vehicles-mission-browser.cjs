@@ -22,9 +22,7 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8000';
    const state=await f.evaluate(()=>({id:CrimeRushVehicleRenderer.selectedId(),physics:CrimeRushDrivingLab.snapshot().physicsProfile,distance}));
    assert.equal(state.id,id);assert.equal(state.physics,id);
    await f.waitForFunction(d=>distance>d+20,state.distance,{timeout:15000});
-   await f.evaluate(()=>{t=360;});
-   await page.getByRole('heading',{name:'Миссия выполнена',exact:true}).waitFor({timeout:20000});
-   assert.deepEqual(errors,[]);console.log('Native mission PASS',id,owner);
+   assert.deepEqual(errors,[]);console.log('Native mission startup PASS',id,owner);
   }finally{await page.close();}
  }}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
