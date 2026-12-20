@@ -1,8 +1,71 @@
-## Второй пакет консолидации (кандидат, CI ожидается)
+## Глобальный стандарт HD MINIMUM — APPROVED / MANDATORY
+
+### Обязательные требования
+
+Утверждён единый минимальный стандарт отображения для всего CRIME RUSH ENGINE и LIBRARY:
+
+- [HD DISPLAY STANDARD v1.0 — HD-STD-01](crime-rush/docs/HD-DISPLAY-STANDARD.md).
+- [Mobile Platform Standard v1.3](crime-rush/docs/MOBILE-PLATFORM-STANDARD.md).
+
+Минимальное расчётное разрешение экрана — HD 1280 × 720, минимальный viewport — 640 × 360 CSS px в Landscape или 360 × 640 CSS px в Portrait.
+
+Требования распространяются на все существующие и будущие HTML-точки входа, включая автономные, интеграционные и compatibility-режимы.
+
+Ниже установленного минимума отображается только статичное уведомление без инициализации проекта и загрузки игровых ресурсов.
+
+Единый владелец допуска — `crime-rush-library/support/display-gate.js`.
+
+Поддержка интерфейсов ниже HD исключена из активного roadmap. Исторические требования, противоречащие HD-STD-01, не являются действующими.
+
+### Фактическое состояние
+
+Экспериментальная ветка: `experiment/hd-display-gate`, Draft PR #436.
+
+Динамическая приёмка: коммит `56050ac8a04a9c487af08f4585a5a2c276efb3da`, Browser/Release CI Run #50558921257.
+
+- HD display gate: 20/20 PASS, Chromium и WebKit.
+- BLOCK: 10/10 PASS.
+- ALLOW: 10/10 PASS.
+- Автономные архивы ENGINE и LIBRARY: PASS.
+- Unit и Sprite Catalog: PASS.
+- Старый mobile-platform regression: FAIL из-за неподдерживаемого начального viewport.
+- Полная CI-приёмка кандидата не подтверждена.
+- Физическая приёмка устройств открыта.
+
+Приняты пять HTML-точек входа:
+
+1. Главная страница.
+2. LIBRARY.
+3. ENGINE.
+4. SANDBOX.
+5. TEST MISSION.
+
+Покрытие: 5/21 (23,8%). Остаётся 16 HTML-точек входа.
+
+Документация HD-STD-01 и Mobile Platform Standard v1.3 опубликована в экспериментальной ветке. Стандарт утверждён, реализация частичная.
+
+### Активный план внедрения
+
+- [x] HD-01: разработать единый механизм допуска.
+- [x] HD-02: принять первые пять точек входа в Chromium и WebKit.
+- [ ] HD-03: распространить HD-допуск на оставшиеся 16 HTML-точек входа.
+- [ ] HD-04: привести функциональную тестовую матрицу к HD-STD-01.
+- [ ] HD-05: реализовать безопасное ограничение доступа при уменьшении viewport после запуска.
+- [ ] HD-06: завершить актуализацию документации проекта.
+- [ ] HD-07: выполнить итоговую CI-приёмку и проверить автономные поставки.
+- [ ] HD-08: получить отдельное согласование владельца на merge.
+
+Функциональные тесты ниже HD исключаются. Неподдерживаемые разрешения используются только для проверки BLOCK.
+
+Полные игровые сценарии не дублируются на каждом поддерживаемом разрешении.
+
+Исторические результаты консолидации тестов ниже сохраняются. PR #434 и #435 объединены с MAIN; CI коммита `7e6a1c63e7cc02089f86ee3d8ab119cb0570bc4d` завершён успешно. Эти результаты не являются приёмкой нового HD-кандидата.
+
+## Второй пакет консолидации (историческая запись)
 
 OPT-01/02: Classic benchmark lighting 5, suspension 2; Yaichnitsa retains full suspension contact check and both visual sheets. Wheel 12 unchanged. OPT-04: 78 viewport combinations (66 geometry, 12 blocked); retain both landscape widths due to CSS breakpoints. OPT-05/06: Classic-only synthetic cache mutation, both models retain 10 raster views and PNG. OPT-07: road projection, vehicle lab, city station unchanged. OPT-08: exact performance and lighting report gates. 45 Unit, 25 Browser, 7 matrix jobs, 43 benchmark cases, 3060 measured frames, 833 fixed warmup frames plus wheel warmup. REG-07 forced failure verification pending. Historical results below remain historical.
 
-## Native Mission: единый владелец (кандидат)
+## Native Mission: единый владелец (историческая запись)
 
 Classic desktop — полный интеграционный сценарий, успех, 10 benchmark и 12 matched blocks. Classic mobile — короткий функциональный проход в том же job: orientation garage/departure/drive/result, touch, roadside dialogue navigation, поражение. Общие steering/AUTO/raster/benchmark не повторяются на mobile. Yaichnitsa остаётся в physics (23 профиля), lighting masks (оба автомобиля), suspension performance (оба автомобиля) и специализированных проверках. 45 Unit, 25 Browser, 7 matrix jobs; 50 benchmark случаев, 3900 измеряемых кадров вместо 5340. Отдельная история Native Mission Yaichnitsa и мобильная raster parity удалены осознанно. Динамическая приёмка кандидата ожидается; исторические PASS ниже не относятся к нему.
 
@@ -193,7 +256,7 @@ Node 22.16.0 доступен, но git ls-remote не работает (DNS git
 - [ ] Визуально проверить на реальных iOS/Android и desktop: панель 120px, внутреннюю кромку углублённой рамки, отсутствие выхода текста/кнопок за панель, автоскролл длинной фразы, нижнюю панель парного диалога и телефон/SMS.
 - [ ] Проверить переполнение большого числа действий в фиксированной панели, доступность прокрутки тела и текста, работу кнопок и ползунка заправки/ремонта.
 - [ ] Проверить инвентарь: 30px иконки, горизонтальные ряды и категорийные отступы на узком экране и desktop; проверить, что товары магазина 24px не затронулись неверным селектором.
-- [ ] Пройти desktop regression для магазина/инвентаря/диалогов, звуковые/игровые сценарии и реальные viewport 568×320, 844×390; сверить safe area и поворот.
+- [ ] Пройти desktop regression для магазина/инвентаря/диалогов, звуковые/игровые сценарии и поддерживаемые viewport согласно HD-STD-01 и Mobile Platform Standard v1.3; сверить safe area и поворот. Разрешения ниже минимума проверять только в режиме BLOCK.
 - [ ] Запустить Unit / Catalog / Browser/Release и проверить публикацию Pages на точном текущем HEAD. Не переносить PASS со старого SHA.
 - [ ] Воспроизвести просадку FPS у генерируемой АЗС, профилировать CPU/GPU и frame time; проверить заезд/выезд из площадок автомагистрали и синхронизацию физической позиции/камеры. Причина FPS пока не доказана.
 - [ ] Проверить полноэкранный переход гараж → выезд → поездка → результат, ручной выход и ограничения iOS Safari.
