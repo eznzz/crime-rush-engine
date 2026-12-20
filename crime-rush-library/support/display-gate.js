@@ -9,7 +9,9 @@
     return;
   }
   const source = JSON.parse(document.getElementById('cr-project-source').textContent);
-  document.open();
-  document.write(source);
-  document.close();
+  document.addEventListener('DOMContentLoaded', () => {
+    document.open();
+    document.write(source);
+    document.close();
+  }, {once: true});
 })();
