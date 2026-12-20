@@ -80,4 +80,4 @@ await f.waitForFunction(()=>!!document.querySelector('[data-speech-id=repair-com
 {const {condition,max}=await f.evaluate(()=>({condition:CrimeRushVehicleCondition.get(),max:CrimeRushVehicleCondition.max}));assert.equal(condition,max);}
 assert.equal(await dialog.locator('#roadsideAmount').count(),0,'Free service must not show a repair volume selector');
 assert.equal(await dialog.getByRole('button',{name:'Магазин',exact:true}).count(),0);
-await close();assert.equal(await f.locator('#inventoryMenu').isVisible(),false);console.log('Dialogue roadside: free services and disabled shop/inventory OK');}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+await close();assert.equal(await f.locator('#inventoryMenu').isVisible(),false);assert.equal(await f.locator('#roadsideWalletHud').count(),0,'Disabled economy must not render wallet HUD');assert.deepEqual(await state(),{balance:5000,inventory:{}},'Free services must not mutate economy');console.log('Dialogue roadside: free services and disabled shop/inventory OK');}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

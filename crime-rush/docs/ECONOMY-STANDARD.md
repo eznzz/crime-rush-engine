@@ -1,5 +1,7 @@
 # Economy V1 — provisional roadside playtest
 
+**ENGINE 2.0.0 — DISABLED (20.12.2026).** Economy, monetary transactions, shop and player/vehicle inventory are disabled; refueling and repair are free. Existing code, assets and dependent tests are retained. The specifications below are historical/inactive for this release; reactivation requires owner approval. Runtime acceptance is pending.
+
 ## D.3.5a/b — Inventory Asset Set V1 (15.12.2026)
 
 Владелец утвердил полный набор: аптечка, вода, хот-дог. Предыдущий HEAD [2be6098](https://github.com/eznzz/crime-rush-engine/commit/2be6098ab695cab5d12dc1f090a1b4922c8c0f65) — [Unit PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49554658765), [Catalog PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49554658504), [Browser/Release PASS](https://github.com/eznzz/crime-rush-engine/actions/runs/49554658487).
