@@ -1,14 +1,97 @@
-## Второй пакет консолидации (кандидат, CI ожидается)
+## Актуальное состояние — глобальный HD MINIMUM
+
+### Утверждённые стандарты
+
+- [HD DISPLAY STANDARD v1.0 — HD-STD-01](crime-rush/docs/HD-DISPLAY-STANDARD.md) — APPROVED / MANDATORY.
+- [Mobile Platform Standard v1.3](crime-rush/docs/MOBILE-PLATFORM-STANDARD.md) — Landscape First / HD Minimum.
+- [ROADMAP](ROADMAP.md) — активный план глобального внедрения.
+
+Минимальное расчётное разрешение экрана — 1280 × 720. Минимальный viewport — 640 × 360 CSS px в Landscape или 360 × 640 CSS px в Portrait.
+
+HD MINIMUM обязателен для всех существующих и будущих HTML-точек входа ENGINE и LIBRARY независимо от категории устройства.
+
+При невыполнении требований отображается исключительно статичное уведомление без инициализации проекта и загрузки игровых ресурсов.
+
+Функциональная поддержка разрешений ниже HD исключена. Такие разрешения используются только для проверки BLOCK.
+
+Исторические требования, противоречащие HD-STD-01, не являются действующими.
+
+### Состояние MAIN
+
+MAIN: `7e6a1c63e7cc02089f86ee3d8ab119cb0570bc4d`.
+
+PR #434 и #435 объединены. Unit, Sprite Catalog, Browser/Release и Pages на указанном MAIN завершены успешно.
+
+ENGINE 2.0.0 / LIBRARY 1.0.0. Версии не изменены.
+
+### Экспериментальная реализация HD
+
+Ветка: `experiment/hd-display-gate`.
+
+Draft PR: [#436](https://github.com/eznzz/crime-rush-engine/pull/436).
+
+Единый механизм допуска: `crime-rush-library/support/display-gate.js`.
+
+Последний проверенный runtime-кандидат: `56050ac8a04a9c487af08f4585a5a2c276efb3da`.
+
+[Browser/Release CI #50558921257](https://github.com/eznzz/crime-rush-engine/actions/runs/50558921257):
+
+- HD display gate: 20/20 PASS.
+- Chromium: 10/10 PASS.
+- WebKit: 10/10 PASS.
+- BLOCK: 10/10 PASS.
+- ALLOW: 10/10 PASS.
+- Автономные архивы ENGINE и LIBRARY: PASS.
+- Unit и Sprite Catalog: PASS.
+- Старый mobile-platform regression: FAIL из-за неподдерживаемого начального viewport.
+
+Полная CI-приёмка экспериментальной ветки не подтверждена. Физическая приёмка устройств открыта.
+
+### Покрытие HTML-точек входа
+
+Приняты:
+
+- `index.html`
+- `crime-rush-library/index.html`
+- `crime-rush/index.html`
+- `crime-rush/sandbox/index.html`
+- `crime-rush/mission-lab/index.html`
+
+Покрытие: 5/21 (23,8%). Остаётся 16 HTML-точек входа.
+
+### Документация
+
+- HD-DISPLAY-STANDARD.md — опубликован.
+- MOBILE-PLATFORM-STANDARD.md v1.3 — опубликован.
+- ROADMAP.md — актуализирован.
+- current.md — синхронизирован.
+
+### Открытые задачи
+
+- HD-03: распространение допуска на оставшиеся 16 HTML-точек входа.
+- HD-04: актуализация функциональной тестовой матрицы.
+- HD-05: безопасное ограничение доступа при уменьшении viewport после запуска.
+- HD-06: актуализация документации; повторная сверка при итоговой приёмке.
+- HD-07: итоговый CI и автономные поставки.
+- HD-08: отдельное согласование merge.
+
+REG-07 остаётся отдельной задачей диагностики и не считается закрытым вследствие введения HD MINIMUM.
+
+Глобальный стандарт утверждён, реализация частичная. Экспериментальная ветка не объединена с MAIN.
+
+Исторические записи ниже сохраняются. Результаты проверок относятся исключительно к указанным в них коммитам.
+
+## Второй пакет консолидации (историческая запись)
 
 OPT-01/02: Classic benchmark lighting 5, suspension 2; Yaichnitsa retains full suspension contact check and both visual sheets. Wheel 12 unchanged. OPT-04: 78 viewport combinations (66 geometry, 12 blocked); retain both landscape widths due to CSS breakpoints. OPT-05/06: Classic-only synthetic cache mutation, both models retain 10 raster views and PNG. OPT-07: road projection, vehicle lab, city station unchanged. OPT-08: exact performance and lighting report gates. 45 Unit, 25 Browser, 7 matrix jobs, 43 benchmark cases, 3060 measured frames, 833 fixed warmup frames plus wheel warmup. REG-07 forced failure verification pending. Historical results below remain historical.
 
-## Native Mission: единый владелец (кандидат)
+## Native Mission: единый владелец (историческая запись)
 
 Classic desktop — полный интеграционный сценарий, успех, 10 benchmark и 12 matched blocks. Classic mobile — короткий функциональный проход в том же job: orientation garage/departure/drive/result, touch, roadside dialogue navigation, поражение. Общие steering/AUTO/raster/benchmark не повторяются на mobile. Yaichnitsa остаётся в physics (23 профиля), lighting masks (оба автомобиля), suspension performance (оба автомобиля) и специализированных проверках. 45 Unit, 25 Browser, 7 matrix jobs; 50 benchmark случаев, 3900 измеряемых кадров вместо 5340. Отдельная история Native Mission Yaichnitsa и мобильная raster parity удалены осознанно. Динамическая приёмка кандидата ожидается; исторические PASS ниже не относятся к нему.
 
 # CRIME RUSH ENGINE 2.0 & LIBRARY — CURRENT
 
-## Рабочий кандидат консолидации тестов — 12.8
+## Исторический кандидат консолидации тестов — 12.8
 
 Ветка `refactor/test-suite-consolidation`, проверенный исходный HEAD `38b60a35f4d951eb51ec7ec94078b89dbd419422`. 45 Unit, 25 Browser, 3 workflow, 13 Python-вызовов. PERF-09/REL-02 устранены на уровне реализации; ISO-01/02, CI-01 и регрессии описаны в верхнем разделе [ROADMAP](ROADMAP.md). Это не новый MAIN, не PASS и не релиз. REG-05/06/07, штатный CI и required checks остаются открытыми. Исторические PASS ниже относятся только к указанным SHA. PR/merge отсутствуют.
 
