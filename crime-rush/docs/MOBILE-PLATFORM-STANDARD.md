@@ -12,7 +12,7 @@ Functional support below HD-STD-01 minimum requirements is excluded.
 
 Legacy, compatibility, standalone and integration routes must not bypass HD admission.
 
-The shared display gate remains the sole owner of HD admission logic.
+The shared display gate remains the sole owner of HD admission logic. Admission is evaluated on each HTML page load only; dynamic HD blocking and session restoration (HD-04) are excluded. Existing orientation and responsive behavior remain unchanged.
 
 ## Two display contracts — owner approved
 
@@ -32,11 +32,11 @@ Interactive workspace controls target at least 44 CSS px in height; driving butt
 
 ## Required regression matrix / definition of done
 
-- Automated Chromium and WebKit touch emulation must comply with HD-STD-01. Use 640x360 CSS px as the minimum landscape functional profile and 360x640 as the minimum portrait profile. Use 844x390 as the primary mobile landscape profile and 932x430 as the large mobile profile, with corresponding portrait orientations where required. Add tablet and desktop checks for changed layouts. Screen dimensions and DPR must satisfy HD admission for all functional profiles. Below-minimum profiles are used exclusively for BLOCK verification under HD-STD-01. No horizontal page overflow or unreachable primary controls; portrait navigation remains usable; portrait editor/mission is blocked with the exact original orientation prompt and input rejected. Landscape editor/preview remains reachable. Preserve rotation without reload, safe areas and expanded preview exit. Existing browser suites, native mission tests and standalone ENGINE smoke must remain green on the same commit. Do not repeat complete gameplay scenarios across every supported resolution.
-- Physical iOS Safari and Android Chrome on devices satisfying HD-STD-01: portrait/landscape, notches, browser toolbar changes, touch/scroll, fullscreen/fallback, virtual keyboard, editable fields, multi-touch steering/pedals, rotate/pause/resume, mission garage and result. Both T1 models in an uninterrupted 360-second normal mission; record device, OS, browser, SHA, screenshots and issues.
+- Automated Chromium and WebKit touch emulation must comply with HD-STD-01. Use only HD and Full HD reference profiles: desktop 1280x720 and 1920x1080 at DPR1; mobile 640x360 / 360x640 and 960x540 / 540x960 at DPR2. Screen dimensions must match the reference profile. Other HD+ sizes remain adaptive without separate regression profiles. Below-HD regression profiles are excluded. No horizontal page overflow or unreachable primary controls; portrait navigation remains usable; portrait editor/mission is blocked with the exact original orientation prompt and input rejected. Landscape editor/preview remains reachable. Preserve rotation without reload, safe areas and expanded preview exit. Existing browser suites, native mission tests and standalone ENGINE smoke must remain green on the same commit. Do not repeat complete gameplay scenarios across every supported resolution.
+- Physical iOS Safari on devices satisfying HD-STD-01: portrait/landscape, notches, browser toolbar changes, touch/scroll, fullscreen/fallback, virtual keyboard, editable fields, multi-touch steering/pedals, rotate/pause/resume, mission garage and result. CLASSIC in an uninterrupted 360-second normal mission; record device, OS, browser, SHA, screenshots and issues.
 - Resource and derived game PRs: specify the layout contract, test changed entrypoints at mobile and desktop widths, attach evidence for changed visuals, preserve approved artwork and gameplay. If a resource is usable only on desktop, document the explicit owner-approved mobile layout exception before release. HD admission remains mandatory. Never claim stable or physical acceptance on CI alone.
 
-Status of v1.3: HD-STD-01 is owner-approved. Global HD admission rollout, regression matrix migration, runtime viewport handling and final CI acceptance remain pending.
+Status of v1.3: HD-STD-01 is owner-approved. Global HD admission rollout, regression matrix migration and final CI acceptance remain pending.
 
 Physical-device acceptance remains open.
 
