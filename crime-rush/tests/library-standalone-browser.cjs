@@ -1,9 +1,11 @@
-const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{
  const base=process.env.BASE_URL||'http://127.0.0.1:8002';
- const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ for(const engine of [chromium,webkit]){
+ const browser=await engine.launch({headless:true});
  try{
-  const page=await browser.newPage({viewport:{width:1280,height:720},screen:{width:1280,height:720},deviceScaleFactor:1});
+  for(const [width,height,dpr] of [[1280,720,1],[1920,1080,1],[640,360,2],[960,540,2],[360,640,2],[540,960,2]]){
+  const page=await browser.newPage({viewport:{width,height},screen:{width,height},deviceScaleFactor:dpr,isMobile:dpr===2,hasTouch:dpr===2});
   const errors=[],engineRequests=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
@@ -41,6 +43,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.deepEqual(await page.locator('#grid img').evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight];}),[1920,1080]);
   assert.deepEqual(engineRequests,[]);
   assert.deepEqual(errors,[]);
-  console.log('Extracted standalone LIBRARY: catalogue, filters, image, passport and independence OK');
+  console.log('Extracted standalone LIBRARY',engine.name(),width,height,dpr,'PASS');
+  await page.close();
+  }
  }finally{await browser.close();}
+ }
 })().catch(e=>{console.error(e);process.exitCode=1;});
