@@ -2,11 +2,14 @@
 #failrunLoading{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;box-sizing:border-box;background:#211e24 url('../../../crime-rush-library/support/loading_1.webp') center bottom/100% auto no-repeat;color:#fff0d8;text-align:center;isolation:isolate;image-rendering:pixelated;touch-action:none;-webkit-user-select:none;user-select:none}
 #failrunLoading[hidden]{display:none!important;pointer-events:none!important}
 #failrunLoading::before{content:'';position:absolute;inset:0;z-index:-1;background:#100d18a6}
+#failrunLoading{--cr-loading-speed-font:clamp(10px,1.8vh,19px)}
 #failrunLoading .loading-content{box-sizing:border-box;width:calc(100vw - 32px);max-width:100%;padding:16px;font-family:BeetlePixel,monospace}
-#failrunLoading .loading-title,#failrunLoading .loading-error{font:clamp(9px,2.4vw,18px)/1 BeetlePixel,monospace;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#failrunLoading .loading-title,#failrunLoading .loading-error{font:var(--cr-loading-speed-font)/1 BeetlePixel,monospace;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #failrunLoading .loading-title{color:#90c365;text-shadow:0 0 3px #85bd6055,0 1px #07100a}
-#failrunLoading .loading-error{margin:12px 0}
-@media (max-width:820px),(any-pointer:coarse),(hover:none),(orientation:portrait){#failrunLoading .loading-title,#failrunLoading .loading-error{font-size:clamp(8px,2.3vw,14px)}}
+#failrunLoading .loading-error{margin:12px 0;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
+#failrunLoading .loading-title{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%)}
+#failrunLoading:has(.loading-error:not([hidden])) .loading-title{position:static;transform:none}
+@media (max-width:820px),(any-pointer:coarse),(hover:none),(orientation:portrait){#failrunLoading{--cr-loading-speed-font:clamp(8px,2.3vw,14px)}}
 #failrunLoading::after{content:'';position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);box-sizing:border-box;width:clamp(112px,20vw,220px);height:6px;border:1px solid #53644b;background:linear-gradient(90deg,#90c365,#d2f3a5) -80% 0/42% 100% no-repeat,#101811;box-shadow:0 0 0 2px #0e150dbb;animation:cr-loading-activity 1.4s linear infinite}
 #failrunLoading:has(.loading-error:not([hidden]))::after{display:none}
 @keyframes cr-loading-activity{from{background-position:-80% 0,0 0}to{background-position:180% 0,0 0}}
