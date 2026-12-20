@@ -13,6 +13,9 @@ const base = 'http://127.0.0.1:8000';
         '/crime-rush/sandbox/',
         '/crime-rush/mission-lab/',
         '/crime-rush/scene-lab/',
+        '/crime-rush/scene-lab/driving/',
+        '/crime-rush/scene-lab/road/',
+        '/crime-rush/scene-lab/roadside/',
         '/crime-rush/vehicle-lab/',
         '/crime-rush/acceptance/'
       ]) {
@@ -73,6 +76,14 @@ const base = 'http://127.0.0.1:8000';
                 await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Сцена готова');
                 assert.ok(await page.locator('#preset option').count() > 0);
                 assert.equal(await page.locator('#preset').evaluate(el => typeof el.onchange), 'function');
+              } else if (route.startsWith('/crime-rush/scene-lab/') && route !== '/crime-rush/scene-lab/') {
+                const frameId = {'/crime-rush/scene-lab/driving/':'driveFrame','/crime-rush/scene-lab/road/':'roadFrame','/crime-rush/scene-lab/roadside/':'scene'}[route];
+                await page.locator('#'+frameId).waitFor({state:'attached'});
+                await page.waitForFunction(id => {
+                  const frame = document.getElementById(id);
+                  return frame?.contentDocument?.readyState === 'complete' && frame.contentWindow.location.href !== 'about:blank';
+                }, frameId);
+                await page.waitForFunction(() => window.CrimeRushTouchGuard === true);
               } else if (route === '/crime-rush/vehicle-lab/') {
                 const canvas = page.locator('#r13Stage');
                 const catalog = page.locator('#r13Catalog');
@@ -112,7 +123,7 @@ const base = 'http://127.0.0.1:8000';
                 await page.locator('#filter').fill('motorway-');
                 assert.ok(await page.locator('#grid article').count() > 0);
               }
-              await page.waitForLoadState('networkidle');
+              await page.waitForFunction(() => document.documentElement.dataset.crDisplayStartup === 'ready');
             }
             assert.deepEqual(errors, []);
             passed++;
@@ -127,7 +138,7 @@ const base = 'http://127.0.0.1:8000';
       }
     } finally { await browser.close(); }
   }
-  console.log(`HD GATE: ${passed}/32 PASS, ${failed} FAIL`);
-  assert.equal(passed, 32);
+  console.log(`HD GATE: ${passed}/44 PASS, ${failed} FAIL`);
+  assert.equal(passed, 44);
   assert.equal(failed, 0);
 })().catch(e => { console.error(e); process.exitCode = 1; });
