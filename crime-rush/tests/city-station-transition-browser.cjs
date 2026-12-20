@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{const browser=await chromium.launch({args:['--no-sandbox']});try{
- const page=await browser.newPage({viewport:{width:844,height:390},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+ const page=await browser.newPage({viewport:{width:960,height:540},screen:{width:960,height:540},deviceScaleFactor:2,isMobile:true,hasTouch:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto((process.env.BASE_URL||'http://127.0.0.1:8000')+'/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=yaichnitsa&nativeCharacter=alex-vo&seed=8');
  const garage=await page.locator('iframe').elementHandle().then(e=>e.contentFrame());assert.ok(garage);
