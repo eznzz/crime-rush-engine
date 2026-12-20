@@ -1,5 +1,32 @@
 ## Глобальный стандарт HD MINIMUM — APPROVED / MANDATORY
 
+## Vehicle Regression — SINGLE REFERENCE VEHICLE (APPROVED)
+
+CLASSIC — единственный эталон. ЯИЧНИЦА и остальные модели сохраняются в каталоге и проходят базовую проверку совместимости. Не удалять уникальные assertions без анализа покрытия.
+
+| Проверка | Решение | Статус |
+| --- | --- | --- |
+| Vehicle Physics | Оставить | Обязательно |
+| Vehicle Motion | Оставить | Обязательно |
+| Vehicle Registry | Оставить | Обязательно |
+| Vehicle Instance | Оставить | Обязательно |
+| Suspension Dynamics / Runtime | Оставить | Обязательно |
+| Wheel Runtime | Оставить | Обязательно |
+| Lighting Masks / Passport | Оставить | Обязательно |
+| Vehicle Lab — редактирование, импорт, экспорт | Оставить | Обязательно |
+| Classic — полноценная эталонная миссия | Оставить | Обязательно |
+| New Vehicle Missions | Сократить до проверки запуска каждой модели | TODO |
+| T1 Acceptance | Проверить дублирование | TODO |
+| T1 R13 Drive Browser | Проверить дублирование | TODO |
+| Vehicle Registry Browser | Сократить повторяющиеся сценарии | TODO |
+| Lighting Performance | Условный запуск | TODO |
+| Suspension Performance | Условный запуск | TODO |
+| Wheel Performance | Условный запуск | TODO |
+| Legacy redirects | Объединить в один короткий тест | TODO |
+
+Performance: запуск при изменении соответствующих подсистем и перед релизом. Полный релизный CI сохраняется. Проверить зависимости CI plan, уникальное покрытие и результаты регрессии перед приёмкой. HD / Full HD и Width-first artwork сохраняются.
+
+
 ### Обязательные требования
 
 Утверждён единый минимальный стандарт отображения для всего CRIME RUSH ENGINE и LIBRARY:
