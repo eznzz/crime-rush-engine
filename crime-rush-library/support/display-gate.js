@@ -10,6 +10,7 @@
   }
   const source = JSON.parse(document.getElementById('cr-project-source').textContent);
   document.addEventListener('DOMContentLoaded', async () => {
+    document.documentElement.dataset.crDisplayStartup = 'loading';
     const parsed = new DOMParser().parseFromString(
       source, 'text/html'
     );
@@ -18,6 +19,7 @@
       document.adoptNode(parsed.documentElement),
       document.documentElement
     );
+    document.documentElement.dataset.crDisplayStartup = 'loading';
     for (const original of scripts) {
       const script = document.createElement('script');
       for (const attr of original.attributes) {
@@ -37,5 +39,6 @@
         original.replaceWith(script);
       }
     }
+    document.documentElement.dataset.crDisplayStartup = 'ready';
   }, {once: true});
 })();
