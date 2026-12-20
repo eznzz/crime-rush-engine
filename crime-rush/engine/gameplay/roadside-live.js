@@ -41,11 +41,12 @@ const prices=window.CrimeRushEconomyConfig,economy=prices&&window.CrimeRushEcono
 const inventoryButton=document.getElementById('inventoryMenu'),inventoryDialog=document.getElementById('inventoryDialog'),inventoryBody=document.getElementById('inventoryBody');
 const dialogueEnabled=q.get('dialogue')!=='0';
 const inventoryEnabled=!freeRoadsideServices&&dialogueEnabled&&!!economy&&!!inventoryButton&&!!inventoryDialog;
-function renderWalletHud(){if(!hud||!economy)return;let el=document.getElementById('roadsideWalletHud');if(!el){el=document.createElement('div');el.id='roadsideWalletHud';el.className='cr-wallet-badge';hud.append(el);}el.textContent='₽ '+economy.snapshot().balance;}
+function renderWalletHud(){if(freeRoadsideServices){document.getElementById('roadsideWalletHud')?.remove();return;}if(!hud||!economy)return;let el=document.getElementById('roadsideWalletHud');if(!el){el=document.createElement('div');el.id='roadsideWalletHud';el.className='cr-wallet-badge';hud.append(el);}el.textContent='₽ '+economy.snapshot().balance;}
 function inventoryAllowed(){return inventoryEnabled&&!!window.CrimeRushDrivingLab?.active()&&(lab||testDrive||!!window.CrimeRushMissionBridge?.nativeVehicle())&&Math.abs(CrimeRushSpeed.toDisplaySpeed(driveVelocity))<.001&&!gameOver&&(lab||!paused)&&!main?.inert&&!window.CrimeRushOrientation?.blocked()&&!document.getElementById('settingsDialog')?.open&&!dialog.open&&!phoneOpen();}
 function updateInventory(){if(!inventoryEnabled)return;const ok=inventoryAllowed();inventoryButton.hidden=!ok;inventoryButton.disabled=!ok;if(inventoryDialog.open&&!ok&&!labInventory)inventoryDialog.close();}
 if(inventoryEnabled){document.body.append(inventoryButton);inventoryButton.onclick=()=>{if(!inventoryAllowed()||inventoryDialog.open)return;clearDriveInput();renderInventory(economy.snapshot());inventoryDialog.showModal();};document.getElementById('inventoryClose').onclick=()=>inventoryDialog.close();inventoryDialog.addEventListener('close',()=>{labInventory=false;inventorySelection=null;clearDriveInput();inventoryButton.blur();});window.addEventListener('blur',()=>{clearDriveInput();if(inventoryDialog.open&&!(lab&&document.documentElement.dataset.dialogueLabInventory==='1')&&!labInventory)inventoryDialog.close();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&inventoryDialog.open)inventoryDialog.close();});}
 function renderInventory(state){
+ if(freeRoadsideServices)return;
  inventoryBody.replaceChildren();inventorySelection=null;inventoryDialog.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter','Delete','Backspace'].includes(e.key))return;const rows=[...inventoryBody.querySelectorAll('li[data-item]')];if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();inventoryBody.querySelector('#inventoryDrop')?.click();return;}if(e.key==='Enter'&&inventorySelection){e.preventDefault();inventoryBody.querySelector('#inventoryUse')?.click();return;}if(e.key.startsWith('Arrow')&&rows.length){e.preventDefault();const i=rows.findIndex(x=>x.dataset.item===inventorySelection),d=(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:1;rows[(i+d+rows.length)%rows.length].click();rows[(i+d+rows.length)%rows.length].focus();}};
  const balance=document.createElement('p');balance.textContent='Наличные: '+state.balance+' ₽';inventoryBody.append(balance);
  const active=document.createElement('p');active.className='cr-active-buff-summary';active.textContent=tripBuffs.size?'Активно до конца поездки: '+[...tripBuffs].map(id=>activeBuffLabels[id]).join(', '):'Активных эффектов нет';inventoryBody.append(active);
@@ -95,8 +96,10 @@ function openDialogue(){
  const item=id=>/^(buy|sell)-/.test(id)&&Object.hasOwn(prices.items,id.slice(id.indexOf('-')+1))?prices.items[id.slice(id.indexOf('-')+1)]:null;
  const itemId=id=>id.slice(id.indexOf('-')+1);
  const shopOpen=()=>{const v=sample();return !!v&&valid(v)&&dialog.open&&v.L.site.id===site&&v.context.actions.some(a=>a.id==='shop'&&a.enabled);};
- const available=id=>{if(freeRoadsideServices&&(id==='shop'||id==='points-exchange'||id.startsWith('buy-')||id.startsWith('sell-')))return false;if(id==='points-exchange')return shopOpen()&&(CrimeRushScore.get()>=prices.pointsPerCurrency);if(id.startsWith('sell-'))return shopOpen()&&(economy.snapshot().inventory[itemId(id)]||0)===1;if(id.startsWith('buy-'))return shopOpen()&&shopStock.has(itemId(id));const v=sample();return valid(v)&&dialog.open&&v.L.site.id===site&&v.context.actions.some(a=>a.id===id&&a.enabled);};
+ const economyAction=id=>id==='shop'||id==='points-exchange'||id.startsWith('buy-')||id.startsWith('sell-');
+ const available=id=>{if(freeRoadsideServices&&economyAction(id))return false;if(id==='points-exchange')return shopOpen()&&(CrimeRushScore.get()>=prices.pointsPerCurrency);if(id.startsWith('sell-'))return shopOpen()&&(economy.snapshot().inventory[itemId(id)]||0)===1;if(id.startsWith('buy-'))return shopOpen()&&shopStock.has(itemId(id));const v=sample();return valid(v)&&dialog.open&&v.L.site.id===site&&v.context.actions.some(a=>a.id===id&&a.enabled);};
  const quote=id=>{
+  if(freeRoadsideServices&&economyAction(id))return null;
   if(!economy)return null;const stock=economy.snapshot();
   if(id==='points-exchange'){const points=Math.floor(CrimeRushScore.get()/prices.pointsPerCurrency)*prices.pointsPerCurrency;return points>=prices.pointsPerCurrency?{max:points,step:prices.pointsPerCurrency,rate:1/prices.pointsPerCurrency,unit:' очков',kind:'points-exchange',balance:stock.balance}:null;}
   const product=item(id);
@@ -110,7 +113,7 @@ function openDialogue(){
   const rate=id==='refuel'?prices.fuelPerPercent:prices.repairPerPercent,balance=stock.balance,step=info.step*info.unit,max=Math.floor(Math.min(info.missing*info.unit,balance/rate)/step+1e-9)*step;
   return Number.isFinite(max)&&max>0?{max,step,rate,unit:'%',kind:'service',balance}:null;
  };
- const execute=(id,amount)=>{const offer=quote(id);if(!offer||amount>offer.max+1e-8)return {ok:false};
+ const execute=(id,amount)=>{if(freeRoadsideServices&&economyAction(id))return {ok:false};const offer=quote(id);if(!offer||amount>offer.max+1e-8)return {ok:false};
   if(id==='points-exchange'){if(amount%prices.pointsPerCurrency!==0||!CrimeRushScore.spend(amount))return {ok:false};const result=economy.exchangePoints(amount,prices.pointsPerCurrency);if(!result.ok)CrimeRushScore.add?.(amount);else{renderWalletHud();DriveHUD.render();}return {...result,amount,unit:' очков',credit:result.money};}
   const product=item(id);if(product){let result;if(id.startsWith('sell-'))result={...economy.sell(itemId(id),1,product.resale),unit:' шт.'};else{result=economy.buy(itemId(id),1,product.price);if(result.ok)shopStock.delete(itemId(id));result={...result,amount:1,unit:' шт.'};}if(result.ok)renderWalletHud();return result;}
   const info=amountInfo(id),get=id==='refuel'?()=>CrimeRushFuel.get():()=>CrimeRushVehicleCondition.get();
