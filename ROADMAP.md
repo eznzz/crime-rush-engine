@@ -1,3 +1,71 @@
+# ROADMAP — RELEASE STABILIZATION v2.0
+
+APPROVED — 20.12.2026. Единственный активный план: 27 направлений, 13 исключены. Все прежние записи ниже исторические и не возобновляют исключённые работы.
+
+## P0 — HD STANDARD
+
+- [ ] Глобальный HD Gate — все 21 точки входа
+- [ ] Статичный экран ошибки ниже HD
+- [ ] Динамическая блокировка и восстановление сессии
+- [ ] Регрессии HD / Full HD
+- [ ] Landscape First
+- [ ] Width-first artwork
+- [ ] Приёмка standalone ENGINE / LIBRARY
+
+## P1 — VEHICLE CORE
+
+- [ ] Vehicle Registry
+- [ ] Vehicle Instance
+- [ ] Wheel Runtime
+- [ ] CLASSIC — полноценная эталонная миссия
+
+## P2 — REGRESSION OPTIMIZATION
+
+- [ ] New Vehicle Missions — только запуск
+- [ ] T1 Acceptance — дедупликация
+- [ ] T1 R13 Drive Browser — дедупликация
+- [ ] Vehicle Registry Browser — сокращение повторов
+- [ ] Lighting Performance — условный запуск
+- [ ] Suspension Performance — условный запуск
+- [ ] Wheel Performance — условный запуск
+- [ ] Legacy redirects — единый тест
+
+## P3 — ACCEPTANCE
+
+- [ ] REG-07 — диагностика источника ошибок
+- [ ] Физическая приёмка iOS Safari
+- [ ] Визуальная приёмка игровых сцен
+- [ ] Оптимизация производительности
+
+## P4 — RELEASE
+
+- [ ] Синхронизация стандартов и документации
+- [ ] Финальный релизный CI
+- [ ] ENGINE 2.0.0
+- [ ] LIBRARY 1.0.0
+
+## Исключено из активного плана
+
+- Vehicle Physics
+- Vehicle Motion
+- Suspension Dynamics / Runtime
+- Lighting Masks / Passport
+- Vehicle Lab — редактирование, импорт, экспорт
+- Inventory — инвентарь игрока и автомобиля
+- Fuel Shop — магазин и экономика
+- Roadside — придорожные сервисы
+- Fuelman — автоматическая заправка
+- Dialogue — диалоги и история
+- SMS / Phone — телефонные события
+- Native Mission — полный игровой цикл
+- Физическая приёмка Android Chrome
+
+## Ограничения
+
+Сохранить существующий runtime, ресурсы и необходимые зависимые проверки. Не удалять уникальное покрытие без анализа. CLASSIC — единственный эталон; остальные модели — базовая совместимость и запуск. HD 1280×720 и Full HD 1920×1080; мобильные CSS профили DPR2: 640×360 / 360×640 и 960×540 / 540×960. Ниже HD — статичная ошибка без инициализации; отдельные регрессии ниже HD исключены. Chromium и WebKit сохраняются; физическая приёмка только iOS Safari. Performance — при изменениях соответствующих подсистем и перед релизом. Полный релизный CI обязателен. Merge только по отдельному согласованию. Отметки задач не являются подтверждением реализации.
+
+## Исторический архив — предыдущие записи не являются активным планом
+
 ## Глобальный стандарт HD MINIMUM — APPROVED / MANDATORY
 
 ## Vehicle Regression — SINGLE REFERENCE VEHICLE (APPROVED)
