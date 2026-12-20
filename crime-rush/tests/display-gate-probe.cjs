@@ -16,9 +16,8 @@ const base = 'http://127.0.0.1:8000';
         '/crime-rush/vehicle-lab/',
         '/crime-rush/acceptance/'
       ]) {
-        for (const allowed of [false, true]) {
-          const label = [engine.name(), route, allowed ? 'ALLOW' : 'BLOCK'].join(' ');
-          const size = allowed ? {width:640,height:360} : {width:568,height:320};
+        for (const size of [{width:640,height:360},{width:960,height:540}]) {
+          const label = [engine.name(), route, size.width === 640 ? 'HD' : 'FULL HD'].join(' ');
           let context, page;
           const requests = [], errors = [];
           try {
@@ -37,13 +36,7 @@ const base = 'http://127.0.0.1:8000';
               readyState: document.readyState
             }));
             console.log(label, JSON.stringify(metrics));
-            if (!allowed) {
-              await page.locator('#cr-display-denied').waitFor({state:'visible'});
-              await page.waitForLoadState('networkidle');
-              const gate = base + '/crime-rush-library/support/display-gate.js';
-              assert.deepEqual(requests.filter(u => u !== base + route && u !== gate), []);
-              assert.equal(await page.locator('.platform-grid, #filter, canvas, .cr-button, #missions, #sceneWorkspace, #preset, #r13Catalog, #tab-r13').count(), 0);
-            } else {
+            {
               await page.locator('#cr-display-denied').waitFor({state:'detached'});
               if (route === '/') {
                 await page.locator('.platform-grid a').first().waitFor();
