@@ -269,6 +269,7 @@ window.CrimeRushResourceManifest=Object.freeze([
   "assets/webp/static/sun.webp",
   "support/dash-leather.svg",
   "support/drive-loading-road.svg",
+  "support/loading_1.webp",
   "support/preview-font.css",
   "support/preview-panel.svg",
   "vehicles/catalog.js",
