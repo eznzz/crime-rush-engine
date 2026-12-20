@@ -9,9 +9,33 @@
     return;
   }
   const source = JSON.parse(document.getElementById('cr-project-source').textContent);
-  document.addEventListener('DOMContentLoaded', () => {
-    document.open();
-    document.write(source);
-    document.close();
+  document.addEventListener('DOMContentLoaded', async () => {
+    const parsed = new DOMParser().parseFromString(
+      source, 'text/html'
+    );
+    const scripts = [...parsed.querySelectorAll('script')];
+    document.replaceChild(
+      document.adoptNode(parsed.documentElement),
+      document.documentElement
+    );
+    for (const original of scripts) {
+      const script = document.createElement('script');
+      for (const attr of original.attributes) {
+        script.setAttribute(attr.name, attr.value);
+      }
+      script.textContent = original.textContent;
+      if (original.hasAttribute('src')) {
+        script.async = false;
+        await new Promise((resolve, reject) => {
+          script.onload = resolve;
+          script.onerror = () => reject(
+            new Error('Script load failed: ' + script.src)
+          );
+          original.replaceWith(script);
+        });
+      } else {
+        original.replaceWith(script);
+      }
+    }
   }, {once: true});
 })();
