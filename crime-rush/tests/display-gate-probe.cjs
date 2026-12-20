@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 const base = 'http://127.0.0.1:8000';
+const portraitRoutes = new Set(['/', '/crime-rush-library/?standalone=1', '/crime-rush/', '/crime-rush/sandbox/', '/crime-rush/mission-lab/', '/crime-rush/acceptance/', '/crime-rush/vehicle-lab/documentation.html']);
 const redirects = {
   '/crime-rush/sandbox/garage.html': '/crime-rush/modules/garage/',
   '/crime-rush/sandbox/scene-preview-drive.html?vehicle=classic': '/crime-rush/scene-lab/driving/?testDrive=1&vehicle=classic',
@@ -32,10 +33,10 @@ const redirects = {
         '/crime-rush/vehicle-lab/documentation.html',
         ...Object.keys(redirects)
       ]) {
-        for (const profile of [{width:640,height:360,dpr:2},{width:960,height:540,dpr:2},{width:1280,height:720,dpr:1},{width:1920,height:1080,dpr:1}]) {
+        for (const profile of [{width:640,height:360,dpr:2},{width:960,height:540,dpr:2},{width:1280,height:720,dpr:1},{width:1920,height:1080,dpr:1}, ... (portraitRoutes.has(route)?[{width:360,height:640,dpr:2},{width:540,height:960,dpr:2}]:[])]) {
           const {width,height,dpr} = profile;
           const size = {width,height};
-          const label = [engine.name(), route, width*dpr === 1280 ? 'HD' : 'FULL HD', dpr===2?'mobile':'desktop'].join(' ');
+          const label = [engine.name(), route, Math.max(width,height)*dpr === 1280 ? 'HD' : 'FULL HD', dpr===2?'mobile':'desktop',width<height?'portrait':'landscape'].join(' ');
           let context, page;
           const requests = [], errors = [];
           try {
@@ -168,7 +169,7 @@ const redirects = {
       }
     } finally { await browser.close(); }
   }
-  console.log(`HD GATE: ${passed}/168 PASS, ${failed} FAIL`);
-  assert.equal(passed, 168);
+  console.log(`HD GATE: ${passed}/196 PASS, ${failed} FAIL`);
+  assert.equal(passed, 196);
   assert.equal(failed, 0);
 })().catch(e => { console.error(e); process.exitCode = 1; });

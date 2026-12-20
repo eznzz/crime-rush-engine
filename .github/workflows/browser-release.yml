@@ -139,8 +139,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-ubuntu24-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-chromium
-      - run: npx playwright install --with-deps chromium
+          key: playwright-ubuntu24-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-chromium-webkit
+      - run: npx playwright install --with-deps chromium webkit
       - uses: actions/upload-artifact@v6
         if: always()
         with:
