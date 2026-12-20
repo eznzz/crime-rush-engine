@@ -1,6 +1,14 @@
 const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 const base = 'http://127.0.0.1:8000';
+const redirects = {
+  '/crime-rush/sandbox/garage.html': '/crime-rush/modules/garage/',
+  '/crime-rush/sandbox/scene-preview-drive.html?vehicle=classic': '/crime-rush/scene-lab/driving/?testDrive=1&vehicle=classic',
+  '/crime-rush/sandbox/wheel-calibration.html': '/crime-rush/vehicle-lab/?mode=calibration',
+  '/crime-rush/vehicle-lab/legacy.html': '/crime-rush/vehicle-lab/index.html?vehicle=classic',
+  '/crime-rush/vehicle-lab/t1-r12-review.html': '/crime-rush/vehicle-lab/index.html?vehicle=classic',
+  '/crime-rush/vehicle-lab/t1-r5-artwork.html': '/crime-rush/vehicle-lab/index.html?vehicle=yaichnitsa'
+};
 (async () => {
   let passed = 0, failed = 0;
   for (const engine of [chromium, webkit]) {
@@ -17,21 +25,30 @@ const base = 'http://127.0.0.1:8000';
         '/crime-rush/scene-lab/road/',
         '/crime-rush/scene-lab/roadside/',
         '/crime-rush/vehicle-lab/',
-        '/crime-rush/acceptance/'
+        '/crime-rush/acceptance/',
+        '/crime-rush/mission.html?id=t1-native-mission&nativeVehicle=classic&nativeCharacter=alex-vo',
+        '/crime-rush/modules/drive/',
+        '/crime-rush/modules/garage/',
+        '/crime-rush/vehicle-lab/documentation.html',
+        ...Object.keys(redirects)
       ]) {
-        for (const size of [{width:640,height:360},{width:960,height:540}]) {
-          const label = [engine.name(), route, size.width === 640 ? 'HD' : 'FULL HD'].join(' ');
+        for (const profile of [{width:640,height:360,dpr:2},{width:960,height:540,dpr:2},{width:1280,height:720,dpr:1},{width:1920,height:1080,dpr:1}]) {
+          const {width,height,dpr} = profile;
+          const size = {width,height};
+          const label = [engine.name(), route, width*dpr === 1280 ? 'HD' : 'FULL HD', dpr===2?'mobile':'desktop'].join(' ');
           let context, page;
           const requests = [], errors = [];
           try {
-            context = await browser.newContext({viewport:size,screen:size,deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+            context = await browser.newContext({viewport:size,screen:size,deviceScaleFactor:dpr,isMobile:dpr===2,hasTouch:dpr===2,serviceWorkers:'block'});
             page = await context.newPage();
             page.on('request', r => requests.push(r.url()));
             page.on('pageerror', e => {
               errors.push(e.message);
               console.error(label, 'PAGEERROR', e.message);
             });
-            await page.goto(base + route, {waitUntil:'load'});
+            await page.goto(base + route, {waitUntil:'domcontentloaded'});
+            if (redirects[route]) await page.waitForURL(base + redirects[route], {timeout:60000});
+            await page.waitForFunction(() => document.documentElement.dataset.crDisplayStartup === 'ready', {}, {timeout:60000});
             const metrics = await page.evaluate(() => ({
               screen: [screen.width, screen.height],
               viewport: [innerWidth, innerHeight],
@@ -41,7 +58,20 @@ const base = 'http://127.0.0.1:8000';
             console.log(label, JSON.stringify(metrics));
             {
               await page.locator('#cr-display-denied').waitFor({state:'detached'});
-              if (route === '/') {
+              if (redirects[route]) {
+                assert.equal(page.url(), base + redirects[route]);
+                const target = new URL(page.url()).pathname;
+                await page.locator(target.includes('/garage/')?'#cv':target.includes('/driving/')?'#driveFrame':'#r13Stage').waitFor({state:'attached'});
+              } else if (route.startsWith('/crime-rush/mission.html')) {
+                await page.locator('#stage iframe').waitFor({state:'attached',timeout:60000});
+                await page.frameLocator('#stage iframe').locator('#missionStart').waitFor({state:'attached',timeout:120000});
+              } else if (route.startsWith('/crime-rush/modules/')) {
+                await page.locator('#cv').waitFor({state:'visible'});
+                await page.waitForFunction(() => document.getElementById('failrunLoading')?.hidden && document.getElementById('sceneStatus')?.hidden, {}, {timeout:120000});
+              } else if (route === '/crime-rush/vehicle-lab/documentation.html') {
+                assert.match(await page.locator('h3').first().textContent(), /Vehicle Standard v1/);
+                assert.equal(await page.locator('pre').count(),1);
+              } else if (route === '/') {
                 await page.locator('.platform-grid a').first().waitFor();
                 assert.equal(await page.locator('.platform-grid a').count(), 3);
               } else if (route === '/crime-rush/') {
@@ -138,7 +168,7 @@ const base = 'http://127.0.0.1:8000';
       }
     } finally { await browser.close(); }
   }
-  console.log(`HD GATE: ${passed}/44 PASS, ${failed} FAIL`);
-  assert.equal(passed, 44);
+  console.log(`HD GATE: ${passed}/168 PASS, ${failed} FAIL`);
+  assert.equal(passed, 168);
   assert.equal(failed, 0);
 })().catch(e => { console.error(e); process.exitCode = 1; });
