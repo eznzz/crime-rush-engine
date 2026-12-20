@@ -6,7 +6,13 @@ const base = 'http://127.0.0.1:8000';
   for (const engine of [chromium, webkit]) {
     const browser = await engine.launch();
     try {
-      for (const route of ['/', '/crime-rush-library/?standalone=1']) {
+      for (const route of [
+        '/',
+        '/crime-rush-library/?standalone=1',
+        '/crime-rush/',
+        '/crime-rush/sandbox/',
+        '/crime-rush/mission-lab/'
+      ]) {
         for (const allowed of [false, true]) {
           const label = [engine.name(), route, allowed ? 'ALLOW' : 'BLOCK'].join(' ');
           const size = allowed ? {width:640,height:360} : {width:568,height:320};
@@ -33,12 +39,37 @@ const base = 'http://127.0.0.1:8000';
               await page.waitForLoadState('networkidle');
               const gate = base + '/crime-rush-library/support/display-gate.js';
               assert.deepEqual(requests.filter(u => u !== base + route && u !== gate), []);
-              assert.equal(await page.locator('.platform-grid, #filter, canvas').count(), 0);
+              assert.equal(await page.locator('.platform-grid, #filter, canvas, .cr-button, #missions').count(), 0);
             } else {
               await page.locator('#cr-display-denied').waitFor({state:'detached'});
               if (route === '/') {
                 await page.locator('.platform-grid a').first().waitFor();
                 assert.equal(await page.locator('.platform-grid a').count(), 3);
+              } else if (route === '/crime-rush/') {
+                const buttons = page.locator('.cr-button');
+                await buttons.first().waitFor();
+                assert.equal(await buttons.count(), 3);
+                assert.deepEqual(await buttons.evaluateAll(nodes => nodes.map(n => n.getAttribute('href'))), ['sandbox/', '../crime-rush-library/', 'mission-lab/']);
+                await page.waitForFunction(() => window.CrimeRushTouchGuard === true);
+              } else if (route === '/crime-rush/sandbox/') {
+                await page.locator('#modules .cr-button').first().waitFor();
+                await page.locator('#labs .cr-button').first().waitFor();
+                await page.getByRole('link', {name:'Гараж', exact:true}).waitFor();
+              } else if (route === '/crime-rush/mission-lab/') {
+                await page.locator('#missions article').first().waitFor();
+                const vehicle = page.locator('#missionLabVehicle');
+                const character = page.locator('#missionLabCharacter');
+                const launch = page.locator('#missions a.cr-button').first();
+                await vehicle.waitFor();
+                await character.waitFor();
+                assert.ok(await vehicle.locator('option').count() > 1);
+                assert.ok(await character.locator('option').count() > 0);
+                await vehicle.selectOption({index:1});
+                const url = new URL(await launch.getAttribute('href'), page.url());
+                assert.equal(url.pathname, '/crime-rush/mission.html');
+                assert.equal(url.searchParams.get('id'), 't1-native-mission');
+                assert.equal(url.searchParams.get('nativeVehicle'), await vehicle.inputValue());
+                assert.equal(url.searchParams.get('nativeCharacter'), await character.inputValue());
               } else {
                 await page.locator('#grid article').first().waitFor();
                 assert.equal(await page.locator('#engineLink').isVisible(), false);
@@ -60,6 +91,7 @@ const base = 'http://127.0.0.1:8000';
       }
     } finally { await browser.close(); }
   }
-  console.log(`HD GATE: ${passed}/8 PASS, ${failed} FAIL`);
-  assert.equal(passed, 8);
+  console.log(`HD GATE: ${passed}/20 PASS, ${failed} FAIL`);
+  assert.equal(passed, 20);
+  assert.equal(failed, 0);
 })().catch(e => { console.error(e); process.exitCode = 1; });
