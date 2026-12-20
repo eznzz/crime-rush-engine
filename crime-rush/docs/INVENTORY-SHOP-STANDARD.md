@@ -1,5 +1,7 @@
 # Inventory & Fuel Shop Standard — approved brief
 
+**ENGINE 2.0.0 — DISABLED (20.12.2026).** Economy, monetary transactions, shop and player/vehicle inventory are disabled; refueling and repair are free. Existing code, assets and dependent tests are retained. The specifications below are historical/inactive for this release; reactivation requires owner approval. Runtime acceptance is pending.
+
 **Status:** owner-approved product/design specification. Runtime implementation, balance tuning, automated checks, and visual acceptance are open. This document does not claim that current screens already meet the specification.
 
 Related approved baseline: [Dialogue System Standard](DIALOGUE-STANDARD.md). Inventory and shop share its HUD language (recessed panels, frame, palette), while preserving their own approved item sizes and usable controls.

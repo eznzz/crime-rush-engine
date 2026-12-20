@@ -123,7 +123,7 @@ const base = 'http://127.0.0.1:8000';
                 await page.locator('#filter').fill('motorway-');
                 assert.ok(await page.locator('#grid article').count() > 0);
               }
-              await page.waitForLoadState('networkidle');
+              await page.waitForFunction(() => document.documentElement.dataset.crDisplayStartup === 'ready');
             }
             assert.deepEqual(errors, []);
             passed++;
