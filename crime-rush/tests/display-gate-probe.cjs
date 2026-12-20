@@ -11,7 +11,10 @@ const base = 'http://127.0.0.1:8000';
         '/crime-rush-library/?standalone=1',
         '/crime-rush/',
         '/crime-rush/sandbox/',
-        '/crime-rush/mission-lab/'
+        '/crime-rush/mission-lab/',
+        '/crime-rush/scene-lab/',
+        '/crime-rush/vehicle-lab/',
+        '/crime-rush/acceptance/'
       ]) {
         for (const allowed of [false, true]) {
           const label = [engine.name(), route, allowed ? 'ALLOW' : 'BLOCK'].join(' ');
@@ -39,7 +42,7 @@ const base = 'http://127.0.0.1:8000';
               await page.waitForLoadState('networkidle');
               const gate = base + '/crime-rush-library/support/display-gate.js';
               assert.deepEqual(requests.filter(u => u !== base + route && u !== gate), []);
-              assert.equal(await page.locator('.platform-grid, #filter, canvas, .cr-button, #missions').count(), 0);
+              assert.equal(await page.locator('.platform-grid, #filter, canvas, .cr-button, #missions, #sceneWorkspace, #preset, #r13Catalog, #tab-r13').count(), 0);
             } else {
               await page.locator('#cr-display-denied').waitFor({state:'detached'});
               if (route === '/') {
@@ -70,6 +73,46 @@ const base = 'http://127.0.0.1:8000';
                 assert.equal(url.searchParams.get('id'), 't1-native-mission');
                 assert.equal(url.searchParams.get('nativeVehicle'), await vehicle.inputValue());
                 assert.equal(url.searchParams.get('nativeCharacter'), await character.inputValue());
+              } else if (route === '/crime-rush/scene-lab/') {
+                const canvas = page.locator('#sceneCanvas');
+                await canvas.waitFor({state:'visible'});
+                assert.deepEqual(await canvas.evaluate(c => [c.width, c.height]), [864, 486]);
+                await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Сцена готова');
+                assert.ok(await page.locator('#preset option').count() > 0);
+                assert.equal(await page.locator('#preset').evaluate(el => typeof el.onchange), 'function');
+              } else if (route === '/crime-rush/vehicle-lab/') {
+                const canvas = page.locator('#r13Stage');
+                const catalog = page.locator('#r13Catalog');
+                await canvas.waitFor({state:'visible'});
+                await page.waitForFunction(() => /^(Автомобиль готов|Калибровка готова) · /.test(document.getElementById('r13Status')?.textContent || ''));
+                assert.deepEqual(await canvas.evaluate(c => [c.width, c.height]), [600, 256]);
+                assert.ok(await catalog.locator('option').count() > 1);
+                assert.ok(await page.locator('#r13View option').count() > 1);
+                await catalog.selectOption('classic');
+                await page.waitForFunction(() => document.getElementById('r13Catalog')?.value === 'classic' && !document.getElementById('r13Catalog').disabled && /^(Автомобиль готов|Калибровка готова) · /.test(document.getElementById('r13Status')?.textContent || ''));
+                const href = await page.locator('#vehicleTestDrive').evaluate(a => {
+                  a.addEventListener('click', e => e.preventDefault(), {once:true});
+                  a.click();
+                  return a.href;
+                });
+                const url = new URL(href);
+                assert.equal(url.pathname, '/crime-rush/scene-lab/driving/');
+                assert.equal(url.searchParams.get('testDrive'), '1');
+                assert.equal(url.searchParams.get('vehicle'), 'classic');
+              } else if (route === '/crime-rush/acceptance/') {
+                const links = page.locator('.platform-grid .cr-button');
+                await links.first().waitFor({state:'visible'});
+                assert.equal(await links.count(), 7);
+                assert.deepEqual(await links.evaluateAll(nodes => nodes.map(n => n.getAttribute('href'))), [
+                  '../vehicle-lab/',
+                  '../scene-lab/driving/',
+                  '../scene-lab/',
+                  '../mission-lab/',
+                  '../scene-lab/roadside/',
+                  '../mission.html?id=t1-native-mission&nativeVehicle=classic',
+                  '../mission.html?id=t1-native-mission&nativeVehicle=yaichnitsa'
+                ]);
+                await page.waitForFunction(() => window.CrimeRushTouchGuard === true);
               } else {
                 await page.locator('#grid article').first().waitFor();
                 assert.equal(await page.locator('#engineLink').isVisible(), false);
@@ -91,7 +134,7 @@ const base = 'http://127.0.0.1:8000';
       }
     } finally { await browser.close(); }
   }
-  console.log(`HD GATE: ${passed}/20 PASS, ${failed} FAIL`);
-  assert.equal(passed, 20);
+  console.log(`HD GATE: ${passed}/32 PASS, ${failed} FAIL`);
+  assert.equal(passed, 32);
   assert.equal(failed, 0);
 })().catch(e => { console.error(e); process.exitCode = 1; });
