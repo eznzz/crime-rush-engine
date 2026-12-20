@@ -1,3 +1,4 @@
+@import url("panel-material.css?v=1");
 /* Retro instrument cluster: separate from the driving viewport. */
 main{--cluster-height:clamp(78px,13vh,126px)}
 main .drive-stage{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) var(--cluster-height);width:100%;height:100%;overflow:hidden}
@@ -827,20 +828,6 @@ body>#roadsideMenu.roadside-active{animation:roadside-appear 250ms ease-out both
 #roadsideMenu .roadside-arrow{display:inline-block;width:.65em;height:.8em;background:currentColor;vertical-align:-.05em;clip-path:polygon(0 0,20% 0,20% 20%,40% 20%,40% 40%,60% 40%,60% 45%,80% 45%,80% 50%,100% 50%,80% 50%,80% 60%,60% 60%,60% 65%,40% 65%,40% 80%,20% 80%,20% 100%,0 100%)}
 #roadsideMenu .roadside-arrow-left{transform:scaleX(-1)}
 
-:root{
- --cr-hud-frame-inset:8px;
- --cr-hud-frame-surface:url("../../../crime-rush-library/support/dash-leather.svg?v=29.10"),linear-gradient(180deg,#5b5347 0%,#3b362e 5%,#292622 12%,#494238 23%,#343029 55%,#25231e 88%,#171614 100%);
- --cr-hud-frame-shadow:inset 0 1px #a0937b80,inset 0 4px 5px #100e0bb3,inset 0 -3px #151410,inset 0 -5px #625a4833;
- --cr-hud-recess-border:3px solid;
- --cr-hud-recess-radius:5px;
- --cr-hud-recess-border-color:#151610 #34342b #8d8470 #34342b;
- --cr-hud-recess-shadow:0 -1px 0 #0d0f0bcc,0 1px 0 #aca18a66,inset 0 0 0 1px #090c09,inset 0 4px 6px #030503cf,inset 3px 0 5px #05070599,inset -3px 0 5px #05070599,inset 0 -2px 1px #91867136;
- --cr-hud-recess-edge:inset 0 3px 4px #0007,inset 2px 0 3px #0004,inset -2px 0 3px #0004,inset 0 -1px 0 #9b927b33;
- --cr-hud-recess-surface:linear-gradient(#00000020,#00000020),url("../../../crime-rush-library/support/dash-leather.svg?v=29.10"),linear-gradient(180deg,#10130f 0%,#1c2019 26%,#21251d 72%,#292b22 100%);
-}
-@media(max-height:480px) and (orientation:landscape){
- :root{--cr-hud-recess-shadow:0 1px 0 #aca18a55,inset 0 0 0 1px #090c09,inset 0 2px 3px #030503bb,inset 0 -1px #91867133;--cr-hud-recess-edge:inset 0 1px 2px #0005}
-}
 /* One material definition for the instrument bay and dialogue recess. */
 .drive-hud>.dash-cluster{
  border:var(--cr-hud-recess-border);border-color:var(--cr-hud-recess-border-color);border-radius:var(--cr-hud-recess-radius);

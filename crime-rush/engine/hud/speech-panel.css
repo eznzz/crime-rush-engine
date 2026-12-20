@@ -1,0 +1,21 @@
+:is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome) #roadsideActions,#phoneOverlay) .cr-dialogue-panel,#failrunLoading .loading-content{
+ box-sizing:border-box;position:relative;display:flex;align-items:stretch;
+ border:0;border-radius:var(--cr-hud-recess-radius,5px);background-color:#302d28;
+ background-image:var(--cr-hud-frame-surface);
+ background-size:256px 128px,100% 100%;background-repeat:repeat,no-repeat;
+ box-shadow:var(--cr-hud-frame-shadow);
+ overflow:visible;
+ padding:calc(var(--cr-speech-frame) + var(--cr-speech-recess-border) + 5px) calc(var(--cr-speech-frame) + var(--cr-speech-recess-border) + 5px) calc(var(--cr-speech-frame) + var(--cr-speech-recess-border))!important;gap:0!important;
+}
+:is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay) .cr-dialogue-panel::before,#failrunLoading .loading-content::before{
+ content:"";position:absolute;inset:var(--cr-speech-frame);z-index:0;pointer-events:none;
+ border:var(--cr-hud-recess-border,3px solid);border-color:var(--cr-hud-recess-border-color);
+ border-radius:var(--cr-hud-recess-radius,5px);background-color:#151816;
+ background-image:var(--cr-hud-recess-surface);
+ background-size:100% 100%,256px 128px,100% 100%;background-repeat:no-repeat,repeat,no-repeat;
+ box-shadow:var(--cr-hud-recess-shadow);
+}
+:is(#roadsideDialog.cr-dialogue:not(.cr-shop-window):not(.dl-reference-welcome),#phoneOverlay) .cr-dialogue-panel::after,#failrunLoading .loading-content::after{
+ content:"";position:absolute;inset:calc(var(--cr-speech-frame) + var(--cr-speech-recess-border));z-index:3;pointer-events:none;
+ border-radius:var(--cr-hud-recess-radius,5px);box-shadow:var(--cr-hud-recess-edge);
+}
